@@ -26,7 +26,8 @@ async function reconcileCollection(
   direction: TierChangeDirection,
   newTier: UserTier,
   getLimit: (tier: UserTier) => number,
-  Model: Model<{ userId: Types.ObjectId; isPublic: boolean; hiddenByTier?: boolean; createdAt: Date; _id: Types.ObjectId }>,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  Model: Model<any>,
 ): Promise<ReconcileResult> {
   const result: ReconcileResult = { updated: 0, hidden: 0, madePublic: 0 }
   const userObjId = new Types.ObjectId(userId)
