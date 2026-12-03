@@ -47,6 +47,9 @@ test.describe("Recipe Filter UI — Unified Filter Dropdowns", () => {
 
     // Go to recipes list
     await gotoAndWaitForHydration(page, "/recipes");
+    // Recipes load via a client query, so router-idle does not imply cards are rendered.
+    // The recipe created above guarantees at least one card; wait for it before counting.
+    await expect(page.locator('[data-testid="recipe-card"]').first()).toBeVisible();
     const recipeCount1 = await page
       .locator('[data-testid="recipe-card"]')
       .count();
