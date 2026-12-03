@@ -1,7 +1,6 @@
 // @vitest-environment node
 
 import { readFileSync } from 'node:fs'
-import { parseConfigFileTextToJson } from 'typescript'
 import { describe, expect, it } from 'vitest'
 
 type TsConfig = {
@@ -18,13 +17,14 @@ type TsConfig = {
 
 function readJsonFile<T>(path: string): T {
   const fileText = readFileSync(new URL(path, import.meta.url), 'utf8')
-  const parsed = parseConfigFileTextToJson(path, fileText)
+  // TypeScript 7 no longer ships a JS API, so strip tsconfig comments by hand.
+  const withoutComments = fileText.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 
-  if (parsed.error) {
+  try {
+    return JSON.parse(withoutComments) as T
+  } catch {
     throw new Error(`failed to parse ${path}`)
   }
-
-  return parsed.config as T
 }
 
 describe('tsconfig', () => {
