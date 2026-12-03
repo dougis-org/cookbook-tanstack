@@ -2,7 +2,7 @@
 
 This folder is staged to land at `cookbook-tanstack/design-system/` and
 referenced from the existing root `CLAUDE.md` via an `@` include (the same
-pattern OpenWolf uses).
+pattern the root file already uses).
 
 ---
 
@@ -29,7 +29,7 @@ cp -R /path/to/this/project/design-system path/to/cookbook-tanstack/
 ## 2. Add one block to the existing root `CLAUDE.md`
 
 **Do not overwrite.** Open `cookbook-tanstack/CLAUDE.md` and paste the block
-below immediately after the existing `# OpenWolf` section (it follows the
+below immediately after the existing top-level section (it follows the
 same `@`-include pattern, so it slots in cleanly):
 
 ```markdown

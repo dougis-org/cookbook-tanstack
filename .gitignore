@@ -48,9 +48,6 @@ data/legacy-migration/reports/*
 # OpenSpec change worktrees
 .worktrees/
 
-# OpenWolf 
-# .wolf/ removed as the .gitignore in .wolf suppresses the work files
-
 src/e2e/e2e-coverage/lcov.info
 
 .serena/
@@ -59,19 +56,6 @@ src/e2e/e2e-coverage/lcov.info
 .claude/scheduled_tasks.lock
 .tokensave
 
-# Verity
-.verity/credentials
-.verity/.cache/
-.verity/.logs/
-.verity/.last-analysis*
-.verity/.iteration-count
-.verity/.last-pass-hash*
-.verity/.last-intent
-.verity/.memory-sync-state.json
-.verity/.snapshot/
-.verity/.conversation-buffer
-.verity/.last-reviewed-sha
-.verity/.task-context/
 .codacy/generated/
 .codacy/logs/
 .claude/settings.local.json
@@ -79,10 +63,4 @@ src/e2e/e2e-coverage/lcov.info
 # OpenSpec change worktrees
 .worktrees/
 
-# Verity — machine-local state. Everything in .verity/ is ignored except the
-# shared standard, which is meant to be committed. The knowledge graph under
-# .verity/memory/ is machine-local too: the service rebuilds it, and committing
-# it puts generated notes in every diff and pull request.
-.verity/*
-!.verity/standard.yaml
 .claude/settings.local.json
