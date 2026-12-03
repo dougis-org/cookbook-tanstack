@@ -1,4 +1,4 @@
-import { verifyAccessToken } from "better-auth/oauth2";
+import { verifyBearerToken } from "better-auth/oauth2";
 
 /** OAuth scope required for the Alexa adapter to read a linked user's own content. */
 export const ALEXA_READ_SCOPE = "read:own-content";
@@ -23,9 +23,9 @@ export async function validateAlexaAccessToken(
 
   const base = baseUrl();
   try {
-    const payload = await verifyAccessToken(token, {
+    const payload = await verifyBearerToken(token, {
       verifyOptions: { audience: base, issuer: base },
-      scopes: [ALEXA_READ_SCOPE],
+      requiredScopes: [ALEXA_READ_SCOPE],
       jwksUrl: `${base}/api/auth/jwks`,
     });
     const userId = typeof payload.sub === "string" ? payload.sub : null;
