@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest"
 
-const mockDb = () => ({})
+const mockDb = () => ({
+  collection: () => ({ createIndex: () => Promise.resolve("idx"), listIndexes: () => ({ toArray: () => Promise.resolve([]) }) }),
+})
 
 vi.mock("@/db", () => ({
   getMongoClient: vi.fn(() => ({ db: mockDb })),

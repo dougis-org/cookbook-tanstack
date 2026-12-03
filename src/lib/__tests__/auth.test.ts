@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-const mockDb = vi.fn(() => ({}))
+const mockDb = vi.fn(() => ({
+  collection: () => ({ createIndex: vi.fn().mockResolvedValue("idx"), listIndexes: () => ({ toArray: () => Promise.resolve([]) }) }),
+}))
 const mockSendEmail = vi.fn().mockResolvedValue({ messageId: "test-id" })
 
 vi.mock("@/db", () => ({
