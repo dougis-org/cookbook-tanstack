@@ -359,10 +359,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                   },
                 ]}
               />
-              <Scripts />
             </ThemeProvider>
           </QueryClientProvider>
         </div>
+        {/* Scripts sits directly in <body>: TanStack Start >=1.168.11 emits the entry as a hoistable
+            <script async src>, and rendering it inside #app-shell causes React error #418 on hydration. */}
+        <Scripts />
       </body>
     </html>
   )
