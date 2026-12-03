@@ -3,7 +3,11 @@ import { MailtrapTransport } from "mailtrap";
 import { render } from "@react-email/render";
 import type React from "react";
 
-let transporter: nodemailer.Transporter | null = null;
+function createMailtrapTransporter(token: string, testInboxId?: number) {
+  return nodemailer.createTransport(MailtrapTransport({ token, testInboxId }));
+}
+
+let transporter: ReturnType<typeof createMailtrapTransporter> | null = null;
 
 function getTransporter() {
   if (!transporter) {
@@ -24,9 +28,7 @@ function getTransporter() {
       }
       testInboxId = Number(rawInboxId);
     }
-    transporter = nodemailer.createTransport(
-      MailtrapTransport({ token: MAILTRAP_API_TOKEN, testInboxId }),
-    );
+    transporter = createMailtrapTransporter(MAILTRAP_API_TOKEN, testInboxId);
   }
   return transporter;
 }
