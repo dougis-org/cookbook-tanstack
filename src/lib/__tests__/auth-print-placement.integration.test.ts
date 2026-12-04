@@ -11,6 +11,7 @@ vi.mock("better-auth/tanstack-start", () => ({
 vi.mock("@/lib/mail", () => ({ sendEmail: vi.fn().mockResolvedValue(undefined) }))
 
 import { getBetterAuthCollection } from "@/db"
+import { randomBytes } from "node:crypto"
 import { uniqueEmail } from "@/test-helpers/unique"
 import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
 
@@ -20,6 +21,8 @@ let auth: (typeof import("@/lib/auth"))["auth"]
 let headers: Headers
 let email: string
 const signedUpEmails: string[] = []
+// Throwaway credential generated per run (never a literal in source).
+const testPassword = randomBytes(16).toString("hex")
 
 async function storedUser() {
   return getBetterAuthCollection("user").findOne({ email })
@@ -30,7 +33,7 @@ beforeAll(async () => {
   email = uniqueEmail("placement")
   signedUpEmails.push(email)
   const res = await auth.api.signUpEmail({
-    body: { email, password: "password-1234", name: "Placement Tester" },
+    body: { email, password: testPassword, name: "Placement Tester" },
     returnHeaders: true,
   })
   const cookie = res.headers
@@ -58,7 +61,7 @@ describe("print placement server-side validation", () => {
     // Fresh account so the result does not depend on other tests having updated the shared one.
     const freshEmail = uniqueEmail("placement")
     signedUpEmails.push(freshEmail)
-    await auth.api.signUpEmail({ body: { email: freshEmail, password: "password-1234", name: "Placement Tester" } })
+    await auth.api.signUpEmail({ body: { email: freshEmail, password: testPassword, name: "Placement Tester" } })
     const user = await getBetterAuthCollection("user").findOne({ email: freshEmail })
     expect(user?.printCategory).toBe("footer")
     expect(user?.printDifficulty).toBe("none")
