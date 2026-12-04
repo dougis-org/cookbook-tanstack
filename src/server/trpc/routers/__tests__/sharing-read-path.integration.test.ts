@@ -3,308 +3,268 @@
  * Tests for Task 3.1 (thread ctx.sharedOwnerIds through visibilityFilter call sites)
  * and Task 3.2 (sharedBy attribution) of share-my-library-read-path-integration.
  */
-import { describe, it, expect, vi } from "vitest";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { createCleanupTracker } from "@/test-helpers/cleanup";
+import { createSharingFixtures } from "./sharing-test-fixtures";
 import { Recipe, Cookbook } from "@/db/models";
 import {
-  seedUserWithBetterAuth,
   makeAuthCaller,
   makeAnonCaller,
-  seedLibraryShareGrant,
-  seedGrantWithPrivateRecipe,
-  seedGrantWithPrivateCookbook,
   setUserTier,
   callerFor,
 } from "./test-helpers";
 
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 
+const track = createCleanupTracker();
+afterEach(() => track.cleanup());
+const fixtures = createSharingFixtures(track);
+const seedUserWithBetterAuth = () => track.createUser();
+
 describe("Task 3.1 — recipient visibility via ctx.sharedOwnerIds", () => {
   it("recipes.list includes the owner's private recipe", async () => {
-    await withCleanDb(async () => {
-      const { recipient, recipe: privateRecipe } = await seedGrantWithPrivateRecipe();
+    const { owner, recipient, recipe: privateRecipe } = await fixtures.grantWithPrivateRecipe();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.list({ userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).toContain(privateRecipe.id);
-    });
+    expect(result.items.map((r) => r.id)).toContain(privateRecipe.id);
   });
 
   it("recipes.byId succeeds for the owner's private recipe", async () => {
-    await withCleanDb(async () => {
-      const { recipient, recipe: privateRecipe } = await seedGrantWithPrivateRecipe();
+    const { recipient, recipe: privateRecipe } = await fixtures.grantWithPrivateRecipe();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.byId({ id: privateRecipe.id });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.byId({ id: privateRecipe.id });
 
-      expect(result).not.toBeNull();
-      expect(result!.id).toBe(privateRecipe.id);
-    });
+    expect(result).not.toBeNull();
+    expect(result!.id).toBe(privateRecipe.id);
   });
 
   it("cookbooks.list includes the owner's private cookbook", async () => {
-    await withCleanDb(async () => {
-      const { recipient, cookbook: privateCookbook } = await seedGrantWithPrivateCookbook();
+    const { recipient, cookbook: privateCookbook } = await fixtures.grantWithPrivateCookbook();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.cookbooks.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.cookbooks.list();
 
-      expect(result.map((c) => c.id)).toContain(privateCookbook.id);
-    });
+    expect(result.map((c) => c.id)).toContain(privateCookbook.id);
   });
 
   it("cookbooks.byId succeeds for the owner's private cookbook", async () => {
-    await withCleanDb(async () => {
-      const { recipient, cookbook: privateCookbook } = await seedGrantWithPrivateCookbook();
+    const { recipient, cookbook: privateCookbook } = await fixtures.grantWithPrivateCookbook();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.cookbooks.byId({ id: privateCookbook.id });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.cookbooks.byId({ id: privateCookbook.id });
 
-      expect(result).not.toBeNull();
-      expect(result!.id).toBe(privateCookbook.id);
-    });
+    expect(result).not.toBeNull();
+    expect(result!.id).toBe(privateCookbook.id);
   });
 
   it("a recipe created by the owner after the grant is visible to the recipient", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      const laterRecipe = await new Recipe({ name: "Later Recipe", userId: owner.id, isPublic: false }).save();
+    const { owner, recipient } = await fixtures.grant();
+    const laterRecipe = await track.createRecipe(owner.id, { name: "Later Recipe", isPublic: false });
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.list({ userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).toContain(laterRecipe.id);
-    });
+    expect(result.items.map((r) => r.id)).toContain(laterRecipe.id);
   });
 
   it("a stranger with no grant sees none of the owner's private content", async () => {
-    await withCleanDb(async () => {
-      const { owner } = await seedLibraryShareGrant();
-      const privateRecipe = await new Recipe({ name: "Secret Soup", userId: owner.id, isPublic: false }).save();
-      const privateCookbook = await new Cookbook({ name: "Secret Book", userId: owner.id, isPublic: false, recipes: [] }).save();
-      const stranger = await seedUserWithBetterAuth();
+    const { owner } = await fixtures.grant();
+    const privateRecipe = await track.createRecipe(owner.id, { name: "Secret Soup", isPublic: false });
+    const privateCookbook = await track.createCookbook(owner.id, { name: "Secret Book", isPublic: false, recipes: [] });
+    const stranger = await seedUserWithBetterAuth();
 
-      const caller = await makeAuthCaller(stranger.id);
-      const recipesResult = await caller.recipes.list();
-      const cookbooksResult = await caller.cookbooks.list();
+    const caller = await makeAuthCaller(stranger.id);
+    const recipesResult = await caller.recipes.list({ userId: owner.id });
+    const cookbooksResult = await caller.cookbooks.list();
 
-      expect(recipesResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
-      expect(cookbooksResult.map((c) => c.id)).not.toContain(privateCookbook.id);
-    });
+    expect(recipesResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
+    expect(cookbooksResult.map((c) => c.id)).not.toContain(privateCookbook.id);
   });
 
   it("recipient's own recipe and an unrelated public recipe both carry sharedBy: null", async () => {
-    await withCleanDb(async () => {
-      const { recipient } = await seedLibraryShareGrant();
-      const thirdParty = await seedUserWithBetterAuth();
-      const ownRecipe = await new Recipe({ name: "My Own", userId: recipient.id, isPublic: false }).save();
-      const publicRecipe = await new Recipe({ name: "Public One", userId: thirdParty.id, isPublic: true }).save();
+    const { recipient } = await fixtures.grant();
+    const thirdParty = await seedUserWithBetterAuth();
+    const ownRecipe = await track.createRecipe(recipient.id, { name: "My Own", isPublic: false });
+    const publicRecipe = await track.createRecipe(thirdParty.id, { name: "Public One", isPublic: true });
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    const ownResult = await caller.recipes.list({ userId: recipient.id });
+    const pubResult = await caller.recipes.list({ userId: thirdParty.id });
 
-      const own = result.items.find((r) => r.id === ownRecipe.id);
-      const pub = result.items.find((r) => r.id === publicRecipe.id);
-      expect(own?.sharedBy ?? null).toBeNull();
-      expect(pub?.sharedBy ?? null).toBeNull();
-    });
+    const own = ownResult.items.find((r) => r.id === ownRecipe.id);
+    const pub = pubResult.items.find((r) => r.id === publicRecipe.id);
+    expect(own).toBeDefined();
+    expect(pub).toBeDefined();
+    expect(own?.sharedBy ?? null).toBeNull();
+    expect(pub?.sharedBy ?? null).toBeNull();
   });
 
   it("privateRecipeNotes.upsert allows a note on the owner's shared recipe", async () => {
-    await withCleanDb(async () => {
-      const { recipient, recipe: privateRecipe } = await seedGrantWithPrivateRecipe();
+    const { recipient, recipe: privateRecipe } = await fixtures.grantWithPrivateRecipe();
 
-      const caller = await callerFor(recipient.id, { tier: "sous-chef" });
-      const result = await caller.privateRecipeNotes.upsert({ recipeId: privateRecipe.id, body: "Great recipe" });
+    const caller = await callerFor(recipient.id, { tier: "sous-chef" });
+    const result = await caller.privateRecipeNotes.upsert({ recipeId: privateRecipe.id, body: "Great recipe" });
 
-      expect(result).toEqual({ success: true });
-    });
+    expect(result).toEqual({ success: true });
   });
 
   it("cookbooks.addRecipe allows adding the owner's shared recipe to the recipient's own cookbook", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      const sharedRecipe = await new Recipe({ name: "Secret Soup", userId: owner.id, isPublic: false }).save();
-      const ownCookbook = await new Cookbook({ name: "My Cookbook", userId: recipient.id, isPublic: false, recipes: [] }).save();
+    const { owner, recipient } = await fixtures.grant();
+    const sharedRecipe = await track.createRecipe(owner.id, { name: "Secret Soup", isPublic: false });
+    const ownCookbook = await track.createCookbook(recipient.id, { name: "My Cookbook", isPublic: false, recipes: [] });
 
-      const caller = await callerFor(recipient.id);
-      await caller.cookbooks.addRecipe({ cookbookId: ownCookbook.id, recipeId: sharedRecipe.id });
+    const caller = await callerFor(recipient.id);
+    await caller.cookbooks.addRecipe({ cookbookId: ownCookbook.id, recipeId: sharedRecipe.id });
 
-      const persisted = await Cookbook.findById(ownCookbook.id).lean();
-      expect(persisted!.recipes.some((r: { recipeId: unknown }) => String(r.recipeId) === sharedRecipe.id)).toBe(true);
-    });
+    const persisted = await Cookbook.findById(ownCookbook.id).lean();
+    expect(persisted!.recipes.some((r: { recipeId: unknown }) => String(r.recipeId) === sharedRecipe.id)).toBe(true);
   });
 
   it("cookbooks.buildChaptersByCategory resolves the owner's shared recipe stub", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      const { Classification } = await import("@/db/models");
-      const classification = await new Classification({ name: "Dessert", slug: `dessert-${Date.now()}` }).save();
-      const sharedRecipe = await new Recipe({
-        name: "Secret Cake",
-        userId: owner.id,
-        isPublic: false,
-        classificationId: classification.id,
-      }).save();
-      const ownCookbook = await new Cookbook({
-        name: "My Cookbook",
-        userId: recipient.id,
-        isPublic: false,
-        recipes: [{ recipeId: sharedRecipe.id, orderIndex: 0 }],
-      }).save();
+    const { owner, recipient } = await fixtures.grant();
+    const classification = await track.createClassification({ name: "Dessert" });
+    const sharedRecipe = await track.createRecipe(owner.id, {
+      name: "Secret Cake",
+      isPublic: false,
+      classificationId: classification.id });
+    const ownCookbook = await track.createCookbook(recipient.id, {
+      name: "My Cookbook",
+      isPublic: false,
+      recipes: [{ recipeId: sharedRecipe.id, orderIndex: 0 }] });
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: ownCookbook.id, dryRun: true });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: ownCookbook.id, dryRun: true });
 
-      expect(result.summary.created).toEqual([{ name: "Dessert", recipeCount: 1 }]);
-    });
+    expect(result.summary.created).toEqual([{ name: "Dessert", recipeCount: 1 }]);
   });
 
   it("excludes the owner's hiddenByTier recipe from the recipient's view", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      const hidden = await new Recipe({ name: "Hidden", userId: owner.id, isPublic: false, hiddenByTier: true }).save();
+    const { owner, recipient } = await fixtures.grant();
+    const hidden = await track.createRecipe(owner.id, { name: "Hidden", isPublic: false, hiddenByTier: true });
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.list({ userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).not.toContain(hidden.id);
-    });
+    expect(result.items.map((r) => r.id)).not.toContain(hidden.id);
   });
 
   it("excludes the owner's soft-deleted recipe from the recipient's view", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      const deleted = await new Recipe({ name: "Deleted", userId: owner.id, isPublic: false }).save();
-      await Recipe.updateOne({ _id: deleted._id }, { $set: { deleted: true } });
+    const { owner, recipient } = await fixtures.grant();
+    const deleted = await track.createRecipe(owner.id, { name: "Deleted", isPublic: false });
+    await Recipe.updateOne({ _id: deleted._id }, { $set: { deleted: true } });
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.list({ userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).not.toContain(deleted.id);
-    });
+    expect(result.items.map((r) => r.id)).not.toContain(deleted.id);
   });
 
   it("regression: recipes.list({ search }) does not bypass visibility for a caller with no grant (search must not clobber the visibility filter)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      const privateRecipe = await new Recipe({ name: "Stranger's Pasta Secret", userId: owner.id, isPublic: false }).save();
-      const stranger = await seedUserWithBetterAuth();
+    const owner = await seedUserWithBetterAuth();
+    const privateRecipe = await track.createRecipe(owner.id, { name: "Stranger's Pasta Secret", isPublic: false });
+    const stranger = await seedUserWithBetterAuth();
 
-      const caller = await makeAuthCaller(stranger.id);
-      const result = await caller.recipes.list({ search: "Pasta" });
+    const caller = await makeAuthCaller(stranger.id);
+    const result = await caller.recipes.list({ search: "Pasta", userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).not.toContain(privateRecipe.id);
-    });
+    expect(result.items.map((r) => r.id)).not.toContain(privateRecipe.id);
   });
 
   it("regression: recipes.list({ isPublic: false }) does not leak every user's private recipes (isPublic must narrow, not replace, visibility)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      const privateRecipe = await new Recipe({ name: "Stranger's Diary Recipe", userId: owner.id, isPublic: false }).save();
+    const owner = await seedUserWithBetterAuth();
+    const privateRecipe = await track.createRecipe(owner.id, { name: "Stranger's Diary Recipe", isPublic: false });
 
-      // No userId supplied — this must not become "every private recipe from anyone."
-      const anonResult = await (await makeAnonCaller()).recipes.list({ isPublic: false });
-      expect(anonResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
+    // No userId supplied — this must not become "every private recipe from anyone."
+    const anonResult = await (await makeAnonCaller()).recipes.list({ isPublic: false });
+    expect(anonResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
 
-      const stranger = await seedUserWithBetterAuth();
-      const strangerResult = await (await makeAuthCaller(stranger.id)).recipes.list({ isPublic: false });
-      expect(strangerResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
+    const stranger = await seedUserWithBetterAuth();
+    const strangerResult = await (await makeAuthCaller(stranger.id)).recipes.list({ isPublic: false });
+    expect(strangerResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
 
-      // The actual exploit shape: isPublic: false + an explicit victim userId must not
-      // bypass visibility either — a stranger naming the owner directly still sees nothing.
-      const targetedResult = await (await makeAuthCaller(stranger.id)).recipes.list({ isPublic: false, userId: owner.id });
-      expect(targetedResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
+    // The actual exploit shape: isPublic: false + an explicit victim userId must not
+    // bypass visibility either — a stranger naming the owner directly still sees nothing.
+    const targetedResult = await (await makeAuthCaller(stranger.id)).recipes.list({ isPublic: false, userId: owner.id });
+    expect(targetedResult.items.map((r) => r.id)).not.toContain(privateRecipe.id);
 
-      // The owner themselves still sees it via isPublic: false + userId.
-      const ownerResult = await (await makeAuthCaller(owner.id)).recipes.list({ isPublic: false, userId: owner.id });
-      expect(ownerResult.items.map((r) => r.id)).toContain(privateRecipe.id);
-    });
+    // The owner themselves still sees it via isPublic: false + userId.
+    const ownerResult = await (await makeAuthCaller(owner.id)).recipes.list({ isPublic: false, userId: owner.id });
+    expect(ownerResult.items.map((r) => r.id)).toContain(privateRecipe.id);
   });
 
   it("regression: sharedOwnerIds omitted produces byte-identical visibility to a caller with no grant", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await setUserTier(owner.id, "executive-chef");
-      const publicRecipe = await new Recipe({ name: "Public", userId: owner.id, isPublic: true }).save();
-      const privateRecipe = await new Recipe({ name: "Private", userId: owner.id, isPublic: false }).save();
-      const stranger = await seedUserWithBetterAuth();
+    const owner = await seedUserWithBetterAuth();
+    await setUserTier(owner.id, "executive-chef");
+    const publicRecipe = await track.createRecipe(owner.id, { name: "Public", isPublic: true });
+    const privateRecipe = await track.createRecipe(owner.id, { name: "Private", isPublic: false });
+    const stranger = await seedUserWithBetterAuth();
 
-      const callerNoGrant = await makeAuthCaller(stranger.id);
-      const result = await callerNoGrant.recipes.list();
+    const callerNoGrant = await makeAuthCaller(stranger.id);
+    const result = await callerNoGrant.recipes.list({ userId: owner.id });
 
-      expect(result.items.map((r) => r.id)).toContain(publicRecipe.id);
-      expect(result.items.map((r) => r.id)).not.toContain(privateRecipe.id);
-    });
+    expect(result.items.map((r) => r.id)).toContain(publicRecipe.id);
+    expect(result.items.map((r) => r.id)).not.toContain(privateRecipe.id);
   });
 });
 
 describe("Task 3.2 — sharedBy attribution", () => {
   it("a shared recipe carries sharedBy: { id, name } matching the owner", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient, recipe: privateRecipe } = await seedGrantWithPrivateRecipe();
+    const { owner, recipient, recipe: privateRecipe } = await fixtures.grantWithPrivateRecipe();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.byId({ id: privateRecipe.id });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.byId({ id: privateRecipe.id });
 
-      expect(result!.sharedBy).toEqual({ id: owner.id, name: owner.name });
-    });
+    expect(result!.sharedBy).toEqual({ id: owner.id, name: owner.name });
   });
 
   it("a shared cookbook carries sharedBy", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient, cookbook: privateCookbook } = await seedGrantWithPrivateCookbook();
+    const { owner, recipient, cookbook: privateCookbook } = await fixtures.grantWithPrivateCookbook();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.cookbooks.byId({ id: privateCookbook.id });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.cookbooks.byId({ id: privateCookbook.id });
 
-      expect(result!.sharedBy).toEqual({ id: owner.id, name: owner.name });
-    });
+    expect(result!.sharedBy).toEqual({ id: owner.id, name: owner.name });
   });
 
   it("cookbooks.list also carries sharedBy on each row (byId and list resolve it via separate code paths)", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient, cookbook: privateCookbook } = await seedGrantWithPrivateCookbook();
+    const { owner, recipient, cookbook: privateCookbook } = await fixtures.grantWithPrivateCookbook();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.cookbooks.list();
+    const caller = await callerFor(recipient.id);
+    const result = await caller.cookbooks.list();
 
-      const row = result.find((c) => c.id === privateCookbook.id);
-      expect(row?.sharedBy).toEqual({ id: owner.id, name: owner.name });
-    });
+    const row = result.find((c) => c.id === privateCookbook.id);
+    expect(row?.sharedBy).toEqual({ id: owner.id, name: owner.name });
   });
 
   it("payload contains no owner email or tier anywhere in the response", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient, recipe: privateRecipe } = await seedGrantWithPrivateRecipe();
+    const { owner, recipient, recipe: privateRecipe } = await fixtures.grantWithPrivateRecipe();
 
-      const caller = await callerFor(recipient.id);
-      const result = await caller.recipes.byId({ id: privateRecipe.id });
+    const caller = await callerFor(recipient.id);
+    const result = await caller.recipes.byId({ id: privateRecipe.id });
 
-      const serialized = JSON.stringify(result);
-      expect(serialized).not.toContain(owner.email);
-      expect(serialized).not.toContain("executive-chef");
-    });
+    const serialized = JSON.stringify(result);
+    expect(serialized).not.toContain(owner.email);
+    expect(serialized).not.toContain("executive-chef");
   });
 
   it("resolves owner names for N shared items via exactly one additional batched query", async () => {
-    await withCleanDb(async () => {
-      const { owner, recipient } = await seedLibraryShareGrant();
-      await Promise.all(
-        Array.from({ length: 5 }, (_, i) => new Recipe({ name: `Recipe ${i}`, userId: owner.id, isPublic: false }).save()),
-      );
+    const { owner, recipient } = await fixtures.grant();
+    await Promise.all(
+      Array.from({ length: 5 }, (_, i) => track.createRecipe(owner.id, { name: `Recipe ${i}`, isPublic: false })),
+    );
 
-      const dbModule = await import("@/db");
-      const getCollectionSpy = vi.spyOn(dbModule, "getBetterAuthCollection");
+    const dbModule = await import("@/db");
+    const getCollectionSpy = vi.spyOn(dbModule, "getBetterAuthCollection");
 
-      const caller = await callerFor(recipient.id);
-      await caller.recipes.list();
+    const caller = await callerFor(recipient.id);
+    await caller.recipes.list();
 
-      // recipes.list's only call into getBetterAuthCollection("user") is the sharedBy
-      // batch lookup — exactly one call regardless of how many shared items are in the page.
-      expect(getCollectionSpy).toHaveBeenCalledTimes(1);
-      getCollectionSpy.mockRestore();
-    });
+    // recipes.list's only call into getBetterAuthCollection("user") is the sharedBy
+    // batch lookup — exactly one call regardless of how many shared items are in the page.
+    expect(getCollectionSpy).toHaveBeenCalledTimes(1);
+    getCollectionSpy.mockRestore();
   });
 });
