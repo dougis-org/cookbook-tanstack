@@ -123,6 +123,25 @@ Use `<Link>` from `@tanstack/react-router`, never raw `<a>` tags. For typed para
 ### Vite Plugin Order
 Plugin order in `vite.config.ts` matters: devtools → nitro → tailwindcss → tanstackStart → react.
 
+## Writing database tests
+
+Goal (issue #732): tests run against one shared database without interfering. New and migrated tests must be self-contained:
+
+- **Unique data.** Create data with `track.createUser/Recipe/Cookbook/Source/Classification` (`src/test-helpers/cleanup.ts`, `factories.ts`) or `uniqueId/uniqueEmail/uniqueSlug/uniqueName` (`unique.ts`). Never hard-code slugs, emails or names.
+- **Scoped cleanup.** `const track = createCleanupTracker(); afterEach(() => track.cleanup())`. Register anything created another way with `track.add(Model | "collection", id)`. Don't use `withCleanDb` in new tests (it is a no-op in shared mode).
+- **Assert only on your own data.** Never assert global counts, `find()` with no filter, or an empty collection; filter by your own `userId`/ids.
+- **Reference data is read-only.** Meals/courses/preparations/classifications are seeded once in shared mode; read them, never modify or delete.
+
+Run a file in both modes (shuffled, repeat a few times):
+
+```bash
+export TEST_MONGODB_URI="mongodb://127.0.0.1:27017/?directConnection=true"
+npx vitest run path/to/file.test.ts                                   # default: per-worker DBs
+TEST_SHARED_DB=1 TEST_SHARED_DB_NAME=my_run_$$ npx vitest run --sequence.shuffle path/to/file.test.ts
+```
+
+Use a unique `TEST_SHARED_DB_NAME` per run/agent (default `test_shared`) so concurrent runs don't share data. Worked example: `src/server/trpc/routers/__tests__/usage.test.ts`.
+
 ## Development Workflow
 
 **Testing & TDD:** All code changes follow TDD (write tests first). See [AGENTS.md](./AGENTS.md) for full testing strategy:

@@ -13,6 +13,7 @@
  */
 import { MongoMemoryReplSet } from "mongodb-memory-server"
 import mongoose from "mongoose"
+import { isSharedDb, sharedDbName } from "./shared-db"
 
 let mongod: MongoMemoryReplSet
 
@@ -27,6 +28,25 @@ export async function setup() {
   }
   process.env.MONGODB_URI = uri
   await mongoose.connect(uri)
+
+  // Shared mode: seed reference data once, into the shared DB. Tests treat it as read-only.
+  if (isSharedDb()) await seedSharedReferenceData(uri)
+}
+
+async function seedSharedReferenceData(baseUri: string) {
+  const url = new URL(baseUri)
+  url.pathname = `/${sharedDbName()}`
+  await mongoose.disconnect()
+  await mongoose.connect(url.toString())
+  // Dynamic imports so the models bind to this connection and default mode never loads them.
+  const { seedMeals } = await import("@/db/seeds/meals")
+  const { seedCourses } = await import("@/db/seeds/courses")
+  const { seedPreparations } = await import("@/db/seeds/preparations")
+  const { seedClassifications } = await import("@/db/seeds/classifications")
+  await seedMeals()
+  await seedCourses()
+  await seedPreparations()
+  await seedClassifications()
 }
 
 export async function teardown() {

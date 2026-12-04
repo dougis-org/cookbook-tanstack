@@ -9,6 +9,9 @@
  * workers don't interfere with each other's data — critical for withCleanDb
  * which calls deleteMany on all collections.
  *
+ * With TEST_SHARED_DB=1 every worker connects to the single database
+ * TEST_SHARED_DB_NAME (default test_shared) instead.
+ *
  * Some test files import @/db which calls mongoose.connect(baseUri) at module
  * load time — before this beforeAll runs. We detect that case by checking
  * whether the active connection's database name matches the expected worker
@@ -16,17 +19,18 @@
  */
 import { beforeAll } from "vitest"
 import mongoose from "mongoose"
+import { testDbName } from "./shared-db"
 
 beforeAll(async () => {
   const baseUri = process.env.MONGODB_URI
   if (!baseUri) return
 
   // Give each worker an isolated database to prevent parallel test interference
-  const workerId = process.env.VITEST_POOL_ID ?? "0"
+  // (or, with TEST_SHARED_DB=1, the one shared database — see shared-db.ts)
+  const expectedDb = testDbName()
   const url = new URL(baseUri)
-  url.pathname = `/test_worker_${workerId}`
+  url.pathname = `/${expectedDb}`
   const uri = url.toString()
-  const expectedDb = `test_worker_${workerId}`
 
   const state = mongoose.connection.readyState
   if (state === 0) {

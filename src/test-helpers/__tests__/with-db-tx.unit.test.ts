@@ -4,10 +4,16 @@
  *
  * We mock mongoose and MongoDB dependencies so these tests do not require a real MongoDB connection.
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 beforeEach(() => {
   vi.resetModules();
+  // These tests cover default (per-worker) mode, whatever mode the run uses.
+  vi.stubEnv("TEST_SHARED_DB", "");
 });
 
 function makeMongooseMock(
