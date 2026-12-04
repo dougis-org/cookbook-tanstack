@@ -7,8 +7,9 @@
  * Most of these tests fail before any DB query is issued (auth check / Zod
  * parse), so the DB is not touched for those cases.
  */
-import { describe, it, expect, vi, afterAll, beforeAll } from "vitest"
-import { withCleanDb } from "@/test-helpers/with-clean-db"
+import { describe, it, expect, vi, afterAll, afterEach, beforeAll } from "vitest"
+import { createCleanupTracker } from "@/test-helpers/cleanup"
+import { uniqueSlug } from "@/test-helpers/unique"
 import { Meal, Course, Preparation } from "@/db/models"
 import type { AppRouter } from "@/server/trpc/router"
 
@@ -20,8 +21,8 @@ const authCtx = { session: { id: "s1" } as never, user: { id: "u1" } as never, g
 const anonCtx = { session: null, user: null, getCollabCookbookIds: () => Promise.resolve([]) as Promise<string[]>, sharedOwnerIds: [] as string[] }
 const unverifiedCtx = { session: { id: "s1" } as never, user: { id: "u1", emailVerified: false } as never, getCollabCookbookIds: () => Promise.resolve([]) as Promise<string[]>, sharedOwnerIds: [] as string[] }
 
-// Unique prefix per test run for slug-based uniqueness
-const RUN_ID = Date.now()
+const track = createCleanupTracker()
+afterEach(() => track.cleanup())
 
 // Import the router once for the entire suite
 let appRouter: AppRouter
@@ -117,18 +118,17 @@ describe("tRPC integration", () => {
     it.each(["meals", "courses", "preparations"] as const)(
       "%s.list is accessible without auth and returns seeded data",
       async (routerName) => {
-        await withCleanDb(async () => {
-          const ModelMap = { meals: Meal, courses: Course, preparations: Preparation }
-          const slug = `integration-${routerName}-${RUN_ID}`
-          await new ModelMap[routerName]({ name: "Integration Item", slug }).save()
+        const ModelMap = { meals: Meal, courses: Course, preparations: Preparation }
+        const slug = uniqueSlug(`integration-${routerName}`)
+        const doc = await new ModelMap[routerName]({ name: "Integration Item", slug }).save()
+        track.add(ModelMap[routerName], doc._id)
 
-          const caller = appRouter.createCaller({ ...anonCtx })
-          const result = await (caller[routerName] as { list: () => Promise<unknown[]> }).list()
+        const caller = appRouter.createCaller({ ...anonCtx })
+        const result = await (caller[routerName] as { list: () => Promise<unknown[]> }).list()
 
-          expect(result).toEqual(
-            expect.arrayContaining([expect.objectContaining({ slug })]),
-          )
-        })
+        expect(result).toEqual(
+          expect.arrayContaining([expect.objectContaining({ slug })]),
+        )
       },
     )
   })
