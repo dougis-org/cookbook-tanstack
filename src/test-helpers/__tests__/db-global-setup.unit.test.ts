@@ -9,12 +9,16 @@ import { describe, it, expect, vi, afterEach } from "vitest"
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllEnvs()
   delete process.env.MONGODB_URI
+  delete process.env.TEST_MONGODB_URI
 })
 
 describe("setup", () => {
   it("starts mongodb-memory-server, sets MONGODB_URI, and connects Mongoose", async () => {
     vi.resetModules()
+    // Developers may export TEST_MONGODB_URI locally; this test covers the default path.
+    vi.stubEnv("TEST_MONGODB_URI", "")
 
     const mockUri = "mongodb://127.0.0.1:27017/test"
     const mockGetUri = vi.fn().mockReturnValue(mockUri)
@@ -34,6 +38,31 @@ describe("setup", () => {
     expect(mockCreate).toHaveBeenCalledWith({ replSet: { count: 1 } })
     expect(process.env.MONGODB_URI).toBe(mockUri)
     expect(mockConnect).toHaveBeenCalledWith(mockUri)
+  })
+})
+
+describe("setup with TEST_MONGODB_URI", () => {
+  it("uses the external MongoDB and does not start mongodb-memory-server", async () => {
+    vi.resetModules()
+    const externalUri = "mongodb://127.0.0.1:27017/?directConnection=true"
+    process.env.TEST_MONGODB_URI = externalUri
+
+    const mockCreate = vi.fn()
+    const mockConnect = vi.fn().mockResolvedValue(undefined)
+    vi.doMock("mongodb-memory-server", () => ({
+      MongoMemoryReplSet: { create: mockCreate },
+    }))
+    vi.doMock("mongoose", () => ({
+      default: { connect: mockConnect, disconnect: vi.fn().mockResolvedValue(undefined) },
+    }))
+
+    const { setup, teardown } = await import("@/test-helpers/db-global-setup")
+    await setup()
+
+    expect(mockCreate).not.toHaveBeenCalled()
+    expect(process.env.MONGODB_URI).toBe(externalUri)
+    expect(mockConnect).toHaveBeenCalledWith(externalUri)
+    await expect(teardown()).resolves.toBeUndefined()
   })
 })
 
