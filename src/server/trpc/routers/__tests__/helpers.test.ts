@@ -1,10 +1,19 @@
 // @vitest-environment node
-import { describe, it, expect, vi } from "vitest"
+import { describe, it, expect, vi, afterEach } from "vitest"
 import mongoose from "mongoose"
-import { withCleanDb } from "@/test-helpers/with-clean-db"
-import { Recipe, Cookbook } from "@/db/models"
-import { seedUserWithBetterAuth } from "./test-helpers"
+import { createCleanupTracker } from "@/test-helpers/cleanup"
+import { Recipe, Cookbook, LibraryShare } from "@/db/models"
 import { visibilityFilter } from "../_helpers"
+
+const track = createCleanupTracker()
+afterEach(() => track.cleanup())
+
+/** Saves a new document and registers it for scoped cleanup. */
+async function mk(Model: typeof Recipe | typeof Cookbook, fields: Record<string, unknown>) {
+  const doc = await new (Model as any)(fields).save()
+  track.add(Model as any, doc._id)
+  return doc
+}
 
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession: vi.fn() } } }))
 
@@ -90,91 +99,81 @@ describe("visibilityFilter", () => {
 
 describe("visibilityFilter — behavior with actual documents", () => {
   it("excludes hiddenByTier docs for owner — cookbooks (public)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Cookbook({ name: "Visible", userId: owner.id, isPublic: true }).save();
-      await new Cookbook({
-        name: "Hidden",
-        userId: owner.id,
-        isPublic: true,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const docs = await Cookbook.find(visibilityFilter({ id: owner.id })).lean();
-      expect(docs).toHaveLength(1);
-      expect(docs[0].name).toBe("Visible");
+    const owner = await track.createUser();
+    await mk(Cookbook, { name: "Visible", userId: owner.id, isPublic: true });
+    await mk(Cookbook, {
+      name: "Hidden",
+      userId: owner.id,
+      isPublic: true,
+      hiddenByTier: true,
+      recipes: [],
     });
-  });
+    const docs = await Cookbook.find({ $and: [visibilityFilter({ id: owner.id }), { userId: owner.id }] }).lean();
+    expect(docs).toHaveLength(1);
+    expect(docs[0].name).toBe("Visible");
+  })
 
   it("excludes hiddenByTier docs for owner — cookbooks (private)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Cookbook({ name: "Visible Private", userId: owner.id, isPublic: false }).save();
-      await new Cookbook({
-        name: "Hidden Private",
-        userId: owner.id,
-        isPublic: false,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const docs = await Cookbook.find(visibilityFilter({ id: owner.id })).lean();
-      expect(docs).toHaveLength(1);
-      expect(docs[0].name).toBe("Visible Private");
+    const owner = await track.createUser();
+    await mk(Cookbook, { name: "Visible Private", userId: owner.id, isPublic: false });
+    await mk(Cookbook, {
+      name: "Hidden Private",
+      userId: owner.id,
+      isPublic: false,
+      hiddenByTier: true,
+      recipes: [],
     });
-  });
+    const docs = await Cookbook.find({ $and: [visibilityFilter({ id: owner.id }), { userId: owner.id }] }).lean();
+    expect(docs).toHaveLength(1);
+    expect(docs[0].name).toBe("Visible Private");
+  })
 
   it("excludes hiddenByTier docs for owner — recipes (public)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Visible", userId: owner.id, isPublic: true }).save();
-      await new Recipe({
-        name: "Hidden",
-        userId: owner.id,
-        isPublic: true,
-        hiddenByTier: true,
-        mealIds: [],
-        courseIds: [],
-        preparationIds: [],
-      }).save();
-      const docs = await Recipe.find(visibilityFilter({ id: owner.id })).lean();
-      expect(docs).toHaveLength(1);
-      expect(docs[0].name).toBe("Visible");
+    const owner = await track.createUser();
+    await mk(Recipe, { name: "Visible", userId: owner.id, isPublic: true });
+    await mk(Recipe, {
+      name: "Hidden",
+      userId: owner.id,
+      isPublic: true,
+      hiddenByTier: true,
+      mealIds: [],
+      courseIds: [],
+      preparationIds: [],
     });
-  });
+    const docs = await Recipe.find({ $and: [visibilityFilter({ id: owner.id }), { userId: owner.id }] }).lean();
+    expect(docs).toHaveLength(1);
+    expect(docs[0].name).toBe("Visible");
+  })
 
   it("excludes hiddenByTier docs for owner — recipes (private)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Visible Private", userId: owner.id, isPublic: false }).save();
-      await new Recipe({
-        name: "Hidden Private",
-        userId: owner.id,
-        isPublic: false,
-        hiddenByTier: true,
-        mealIds: [],
-        courseIds: [],
-        preparationIds: [],
-      }).save();
-      const docs = await Recipe.find(visibilityFilter({ id: owner.id })).lean();
-      expect(docs).toHaveLength(1);
-      expect(docs[0].name).toBe("Visible Private");
+    const owner = await track.createUser();
+    await mk(Recipe, { name: "Visible Private", userId: owner.id, isPublic: false });
+    await mk(Recipe, {
+      name: "Hidden Private",
+      userId: owner.id,
+      isPublic: false,
+      hiddenByTier: true,
+      mealIds: [],
+      courseIds: [],
+      preparationIds: [],
     });
-  });
+    const docs = await Recipe.find({ $and: [visibilityFilter({ id: owner.id }), { userId: owner.id }] }).lean();
+    expect(docs).toHaveLength(1);
+    expect(docs[0].name).toBe("Visible Private");
+  })
 
   it("excludes hiddenByTier docs for anonymous user — cookbooks", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Cookbook({
-        name: "Hidden",
-        userId: owner.id,
-        isPublic: true,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const docs = await Cookbook.find(visibilityFilter(null)).lean();
-      expect(docs).toHaveLength(0);
+    const owner = await track.createUser();
+    await mk(Cookbook, {
+      name: "Hidden",
+      userId: owner.id,
+      isPublic: true,
+      hiddenByTier: true,
+      recipes: [],
     });
-  });
+    const docs = await Cookbook.find({ $and: [visibilityFilter(null), { userId: owner.id }] }).lean();
+    expect(docs).toHaveLength(0);
+  })
 });
 
 describe("userLookupStages", () => {
@@ -208,35 +207,29 @@ describe("sharingEligibleOwnerStages", () => {
   }
 
   it("includes an owner at executive-chef and excludes an owner below it, from a recipientId-matched pipeline", async () => {
-    await withCleanDb(async () => {
-      const { LibraryShare } = await import("@/db/models")
-      const recipient = await seedUserWithBetterAuth()
-      const eligibleOwner = await seedUserWithBetterAuth()
-      const ineligibleOwner = await seedUserWithBetterAuth()
-      await setUserFields(eligibleOwner.id, { tier: "executive-chef" })
-      await setUserFields(ineligibleOwner.id, { tier: "sous-chef" })
-      await LibraryShare.create({ ownerId: eligibleOwner.id, recipientId: recipient.id, addedBy: eligibleOwner.id })
-      await LibraryShare.create({ ownerId: ineligibleOwner.id, recipientId: recipient.id, addedBy: ineligibleOwner.id })
+    const recipient = await track.createUser()
+    const eligibleOwner = await track.createUser()
+    const ineligibleOwner = await track.createUser()
+    await setUserFields(eligibleOwner.id, { tier: "executive-chef" })
+    await setUserFields(ineligibleOwner.id, { tier: "sous-chef" })
+    track.add(LibraryShare, (await LibraryShare.create({ ownerId: eligibleOwner.id, recipientId: recipient.id, addedBy: eligibleOwner.id }))._id)
+    track.add(LibraryShare, (await LibraryShare.create({ ownerId: ineligibleOwner.id, recipientId: recipient.id, addedBy: ineligibleOwner.id }))._id)
 
-      const ownerIds = await eligibleOwnerIdsFor(recipient.id)
+    const ownerIds = await eligibleOwnerIdsFor(recipient.id)
 
-      expect(ownerIds).toContain(eligibleOwner.id)
-      expect(ownerIds).not.toContain(ineligibleOwner.id)
-    })
+    expect(ownerIds).toContain(eligibleOwner.id)
+    expect(ownerIds).not.toContain(ineligibleOwner.id)
   })
 
   it("includes an admin owner regardless of tier, matching execChefProcedure's admin bypass", async () => {
-    await withCleanDb(async () => {
-      const { LibraryShare } = await import("@/db/models")
-      const recipient = await seedUserWithBetterAuth()
-      const adminOwner = await seedUserWithBetterAuth()
-      await setUserFields(adminOwner.id, { tier: "home-cook", isAdmin: true })
-      await LibraryShare.create({ ownerId: adminOwner.id, recipientId: recipient.id, addedBy: adminOwner.id })
+    const recipient = await track.createUser()
+    const adminOwner = await track.createUser()
+    await setUserFields(adminOwner.id, { tier: "home-cook", isAdmin: true })
+    track.add(LibraryShare, (await LibraryShare.create({ ownerId: adminOwner.id, recipientId: recipient.id, addedBy: adminOwner.id }))._id)
 
-      const ownerIds = await eligibleOwnerIdsFor(recipient.id)
+    const ownerIds = await eligibleOwnerIdsFor(recipient.id)
 
-      expect(ownerIds).toContain(adminOwner.id)
-    })
+    expect(ownerIds).toContain(adminOwner.id)
   })
 })
 
@@ -271,18 +264,16 @@ describe("verifyOwnership", () => {
 type ECL = (userId: string, tier: string | undefined, isAdmin: boolean, resource: "recipes" | "cookbooks") => Promise<void>
 
 async function withECLCtx(cb: (ecl: ECL, userId: string) => Promise<void>) {
-  await withCleanDb(async () => {
-    const { enforceContentLimit } = await import("../_helpers")
-    const user = await seedUserWithBetterAuth()
-    await cb(enforceContentLimit, user.id)
-  })
+  const { enforceContentLimit } = await import("../_helpers")
+  const user = await track.createUser()
+  await cb(enforceContentLimit, user.id)
 }
 
 describe("enforceContentLimit — recipes", () => {
   it("throws PAYMENT_REQUIRED when home-cook user is at the 10-recipe limit", async () => {
     await withECLCtx(async (ecl, userId) => {
       for (let i = 0; i < 10; i++) {
-        await new Recipe({ name: `Recipe ${i}`, userId, isPublic: true }).save()
+        await mk(Recipe, { name: `Recipe ${i}`, userId, isPublic: true })
       }
       await expect(ecl(userId, "home-cook", false, "recipes")).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" })
     })
@@ -291,7 +282,7 @@ describe("enforceContentLimit — recipes", () => {
   it("resolves when home-cook user is under the 10-recipe limit", async () => {
     await withECLCtx(async (ecl, userId) => {
       for (let i = 0; i < 9; i++) {
-        await new Recipe({ name: `Recipe ${i}`, userId, isPublic: true }).save()
+        await mk(Recipe, { name: `Recipe ${i}`, userId, isPublic: true })
       }
       await expect(ecl(userId, "home-cook", false, "recipes")).resolves.toBeUndefined()
     })
@@ -300,7 +291,7 @@ describe("enforceContentLimit — recipes", () => {
   it("resolves when isAdmin is true regardless of count", async () => {
     await withECLCtx(async (ecl, userId) => {
       for (let i = 0; i < 10; i++) {
-        await new Recipe({ name: `Recipe ${i}`, userId, isPublic: true }).save()
+        await mk(Recipe, { name: `Recipe ${i}`, userId, isPublic: true })
       }
       await expect(ecl(userId, "home-cook", true, "recipes")).resolves.toBeUndefined()
     })
@@ -309,9 +300,9 @@ describe("enforceContentLimit — recipes", () => {
   it("excludes hiddenByTier docs from the count — 10 total with 1 hidden resolves", async () => {
     await withECLCtx(async (ecl, userId) => {
       for (let i = 0; i < 9; i++) {
-        await new Recipe({ name: `Recipe ${i}`, userId, isPublic: true }).save()
+        await mk(Recipe, { name: `Recipe ${i}`, userId, isPublic: true })
       }
-      await Recipe.collection.insertOne({
+      const hiddenIns = await Recipe.collection.insertOne({
         name: "Hidden Recipe",
         userId: new mongoose.Types.ObjectId(userId),
         isPublic: true,
@@ -322,6 +313,7 @@ describe("enforceContentLimit — recipes", () => {
         createdAt: new Date(),
         updatedAt: new Date(),
       })
+      track.add(Recipe, hiddenIns.insertedId)
       await expect(ecl(userId, "home-cook", false, "recipes")).resolves.toBeUndefined()
     })
   })
@@ -329,7 +321,7 @@ describe("enforceContentLimit — recipes", () => {
   it("defaults missing tier to home-cook and throws PAYMENT_REQUIRED at 10 recipes", async () => {
     await withECLCtx(async (ecl, userId) => {
       for (let i = 0; i < 10; i++) {
-        await new Recipe({ name: `Recipe ${i}`, userId, isPublic: true }).save()
+        await mk(Recipe, { name: `Recipe ${i}`, userId, isPublic: true })
       }
       await expect(ecl(userId, undefined, false, "recipes")).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" })
     })
@@ -339,7 +331,7 @@ describe("enforceContentLimit — recipes", () => {
 describe("enforceContentLimit — cookbooks", () => {
   it("throws PAYMENT_REQUIRED when home-cook user is at the 1-cookbook limit", async () => {
     await withECLCtx(async (ecl, userId) => {
-      await new Cookbook({ name: "My Cookbook", userId, isPublic: true }).save()
+      await mk(Cookbook, { name: "My Cookbook", userId, isPublic: true })
       await expect(ecl(userId, "home-cook", false, "cookbooks")).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" })
     })
   })
@@ -352,14 +344,14 @@ describe("enforceContentLimit — cookbooks", () => {
 
   it("resolves when isAdmin is true regardless of cookbook count", async () => {
     await withECLCtx(async (ecl, userId) => {
-      await new Cookbook({ name: "My Cookbook", userId, isPublic: true }).save()
+      await mk(Cookbook, { name: "My Cookbook", userId, isPublic: true })
       await expect(ecl(userId, "home-cook", true, "cookbooks")).resolves.toBeUndefined()
     })
   })
 
   it("excludes hiddenByTier cookbooks from the count — 1 total with 1 hidden resolves", async () => {
     await withECLCtx(async (ecl, userId) => {
-      await Cookbook.collection.insertOne({
+      const hiddenIns = await Cookbook.collection.insertOne({
         name: "Hidden Cookbook",
         userId: new mongoose.Types.ObjectId(userId),
         isPublic: true,
@@ -368,6 +360,7 @@ describe("enforceContentLimit — cookbooks", () => {
         createdAt: new Date(),
         updatedAt: new Date(),
       })
+      track.add(Cookbook, hiddenIns.insertedId)
       await expect(ecl(userId, "home-cook", false, "cookbooks")).resolves.toBeUndefined()
     })
   })

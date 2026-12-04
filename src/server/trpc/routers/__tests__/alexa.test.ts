@@ -1,8 +1,7 @@
 // @vitest-environment node
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
-import { Recipe, Cookbook } from "@/db/models";
-import { seedUserWithBetterAuth } from "./test-helpers";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { createCleanupTracker } from "@/test-helpers/cleanup";
+import { uniqueId } from "@/test-helpers/unique";
 
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 
@@ -17,10 +16,16 @@ async function getCaller() {
   return appRouter.createCaller({ session: null, user: null, getCollabCookbookIds: () => Promise.resolve([]), sharedOwnerIds: [] });
 }
 
-/** Combines the standard clean-DB wrapper + anon caller setup shared by every test below. */
+/** Anon caller setup shared by every test below. */
 async function withAlexaCaller<T>(fn: (caller: Awaited<ReturnType<typeof getCaller>>) => Promise<T>): Promise<T> {
-  return withCleanDb(async () => fn(await getCaller()));
+  return fn(await getCaller());
 }
+
+const track = createCleanupTracker();
+afterEach(() => track.cleanup());
+
+/** Makes a one-word token unique to the calling test so searches only match its own recipes. */
+const token = () => `zq${uniqueId().replace(/[^a-z0-9]/gi, "")}`;
 
 beforeEach(() => {
   validateAlexaAccessToken.mockReset();
@@ -29,32 +34,34 @@ beforeEach(() => {
 describe("alexa.searchRecipes", () => {
   it("returns only public recipes for an unauthenticated request", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Chicken Tikka Masala", userId: owner.id, isPublic: true }).save();
-      await new Recipe({ name: "Secret Family Recipe", userId: owner.id, isPublic: false }).save();
+      const owner = await track.createUser();
+      const t = token();
+      await track.createRecipe(owner.id, { name: `Chicken Tikka Masala ${t}`, isPublic: true });
+      await track.createRecipe(owner.id, { name: `Secret Family Recipe ${t}`, isPublic: false });
 
-      const result = await caller.alexa.searchRecipes({ query: "recipe" });
+      const result = await caller.alexa.searchRecipes({ query: t });
 
-      expect(result.items.every((i) => i.name !== "Secret Family Recipe")).toBe(true);
+      expect(result.items.map((i) => i.name)).toEqual([`Chicken Tikka Masala ${t}`]);
     });
   });
 
   it("respects the search term against name/ingredients", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Chicken Tikka Masala", userId: owner.id, isPublic: true }).save();
-      await new Recipe({ name: "Beef Stew", userId: owner.id, isPublic: true }).save();
+      const owner = await track.createUser();
+      const t = token();
+      await track.createRecipe(owner.id, { name: `Chicken ${t} Masala`, isPublic: true });
+      await track.createRecipe(owner.id, { name: "Beef Stew", isPublic: true });
 
-      const result = await caller.alexa.searchRecipes({ query: "tikka" });
+      const result = await caller.alexa.searchRecipes({ query: t });
 
       expect(result.items).toHaveLength(1);
-      expect(result.items[0]).toMatchObject({ name: "Chicken Tikka Masala" });
+      expect(result.items[0]).toMatchObject({ name: `Chicken ${t} Masala` });
     });
   });
 
   it("returns an empty result set without erroring when there are no matches", async () => {
     await withAlexaCaller(async (caller) => {
-      const result = await caller.alexa.searchRecipes({ query: "nonexistent-xyz" });
+      const result = await caller.alexa.searchRecipes({ query: `nonexistent-${token()}` });
       expect(result.items).toEqual([]);
     });
   });
@@ -63,15 +70,14 @@ describe("alexa.searchRecipes", () => {
 describe("alexa.recipeDetail", () => {
   it("returns a voice/APL-shaped response with flattened ingredients and numbered steps, never including note content for any tier", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      const recipe = await new Recipe({
+      const owner = await track.createUser();
+      const recipe = await track.createRecipe(owner.id, {
         name: "Pancakes",
-        userId: owner.id,
         isPublic: true,
         ingredients: "Flour\nEggs\nMilk",
         instructions: "Mix ingredients.\nCook on griddle.",
         notes: "This must never be spoken aloud.",
-      }).save();
+      });
 
       const result = await caller.alexa.recipeDetail({ id: recipe.id.toString() });
 
@@ -88,10 +94,10 @@ describe("alexa.recipeDetail", () => {
 describe("alexa.myRecipes", () => {
   it("returns only the caller's own recipes for a valid access token", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      const other = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Owner's Private Recipe", userId: owner.id, isPublic: false }).save();
-      await new Recipe({ name: "Other's Private Recipe", userId: other.id, isPublic: false }).save();
+      const owner = await track.createUser();
+      const other = await track.createUser();
+      await track.createRecipe(owner.id, { name: "Owner's Private Recipe", isPublic: false });
+      await track.createRecipe(other.id, { name: "Other's Private Recipe", isPublic: false });
       validateAlexaAccessToken.mockResolvedValue({ userId: owner.id });
 
       const result = await caller.alexa.myRecipes({ token: "valid-token" });
@@ -113,9 +119,9 @@ describe("alexa.myRecipes", () => {
 
   it("hides recipes over the tier limit the same way the web app does", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Visible", userId: owner.id, isPublic: false, hiddenByTier: false }).save();
-      await new Recipe({ name: "Hidden By Tier", userId: owner.id, isPublic: false, hiddenByTier: true }).save();
+      const owner = await track.createUser();
+      await track.createRecipe(owner.id, { name: "Visible", isPublic: false, hiddenByTier: false });
+      await track.createRecipe(owner.id, { name: "Hidden By Tier", isPublic: false, hiddenByTier: true });
       validateAlexaAccessToken.mockResolvedValue({ userId: owner.id });
 
       const result = await caller.alexa.myRecipes({ token: "valid-token" });
@@ -128,8 +134,8 @@ describe("alexa.myRecipes", () => {
 describe("alexa.cookbookDetail", () => {
   it("returns chapters/entries for an owned, resolvable cookbook", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      const cookbook = await new Cookbook({ name: "My Cookbook", userId: owner.id, isPublic: false }).save();
+      const owner = await track.createUser();
+      const cookbook = await track.createCookbook(owner.id, { name: "My Cookbook", isPublic: false });
       validateAlexaAccessToken.mockResolvedValue({ userId: owner.id });
 
       const result = await caller.alexa.cookbookDetail({ token: "valid-token", id: cookbook.id.toString() });
@@ -140,9 +146,9 @@ describe("alexa.cookbookDetail", () => {
 
   it("does not reveal a cookbook owned by another user", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      const requester = await seedUserWithBetterAuth();
-      const cookbook = await new Cookbook({ name: "Not Yours", userId: owner.id, isPublic: false }).save();
+      const owner = await track.createUser();
+      const requester = await track.createUser();
+      const cookbook = await track.createCookbook(owner.id, { name: "Not Yours", isPublic: false });
       validateAlexaAccessToken.mockResolvedValue({ userId: requester.id });
 
       const result = await caller.alexa.cookbookDetail({ token: "valid-token", id: cookbook.id.toString() });
@@ -153,9 +159,9 @@ describe("alexa.cookbookDetail", () => {
 
   it("does not reveal a public cookbook owned by another user, since this procedure serves 'my cookbooks' only", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      const requester = await seedUserWithBetterAuth();
-      const cookbook = await new Cookbook({ name: "Someone Else's Public Cookbook", userId: owner.id, isPublic: true }).save();
+      const owner = await track.createUser();
+      const requester = await track.createUser();
+      const cookbook = await track.createCookbook(owner.id, { name: "Someone Else's Public Cookbook", isPublic: true });
       validateAlexaAccessToken.mockResolvedValue({ userId: requester.id });
 
       const result = await caller.alexa.cookbookDetail({ token: "valid-token", id: cookbook.id.toString() });
@@ -168,24 +174,24 @@ describe("alexa.cookbookDetail", () => {
 describe("alexa isolation from the collaboration lookup", () => {
   it("the module-level alexaAdapter (built once from anonContext) still resolves normal queries", async () => {
     const { alexaAdapter } = await import("@/server/trpc/routers/alexa");
-    await withCleanDb(async () => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Public Recipe", userId: owner.id, isPublic: true }).save();
-      const result = await alexaAdapter.searchRecipes({ query: "recipe" });
-      expect(result.items.length).toBeGreaterThan(0);
-    });
+    const owner = await track.createUser();
+    const t = token();
+    await track.createRecipe(owner.id, { name: `Public Recipe ${t}`, isPublic: true });
+    const result = await alexaAdapter.searchRecipes({ query: t });
+    expect(result.items.length).toBeGreaterThan(0);
   });
 
   it("succeeds normally and never invokes Collaborator.find, even when it would reject", async () => {
     await withAlexaCaller(async (caller) => {
-      const owner = await seedUserWithBetterAuth();
-      await new Recipe({ name: "Chicken Tikka Masala", userId: owner.id, isPublic: true }).save();
+      const owner = await track.createUser();
+      const t = token();
+      await track.createRecipe(owner.id, { name: `Chicken ${t} Masala`, isPublic: true });
       const { Collaborator } = await import("@/db/models");
       const spy = vi.spyOn(Collaborator, "find").mockImplementation(() => {
         throw new Error("Collaborator lookup should never be called for Alexa procedures");
       });
 
-      const result = await caller.alexa.searchRecipes({ query: "tikka" });
+      const result = await caller.alexa.searchRecipes({ query: t });
 
       expect(result.items).toHaveLength(1);
       expect(spy).not.toHaveBeenCalled();
