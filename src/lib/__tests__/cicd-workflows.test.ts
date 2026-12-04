@@ -34,13 +34,14 @@ describe("CI/CD Centralized Workflows", () => {
     expect(permissionsBlock).toMatch(/pull-requests:\s*write/);
   });
 
-  it("Sync-openspec-shared workflow maintains required contents: write permissions and delegates to @main", () => {
+  it("Sync-openspec-shared caller delegates to @main with read-only permissions and inherited App secrets", () => {
     const path = resolve(repoRoot, ".github/workflows/sync-openspec-shared.yml");
     const workflow = readFileSync(path, "utf8");
 
     expect(workflow).toMatch(/uses:\s*dougis-org\/cicd-tooling\/\.github\/workflows\/sync-openspec-shared\.yml@main/);
-    expect(workflow).toMatch(/permissions:\s*([\s\S]*?)\n\s*uses:/);
-    const permissionsBlock = workflow.match(/permissions:\s*([\s\S]*?)\n\s*uses:/)?.[1] || "";
-    expect(permissionsBlock).toMatch(/contents:\s*write/);
+    // The reusable workflow pushes with a GitHub App token, so the caller needs no write grants.
+    expect(workflow).toMatch(/permissions:\s*\n\s*contents:\s*read/);
+    expect(workflow).not.toMatch(/:\s*write/);
+    expect(workflow).toMatch(/secrets:\s*inherit/);
   });
 });
