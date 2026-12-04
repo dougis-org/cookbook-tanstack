@@ -46,7 +46,7 @@ beforeAll(async () => {
 // Scoped cleanup: remove only the accounts this file signed up (user, session, account rows).
 afterAll(async () => {
   for (const e of signedUpEmails) {
-    const user = await getBetterAuthCollection("user").findOne({ email: e })
+    const user = await getBetterAuthCollection("user").findOne({ email: { $eq: e } })
     if (!user) continue
     for (const userId of [user._id, user._id.toString()]) {
       await getBetterAuthCollection("session").deleteMany({ userId } as never)
@@ -62,7 +62,7 @@ describe("print placement server-side validation", () => {
     const freshEmail = uniqueEmail("placement")
     signedUpEmails.push(freshEmail)
     await auth.api.signUpEmail({ body: { email: freshEmail, password: testPassword, name: "Placement Tester" } })
-    const user = await getBetterAuthCollection("user").findOne({ email: freshEmail })
+    const user = await getBetterAuthCollection("user").findOne({ email: { $eq: freshEmail } })
     expect(user?.printCategory).toBe("footer")
     expect(user?.printDifficulty).toBe("none")
   })

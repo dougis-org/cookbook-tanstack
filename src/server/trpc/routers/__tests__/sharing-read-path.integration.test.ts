@@ -109,7 +109,7 @@ describe("Task 3.1 — recipient visibility via ctx.sharedOwnerIds", () => {
     const result = await caller.privateRecipeNotes.upsert({ recipeId: privateRecipe.id, body: "Great recipe" });
 
     expect(result).toEqual({ success: true });
-    const note = await RecipeNote.findOne({ recipeId: privateRecipe.id, userId: recipient.id });
+    const note = await RecipeNote.findOne({ recipeId: { $eq: privateRecipe.id }, userId: { $eq: recipient.id } });
     if (note) track.add(RecipeNote, note._id);
   });
 
