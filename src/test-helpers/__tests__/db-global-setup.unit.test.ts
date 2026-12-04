@@ -8,11 +8,19 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest"
 
 beforeEach(() => {
-  // Default-mode tests below; the shared-mode block re-enables the flag.
-  vi.stubEnv("TEST_SHARED_DB", "")
   // Don't let a developer's exported TEST_MONGODB_URI change which path runs (order-independent under shuffle).
   vi.stubEnv("TEST_MONGODB_URI", "")
 })
+
+/** setup() always seeds reference data; stub the seeders so no real DB work happens. */
+function mockSeeds() {
+  return ["meals", "courses", "preparations", "classifications", "sources"].map((n) => {
+    const fn = vi.fn().mockResolvedValue(undefined)
+    const key = `seed${n[0].toUpperCase()}${n.slice(1)}`
+    vi.doMock(`@/db/seeds/${n}`, () => ({ [key]: fn }))
+    return fn
+  })
+}
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -32,6 +40,7 @@ describe("setup", () => {
     const mockCreate = vi.fn().mockResolvedValue({ getUri: mockGetUri, stop: vi.fn() })
     const mockConnect = vi.fn().mockResolvedValue(undefined)
 
+    mockSeeds()
     vi.doMock("mongodb-memory-server", () => ({
       MongoMemoryReplSet: { create: mockCreate },
     }))
@@ -56,6 +65,7 @@ describe("setup with TEST_MONGODB_URI", () => {
 
     const mockCreate = vi.fn()
     const mockConnect = vi.fn().mockResolvedValue(undefined)
+    mockSeeds()
     vi.doMock("mongodb-memory-server", () => ({
       MongoMemoryReplSet: { create: mockCreate },
     }))
@@ -79,6 +89,7 @@ describe("teardown", () => {
 
     const mockDisconnect = vi.fn().mockResolvedValue(undefined)
 
+    mockSeeds()
     vi.doMock("mongodb-memory-server", () => ({
       MongoMemoryServer: { create: vi.fn() },
     }))
@@ -100,6 +111,7 @@ describe("teardown", () => {
     const mockCreate = vi.fn().mockResolvedValue({ getUri: vi.fn().mockReturnValue("mongodb://localhost/test"), stop: mockStop })
     const mockDisconnect = vi.fn().mockResolvedValue(undefined)
 
+    mockSeeds()
     vi.doMock("mongodb-memory-server", () => ({
       MongoMemoryReplSet: { create: mockCreate },
     }))
@@ -120,20 +132,14 @@ describe("teardown", () => {
   })
 })
 
-describe("setup in shared mode (TEST_SHARED_DB=1)", () => {
+describe("setup seeding", () => {
   it("connects to the shared database and seeds reference data once", async () => {
     vi.resetModules()
-    vi.stubEnv("TEST_SHARED_DB", "1")
     vi.stubEnv("TEST_SHARED_DB_NAME", "shared_x")
     process.env.TEST_MONGODB_URI = "mongodb://127.0.0.1:27017/?directConnection=true"
 
     const mockConnect = vi.fn().mockResolvedValue(undefined)
-    const seeds = ["meals", "courses", "preparations", "classifications"].map((n) => {
-      const fn = vi.fn().mockResolvedValue(undefined)
-      const key = `seed${n[0].toUpperCase()}${n.slice(1)}`
-      vi.doMock(`@/db/seeds/${n}`, () => ({ [key]: fn }))
-      return fn
-    })
+    const seeds = mockSeeds()
     vi.doMock("mongodb-memory-server", () => ({ MongoMemoryReplSet: { create: vi.fn() } }))
     vi.doMock("mongoose", () => ({
       default: { connect: mockConnect, disconnect: vi.fn().mockResolvedValue(undefined) },

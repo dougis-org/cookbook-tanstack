@@ -19,8 +19,7 @@ const seededUserIds: string[] = [];
 
 /** Seed a user and remember it so afterEach can delete everything it owns. */
 async function seedUser() {
-  const user = await seedUserWithBetterAuth();
-  track.add("user", user.id);
+  const user = await seedUserWithBetterAuth(track);
   seededUserIds.push(user.id);
   return user;
 }

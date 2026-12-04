@@ -5,17 +5,22 @@
  */
 import mongoose, { Types } from "mongoose";
 import { type UserTier } from "@/types/user";
-
-let seedCounter = 0;
+import { type CleanupTracker } from "@/test-helpers/cleanup";
+import { makeRecipe, makeCookbook } from "@/test-helpers/factories";
+import { uniqueId, uniqueName } from "@/test-helpers/unique";
 
 /**
  * Create a new test user in the BetterAuth user collection.
  * Returns the created user object with id as a hex string.
+ *
+ * Pass the file's cleanup tracker (`track`) so the user is deleted by
+ * `track.cleanup()`; without it the caller owns cleanup. The same optional
+ * `track` parameter exists on every seeder below.
  */
-export async function seedUserWithBetterAuth() {
-  const uniqueId = `${Date.now()}-${++seedCounter}`;
+export async function seedUserWithBetterAuth(track?: CleanupTracker) {
+  const suffix = uniqueId(); // random + counter: never collides across parallel workers sharing one DB
   const userId = new Types.ObjectId();
-  const email = `user-${uniqueId}@recipe.test`;
+  const email = `user-${suffix}@recipe.test`;
   const now = new Date();
 
   // Ensure Mongoose connection is ready
@@ -35,7 +40,7 @@ export async function seedUserWithBetterAuth() {
     _id: userId,
     email,
     emailVerified: false,
-    name: `Test User ${uniqueId}`,
+    name: `Test User ${suffix}`,
     image: null,
     createdAt: now,
     updatedAt: now,
@@ -55,11 +60,13 @@ export async function seedUserWithBetterAuth() {
     throw new Error(`Failed to create user in database`);
   }
 
+  track?.add("user", userId);
+
   return {
     id: userId.toHexString(),
     email,
     emailVerified: false,
-    name: `Test User ${uniqueId}`,
+    name: `Test User ${suffix}`,
     image: null,
     createdAt: now,
     updatedAt: now,
@@ -69,7 +76,7 @@ export async function seedUserWithBetterAuth() {
 /**
  * Seed a user with a specific name prefix (for limit/search tests).
  */
-export async function seedNamedUser(name: string, email: string) {
+export async function seedNamedUser(name: string, email: string, track?: CleanupTracker) {
   const userId = new Types.ObjectId();
   const now = new Date();
   if (mongoose.connection.readyState !== 1) throw new Error("MongoDB connection not ready");
@@ -78,15 +85,13 @@ export async function seedNamedUser(name: string, email: string) {
   await db.collection("user").insertOne({
     _id: userId, email, emailVerified: false, name, image: null, createdAt: now, updatedAt: now,
   });
+  track?.add("user", userId);
   return { id: userId.toHexString(), email, name };
 }
 
 // Shared test helpers for TRPC router tests.
-const RUN_ID = Date.now();
-let seq = 0;
-
 export function uid() {
-  return `${RUN_ID}-${++seq}`;
+  return uniqueId();
 }
 
 export async function makeAnonCaller() {
@@ -158,32 +163,33 @@ export async function resolveSharedOwnerIds(recipientId: string): Promise<string
 }
 
 /** Seeds an owner + recipient pair with an active `LibraryShare` grant between them. */
-export async function seedLibraryShareGrant(opts: { ownerTier?: string } = {}) {
+export async function seedLibraryShareGrant(opts: { ownerTier?: string } = {}, track?: CleanupTracker) {
   const { LibraryShare } = await import("@/db/models");
-  const owner = await seedUserWithBetterAuth();
+  const owner = await seedUserWithBetterAuth(track);
   await setUserTier(owner.id, opts.ownerTier ?? "executive-chef");
-  const recipient = await seedUserWithBetterAuth();
+  const recipient = await seedUserWithBetterAuth(track);
   const grant = await LibraryShare.create({ ownerId: owner.id, recipientId: recipient.id, addedBy: owner.id });
+  track?.add(LibraryShare, grant._id);
   return { owner, recipient, grant };
 }
 
 /**
  * Seeds a grant plus a single private recipe owned by the grantor — the setup
  * shared across most of the sharing-read-path test suites. `recipeFields`
- * overrides/extends the default `{ name: "Secret Soup" }`.
+ * overrides/extends the default private recipe.
  */
-export async function seedGrantWithPrivateRecipe(recipeFields: Record<string, unknown> = {}) {
-  const { Recipe } = await import("@/db/models");
-  const { owner, recipient, grant } = await seedLibraryShareGrant();
-  const recipe = await new Recipe({ name: "Secret Soup", userId: owner.id, isPublic: false, ...recipeFields }).save();
+export async function seedGrantWithPrivateRecipe(recipeFields: Record<string, unknown> = {}, track?: CleanupTracker) {
+  const { owner, recipient, grant } = await seedLibraryShareGrant({}, track);
+  const fields = { name: uniqueName("Secret Soup"), isPublic: false, ...recipeFields };
+  const recipe = track ? await track.createRecipe(owner.id, fields) : await makeRecipe(owner.id, fields);
   return { owner, recipient, grant, recipe };
 }
 
 /** Seeds a grant plus a single private cookbook owned by the grantor. */
-export async function seedGrantWithPrivateCookbook(cookbookFields: Record<string, unknown> = {}) {
-  const { Cookbook } = await import("@/db/models");
-  const { owner, recipient, grant } = await seedLibraryShareGrant();
-  const cookbook = await new Cookbook({ name: "Secret Book", userId: owner.id, isPublic: false, recipes: [], ...cookbookFields }).save();
+export async function seedGrantWithPrivateCookbook(cookbookFields: Record<string, unknown> = {}, track?: CleanupTracker) {
+  const { owner, recipient, grant } = await seedLibraryShareGrant({}, track);
+  const fields = { name: uniqueName("Secret Book"), isPublic: false, ...cookbookFields };
+  const cookbook = track ? await track.createCookbook(owner.id, fields) : await makeCookbook(owner.id, fields);
   return { owner, recipient, grant, cookbook };
 }
 
@@ -191,13 +197,10 @@ export async function seedGrantWithPrivateCookbook(cookbookFields: Record<string
  * Seeds a grant, a private recipe owned by the grantor, and the recipient's own
  * cookbook already containing that recipe as a cross-owner entry.
  */
-export async function seedGrantWithCookbookEntry(recipeFields: Record<string, unknown> = {}) {
-  const { Cookbook } = await import("@/db/models");
-  const { owner, recipient, grant, recipe: sharedRecipe } = await seedGrantWithPrivateRecipe(recipeFields);
-  const ownCookbook = await new Cookbook({
-    name: "My Cookbook", userId: recipient.id, isPublic: false,
-    recipes: [{ recipeId: sharedRecipe.id, orderIndex: 0 }],
-  }).save();
+export async function seedGrantWithCookbookEntry(recipeFields: Record<string, unknown> = {}, track?: CleanupTracker) {
+  const { owner, recipient, grant, recipe: sharedRecipe } = await seedGrantWithPrivateRecipe(recipeFields, track);
+  const fields = { isPublic: false, recipes: [{ recipeId: sharedRecipe.id, orderIndex: 0 }] };
+  const ownCookbook = track ? await track.createCookbook(recipient.id, fields) : await makeCookbook(recipient.id, fields);
   return { owner, recipient, grant, sharedRecipe, ownCookbook };
 }
 
@@ -214,8 +217,9 @@ export async function withSeededUser<TReturn>(
     },
     caller: Awaited<ReturnType<typeof makeAuthCaller>>,
   ) => Promise<TReturn>,
+  track?: CleanupTracker,
 ): Promise<TReturn> {
-  const user = await seedUserWithBetterAuth();
+  const user = await seedUserWithBetterAuth(track);
   const caller = await makeAuthCaller(user.id, { email: user.email });
   return fn(user, caller);
 }

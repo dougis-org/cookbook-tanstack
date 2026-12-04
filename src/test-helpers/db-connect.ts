@@ -5,29 +5,24 @@
  * workers. This file awaits mongoose.connect() in each worker using beforeAll,
  * ensuring the DB is ready before the first test executes.
  *
- * Each worker connects to its own database (test_worker_<id>) so that parallel
- * workers don't interfere with each other's data — critical for withCleanDb
- * which calls deleteMany on all collections.
- *
- * With TEST_SHARED_DB=1 every worker connects to the single database
- * TEST_SHARED_DB_NAME (default test_shared) instead.
+ * Every worker connects to the single shared database (TEST_SHARED_DB_NAME,
+ * default test_shared); tests isolate themselves with unique data and scoped
+ * cleanup (see shared-db.ts, cleanup.ts).
  *
  * Some test files import @/db which calls mongoose.connect(baseUri) at module
  * load time — before this beforeAll runs. We detect that case by checking
- * whether the active connection's database name matches the expected worker
- * database, and disconnect/reconnect if not.
+ * whether the active connection's database name matches the shared database,
+ * and disconnect/reconnect if not.
  */
 import { beforeAll } from "vitest"
 import mongoose from "mongoose"
-import { testDbName } from "./shared-db"
+import { sharedDbName } from "./shared-db"
 
 beforeAll(async () => {
   const baseUri = process.env.MONGODB_URI
   if (!baseUri) return
 
-  // Give each worker an isolated database to prevent parallel test interference
-  // (or, with TEST_SHARED_DB=1, the one shared database — see shared-db.ts)
-  const expectedDb = testDbName()
+  const expectedDb = sharedDbName()
   const url = new URL(baseUri)
   url.pathname = `/${expectedDb}`
   const uri = url.toString()
@@ -47,7 +42,7 @@ beforeAll(async () => {
       await mongoose.connect(uri)
     }
   } else if (state === 1) {
-    // Already connected — reconnect to worker-specific DB if on the wrong one.
+    // Already connected — reconnect to the shared DB if on the wrong one.
     if (mongoose.connection.name !== expectedDb) {
       await mongoose.disconnect()
       await mongoose.connect(uri)

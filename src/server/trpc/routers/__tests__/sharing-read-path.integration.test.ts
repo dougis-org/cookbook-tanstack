@@ -6,7 +6,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createCleanupTracker } from "@/test-helpers/cleanup";
 import { createSharingFixtures } from "./sharing-test-fixtures";
-import { Recipe, Cookbook } from "@/db/models";
+import { Recipe, Cookbook, RecipeNote } from "@/db/models";
 import {
   makeAuthCaller,
   makeAnonCaller,
@@ -109,6 +109,8 @@ describe("Task 3.1 — recipient visibility via ctx.sharedOwnerIds", () => {
     const result = await caller.privateRecipeNotes.upsert({ recipeId: privateRecipe.id, body: "Great recipe" });
 
     expect(result).toEqual({ success: true });
+    const note = await RecipeNote.findOne({ recipeId: privateRecipe.id, userId: recipient.id });
+    if (note) track.add(RecipeNote, note._id);
   });
 
   it("cookbooks.addRecipe allows adding the owner's shared recipe to the recipient's own cookbook", async () => {

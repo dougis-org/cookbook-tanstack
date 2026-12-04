@@ -1,24 +1,16 @@
 // @vitest-environment node
 import { describe, it, expect, afterEach } from "vitest";
-import mongoose from "mongoose";
 import { createCleanupTracker } from "@/test-helpers/cleanup";
 import { uniqueId } from "@/test-helpers/unique";
-import { makeAuthCaller, makeAnonCaller } from "./test-helpers";
+import { makeAuthCaller, makeAnonCaller, withSeededUser as seedWithSeededUser } from "./test-helpers";
 import { transformUserDoc } from "@/server/trpc/routers/users";
 
 const track = createCleanupTracker();
 afterEach(() => track.cleanup());
 
 /** Seeds a tracked user (full BetterAuth doc, with id) plus a caller logged in as them. */
-async function withSeededUser<TReturn>(
-  fn: (user: any, caller: any) => Promise<TReturn>,
-): Promise<TReturn> {
-  const created = await track.createUser();
-  const [doc] = await mongoose.connection.db!.collection("user").find({ _id: new mongoose.Types.ObjectId(created.id) }).limit(1).toArray();
-  const user = { ...doc, id: created.id } as any;
-  const caller = await makeAuthCaller(user.id, { email: user.email });
-  return fn(user, caller);
-}
+const withSeededUser = <TReturn>(fn: (user: any, caller: any) => Promise<TReturn>) =>
+  seedWithSeededUser(fn, track);
 
 async function withLoggedIn<TReturn>(
   fn: (user: any, caller: any) => Promise<TReturn>,
