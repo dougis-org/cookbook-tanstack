@@ -1,35 +1,73 @@
 // @vitest-environment node
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { Types } from "mongoose";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
+import { type UserTier } from "@/types/user";
+import { createCleanupTracker } from "@/test-helpers/cleanup";
 import { Recipe, Cookbook, Classification, Source, Meal, Course, Preparation, Collaborator, Notification } from "@/db/models";
 import {
   seedUserWithBetterAuth,
   uid,
   makeAnonCaller,
   makeAuthCaller,
-  makeTieredCaller,
 } from "./test-helpers";
 
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 vi.mock("@/lib/mail", () => ({ sendEmail: vi.fn().mockResolvedValue({ messageId: "123" }) }));
 
-const seedUser = seedUserWithBetterAuth;
+const track = createCleanupTracker();
+const seededUserIds: string[] = [];
+
+/** Seed a user and remember it so afterEach can delete everything it owns. */
+async function seedUser() {
+  const user = await seedUserWithBetterAuth();
+  track.add("user", user.id);
+  seededUserIds.push(user.id);
+  return user;
+}
+
+/** Tiered caller for a throwaway user id; its router-created cookbooks are cleaned up afterEach. */
+async function makeTieredCaller(tier: UserTier) {
+  const id = new Types.ObjectId().toHexString();
+  seededUserIds.push(id);
+  return makeAuthCaller(id, { tier });
+}
+
+/** Save a document and register it for scoped cleanup. */
+async function keep<D extends { save(): Promise<D>; _id: unknown; collection: { name: string } }>(doc: D): Promise<D> {
+  const saved = await doc.save();
+  track.add(saved.collection.name, saved._id as Types.ObjectId);
+  return saved;
+}
+
+// Scoped cleanup (shared-DB safe): delete only what this file's tests created.
+// Documents made through keep()/seedUser are tracked directly; the rest (created via
+// the router: cookbooks, collaborators, notifications) is found by owning user / cookbook.
+afterEach(async () => {
+  const userIds = seededUserIds.splice(0).map((id) => new Types.ObjectId(id));
+  if (userIds.length) {
+    const cookbookIds = (await Cookbook.find({ userId: { $in: userIds } }, { _id: 1 }).lean()).map((c) => c._id);
+    await Collaborator.deleteMany({ $or: [{ cookbookId: { $in: cookbookIds } }, { userId: { $in: userIds } }] });
+    await Notification.deleteMany({ userId: { $in: userIds } });
+    await Cookbook.deleteMany({ userId: { $in: userIds } });
+    await Recipe.deleteMany({ userId: { $in: userIds } });
+  }
+  await track.cleanup();
+});
 
 async function seedCookbook(
   userId: string,
   overrides: Record<string, unknown> = {},
 ) {
-  return new Cookbook({
+  return keep(new Cookbook({
     userId,
     name: `Cookbook-${uid()}`,
     isPublic: true,
     ...overrides,
-  }).save();
+  }));
 }
 
 async function seedRecipe(userId: string) {
-  return new Recipe({ name: `Recipe-${uid()}`, userId, isPublic: true }).save();
+  return keep(new Recipe({ name: `Recipe-${uid()}`, userId, isPublic: true }));
 }
 
 /** Caller whose ctx.getCollabCookbookIds() rejects with the retry-friendly TRPCError, simulating a Collaborator lookup failure. */
@@ -101,11 +139,9 @@ function itNullCases(query: (caller: AnonCaller, id: string) => Promise<unknown>
       },
     },
   ])("returns null for $label", async ({ setup }) => {
-    await withCleanDb(async () => {
-      const id = await setup();
-      const caller = await makeAnonCaller();
-      expect(await query(caller, id)).toBeNull();
-    });
+    const id = await setup();
+    const caller = await makeAnonCaller();
+    expect(await query(caller, id)).toBeNull();
   });
 }
 
@@ -114,14 +150,12 @@ function itNullCases(query: (caller: AnonCaller, id: string) => Promise<unknown>
 async function assertOwnershipGuard(
   act: (caller: Caller, cb: CookbookDoc, r: RecipeDoc) => Promise<any>,
 ) {
-  await withCleanDb(async () => {
-    const owner = await seedUser();
-    const other = await seedUser();
-    const cb = await seedCookbook(owner.id);
-    const r = await seedRecipe(owner.id);
-    const caller = await makeAuthCaller(other.id);
-    await expect(act(caller, cb, r)).rejects.toThrow("Not your cookbook");
-  });
+  const owner = await seedUser();
+  const other = await seedUser();
+  const cb = await seedCookbook(owner.id);
+  const r = await seedRecipe(owner.id);
+  const caller = await makeAuthCaller(other.id);
+  await expect(act(caller, cb, r)).rejects.toThrow("Not your cookbook");
 }
 
 type SetupCtx = { owner: UserDoc; cb: CookbookDoc; caller: Caller };
@@ -129,23 +163,19 @@ type SetupCtxWithRecipe = SetupCtx & { r: RecipeDoc };
 
 // Convenience wrapper: seeds owner + cookbook + caller inside a clean DB.
 async function withCookbookTest(fn: (ctx: SetupCtx) => Promise<void>): Promise<void> {
-  await withCleanDb(async () => {
-    const owner = await seedUser();
-    const cb = await seedCookbook(owner.id);
-    const caller = await makeAuthCaller(owner.id);
-    await fn({ owner, cb, caller });
-  });
+  const owner = await seedUser();
+  const cb = await seedCookbook(owner.id);
+  const caller = await makeAuthCaller(owner.id);
+  await fn({ owner, cb, caller });
 }
 
 // Same as above but also seeds a recipe.
 async function withCookbookAndRecipeTest(fn: (ctx: SetupCtxWithRecipe) => Promise<void>): Promise<void> {
-  await withCleanDb(async () => {
-    const owner = await seedUser();
-    const cb = await seedCookbook(owner.id);
-    const r = await seedRecipe(owner.id);
-    const caller = await makeAuthCaller(owner.id);
-    await fn({ owner, cb, r, caller });
-  });
+  const owner = await seedUser();
+  const cb = await seedCookbook(owner.id);
+  const r = await seedRecipe(owner.id);
+  const caller = await makeAuthCaller(owner.id);
+  await fn({ owner, cb, r, caller });
 }
 
 describe("ownership guard — non-owner is rejected", () => {
@@ -222,27 +252,25 @@ describe("ownership guard — non-owner is rejected", () => {
 
 describe("cookbooks.list", () => {
   it("public cookbooks visible to all; private only to owner", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const publicCb = await seedCookbook(owner.id, { isPublic: true });
-      const privateCb = await seedCookbook(owner.id, { isPublic: false });
+    const owner = await seedUser();
+    const publicCb = await seedCookbook(owner.id, { isPublic: true });
+    const privateCb = await seedCookbook(owner.id, { isPublic: false });
 
-      const anonCaller = await makeAnonCaller();
-      const ownerCaller = await makeAuthCaller(owner.id);
+    const anonCaller = await makeAnonCaller();
+    const ownerCaller = await makeAuthCaller(owner.id);
 
-      const anonIds = (await anonCaller.cookbooks.list()).map((c) => c.id);
-      const ownerIds = (await ownerCaller.cookbooks.list()).map((c) => c.id);
+    const anonIds = (await anonCaller.cookbooks.list()).map((c) => c.id);
+    const ownerIds = (await ownerCaller.cookbooks.list()).map((c) => c.id);
 
-      expect(anonIds).toContain(publicCb.id);
-      expect(anonIds).not.toContain(privateCb.id);
-      expect(ownerIds).toContain(privateCb.id);
-    });
+    expect(anonIds).toContain(publicCb.id);
+    expect(anonIds).not.toContain(privateCb.id);
+    expect(ownerIds).toContain(privateCb.id);
   });
 
   it("returns chapterCount = 0 for cookbook with no chapters", async () => {
-    await withCookbookTest(async ({ caller }) => {
+    await withCookbookTest(async ({ cb, caller }) => {
       const results = await caller.cookbooks.list();
-      expect(results[0].chapterCount).toBe(0);
+      expect(results.find((c) => c.id === cb.id)!.chapterCount).toBe(0);
     });
   });
 
@@ -257,41 +285,35 @@ describe("cookbooks.list", () => {
   });
 
   it("TC-3.1: returns userId as a string for each item", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id);
-      const results = await caller.cookbooks.list();
-      expect(results.length).toBeGreaterThan(0);
-      for (const cb of results) {
-        expect(typeof cb.userId).toBe("string");
-        expect(cb.userId).toBe(owner.id);
-      }
-    });
+    const owner = await seedUser();
+    const own = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id);
+    const results = await caller.cookbooks.list();
+    expect(results.length).toBeGreaterThan(0);
+    for (const cb of results) {
+      expect(typeof cb.userId).toBe("string");
+    }
+    expect(results.find((c) => c.id === own.id)!.userId).toBe(owner.id);
   });
 
   it("TC-3.2: returns userId on public cookbooks for anonymous caller", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await seedCookbook(owner.id, { isPublic: true });
-      const caller = await makeAnonCaller();
-      const results = await caller.cookbooks.list();
-      expect(results.length).toBeGreaterThan(0);
-      for (const cb of results) {
-        expect(typeof cb.userId).toBe("string");
-      }
-    });
+    const owner = await seedUser();
+    await seedCookbook(owner.id, { isPublic: true });
+    const caller = await makeAnonCaller();
+    const results = await caller.cookbooks.list();
+    expect(results.length).toBeGreaterThan(0);
+    for (const cb of results) {
+      expect(typeof cb.userId).toBe("string");
+    }
   });
 
   it("rejects with a TRPCError and returns no cookbook data when the collaboration lookup fails", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await seedCookbook(owner.id);
-      const caller = await makeFailingCollabCaller(owner.id);
+    const owner = await seedUser();
+    await seedCookbook(owner.id);
+    const caller = await makeFailingCollabCaller(owner.id);
 
-      await expect(caller.cookbooks.list()).rejects.toMatchObject({
-        code: "INTERNAL_SERVER_ERROR",
-      });
+    await expect(caller.cookbooks.list()).rejects.toMatchObject({
+      code: "INTERNAL_SERVER_ERROR",
     });
   });
 });
@@ -302,99 +324,87 @@ describe("cookbooks.byId", () => {
   itNullCases((caller, id) => caller.cookbooks.byId({ id }));
 
   it("returns empty chapters array when no chapters exist", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.chapters).toEqual([]);
-    });
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.chapters).toEqual([]);
   });
 
   it("returns chapters sorted by orderIndex with chapterId on recipes", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const r1 = await seedRecipe(owner.id);
-      const caller = await makeAuthCaller(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const r1 = await seedRecipe(owner.id);
+    const caller = await makeAuthCaller(owner.id);
 
-      const { chapterId } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId });
+    const { chapterId } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId });
 
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.chapters).toHaveLength(1);
-      expect(result!.chapters[0]).toMatchObject({ name: "Chapter 1", orderIndex: 0 });
-      expect(result!.recipes[0].chapterId).toBe(chapterId);
-    });
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.chapters).toHaveLength(1);
+    expect(result!.chapters[0]).toMatchObject({ name: "Chapter 1", orderIndex: 0 });
+    expect(result!.recipes[0].chapterId).toBe(chapterId);
   });
 
   it("returns cookbook with recipes ordered by orderIndex", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const { cb, r1, r2 } = await seedCookbookWithOrderedPair(owner.id);
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r2.id, r1.id]);
-    });
+    const owner = await seedUser();
+    const { cb, r1, r2 } = await seedCookbookWithOrderedPair(owner.id);
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r2.id, r1.id]);
   });
 
   it("does not expose private recipes to non-owners in a public cookbook", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const other = await seedUser();
-      const cb = await seedCookbook(owner.id, { isPublic: true });
-      const publicRecipe = await seedRecipe(owner.id);
-      const privateRecipe = await new Recipe({
-        name: `PrivateRecipe-${uid()}`,
-        userId: other.id,
-        isPublic: false,
-      }).save();
+    const owner = await seedUser();
+    const other = await seedUser();
+    const cb = await seedCookbook(owner.id, { isPublic: true });
+    const publicRecipe = await seedRecipe(owner.id);
+    const privateRecipe = await keep(new Recipe({
+      name: `PrivateRecipe-${uid()}`,
+      userId: other.id,
+      isPublic: false,
+    }));
 
-      await seedCookbookWithRecipes(cb.id, publicRecipe.id, privateRecipe.id);
+    await seedCookbookWithRecipes(cb.id, publicRecipe.id, privateRecipe.id);
 
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      const ids = result!.recipes.map((r) => (r as { id: string }).id);
-      expect(ids).toContain(publicRecipe.id);
-      expect(ids).not.toContain(privateRecipe.id);
-    });
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    const ids = result!.recipes.map((r) => (r as { id: string }).id);
+    expect(ids).toContain(publicRecipe.id);
+    expect(ids).not.toContain(privateRecipe.id);
   });
 
   // Regression: Classification model must be registered for populate() to resolve classificationName
   it("returns classificationName on recipe stubs when recipe has a linked classification", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const cls = await new Classification({
-        name: "Italian",
-        slug: `italian-${uid()}`,
-      }).save();
-      const recipe = await new Recipe({
-        name: "Pasta Dish",
-        userId: owner.id,
-        isPublic: true,
-        classificationId: cls.id,
-      }).save();
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const cls = await keep(new Classification({
+      name: "Italian",
+      slug: `italian-${uid()}`,
+    }));
+    const recipe = await keep(new Recipe({
+      name: "Pasta Dish",
+      userId: owner.id,
+      isPublic: true,
+      classificationId: cls.id,
+    }));
 
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.recipes[0]).toMatchObject({
-        classificationName: "Italian",
-      });
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.recipes[0]).toMatchObject({
+      classificationName: "Italian",
     });
   });
 
   it("rejects with a TRPCError and returns no cookbook data when the collaboration lookup fails", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id, { isPublic: false });
-      const caller = await makeFailingCollabCaller(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id, { isPublic: false });
+    const caller = await makeFailingCollabCaller(owner.id);
 
-      await expect(caller.cookbooks.byId({ id: cb.id })).rejects.toMatchObject({
-        code: "INTERNAL_SERVER_ERROR",
-      });
+    await expect(caller.cookbooks.byId({ id: cb.id })).rejects.toMatchObject({
+      code: "INTERNAL_SERVER_ERROR",
     });
   });
 });
@@ -403,22 +413,18 @@ describe("cookbooks.byId", () => {
 
 describe("cookbooks.create", () => {
   it("rejects unauthenticated requests", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAnonCaller();
-      await expect(caller.cookbooks.create({ name: "Test" })).rejects.toThrow(
-        "UNAUTHORIZED",
-      );
-    });
+    const caller = await makeAnonCaller();
+    await expect(caller.cookbooks.create({ name: "Test" })).rejects.toThrow(
+      "UNAUTHORIZED",
+    );
   });
 
   it("rejects requests from users with unverified email", async () => {
-    await withCleanDb(async () => {
-      const user = await seedUser();
-      const caller = await makeAuthCaller(user.id, { emailVerified: false });
-      await expect(caller.cookbooks.create({ name: "Test" })).rejects.toThrow(
-        "Email verification required",
-      );
-    });
+    const user = await seedUser();
+    const caller = await makeAuthCaller(user.id, { emailVerified: false });
+    await expect(caller.cookbooks.create({ name: "Test" })).rejects.toThrow(
+      "Email verification required",
+    );
   });
 
   it.each([
@@ -434,14 +440,12 @@ describe("cookbooks.create", () => {
   ])(
     "creates cookbook with %o and returns the record",
     async (input, expected) => {
-      await withCleanDb(async () => {
-        const user = await seedUser();
-        const { _tier, ...exp } = expected as any;
-        const caller = await makeAuthCaller(user.id, { tier: _tier ?? "home-cook" });
-        expect(await caller.cookbooks.create(input)).toMatchObject({
-          ...exp,
-          userId: user.id,
-        });
+      const user = await seedUser();
+      const { _tier, ...exp } = expected as any;
+      const caller = await makeAuthCaller(user.id, { tier: _tier ?? "home-cook" });
+      expect(await caller.cookbooks.create(input)).toMatchObject({
+        ...exp,
+        userId: user.id,
       });
     },
   );
@@ -451,20 +455,18 @@ describe("cookbooks.create", () => {
 
 describe("cookbooks.update", () => {
   it("owner can update name and description", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id, { name: "Old Name" });
-      const caller = await makeAuthCaller(owner.id);
-      const result = await caller.cookbooks.update({
-        id: cb.id,
-        name: "New Name",
-        description: "Updated",
-      });
-      expect(result).toMatchObject({
-        id: cb.id,
-        name: "New Name",
-        description: "Updated",
-      });
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id, { name: "Old Name" });
+    const caller = await makeAuthCaller(owner.id);
+    const result = await caller.cookbooks.update({
+      id: cb.id,
+      name: "New Name",
+      description: "Updated",
+    });
+    expect(result).toMatchObject({
+      id: cb.id,
+      name: "New Name",
+      description: "Updated",
     });
   });
 });
@@ -473,15 +475,13 @@ describe("cookbooks.update", () => {
 
 describe("cookbooks.delete", () => {
   it("owner can delete their cookbook and it becomes unfetchable", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id);
-      expect(await caller.cookbooks.delete({ id: cb.id })).toMatchObject({
-        success: true,
-      });
-      expect(await caller.cookbooks.byId({ id: cb.id })).toBeNull();
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id);
+    expect(await caller.cookbooks.delete({ id: cb.id })).toMatchObject({
+      success: true,
     });
+    expect(await caller.cookbooks.byId({ id: cb.id })).toBeNull();
   });
 });
 
@@ -489,64 +489,58 @@ describe("cookbooks.delete", () => {
 
 describe("cookbooks.addRecipe", () => {
   it("appends recipes in order and ignores duplicates", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const r1 = await seedRecipe(owner.id);
-      const r2 = await seedRecipe(owner.id);
-      const caller = await makeAuthCaller(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const r1 = await seedRecipe(owner.id);
+    const r2 = await seedRecipe(owner.id);
+    const caller = await makeAuthCaller(owner.id);
 
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id }); // duplicate
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id }); // duplicate
 
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r1.id, r2.id]);
-    });
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r1.id, r2.id]);
   });
 
   it("appends after max orderIndex even when gaps exist after a removal", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const r1 = await seedRecipe(owner.id);
-      const r2 = await seedRecipe(owner.id);
-      const r3 = await seedRecipe(owner.id);
-      const caller = await makeAuthCaller(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const r1 = await seedRecipe(owner.id);
+    const r2 = await seedRecipe(owner.id);
+    const r3 = await seedRecipe(owner.id);
+    const caller = await makeAuthCaller(owner.id);
 
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id });
-      await caller.cookbooks.removeRecipe({
-        cookbookId: cb.id,
-        recipeId: r1.id,
-      });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r3.id });
-
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      const ids = result!.recipes.map((r) => (r as { id: string }).id);
-      expect(ids).toEqual([r2.id, r3.id]);
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id });
+    await caller.cookbooks.removeRecipe({
+      cookbookId: cb.id,
+      recipeId: r1.id,
     });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r3.id });
+
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    const ids = result!.recipes.map((r) => (r as { id: string }).id);
+    expect(ids).toEqual([r2.id, r3.id]);
   });
 
   it("rejects adding a private recipe owned by another user", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const other = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const privateRecipe = await new Recipe({
-        name: `Private-${uid()}`,
-        userId: other.id,
-        isPublic: false,
-      }).save();
+    const owner = await seedUser();
+    const other = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const privateRecipe = await keep(new Recipe({
+      name: `Private-${uid()}`,
+      userId: other.id,
+      isPublic: false,
+    }));
 
-      const caller = await makeAuthCaller(owner.id);
-      await expect(
-        caller.cookbooks.addRecipe({
-          cookbookId: cb.id,
-          recipeId: privateRecipe.id,
-        }),
-      ).rejects.toThrow("Recipe not found");
-    });
+    const caller = await makeAuthCaller(owner.id);
+    await expect(
+      caller.cookbooks.addRecipe({
+        cookbookId: cb.id,
+        recipeId: privateRecipe.id,
+      }),
+    ).rejects.toThrow("Recipe not found");
   });
 });
 
@@ -554,22 +548,20 @@ describe("cookbooks.addRecipe", () => {
 
 describe("cookbooks.removeRecipe", () => {
   it("owner can remove a recipe from the cookbook", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const r = await seedRecipe(owner.id);
-      await seedCookbookWithRecipes(cb.id, r.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const r = await seedRecipe(owner.id);
+    await seedCookbookWithRecipes(cb.id, r.id);
 
-      const caller = await makeAuthCaller(owner.id);
-      await caller.cookbooks.removeRecipe({
-        cookbookId: cb.id,
-        recipeId: r.id,
-      });
-
-      expect(
-        (await caller.cookbooks.byId({ id: cb.id }))!.recipes,
-      ).toHaveLength(0);
+    const caller = await makeAuthCaller(owner.id);
+    await caller.cookbooks.removeRecipe({
+      cookbookId: cb.id,
+      recipeId: r.id,
     });
+
+    expect(
+      (await caller.cookbooks.byId({ id: cb.id }))!.recipes,
+    ).toHaveLength(0);
   });
 });
 
@@ -577,167 +569,155 @@ describe("cookbooks.removeRecipe", () => {
 
 describe("cookbooks.printById", () => {
   it("returns full recipe fields: ingredients, instructions, notes, prepTime, cookTime, servings, difficulty, calories, classificationName, sourceName, meals, courses, preparations", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
 
-      const cls = await new Classification({ name: "Italian", slug: `italian-${uid()}` }).save();
-      const src = await new Source({ name: "Bon Appétit", url: "https://bonappetit.com", slug: "bon-appetit" }).save();
-      const meal = await new Meal({ name: "Dinner", slug: `dinner-${uid()}` }).save();
-      const course = await new Course({ name: "Entree", slug: `entree-${uid()}` }).save();
-      const prep = await new Preparation({ name: "Bake", slug: `bake-${uid()}` }).save();
+    const cls = await keep(new Classification({ name: "Italian", slug: `italian-${uid()}` }));
+    const src = await keep(new Source({ name: "Bon Appétit", url: "https://bonappetit.com", slug: `bon-appetit-${uid()}` }));
+    const meal = await keep(new Meal({ name: "Dinner", slug: `dinner-${uid()}` }));
+    const course = await keep(new Course({ name: "Entree", slug: `entree-${uid()}` }));
+    const prep = await keep(new Preparation({ name: "Bake", slug: `bake-${uid()}` }));
 
-      const recipe = await new Recipe({
-        name: `FullRecipe-${uid()}`,
-        userId: owner.id,
-        isPublic: true,
-        ingredients: "Flour\nSugar",
-        instructions: "Mix\nBake",
-        notes: "Great recipe",
-        prepTime: 10,
-        cookTime: 20,
-        servings: 4,
-        difficulty: "easy",
-        calories: 300,
-        classificationId: cls.id,
-        sourceId: src.id,
-        mealIds: [meal.id],
-        courseIds: [course.id],
-        preparationIds: [prep.id],
-      }).save();
+    const recipe = await keep(new Recipe({
+      name: `FullRecipe-${uid()}`,
+      userId: owner.id,
+      isPublic: true,
+      ingredients: "Flour\nSugar",
+      instructions: "Mix\nBake",
+      notes: "Great recipe",
+      prepTime: 10,
+      cookTime: 20,
+      servings: 4,
+      difficulty: "easy",
+      calories: 300,
+      classificationId: cls.id,
+      sourceId: src.id,
+      mealIds: [meal.id],
+      courseIds: [course.id],
+      preparationIds: [prep.id],
+    }));
 
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.printById({ id: cb.id });
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.printById({ id: cb.id });
 
-      expect(result).not.toBeNull();
-      const r = result!.recipes[0];
-      expect(r).toMatchObject({
-        ingredients: "Flour\nSugar",
-        instructions: "Mix\nBake",
-        notes: "Great recipe",
-        prepTime: 10,
-        cookTime: 20,
-        servings: 4,
-        difficulty: "easy",
-        calories: 300,
-        classificationName: "Italian",
-        sourceName: "Bon Appétit",
-      });
-      expect(r.meals).toEqual([{ id: meal.id, name: "Dinner" }]);
-      expect(r.courses).toEqual([{ id: course.id, name: "Entree" }]);
-      expect(r.preparations).toEqual([{ id: prep.id, name: "Bake" }]);
+    expect(result).not.toBeNull();
+    const r = result!.recipes[0];
+    expect(r).toMatchObject({
+      ingredients: "Flour\nSugar",
+      instructions: "Mix\nBake",
+      notes: "Great recipe",
+      prepTime: 10,
+      cookTime: 20,
+      servings: 4,
+      difficulty: "easy",
+      calories: 300,
+      classificationName: "Italian",
+      sourceName: "Bon Appétit",
     });
+    expect(r.meals).toEqual([{ id: meal.id, name: "Dinner" }]);
+    expect(r.courses).toEqual([{ id: course.id, name: "Entree" }]);
+    expect(r.preparations).toEqual([{ id: prep.id, name: "Bake" }]);
   });
 
   it("returns recipes in orderIndex order", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const { cb, r1, r2 } = await seedCookbookWithOrderedPair(owner.id);
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.printById({ id: cb.id });
-      expect(result!.recipes.map((r) => r.id)).toEqual([r2.id, r1.id]);
-    });
+    const owner = await seedUser();
+    const { cb, r1, r2 } = await seedCookbookWithOrderedPair(owner.id);
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.printById({ id: cb.id });
+    expect(result!.recipes.map((r) => r.id)).toEqual([r2.id, r1.id]);
   });
 
   it("returns ownerName, collaborators list, and recipe addedByName for authorized owners/collaborators", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collabUser = await seedUser();
+    const owner = await seedUser();
+    const collabUser = await seedUser();
 
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }).save();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }));
 
-      const recipe1 = await new Recipe({
-        name: `Recipe1-${uid()}`,
-        userId: owner.id,
-        isPublic: true,
-      }).save();
-      const recipe2 = await new Recipe({
-        name: `Recipe2-${uid()}`,
-        userId: collabUser.id,
-        isPublic: true,
-      }).save();
+    const recipe1 = await keep(new Recipe({
+      name: `Recipe1-${uid()}`,
+      userId: owner.id,
+      isPublic: true,
+    }));
+    const recipe2 = await keep(new Recipe({
+      name: `Recipe2-${uid()}`,
+      userId: collabUser.id,
+      isPublic: true,
+    }));
 
-      await seedCookbookWithRecipes(cb.id, recipe1.id, recipe2.id);
+    await seedCookbookWithRecipes(cb.id, recipe1.id, recipe2.id);
 
-      // Log in as collaborator
-      const caller = await makeAuthCaller(collabUser.id, { collabCookbookIds: [cb.id] });
-      const result = await caller.cookbooks.printById({ id: cb.id });
+    // Log in as collaborator
+    const caller = await makeAuthCaller(collabUser.id, { collabCookbookIds: [cb.id] });
+    const result = await caller.cookbooks.printById({ id: cb.id });
 
-      expect(result).not.toBeNull();
-      expect(result!.ownerName).toBe(owner.name);
-      expect(result!.collaborators).toHaveLength(1);
-      expect(result!.collaborators![0]).toMatchObject({
-        userId: collabUser.id,
-        name: collabUser.name,
-        role: "editor",
-      });
-
-      const r1 = result!.recipes.find((r) => r.id === recipe1.id);
-      const r2 = result!.recipes.find((r) => r.id === recipe2.id);
-      expect(r1).toBeDefined();
-      expect(r1!.addedByName).toBe(owner.name);
-      expect(r2).toBeDefined();
-      expect(r2!.addedByName).toBe(collabUser.name);
+    expect(result).not.toBeNull();
+    expect(result!.ownerName).toBe(owner.name);
+    expect(result!.collaborators).toHaveLength(1);
+    expect(result!.collaborators![0]).toMatchObject({
+      userId: collabUser.id,
+      name: collabUser.name,
+      role: "editor",
     });
+
+    const r1 = result!.recipes.find((r) => r.id === recipe1.id);
+    const r2 = result!.recipes.find((r) => r.id === recipe2.id);
+    expect(r1).toBeDefined();
+    expect(r1!.addedByName).toBe(owner.name);
+    expect(r2).toBeDefined();
+    expect(r2!.addedByName).toBe(collabUser.name);
   });
 
   it("returns ownerName and recipe addedByName but empty collaborators list for anonymous query on public cookbook", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collabUser = await seedUser();
+    const owner = await seedUser();
+    const collabUser = await seedUser();
 
-      const cb = await seedCookbook(owner.id, { isPublic: true });
-      await new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }).save();
+    const cb = await seedCookbook(owner.id, { isPublic: true });
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }));
 
-      const recipe = await new Recipe({
-        name: `Recipe-${uid()}`,
-        userId: owner.id,
-        isPublic: true,
-      }).save();
+    const recipe = await keep(new Recipe({
+      name: `Recipe-${uid()}`,
+      userId: owner.id,
+      isPublic: true,
+    }));
 
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.printById({ id: cb.id });
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.printById({ id: cb.id });
 
-      expect(result).not.toBeNull();
-      expect(result!.ownerName).toBe(owner.name);
-      expect(result!.collaborators).toHaveLength(0); // restricted
+    expect(result).not.toBeNull();
+    expect(result!.ownerName).toBe(owner.name);
+    expect(result!.collaborators).toHaveLength(0); // restricted
 
-      const r = result!.recipes[0];
-      expect(r.addedByName).toBe(owner.name);
-    });
+    const r = result!.recipes[0];
+    expect(r.addedByName).toBe(owner.name);
   });
 
   it("resolves the collaboration lookup once and reuses it across all three read sites (visFilter, recipeVisFilter, isAuthorized)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collabUser = await seedUser();
-      const cb = await seedCookbook(owner.id, { isPublic: false });
-      await new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }).save();
-      const recipe = await seedRecipe(owner.id);
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    const owner = await seedUser();
+    const collabUser = await seedUser();
+    const cb = await seedCookbook(owner.id, { isPublic: false });
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collabUser.id, role: "editor", addedBy: owner.id }));
+    const recipe = await seedRecipe(owner.id);
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const { caller, getCollabCookbookIds } = await makeSpiedCollabCaller(collabUser.id, [cb.id]);
-      const result = await caller.cookbooks.printById({ id: cb.id });
+    const { caller, getCollabCookbookIds } = await makeSpiedCollabCaller(collabUser.id, [cb.id]);
+    const result = await caller.cookbooks.printById({ id: cb.id });
 
-      expect(result).not.toBeNull();
-      expect(getCollabCookbookIds).toHaveBeenCalledTimes(1);
-    });
+    expect(result).not.toBeNull();
+    expect(getCollabCookbookIds).toHaveBeenCalledTimes(1);
   });
 
   it("rejects with a TRPCError and does not fall through to non-collaborator treatment when the collaboration lookup fails", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id, { isPublic: false });
-      const caller = await makeFailingCollabCaller(owner.id);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id, { isPublic: false });
+    const caller = await makeFailingCollabCaller(owner.id);
 
-      await expect(caller.cookbooks.printById({ id: cb.id })).rejects.toMatchObject({
-        code: "INTERNAL_SERVER_ERROR",
-      });
+    await expect(caller.cookbooks.printById({ id: cb.id })).rejects.toMatchObject({
+      code: "INTERNAL_SERVER_ERROR",
     });
   });
 
@@ -748,108 +728,100 @@ describe("cookbooks.printById", () => {
 
 describe("cookbooks.reorderRecipes", () => {
   it("persists new recipe order", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const [r1, r2, r3] = await Promise.all([
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-      ]);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const [r1, r2, r3] = await Promise.all([
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+    ]);
 
-      await seedCookbookWithRecipes(cb.id, r1.id, r2.id, r3.id);
+    await seedCookbookWithRecipes(cb.id, r1.id, r2.id, r3.id);
 
-      const caller = await makeAuthCaller(owner.id);
-      await caller.cookbooks.reorderRecipes({
-        cookbookId: cb.id,
-        recipeIds: [r3.id, r1.id, r2.id],
-      });
-
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r3.id, r1.id, r2.id]);
+    const caller = await makeAuthCaller(owner.id);
+    await caller.cookbooks.reorderRecipes({
+      cookbookId: cb.id,
+      recipeIds: [r3.id, r1.id, r2.id],
     });
+
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r3.id, r1.id, r2.id]);
   });
 
   it("preserves original orderIndex for recipes omitted from the reorder list", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const [r1, r2] = await Promise.all([
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-      ]);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const [r1, r2] = await Promise.all([
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+    ]);
 
-      await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
+    await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
 
-      const caller = await makeAuthCaller(owner.id);
-      // Pass only r2 in the reorder list — r1 keeps its original orderIndex (0)
-      await caller.cookbooks.reorderRecipes({
-        cookbookId: cb.id,
-        recipeIds: [r2.id],
-      });
-
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      // r1 retains orderIndex 0; r2 gets orderIndex 0 too (position in new list).
-      // byId sorts by orderIndex then by insertion order, so both at 0 come back in stable order.
-      const ids = result!.recipes.map((r) => (r as { id: string }).id);
-      expect(ids).toContain(r1.id);
-      expect(ids).toContain(r2.id);
+    const caller = await makeAuthCaller(owner.id);
+    // Pass only r2 in the reorder list — r1 keeps its original orderIndex (0)
+    await caller.cookbooks.reorderRecipes({
+      cookbookId: cb.id,
+      recipeIds: [r2.id],
     });
+
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    // r1 retains orderIndex 0; r2 gets orderIndex 0 too (position in new list).
+    // byId sorts by orderIndex then by insertion order, so both at 0 come back in stable order.
+    const ids = result!.recipes.map((r) => (r as { id: string }).id);
+    expect(ids).toContain(r1.id);
+    expect(ids).toContain(r2.id);
   });
 
   it("persists within-chapter reorder via chapters format", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const [r1, r2, r3] = await Promise.all([
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-      ]);
-      const caller = await makeAuthCaller(owner.id);
-      const { chapterId } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id, chapterId });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r3.id, chapterId });
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const [r1, r2, r3] = await Promise.all([
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+    ]);
+    const caller = await makeAuthCaller(owner.id);
+    const { chapterId } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id, chapterId });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r3.id, chapterId });
 
-      await caller.cookbooks.reorderRecipes({
-        cookbookId: cb.id,
-        chapters: [{ chapterId, recipeIds: [r3.id, r1.id, r2.id] }],
-      });
-
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r3.id, r1.id, r2.id]);
+    await caller.cookbooks.reorderRecipes({
+      cookbookId: cb.id,
+      chapters: [{ chapterId, recipeIds: [r3.id, r1.id, r2.id] }],
     });
+
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result!.recipes.map((r) => (r as { id: string }).id)).toEqual([r3.id, r1.id, r2.id]);
   });
 
   it("persists cross-chapter recipe move via chapters format", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const [r1, r2] = await Promise.all([
-        seedRecipe(owner.id),
-        seedRecipe(owner.id),
-      ]);
-      const caller = await makeAuthCaller(owner.id);
-      const { chapterId: ch1Id } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
-      const { chapterId: ch2Id } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const [r1, r2] = await Promise.all([
+      seedRecipe(owner.id),
+      seedRecipe(owner.id),
+    ]);
+    const caller = await makeAuthCaller(owner.id);
+    const { chapterId: ch1Id } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
+    const { chapterId: ch2Id } = await caller.cookbooks.createChapter({ cookbookId: cb.id });
 
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId: ch1Id });
-      await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id, chapterId: ch2Id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r1.id, chapterId: ch1Id });
+    await caller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: r2.id, chapterId: ch2Id });
 
-      // Move r1 from ch1 to ch2
-      await caller.cookbooks.reorderRecipes({
-        cookbookId: cb.id,
-        chapters: [
-          { chapterId: ch1Id, recipeIds: [] },
-          { chapterId: ch2Id, recipeIds: [r2.id, r1.id] },
-        ],
-      });
-
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      const movedRecipe = result!.recipes.find((r) => (r as { id: string }).id === r1.id);
-      expect(movedRecipe!.chapterId).toBe(ch2Id);
+    // Move r1 from ch1 to ch2
+    await caller.cookbooks.reorderRecipes({
+      cookbookId: cb.id,
+      chapters: [
+        { chapterId: ch1Id, recipeIds: [] },
+        { chapterId: ch2Id, recipeIds: [r2.id, r1.id] },
+      ],
     });
+
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    const movedRecipe = result!.recipes.find((r) => (r as { id: string }).id === r1.id);
+    expect(movedRecipe!.chapterId).toBe(ch2Id);
   });
 });
 
@@ -940,13 +912,13 @@ describe("cookbooks.reorderChapters", () => {
 
 describe("cookbooks.buildChaptersByCategory", () => {
   async function seedClassification(name: string) {
-    return new Classification({ name, slug: `${name.trim().toLowerCase().replace(/\s+/g, "-")}-${uid()}` }).save();
+    return keep(new Classification({ name, slug: `${name.trim().toLowerCase().replace(/\s+/g, "-")}-${uid()}` }));
   }
 
   it("dry-run groups unchaptered recipes by category and returns a summary without writing", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
       const cls = await seedClassification("Dessert");
-      const recipe = await new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: cls.id }).save();
+      const recipe = await keep(new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: cls.id }));
       await seedCookbookWithRecipes(cb.id, recipe.id);
 
       const findByIdAndUpdateSpy = vi.spyOn(Cookbook, "findByIdAndUpdate");
@@ -965,7 +937,7 @@ describe("cookbooks.buildChaptersByCategory", () => {
 
   it("recipe with classificationId: null is grouped into an Uncategorized chapter", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
-      const recipe = await new Recipe({ name: "Mystery Dish", userId: cb.userId, isPublic: true }).save();
+      const recipe = await keep(new Recipe({ name: "Mystery Dish", userId: cb.userId, isPublic: true }));
       await seedCookbookWithRecipes(cb.id, recipe.id);
 
       await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -984,7 +956,7 @@ describe("cookbooks.buildChaptersByCategory", () => {
         chapters: [{ _id: existingChapterId, name: "Dessert", orderIndex: 0 }],
       });
       const cls = await seedClassification("dessert ");
-      const recipe = await new Recipe({ name: "Pie", userId: cb.userId, isPublic: true, classificationId: cls.id }).save();
+      const recipe = await keep(new Recipe({ name: "Pie", userId: cb.userId, isPublic: true, classificationId: cls.id }));
       await Cookbook.findByIdAndUpdate(cb.id, { $set: { recipes: [{ recipeId: recipe.id, orderIndex: 0 }] } });
 
       await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1001,8 +973,8 @@ describe("cookbooks.buildChaptersByCategory", () => {
     await withCookbookTest(async ({ cb, caller }) => {
       const bbqUpper = await seedClassification("BBQ");
       const bbqLower = await seedClassification("bbq ");
-      const r1 = await new Recipe({ name: "Ribs", userId: cb.userId, isPublic: true, classificationId: bbqUpper.id }).save();
-      const r2 = await new Recipe({ name: "Brisket", userId: cb.userId, isPublic: true, classificationId: bbqLower.id }).save();
+      const r1 = await keep(new Recipe({ name: "Ribs", userId: cb.userId, isPublic: true, classificationId: bbqUpper.id }));
+      const r2 = await keep(new Recipe({ name: "Brisket", userId: cb.userId, isPublic: true, classificationId: bbqLower.id }));
       await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
 
       const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1022,8 +994,8 @@ describe("cookbooks.buildChaptersByCategory", () => {
       });
       const breakfast = await seedClassification("Breakfast");
       const appetizer = await seedClassification("Appetizer");
-      const r1 = await new Recipe({ name: "Pancakes", userId: cb.userId, isPublic: true, classificationId: breakfast.id }).save();
-      const r2 = await new Recipe({ name: "Bruschetta", userId: cb.userId, isPublic: true, classificationId: appetizer.id }).save();
+      const r1 = await keep(new Recipe({ name: "Pancakes", userId: cb.userId, isPublic: true, classificationId: breakfast.id }));
+      const r2 = await keep(new Recipe({ name: "Bruschetta", userId: cb.userId, isPublic: true, classificationId: appetizer.id }));
       await Cookbook.findByIdAndUpdate(cb.id, {
         $set: {
           recipes: [
@@ -1047,8 +1019,8 @@ describe("cookbooks.buildChaptersByCategory", () => {
     await withCookbookTest(async ({ cb, caller }) => {
       const breakfast = await seedClassification("Breakfast");
       const dessert = await seedClassification("Dessert");
-      const r1 = await new Recipe({ name: "Waffles", userId: cb.userId, isPublic: true, classificationId: breakfast.id }).save();
-      const r2 = await new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: dessert.id }).save();
+      const r1 = await keep(new Recipe({ name: "Waffles", userId: cb.userId, isPublic: true, classificationId: breakfast.id }));
+      const r2 = await keep(new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: dessert.id }));
       await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
 
       await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1067,7 +1039,7 @@ describe("cookbooks.buildChaptersByCategory", () => {
       const before = await caller.cookbooks.byId({ id: cb.id });
       const beforeStub = before!.recipes.find((x) => (x as { id: string }).id === r.id)!;
 
-      const unchapteredRecipe = await new Recipe({ name: "Extra", userId: cb.userId, isPublic: true }).save();
+      const unchapteredRecipe = await keep(new Recipe({ name: "Extra", userId: cb.userId, isPublic: true }));
       await Cookbook.findByIdAndUpdate(cb.id, { $push: { recipes: { recipeId: unchapteredRecipe.id, orderIndex: 5 } } });
 
       await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1096,31 +1068,29 @@ describe("cookbooks.buildChaptersByCategory", () => {
   });
 
   it("is a no-op (no write) when every unchaptered stub is unresolvable (invisible or deleted)", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const editor = await seedUser();
-      const otherUser = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }).save();
-      const privateRecipe = await new Recipe({ name: "Secret Sauce", userId: otherUser.id, isPublic: false }).save();
-      await seedCookbookWithRecipes(cb.id, privateRecipe.id);
+    const owner = await seedUser();
+    const editor = await seedUser();
+    const otherUser = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }));
+    const privateRecipe = await keep(new Recipe({ name: "Secret Sauce", userId: otherUser.id, isPublic: false }));
+    await seedCookbookWithRecipes(cb.id, privateRecipe.id);
 
-      const findByIdAndUpdateSpy = vi.spyOn(Cookbook, "findByIdAndUpdate");
-      try {
-        const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
-        const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
-        expect(result.summary).toEqual({ created: [], merged: [] });
-        expect(findByIdAndUpdateSpy).not.toHaveBeenCalled();
-      } finally {
-        findByIdAndUpdateSpy.mockRestore();
-      }
-    });
+    const findByIdAndUpdateSpy = vi.spyOn(Cookbook, "findByIdAndUpdate");
+    try {
+      const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
+      const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
+      expect(result.summary).toEqual({ created: [], merged: [] });
+      expect(findByIdAndUpdateSpy).not.toHaveBeenCalled();
+    } finally {
+      findByIdAndUpdateSpy.mockRestore();
+    }
   });
 
   it("assigns new orderIndex values that don't collide with a legacy chaptered stub missing orderIndex", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
-      const chapteredRecipe = await new Recipe({ name: "Legacy", userId: cb.userId, isPublic: true }).save();
-      const unchapteredRecipe = await new Recipe({ name: "New", userId: cb.userId, isPublic: true }).save();
+      const chapteredRecipe = await keep(new Recipe({ name: "Legacy", userId: cb.userId, isPublic: true }));
+      const unchapteredRecipe = await keep(new Recipe({ name: "New", userId: cb.userId, isPublic: true }));
       const legacyChapterId = new Types.ObjectId();
       await Cookbook.findByIdAndUpdate(cb.id, {
         $set: {
@@ -1149,7 +1119,7 @@ describe("cookbooks.buildChaptersByCategory", () => {
 
   it("commit performs exactly one Cookbook.findByIdAndUpdate call with $set covering both chapters and recipes", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
-      const recipe = await new Recipe({ name: "Soup", userId: cb.userId, isPublic: true }).save();
+      const recipe = await keep(new Recipe({ name: "Soup", userId: cb.userId, isPublic: true }));
       await seedCookbookWithRecipes(cb.id, recipe.id);
 
       const findByIdAndUpdateSpy = vi.spyOn(Cookbook, "findByIdAndUpdate");
@@ -1170,57 +1140,53 @@ describe("cookbooks.buildChaptersByCategory", () => {
   });
 
   it("an editor collaborator can invoke the mutation successfully", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const editor = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }).save();
-      const recipe = await new Recipe({ name: "Toast", userId: owner.id, isPublic: true }).save();
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    const owner = await seedUser();
+    const editor = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }));
+    const recipe = await keep(new Recipe({ name: "Toast", userId: owner.id, isPublic: true }));
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
-      const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
-      expect(result.summary.created).toHaveLength(1);
-    });
+    const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
+    const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
+    expect(result.summary.created).toHaveLength(1);
   });
 
   it("skips (does not chapter or leak) a stub whose recipe is not visible to the calling editor collaborator", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const editor = await seedUser();
-      const otherUser = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }).save();
-      const cls = await seedClassification("Dessert");
-      const visibleRecipe = await new Recipe({ name: "Cake", userId: owner.id, isPublic: true, classificationId: cls.id }).save();
-      const privateRecipe = await new Recipe({ name: "Secret Sauce", userId: otherUser.id, isPublic: false, classificationId: cls.id }).save();
-      await Cookbook.findByIdAndUpdate(cb.id, {
-        $set: {
-          recipes: [
-            { recipeId: visibleRecipe.id, orderIndex: 0 },
-            { recipeId: privateRecipe.id, orderIndex: 1 },
-          ],
-        },
-      });
-
-      const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
-      const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
-      expect(result.summary.created).toEqual([{ name: "Dessert", recipeCount: 1 }]);
-
-      // Query the raw persisted document (not the visibility-filtered byId projection) to prove
-      // the invisible recipe's stub was left untouched rather than silently chaptered.
-      const persisted = await Cookbook.findById(cb.id).lean();
-      const privateStub = persisted!.recipes.find(
-        (r: { recipeId: unknown }) => String(r.recipeId) === String(privateRecipe.id),
-      );
-      expect(privateStub!.chapterId).toBeUndefined();
+    const owner = await seedUser();
+    const editor = await seedUser();
+    const otherUser = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: editor.id, role: "editor", addedBy: owner.id }));
+    const cls = await seedClassification("Dessert");
+    const visibleRecipe = await keep(new Recipe({ name: "Cake", userId: owner.id, isPublic: true, classificationId: cls.id }));
+    const privateRecipe = await keep(new Recipe({ name: "Secret Sauce", userId: otherUser.id, isPublic: false, classificationId: cls.id }));
+    await Cookbook.findByIdAndUpdate(cb.id, {
+      $set: {
+        recipes: [
+          { recipeId: visibleRecipe.id, orderIndex: 0 },
+          { recipeId: privateRecipe.id, orderIndex: 1 },
+        ],
+      },
     });
+
+    const caller = await makeAuthCaller(editor.id, { collabCookbookIds: [cb.id] });
+    const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
+    expect(result.summary.created).toEqual([{ name: "Dessert", recipeCount: 1 }]);
+
+    // Query the raw persisted document (not the visibility-filtered byId projection) to prove
+    // the invisible recipe's stub was left untouched rather than silently chaptered.
+    const persisted = await Cookbook.findById(cb.id).lean();
+    const privateStub = persisted!.recipes.find(
+      (r: { recipeId: unknown }) => String(r.recipeId) === String(privateRecipe.id),
+    );
+    expect(privateStub!.chapterId).toBeUndefined();
   });
 
   it("orders grouped stubs by orderIndex, not by raw array position, since cookbook.recipes isn't guaranteed sorted", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
-      const recipeA = await new Recipe({ name: "A - orderIndex 1", userId: cb.userId, isPublic: true }).save();
-      const recipeB = await new Recipe({ name: "B - orderIndex 5", userId: cb.userId, isPublic: true }).save();
+      const recipeA = await keep(new Recipe({ name: "A - orderIndex 1", userId: cb.userId, isPublic: true }));
+      const recipeB = await keep(new Recipe({ name: "B - orderIndex 5", userId: cb.userId, isPublic: true }));
       // Store the higher-orderIndex stub first in array order, to prove grouping/reassignment
       // follows orderIndex rather than array position.
       await Cookbook.findByIdAndUpdate(cb.id, {
@@ -1242,25 +1208,23 @@ describe("cookbooks.buildChaptersByCategory", () => {
   });
 
   it("a viewer collaborator (read-only role, not merely a non-collaborator) is rejected", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const viewer = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: viewer.id, role: "viewer", addedBy: owner.id }).save();
-      const recipe = await new Recipe({ name: "Toast", userId: owner.id, isPublic: true }).save();
-      await seedCookbookWithRecipes(cb.id, recipe.id);
+    const owner = await seedUser();
+    const viewer = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: viewer.id, role: "viewer", addedBy: owner.id }));
+    const recipe = await keep(new Recipe({ name: "Toast", userId: owner.id, isPublic: true }));
+    await seedCookbookWithRecipes(cb.id, recipe.id);
 
-      const caller = await makeAuthCaller(viewer.id, { collabCookbookIds: [cb.id] });
-      await expect(caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id })).rejects.toThrow(
-        "Not your cookbook",
-      );
-    });
+    const caller = await makeAuthCaller(viewer.id, { collabCookbookIds: [cb.id] });
+    await expect(caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id })).rejects.toThrow(
+      "Not your cookbook",
+    );
   });
 
   it("a new chapter's display name is trimmed even when the source category has leading/trailing whitespace", async () => {
     await withCookbookTest(async ({ cb, caller }) => {
       const cls = await seedClassification("  Dessert  ");
-      const recipe = await new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: cls.id }).save();
+      const recipe = await keep(new Recipe({ name: "Cake", userId: cb.userId, isPublic: true, classificationId: cls.id }));
       await seedCookbookWithRecipes(cb.id, recipe.id);
 
       const result = await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1284,7 +1248,7 @@ describe("cookbooks.buildChaptersByCategory", () => {
         ],
       });
       const cls = await seedClassification("Dessert");
-      const recipe = await new Recipe({ name: "Pie", userId: cb.userId, isPublic: true, classificationId: cls.id }).save();
+      const recipe = await keep(new Recipe({ name: "Pie", userId: cb.userId, isPublic: true, classificationId: cls.id }));
       await Cookbook.findByIdAndUpdate(cb.id, { $set: { recipes: [{ recipeId: recipe.id, orderIndex: 0 }] } });
 
       await caller.cookbooks.buildChaptersByCategory({ cookbookId: cb.id });
@@ -1330,60 +1294,48 @@ describe("cookbooks.addRecipe (chapter-aware)", () => {
 describe("visibility enforcement", () => {
   describe("create", () => {
     it("Home Cook creates private cookbook -> coerced to public", async () => {
-      await withCleanDb(async () => {
-        const caller = await makeTieredCaller("home-cook");
-        const result = await caller.cookbooks.create({ name: "Home Cook Private", isPublic: false });
-        expect(result.isPublic).toBe(true);
-      });
+      const caller = await makeTieredCaller("home-cook");
+      const result = await caller.cookbooks.create({ name: "Home Cook Private", isPublic: false });
+      expect(result.isPublic).toBe(true);
     });
 
     it("Prep Cook creates private cookbook -> coerced to public", async () => {
-      await withCleanDb(async () => {
-        const caller = await makeTieredCaller("prep-cook");
-        const result = await caller.cookbooks.create({ name: "Prep Cook Private", isPublic: false });
-        expect(result.isPublic).toBe(true);
-      });
+      const caller = await makeTieredCaller("prep-cook");
+      const result = await caller.cookbooks.create({ name: "Prep Cook Private", isPublic: false });
+      expect(result.isPublic).toBe(true);
     });
 
     it("Sous Chef creates private cookbook -> remains private", async () => {
-      await withCleanDb(async () => {
-        const caller = await makeTieredCaller("sous-chef");
-        const result = await caller.cookbooks.create({ name: "Sous Chef Private", isPublic: false });
-        expect(result.isPublic).toBe(false);
-      });
+      const caller = await makeTieredCaller("sous-chef");
+      const result = await caller.cookbooks.create({ name: "Sous Chef Private", isPublic: false });
+      expect(result.isPublic).toBe(false);
     });
   });
 
   describe("update", () => {
     it("Prep Cook updates cookbook to private -> rejected with PAYMENT_REQUIRED", async () => {
-      await withCleanDb(async () => {
-        const user = await seedUser();
-        const cb = await seedCookbook(user.id, { isPublic: true });
-        const caller = await makeAuthCaller(user.id, { tier: "prep-cook" });
-        await expect(caller.cookbooks.update({ id: cb.id, isPublic: false })).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" });
-        const persisted = await Cookbook.findById(cb.id).lean();
-        expect(persisted?.isPublic).toBe(true);
-      });
+      const user = await seedUser();
+      const cb = await seedCookbook(user.id, { isPublic: true });
+      const caller = await makeAuthCaller(user.id, { tier: "prep-cook" });
+      await expect(caller.cookbooks.update({ id: cb.id, isPublic: false })).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" });
+      const persisted = await Cookbook.findById(cb.id).lean();
+      expect(persisted?.isPublic).toBe(true);
     });
 
     it("Sous Chef updates cookbook to private -> allowed", async () => {
-      await withCleanDb(async () => {
-        const user = await seedUser();
-        const cb = await seedCookbook(user.id, { isPublic: true });
-        const caller = await makeAuthCaller(user.id, { tier: "sous-chef" });
-        const result = await caller.cookbooks.update({ id: cb.id, isPublic: false });
-        expect(result?.isPublic).toBe(false);
-      });
+      const user = await seedUser();
+      const cb = await seedCookbook(user.id, { isPublic: true });
+      const caller = await makeAuthCaller(user.id, { tier: "sous-chef" });
+      const result = await caller.cookbooks.update({ id: cb.id, isPublic: false });
+      expect(result?.isPublic).toBe(false);
     });
 
     it("Admin updates cookbook to private -> allowed", async () => {
-      await withCleanDb(async () => {
-        const user = await seedUser();
-        const cb = await seedCookbook(user.id, { isPublic: true });
-        const caller = await makeAuthCaller(user.id, { tier: "home-cook", isAdmin: true });
-        const result = await caller.cookbooks.update({ id: cb.id, isPublic: false });
-        expect(result?.isPublic).toBe(false);
-      });
+      const user = await seedUser();
+      const cb = await seedCookbook(user.id, { isPublic: true });
+      const caller = await makeAuthCaller(user.id, { tier: "home-cook", isAdmin: true });
+      const result = await caller.cookbooks.update({ id: cb.id, isPublic: false });
+      expect(result?.isPublic).toBe(false);
     });
   });
 });
@@ -1395,12 +1347,10 @@ async function withHomeCookCaller(
   cb: (caller: Caller, owner: UserDoc) => Promise<void>,
   callerOpts: Parameters<typeof makeAuthCaller>[1] = { tier: "home-cook" },
 ) {
-  await withCleanDb(async () => {
-    const owner = await seedUser();
-    if (setup) await setup(owner);
-    const caller = await makeAuthCaller(owner.id, callerOpts);
-    await cb(caller, owner);
-  });
+  const owner = await seedUser();
+  if (setup) await setup(owner);
+  const caller = await makeAuthCaller(owner.id, callerOpts);
+  await cb(caller, owner);
 }
 
 describe("cookbooks.create — tier limit enforcement", () => {
@@ -1412,13 +1362,11 @@ describe("cookbooks.create — tier limit enforcement", () => {
   });
 
   it("tier: undefined (omitted) is blocked at home-cook cookbook limit of 1", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await seedCookbook(owner.id);
-      // Omit tier from makeAuthCaller opts — simulates tier: undefined
-      const caller = await makeAuthCaller(owner.id);
-      await expect(caller.cookbooks.create({ name: "Second Cookbook" })).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" });
-    });
+    const owner = await seedUser();
+    await seedCookbook(owner.id);
+    // Omit tier from makeAuthCaller opts — simulates tier: undefined
+    const caller = await makeAuthCaller(owner.id);
+    await expect(caller.cookbooks.create({ name: "Second Cookbook" })).rejects.toMatchObject({ code: "PAYMENT_REQUIRED" });
   });
 
   it("succeeds when home-cook user has 0 cookbooks (under limit)", async () => {
@@ -1441,7 +1389,7 @@ describe("cookbooks.create — tier limit enforcement", () => {
 
   it("hiddenByTier cookbook excluded from count — 1 hidden allows create", async () => {
     await withHomeCookCaller(
-      (owner) => new Cookbook({ name: "Hidden Cookbook", userId: owner.id, isPublic: true, hiddenByTier: true }).save().then(() => undefined),
+      (owner) => keep(new Cookbook({ name: "Hidden Cookbook", userId: owner.id, isPublic: true, hiddenByTier: true })).then(() => undefined),
       async (caller) => {
         const result = await caller.cookbooks.create({ name: "Active First" });
         expect(result).toMatchObject({ name: "Active First" });
@@ -1461,402 +1409,358 @@ describe("cookbooks.create — tier limit enforcement", () => {
 
 describe("cookbooks.list — hiddenByTier in response", () => {
   it("list items include hiddenByTier: false by default", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id);
-      const results = await caller.cookbooks.list();
-      expect(results).toHaveLength(1);
-      expect(results[0].hiddenByTier).toBe(false);
-    });
+    const owner = await seedUser();
+    await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id);
+    const results = (await caller.cookbooks.list()).filter((c) => c.userId === owner.id);
+    expect(results).toHaveLength(1);
+    expect(results[0].hiddenByTier).toBe(false);
   });
 
   it("owner cannot see hiddenByTier cookbook in list", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await new Cookbook({ name: "Visible Cookbook", userId: owner.id, isPublic: true }).save();
-      await new Cookbook({
-        name: "Hidden Cookbook",
-        userId: owner.id,
-        isPublic: true,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const caller = await makeAuthCaller(owner.id);
-      const results = await caller.cookbooks.list();
-      expect(results).toHaveLength(1);
-      expect(results[0].name).toBe("Visible Cookbook");
-    });
+    const owner = await seedUser();
+    await keep(new Cookbook({ name: "Visible Cookbook", userId: owner.id, isPublic: true }));
+    await keep(new Cookbook({
+      name: "Hidden Cookbook",
+      userId: owner.id,
+      isPublic: true,
+      hiddenByTier: true,
+      recipes: [],
+    }));
+    const caller = await makeAuthCaller(owner.id);
+    const results = (await caller.cookbooks.list()).filter((c) => c.userId === owner.id);
+    expect(results).toHaveLength(1);
+    expect(results[0].name).toBe("Visible Cookbook");
   });
 
   it("owner cannot see hiddenByTier private cookbook in list", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      await new Cookbook({ name: "Visible Private Cookbook", userId: owner.id, isPublic: false }).save();
-      await new Cookbook({
-        name: "Hidden Private Cookbook",
-        userId: owner.id,
-        isPublic: false,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const caller = await makeAuthCaller(owner.id);
-      const results = await caller.cookbooks.list();
-      expect(results).toHaveLength(1);
-      expect(results[0].name).toBe("Visible Private Cookbook");
-    });
+    const owner = await seedUser();
+    await keep(new Cookbook({ name: "Visible Private Cookbook", userId: owner.id, isPublic: false }));
+    await keep(new Cookbook({
+      name: "Hidden Private Cookbook",
+      userId: owner.id,
+      isPublic: false,
+      hiddenByTier: true,
+      recipes: [],
+    }));
+    const caller = await makeAuthCaller(owner.id);
+    const results = (await caller.cookbooks.list()).filter((c) => c.userId === owner.id);
+    expect(results).toHaveLength(1);
+    expect(results[0].name).toBe("Visible Private Cookbook");
   });
 });
 
 describe("cookbooks.byId — hiddenByTier (owner exclusion)", () => {
   it("owner cannot see own hiddenByTier cookbook byId — returns null", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const hiddenCb = await new Cookbook({
-        name: "Hidden Cookbook",
-        userId: owner.id,
-        isPublic: true,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const caller = await makeAuthCaller(owner.id);
-      const result = await caller.cookbooks.byId({ id: hiddenCb.id });
-      expect(result).toBeNull();
-    });
+    const owner = await seedUser();
+    const hiddenCb = await keep(new Cookbook({
+      name: "Hidden Cookbook",
+      userId: owner.id,
+      isPublic: true,
+      hiddenByTier: true,
+      recipes: [],
+    }));
+    const caller = await makeAuthCaller(owner.id);
+    const result = await caller.cookbooks.byId({ id: hiddenCb.id });
+    expect(result).toBeNull();
   });
 
   it("owner cannot see own hiddenByTier private cookbook byId — returns null", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const hiddenCb = await new Cookbook({
-        name: "Hidden Private Cookbook",
-        userId: owner.id,
-        isPublic: false,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      const caller = await makeAuthCaller(owner.id);
-      const result = await caller.cookbooks.byId({ id: hiddenCb.id });
-      expect(result).toBeNull();
-    });
+    const owner = await seedUser();
+    const hiddenCb = await keep(new Cookbook({
+      name: "Hidden Private Cookbook",
+      userId: owner.id,
+      isPublic: false,
+      hiddenByTier: true,
+      recipes: [],
+    }));
+    const caller = await makeAuthCaller(owner.id);
+    const result = await caller.cookbooks.byId({ id: hiddenCb.id });
+    expect(result).toBeNull();
   });
 });
 
 describe("cookbooks.byId — hiddenByTier in response", () => {
   it("byId response includes hiddenByTier: false by default", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAnonCaller();
-      const result = await caller.cookbooks.byId({ id: cb.id });
-      expect(result).not.toBeNull();
-      expect(result!.hiddenByTier).toBe(false);
-    });
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.byId({ id: cb.id });
+    expect(result).not.toBeNull();
+    expect(result!.hiddenByTier).toBe(false);
   });
 });
 
 describe("cookbooks.addCollaborator", () => {
   it("adds a collaborator and returns { success: true }", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      const result = await caller.cookbooks.addCollaborator({
-        cookbookId: cb.id,
-        userId: target.id,
-        role: "editor",
-      });
-
-      expect(result).toEqual({ success: true });
-      const collab = await Collaborator.findOne({ cookbookId: cb._id, userId: target.id });
-      expect(collab).not.toBeNull();
-      expect(collab!.role).toBe("editor");
+    const result = await caller.cookbooks.addCollaborator({
+      cookbookId: cb.id,
+      userId: target.id,
+      role: "editor",
     });
+
+    expect(result).toEqual({ success: true });
+    const collab = await Collaborator.findOne({ cookbookId: cb._id, userId: target.id });
+    expect(collab).not.toBeNull();
+    expect(collab!.role).toBe("editor");
   });
 
   it("throws CONFLICT when user is already a collaborator", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      await caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "viewer" });
+    await caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "viewer" });
 
-      await expect(
-        caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
-      ).rejects.toMatchObject({ code: "CONFLICT" });
-    });
+    await expect(
+      caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
+    ).rejects.toMatchObject({ code: "CONFLICT" });
   });
 
   it("throws NOT_FOUND when target user does not exist", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
-      const fakeUserId = "a".repeat(24);
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const fakeUserId = "a".repeat(24);
 
-      await expect(
-        caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: fakeUserId, role: "editor" })
-      ).rejects.toMatchObject({ code: "NOT_FOUND" });
-    });
+    await expect(
+      caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: fakeUserId, role: "editor" })
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 
   it("throws FORBIDDEN when caller is not the owner", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const other = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(other.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const other = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(other.id, { tier: "executive-chef" });
 
-      await expect(
-        caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
-      ).rejects.toMatchObject({ code: "FORBIDDEN" });
-    });
+    await expect(
+      caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
   it("throws FORBIDDEN when caller is not executive-chef tier", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "home-cook" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "home-cook" });
 
-      await expect(
-        caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
-      ).rejects.toMatchObject({ code: "FORBIDDEN" });
-    });
+    await expect(
+      caller.cookbooks.addCollaborator({ cookbookId: cb.id, userId: target.id, role: "editor" })
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 });
 
 describe("cookbooks.removeCollaborator", () => {
   it("removes a collaborator and returns { success: true }", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }).save();
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }));
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      const result = await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
+    const result = await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
 
-      expect(result).toEqual({ success: true });
-      const collab = await Collaborator.findOne({ cookbookId: cb._id, userId: target.id });
-      expect(collab).toBeNull();
-    });
+    expect(result).toEqual({ success: true });
+    const collab = await Collaborator.findOne({ cookbookId: cb._id, userId: target.id });
+    expect(collab).toBeNull();
   });
 
   it("returns success even when collaborator does not exist", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      const result = await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
+    const result = await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
 
-      expect(result).toEqual({ success: true });
-    });
+    expect(result).toEqual({ success: true });
   });
 
   it("throws FORBIDDEN when caller is not the owner", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const other = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }).save();
-      const caller = await makeAuthCaller(other.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const other = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }));
+    const caller = await makeAuthCaller(other.id, { tier: "executive-chef" });
 
-      await expect(
-        caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id })
-      ).rejects.toMatchObject({ code: "FORBIDDEN" });
-    });
+    await expect(
+      caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id })
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 });
 
 describe("cookbooks.myCollaborations", () => {
   it("returns cookbooks the user is collaborating on", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collab = await seedUser();
-      const cb = await new Cookbook({ name: "Shared CB", userId: owner.id, isPublic: false }).save();
-      await new Collaborator({ cookbookId: cb._id, userId: collab.id, role: "editor", addedBy: owner.id }).save();
-      const caller = await makeAuthCaller(collab.id);
+    const owner = await seedUser();
+    const collab = await seedUser();
+    const cb = await keep(new Cookbook({ name: "Shared CB", userId: owner.id, isPublic: false }));
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collab.id, role: "editor", addedBy: owner.id }));
+    const caller = await makeAuthCaller(collab.id);
 
-      const result = await caller.cookbooks.myCollaborations();
+    const result = await caller.cookbooks.myCollaborations();
 
-      expect(result).toHaveLength(1);
-      expect(result[0]).toMatchObject({ id: cb.id, name: "Shared CB", role: "editor" });
-    });
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ id: cb.id, name: "Shared CB", role: "editor" });
   });
 
   it("excludes hiddenByTier cookbooks from collaborations", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collab = await seedUser();
-      const cb = await new Cookbook({
-        name: "Hidden CB",
-        userId: owner.id,
-        isPublic: false,
-        hiddenByTier: true,
-        recipes: [],
-      }).save();
-      await new Collaborator({ cookbookId: cb._id, userId: collab.id, role: "viewer", addedBy: owner.id }).save();
-      const caller = await makeAuthCaller(collab.id);
+    const owner = await seedUser();
+    const collab = await seedUser();
+    const cb = await keep(new Cookbook({
+      name: "Hidden CB",
+      userId: owner.id,
+      isPublic: false,
+      hiddenByTier: true,
+      recipes: [],
+    }));
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collab.id, role: "viewer", addedBy: owner.id }));
+    const caller = await makeAuthCaller(collab.id);
 
-      const result = await caller.cookbooks.myCollaborations();
+    const result = await caller.cookbooks.myCollaborations();
 
-      expect(result).toHaveLength(0);
-    });
+    expect(result).toHaveLength(0);
   });
 
   it("returns empty array when user has no collaborations", async () => {
-    await withCleanDb(async () => {
-      const user = await seedUser();
-      const caller = await makeAuthCaller(user.id);
+    const user = await seedUser();
+    const caller = await makeAuthCaller(user.id);
 
-      const result = await caller.cookbooks.myCollaborations();
+    const result = await caller.cookbooks.myCollaborations();
 
-      expect(result).toEqual([]);
-    });
+    expect(result).toEqual([]);
   });
 
   it("throws UNAUTHORIZED for unauthenticated caller", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAnonCaller();
-      await expect(caller.cookbooks.myCollaborations()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
-    });
+    const caller = await makeAnonCaller();
+    await expect(caller.cookbooks.myCollaborations()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
   });
 });
 
 describe("cookbooks collaboration notifications triggers", () => {
   it("Test Case 3.1 & 3.2 — Invite Notification & Email Trigger", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      const { sendEmail } = await import("@/lib/mail");
-      vi.mocked(sendEmail).mockClear();
+    const { sendEmail } = await import("@/lib/mail");
+    vi.mocked(sendEmail).mockClear();
 
-      await caller.cookbooks.addCollaborator({
-        cookbookId: cb.id,
-        userId: target.id,
-        role: "editor",
-      });
-
-      // Verify in-app notification
-      const notification = await Notification.findOne({
-        userId: { $eq: target.id },
-        senderId: { $eq: owner.id },
-        type: { $eq: "collaboration_invited" },
-      });
-      expect(notification).not.toBeNull();
-      expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
-      expect(notification!.data?.cookbookTitle).toBe(cb.name);
-
-      // Verify email was sent
-      expect(sendEmail).toHaveBeenCalledTimes(1);
-      expect(sendEmail).toHaveBeenCalledWith(
-        expect.objectContaining({
-          to: target.email,
-          subject: expect.stringContaining(cb.name),
-        })
-      );
+    await caller.cookbooks.addCollaborator({
+      cookbookId: cb.id,
+      userId: target.id,
+      role: "editor",
     });
+
+    // Verify in-app notification
+    const notification = await Notification.findOne({
+      userId: { $eq: target.id },
+      senderId: { $eq: owner.id },
+      type: { $eq: "collaboration_invited" },
+    });
+    expect(notification).not.toBeNull();
+    expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
+    expect(notification!.data?.cookbookTitle).toBe(cb.name);
+
+    // Verify email was sent
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: target.email,
+        subject: expect.stringContaining(cb.name),
+      })
+    );
   });
 
   it("Test Case 3.3 — Remove Notification Trigger", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const target = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      await new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }).save();
-      const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
+    const owner = await seedUser();
+    const target = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    await keep(new Collaborator({ cookbookId: cb._id, userId: target.id, role: "editor", addedBy: owner.id }));
+    const caller = await makeAuthCaller(owner.id, { tier: "executive-chef" });
 
-      await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
+    await caller.cookbooks.removeCollaborator({ cookbookId: cb.id, userId: target.id });
 
-      const notification = await Notification.findOne({
-        userId: { $eq: target.id },
-        senderId: { $eq: owner.id },
-        type: { $eq: "collaboration_removed" },
-      });
-      expect(notification).not.toBeNull();
-      expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
-      expect(notification!.data?.cookbookTitle).toBe(cb.name);
+    const notification = await Notification.findOne({
+      userId: { $eq: target.id },
+      senderId: { $eq: owner.id },
+      type: { $eq: "collaboration_removed" },
     });
+    expect(notification).not.toBeNull();
+    expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
+    expect(notification!.data?.cookbookTitle).toBe(cb.name);
   });
 
   it("Test Case 3.4 & 3.5 — Collaborative Edit vs Owner Edit Recipe Add", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collaborator = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const recipe = await seedRecipe(collaborator.id);
+    const owner = await seedUser();
+    const collaborator = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const recipe = await seedRecipe(collaborator.id);
 
-      // Add collaborator
-      await new Collaborator({ cookbookId: cb._id, userId: collaborator.id, role: "editor", addedBy: owner.id }).save();
+    // Add collaborator
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collaborator.id, role: "editor", addedBy: owner.id }));
 
-      // Owner edit adds recipe
-      const ownerCaller = await makeAuthCaller(owner.id);
-      await ownerCaller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: recipe.id });
+    // Owner edit adds recipe
+    const ownerCaller = await makeAuthCaller(owner.id);
+    await ownerCaller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: recipe.id });
 
-      // Owner should not get notifications for their own edit
-      let notifCount = await Notification.countDocuments({ type: { $eq: "recipe_added" } });
-      expect(notifCount).toBe(0);
+    // Owner should not get notifications for their own edit
+    let notifCount = await Notification.countDocuments({ userId: { $eq: owner.id }, type: { $eq: "recipe_added" } });
+    expect(notifCount).toBe(0);
 
-      // Remove the recipe first so we can add it back as collaborator
-      await Cookbook.findByIdAndUpdate(cb.id, { $pull: { recipes: { recipeId: recipe.id } } });
+    // Remove the recipe first so we can add it back as collaborator
+    await Cookbook.findByIdAndUpdate(cb.id, { $pull: { recipes: { recipeId: recipe.id } } });
 
-      // Collaborator edit adds recipe
-      // We pass collabCookbookIds so they have access to the collaborative cookbook
-      const collabCaller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-      await collabCaller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: recipe.id });
+    // Collaborator edit adds recipe
+    // We pass collabCookbookIds so they have access to the collaborative cookbook
+    const collabCaller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+    await collabCaller.cookbooks.addRecipe({ cookbookId: cb.id, recipeId: recipe.id });
 
-      // Owner should get a notification
-      const notification = await Notification.findOne({
-        userId: { $eq: owner.id },
-        senderId: { $eq: collaborator.id },
-        type: { $eq: "recipe_added" },
-      });
-      expect(notification).not.toBeNull();
-      expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
-      expect(notification!.data?.recipeId?.toString()).toBe(recipe.id);
-      expect(notification!.data?.recipeTitle).toBe(recipe.name);
+    // Owner should get a notification
+    const notification = await Notification.findOne({
+      userId: { $eq: owner.id },
+      senderId: { $eq: collaborator.id },
+      type: { $eq: "recipe_added" },
     });
+    expect(notification).not.toBeNull();
+    expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
+    expect(notification!.data?.recipeId?.toString()).toBe(recipe.id);
+    expect(notification!.data?.recipeTitle).toBe(recipe.name);
   });
 
   it("Collaborative Recipe Remove Trigger", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const collaborator = await seedUser();
-      const cb = await seedCookbook(owner.id);
-      const recipe = await seedRecipe(collaborator.id);
+    const owner = await seedUser();
+    const collaborator = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const recipe = await seedRecipe(collaborator.id);
 
-      // Add collaborator and add recipe to cookbook
-      await new Collaborator({ cookbookId: cb._id, userId: collaborator.id, role: "editor", addedBy: owner.id }).save();
-      await Cookbook.findByIdAndUpdate(cb.id, { $push: { recipes: { recipeId: recipe.id, orderIndex: 0 } } });
+    // Add collaborator and add recipe to cookbook
+    await keep(new Collaborator({ cookbookId: cb._id, userId: collaborator.id, role: "editor", addedBy: owner.id }));
+    await Cookbook.findByIdAndUpdate(cb.id, { $push: { recipes: { recipeId: recipe.id, orderIndex: 0 } } });
 
-      // Collaborator removes recipe
-      const collabCaller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-      await collabCaller.cookbooks.removeRecipe({ cookbookId: cb.id, recipeId: recipe.id });
+    // Collaborator removes recipe
+    const collabCaller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+    await collabCaller.cookbooks.removeRecipe({ cookbookId: cb.id, recipeId: recipe.id });
 
-      // Owner should get a notification
-      const notification = await Notification.findOne({
-        userId: { $eq: owner.id },
-        senderId: { $eq: collaborator.id },
-        type: { $eq: "recipe_removed" },
-      });
-      expect(notification).not.toBeNull();
-      expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
-      expect(notification!.data?.recipeId?.toString()).toBe(recipe.id);
-      expect(notification!.data?.recipeTitle).toBe(recipe.name);
+    // Owner should get a notification
+    const notification = await Notification.findOne({
+      userId: { $eq: owner.id },
+      senderId: { $eq: collaborator.id },
+      type: { $eq: "recipe_removed" },
     });
+    expect(notification).not.toBeNull();
+    expect(notification!.data?.cookbookId?.toString()).toBe(cb.id);
+    expect(notification!.data?.recipeId?.toString()).toBe(recipe.id);
+    expect(notification!.data?.recipeTitle).toBe(recipe.name);
   });
 
   describe("cookbooks.onboardCollaborator and byId status", () => {
@@ -1864,156 +1768,144 @@ describe("cookbooks collaboration notifications triggers", () => {
       const owner = await seedUser();
       const collaborator = await seedUser();
       const cb = await seedCookbook(owner.id);
-      await new Collaborator({
+      await keep(new Collaborator({
         cookbookId: cb._id,
         userId: collaborator.id,
         role: "editor",
         addedBy: owner.id,
         onboarded,
-      }).save();
+      }));
       return { owner, collaborator, cb };
     }
 
     it("exposes onboarded status in byId query", async () => {
-      await withCleanDb(async () => {
-        const { collaborator, cb } = await setupCollaborator(false);
+      const { collaborator, cb } = await setupCollaborator(false);
 
-        const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-        const details = await caller.cookbooks.byId({ id: cb.id });
+      const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+      const details = await caller.cookbooks.byId({ id: cb.id });
 
-        expect(details).not.toBeNull();
-        expect(details!.collaborators).toHaveLength(1);
-        expect(details!.collaborators[0].onboarded).toBe(false);
-      });
+      expect(details).not.toBeNull();
+      expect(details!.collaborators).toHaveLength(1);
+      expect(details!.collaborators[0].onboarded).toBe(false);
     });
 
     it("defaults missing/undefined onboarded status to true for pre-existing records in byId query", async () => {
-      await withCleanDb(async () => {
-        const owner = await seedUser();
-        const collaborator = await seedUser();
-        const cb = await seedCookbook(owner.id);
+      const owner = await seedUser();
+      const collaborator = await seedUser();
+      const cb = await seedCookbook(owner.id);
 
-        // Seed a collaborator without the onboarded field (using MongoDB collection directly)
-        const mongo = Collaborator.collection;
-        await mongo.insertOne({
-          cookbookId: cb._id,
-          userId: new Types.ObjectId(collaborator.id),
-          role: "editor",
-          addedBy: new Types.ObjectId(owner.id),
-          addedAt: new Date(),
-        });
-
-        const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-        const details = await caller.cookbooks.byId({ id: cb.id });
-
-        expect(details).not.toBeNull();
-        expect(details!.collaborators).toHaveLength(1);
-        expect(details!.collaborators[0].onboarded).toBe(true);
+      // Seed a collaborator without the onboarded field (using MongoDB collection directly)
+      const mongo = Collaborator.collection;
+      await mongo.insertOne({
+        cookbookId: cb._id,
+        userId: new Types.ObjectId(collaborator.id),
+        role: "editor",
+        addedBy: new Types.ObjectId(owner.id),
+        addedAt: new Date(),
       });
+
+      const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+      const details = await caller.cookbooks.byId({ id: cb.id });
+
+      expect(details).not.toBeNull();
+      expect(details!.collaborators).toHaveLength(1);
+      expect(details!.collaborators[0].onboarded).toBe(true);
     });
 
     it("updates onboarded status to true on onboardCollaborator mutation", async () => {
-      await withCleanDb(async () => {
-        const { collaborator, cb } = await setupCollaborator(false);
+      const { collaborator, cb } = await setupCollaborator(false);
 
-        const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-        const result = await caller.cookbooks.onboardCollaborator({ cookbookId: cb.id });
+      const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+      const result = await caller.cookbooks.onboardCollaborator({ cookbookId: cb.id });
 
-        expect(result).toEqual({ success: true });
+      expect(result).toEqual({ success: true });
 
-        const updated = await Collaborator.findOne({
-          cookbookId: { $eq: new Types.ObjectId(cb._id) },
-          userId: { $eq: new Types.ObjectId(collaborator.id) },
-        });
-        expect(updated).not.toBeNull();
-        expect(updated!.onboarded).toBe(true);
+      const updated = await Collaborator.findOne({
+        cookbookId: { $eq: new Types.ObjectId(cb._id) },
+        userId: { $eq: new Types.ObjectId(collaborator.id) },
       });
+      expect(updated).not.toBeNull();
+      expect(updated!.onboarded).toBe(true);
     });
 
     it("throws FORBIDDEN when user is not a collaborator on the cookbook", async () => {
-      await withCleanDb(async () => {
-        const owner = await seedUser();
-        const other = await seedUser();
-        const cb = await seedCookbook(owner.id);
+      const owner = await seedUser();
+      const other = await seedUser();
+      const cb = await seedCookbook(owner.id);
 
-        // other is not a collaborator
-        const caller = await makeAuthCaller(other.id);
-        await expect(
-          caller.cookbooks.onboardCollaborator({ cookbookId: cb.id })
-        ).rejects.toMatchObject({ code: "FORBIDDEN" });
-      });
+      // other is not a collaborator
+      const caller = await makeAuthCaller(other.id);
+      await expect(
+        caller.cookbooks.onboardCollaborator({ cookbookId: cb.id })
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
     });
 
     it("is idempotent when the collaborator is already onboarded", async () => {
-      await withCleanDb(async () => {
-        const { collaborator, cb } = await setupCollaborator(true);
+      const { collaborator, cb } = await setupCollaborator(true);
 
-        const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
-        const result = await caller.cookbooks.onboardCollaborator({ cookbookId: cb.id });
+      const caller = await makeAuthCaller(collaborator.id, { collabCookbookIds: [cb.id] });
+      const result = await caller.cookbooks.onboardCollaborator({ cookbookId: cb.id });
 
-        expect(result).toEqual({ success: true });
+      expect(result).toEqual({ success: true });
 
-        const updated = await Collaborator.findOne({
-          cookbookId: { $eq: new Types.ObjectId(cb._id) },
-          userId: { $eq: new Types.ObjectId(collaborator.id) },
-        });
-        expect(updated).not.toBeNull();
-        expect(updated!.onboarded).toBe(true);
+      const updated = await Collaborator.findOne({
+        cookbookId: { $eq: new Types.ObjectId(cb._id) },
+        userId: { $eq: new Types.ObjectId(collaborator.id) },
       });
+      expect(updated).not.toBeNull();
+      expect(updated!.onboarded).toBe(true);
     });
   });
 });
 
 describe("cookbooks - personalSourceName stripping", () => {
   it("TC-5 (cookbooks.byId): strips personalSourceName from recipe stubs if the viewer is not the recipe owner", async () => {
-    await withCleanDb(async () => {
-      const owner = await seedUser();
-      const other = await seedUser();
-      const personalSource = await new Source({ name: "Personal", slug: "personal" }).save();
+    const owner = await seedUser();
+    const other = await seedUser();
+    const personalSource = await keep(new Source({ name: "Personal", slug: `personal-${uid()}` }));
 
-      // Cookbooks owner is `owner`
-      const cb = await seedCookbook(owner.id);
+    // Cookbooks owner is `owner`
+    const cb = await seedCookbook(owner.id);
 
-      // Recipe 1 owned by owner
-      const r1 = await new Recipe({
-        name: `Recipe-1-${uid()}`,
-        userId: owner.id,
-        isPublic: true,
-        sourceId: personalSource.id,
-        personalSourceName: "Owner Recipe Source",
-      }).save();
+    // Recipe 1 owned by owner
+    const r1 = await keep(new Recipe({
+      name: `Recipe-1-${uid()}`,
+      userId: owner.id,
+      isPublic: true,
+      sourceId: personalSource.id,
+      personalSourceName: "Owner Recipe Source",
+    }));
 
-      // Recipe 2 owned by other
-      const r2 = await new Recipe({
-        name: `Recipe-2-${uid()}`,
-        userId: other.id,
-        isPublic: true,
-        sourceId: personalSource.id,
-        personalSourceName: "Other Recipe Source",
-      }).save();
+    // Recipe 2 owned by other
+    const r2 = await keep(new Recipe({
+      name: `Recipe-2-${uid()}`,
+      userId: other.id,
+      isPublic: true,
+      sourceId: personalSource.id,
+      personalSourceName: "Other Recipe Source",
+    }));
 
-      await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
+    await seedCookbookWithRecipes(cb.id, r1.id, r2.id);
 
-      // Viewer is `owner` (matches recipe 1 owner but not recipe 2)
-      const ownerCaller = await makeAuthCaller(owner.id);
-      const ownerResult = await ownerCaller.cookbooks.byId({ id: cb.id });
-      expect(ownerResult).not.toBeNull();
-      const ownerRecipes = ownerResult!.recipes;
+    // Viewer is `owner` (matches recipe 1 owner but not recipe 2)
+    const ownerCaller = await makeAuthCaller(owner.id);
+    const ownerResult = await ownerCaller.cookbooks.byId({ id: cb.id });
+    expect(ownerResult).not.toBeNull();
+    const ownerRecipes = ownerResult!.recipes;
 
-      const r1AsOwner = ownerRecipes.find((r) => (r as { id: string }).id === r1.id) as { id: string; personalSourceName?: string } | undefined;
-      const r2AsVisitor = ownerRecipes.find((r) => (r as { id: string }).id === r2.id) as { id: string; personalSourceName?: string } | undefined;
+    const r1AsOwner = ownerRecipes.find((r) => (r as { id: string }).id === r1.id) as { id: string; personalSourceName?: string } | undefined;
+    const r2AsVisitor = ownerRecipes.find((r) => (r as { id: string }).id === r2.id) as { id: string; personalSourceName?: string } | undefined;
 
-      expect(r1AsOwner?.personalSourceName).toBe("Owner Recipe Source");
-      expect(r2AsVisitor).toBeDefined();
-      expect("personalSourceName" in r2AsVisitor!).toBe(false);
+    expect(r1AsOwner?.personalSourceName).toBe("Owner Recipe Source");
+    expect(r2AsVisitor).toBeDefined();
+    expect("personalSourceName" in r2AsVisitor!).toBe(false);
 
-      // Viewer is anonymous (matches neither recipe owner)
-      const anonCaller = await makeAnonCaller();
-      const anonResult = await anonCaller.cookbooks.byId({ id: cb.id });
-      expect(anonResult).not.toBeNull();
-      anonResult!.recipes.forEach((r) => {
-        expect("personalSourceName" in r).toBe(false);
-      });
+    // Viewer is anonymous (matches neither recipe owner)
+    const anonCaller = await makeAnonCaller();
+    const anonResult = await anonCaller.cookbooks.byId({ id: cb.id });
+    expect(anonResult).not.toBeNull();
+    anonResult!.recipes.forEach((r) => {
+      expect("personalSourceName" in r).toBe(false);
     });
   });
 });
