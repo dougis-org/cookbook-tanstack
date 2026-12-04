@@ -31,7 +31,7 @@ export async function main() {
   console.log("\nSeed complete!")
 }
 
-if (!process.env.VITEST && !process.env.VITEST_POOL_ID) {
+if (!process.env.VITEST) {
   main()
     .catch((error) => {
       console.error("Seed failed:", error)

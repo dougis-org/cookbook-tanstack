@@ -7,11 +7,15 @@ describe("Stripe singleton", () => {
 
   beforeEach(() => {
     vi.resetModules();
+    // Start every test with the key unset so results don't depend on test order.
+    delete process.env.STRIPE_SECRET_KEY;
   });
 
   afterEach(() => {
     if (originalEnv !== undefined) {
       process.env.STRIPE_SECRET_KEY = originalEnv;
+    } else {
+      delete process.env.STRIPE_SECRET_KEY;
     }
   });
 

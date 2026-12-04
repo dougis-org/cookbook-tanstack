@@ -13,8 +13,7 @@ const ownedUserIds: Types.ObjectId[] = []
 
 /** Seed a user and remember it so afterEach can delete everything it owns (scoped, never global). */
 async function seedUser() {
-  const user = await seedUserWithBetterAuth()
-  track.add('user', user.id as string)
+  const user = await seedUserWithBetterAuth(track)
   ownedUserIds.push(new Types.ObjectId(user.id as string))
   return user
 }

@@ -6,14 +6,15 @@
  * Set TEST_MONGODB_URI to use an already-running MongoDB (for example the
  * docker compose one) instead of downloading and starting mongod. Useful on
  * hosts where the prebuilt mongod cannot run (it needs OpenSSL 3). Workers
- * only touch their own test_worker_<id> databases, so the dev database is safe.
+ * only touch the shared test database (TEST_SHARED_DB_NAME, default
+ * test_shared), so the dev database is safe.
  *
  * Workers inherit process.env from the parent process, so setting
  * MONGODB_URI here makes it visible to every test file.
  */
 import { MongoMemoryReplSet } from "mongodb-memory-server"
 import mongoose from "mongoose"
-import { isSharedDb, sharedDbName } from "./shared-db"
+import { sharedDbName } from "./shared-db"
 
 let mongod: MongoMemoryReplSet
 
@@ -29,8 +30,8 @@ export async function setup() {
   process.env.MONGODB_URI = uri
   await mongoose.connect(uri)
 
-  // Shared mode: seed reference data once, into the shared DB. Tests treat it as read-only.
-  if (isSharedDb()) await seedSharedReferenceData(uri)
+  // Seed reference data once, into the shared DB. Tests treat it as read-only.
+  await seedSharedReferenceData(uri)
 }
 
 async function seedSharedReferenceData(baseUri: string) {
@@ -38,15 +39,17 @@ async function seedSharedReferenceData(baseUri: string) {
   url.pathname = `/${sharedDbName()}`
   await mongoose.disconnect()
   await mongoose.connect(url.toString())
-  // Dynamic imports so the models bind to this connection and default mode never loads them.
+  // Dynamic imports so the models bind to this connection.
   const { seedMeals } = await import("@/db/seeds/meals")
   const { seedCourses } = await import("@/db/seeds/courses")
   const { seedPreparations } = await import("@/db/seeds/preparations")
   const { seedClassifications } = await import("@/db/seeds/classifications")
+  const { seedSources } = await import("@/db/seeds/sources")
   await seedMeals()
   await seedCourses()
   await seedPreparations()
   await seedClassifications()
+  await seedSources()
 }
 
 export async function teardown() {

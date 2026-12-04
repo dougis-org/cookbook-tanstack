@@ -3,7 +3,7 @@
  * Integration test: the real Better-Auth updateUser path must reject invalid
  * print placement values (validator.input) and write nothing.
  */
-import { describe, it, expect, vi, beforeAll } from "vitest"
+import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"
 
 vi.mock("better-auth/tanstack-start", () => ({
   tanstackStartCookies: () => ({ id: "tanstack-start-cookies-stub" }),
@@ -11,6 +11,9 @@ vi.mock("better-auth/tanstack-start", () => ({
 vi.mock("@/lib/mail", () => ({ sendEmail: vi.fn().mockResolvedValue(undefined) }))
 
 import { getBetterAuthCollection } from "@/db"
+import { randomBytes } from "node:crypto"
+import { ObjectId } from "mongodb"
+import { uniqueEmail } from "@/test-helpers/unique"
 import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
 
 // auth captures the Mongo client at import time, so import it only after the
@@ -18,6 +21,9 @@ import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
 let auth: (typeof import("@/lib/auth"))["auth"]
 let headers: Headers
 let email: string
+const signedUpUserIds: string[] = []
+// Throwaway credential generated per run (never a literal in source).
+const testPassword = randomBytes(16).toString("hex")
 
 async function storedUser() {
   return getBetterAuthCollection("user").findOne({ email })
@@ -25,11 +31,12 @@ async function storedUser() {
 
 beforeAll(async () => {
   auth = (await import("@/lib/auth")).auth
-  email = `placement-${Date.now()}@recipe.test`
+  email = uniqueEmail("placement")
   const res = await auth.api.signUpEmail({
-    body: { email, password: "password-1234", name: "Placement Tester" },
+    body: { email, password: testPassword, name: "Placement Tester" },
     returnHeaders: true,
   })
+  signedUpUserIds.push(res.response.user.id)
   const cookie = res.headers
     .getSetCookie()
     .map((c) => c.split(";")[0])
@@ -37,11 +44,28 @@ beforeAll(async () => {
   headers = new Headers({ cookie })
 })
 
+// Scoped cleanup: remove only the accounts this file signed up (user, session, account rows).
+afterAll(async () => {
+  for (const id of signedUpUserIds) {
+    const _id = new ObjectId(id)
+    for (const userId of [_id, id]) {
+      await getBetterAuthCollection("session").deleteMany({ userId } as never)
+      await getBetterAuthCollection("account").deleteMany({ userId } as never)
+    }
+    await getBetterAuthCollection("user").deleteOne({ _id })
+  }
+})
+
 describe("print placement server-side validation", () => {
   it("stores new-account defaults", async () => {
-    const user = await storedUser()
-    expect(user?.printCategory).toBe("footer")
-    expect(user?.printDifficulty).toBe("none")
+    // Fresh account so the result does not depend on other tests having updated the shared one.
+    const fresh = await auth.api.signUpEmail({
+      body: { email: uniqueEmail("placement"), password: testPassword, name: "Placement Tester" },
+    })
+    signedUpUserIds.push(fresh.user.id)
+    const user = fresh.user as Record<string, unknown>
+    expect(user.printCategory).toBe("footer")
+    expect(user.printDifficulty).toBe("none")
   })
 
   it.each(PRINT_PLACEMENT_KEYS)("accepts every allowed value for %s", async (key) => {

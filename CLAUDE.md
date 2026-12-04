@@ -38,7 +38,7 @@ npm run test         # Run unit & integration tests (Vitest)
 npm run test:e2e     # Run E2E tests (Playwright)
 # If mongod from mongodb-memory-server cannot start (e.g. no OpenSSL 3 on the host), run the
 # docker compose Mongo and use it: TEST_MONGODB_URI="mongodb://127.0.0.1:27017/?directConnection=true" npm run test
-# (tests only touch test_worker_<id> databases)
+# (tests only touch the shared test database, test_shared by default; the dev database is safe)
 npx vitest run src/path/to/file.test.ts     # Run single Vitest file
 npx playwright test --headed                 # Run E2E tests with browser visible
 
@@ -125,22 +125,23 @@ Plugin order in `vite.config.ts` matters: devtools → nitro → tailwindcss →
 
 ## Writing database tests
 
-Goal (issue #732): tests run against one shared database without interfering. New and migrated tests must be self-contained:
+All test workers share ONE database (`TEST_SHARED_DB_NAME`, default `test_shared`); reference data
+(meals, courses, preparations, classifications) is seeded once in global setup. Tests must be
+self-contained so they never interfere with each other:
 
 - **Unique data.** Create data with `track.createUser/Recipe/Cookbook/Source/Classification` (`src/test-helpers/cleanup.ts`, `factories.ts`) or `uniqueId/uniqueEmail/uniqueSlug/uniqueName` (`unique.ts`). Never hard-code slugs, emails or names.
-- **Scoped cleanup.** `const track = createCleanupTracker(); afterEach(() => track.cleanup())`. Register anything created another way with `track.add(Model | "collection", id)`. Don't use `withCleanDb` in new tests (it is a no-op in shared mode).
+- **Scoped cleanup.** `const track = createCleanupTracker(); afterEach(() => track.cleanup())`. Register anything created another way with `track.add(Model | "collection", id)`. The router seeders in `src/server/trpc/routers/__tests__/test-helpers.ts` (`seedUserWithBetterAuth`, `seedLibraryShareGrant`, `seedGrantWith*`, `withSeededUser`, ...) take the tracker as an optional last argument; pass it. Nothing may wipe collections.
 - **Assert only on your own data.** Never assert global counts, `find()` with no filter, or an empty collection; filter by your own `userId`/ids.
-- **Reference data is read-only.** Meals/courses/preparations/classifications are seeded once in shared mode; read them, never modify or delete.
+- **Reference data is read-only.** Meals/courses/preparations/classifications are seeded once; read them, never modify or delete.
 
-Run a file in both modes (shuffled, repeat a few times):
+Run a file (shuffled, repeat a few times to flush out ordering assumptions):
 
 ```bash
 export TEST_MONGODB_URI="mongodb://127.0.0.1:27017/?directConnection=true"
-npx vitest run path/to/file.test.ts                                   # default: per-worker DBs
-TEST_SHARED_DB=1 TEST_SHARED_DB_NAME=my_run_$$ npx vitest run --sequence.shuffle path/to/file.test.ts
+npx vitest run --sequence.shuffle path/to/file.test.ts
 ```
 
-Use a unique `TEST_SHARED_DB_NAME` per run/agent (default `test_shared`) so concurrent runs don't share data. Worked example: `src/server/trpc/routers/__tests__/usage.test.ts`.
+Use a unique `TEST_SHARED_DB_NAME` per run/agent when several runs hit the same Mongo server so they don't share data. Worked example: `src/server/trpc/routers/__tests__/usage.test.ts`.
 
 ## Development Workflow
 
