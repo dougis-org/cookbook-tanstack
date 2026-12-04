@@ -1,13 +1,29 @@
 // @vitest-environment node
-import { describe, it, expect } from "vitest";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
-import { makeAuthCaller, makeAnonCaller, seedUserWithBetterAuth, seedNamedUser, withSeededUser } from "./test-helpers";
+import { describe, it, expect, afterEach } from "vitest";
+import mongoose from "mongoose";
+import { createCleanupTracker } from "@/test-helpers/cleanup";
+import { uniqueId } from "@/test-helpers/unique";
+import { makeAuthCaller, makeAnonCaller } from "./test-helpers";
 import { transformUserDoc } from "@/server/trpc/routers/users";
+
+const track = createCleanupTracker();
+afterEach(() => track.cleanup());
+
+/** Seeds a tracked user (full BetterAuth doc, with id) plus a caller logged in as them. */
+async function withSeededUser<TReturn>(
+  fn: (user: any, caller: any) => Promise<TReturn>,
+): Promise<TReturn> {
+  const created = await track.createUser();
+  const [doc] = await mongoose.connection.db!.collection("user").find({ _id: new mongoose.Types.ObjectId(created.id) }).limit(1).toArray();
+  const user = { ...doc, id: created.id } as any;
+  const caller = await makeAuthCaller(user.id, { email: user.email });
+  return fn(user, caller);
+}
 
 async function withLoggedIn<TReturn>(
   fn: (user: any, caller: any) => Promise<TReturn>,
 ): Promise<TReturn> {
-  return withCleanDb(async () => withSeededUser(fn));
+  return withSeededUser(fn);
 }
 
 async function expectUpdateProfile(
@@ -24,30 +40,26 @@ async function expectUpdateProfile(
 describe("users router", () => {
   describe("users.me", () => {
     it("returns the current user from Better-Auth session", async () => {
-      await withCleanDb(async () =>
-        withSeededUser(async (user, caller) => {
-          const result = await caller.users.me();
+      await withSeededUser(async (user, caller) => {
+        const result = await caller.users.me();
 
-          expect(result).not.toBeNull();
-          expect(result).toHaveProperty("id", user.id);
-          expect(result).toHaveProperty("email", user.email);
-        }),
-      );
+        expect(result).not.toBeNull();
+        expect(result).toHaveProperty("id", user.id);
+        expect(result).toHaveProperty("email", user.email);
+      });
     });
 
     it("returns null for unauthenticated user (should be caught by protectedProcedure)", async () => {
-      await withCleanDb(async () => {
-        const { appRouter } = await import("@/server/trpc/router");
-        const anonCaller = appRouter.createCaller({
-          session: null,
-          user: null,
-          getCollabCookbookIds: () => Promise.resolve([]),
-          sharedOwnerIds: [],
-        });
-
-        // protectedProcedure should throw UNAUTHORIZED before reaching the handler
-        await expect(anonCaller.users.me()).rejects.toThrow();
+            const { appRouter } = await import("@/server/trpc/router");
+      const anonCaller = appRouter.createCaller({
+        session: null,
+        user: null,
+        getCollabCookbookIds: () => Promise.resolve([]),
+        sharedOwnerIds: [],
       });
+
+      // protectedProcedure should throw UNAUTHORIZED before reaching the handler
+      await expect(anonCaller.users.me()).rejects.toThrow();
     });
   });
 
@@ -215,54 +227,50 @@ describe("users router", () => {
     });
 
     it("returns null when user is not found after update", async () => {
-      await withCleanDb(async () => {
-        const { appRouter } = await import("@/server/trpc/router");
-        const fakeUserId = "000000000000000000000000";
-        const caller = appRouter.createCaller({
-          session: { id: "s1" } as never,
-          user: { id: fakeUserId, email: "fake@test.com" } as never,
-          getCollabCookbookIds: () => Promise.resolve([]),
-          sharedOwnerIds: [],
-        });
-
-        const result = await caller.users.updateProfile({ name: "Test" });
-
-        // Should return null when user doesn't exist
-        expect(result).toBeNull();
+            const { appRouter } = await import("@/server/trpc/router");
+      const fakeUserId = "000000000000000000000000";
+      const caller = appRouter.createCaller({
+        session: { id: "s1" } as never,
+        user: { id: fakeUserId, email: "fake@test.com" } as never,
+        getCollabCookbookIds: () => Promise.resolve([]),
+        sharedOwnerIds: [],
       });
+
+      const result = await caller.users.updateProfile({ name: "Test" });
+
+      // Should return null when user doesn't exist
+      expect(result).toBeNull();
     });
+  });
 
-    it("clears name field when updated by clearing previous value", async () => {
-      await withLoggedIn(async (_user, caller) => {
-        // Update with an empty-looking but valid name (actually tests only image update)
-        const result = await caller.users.updateProfile({
-          image: "https://example.com/test.jpg",
-        });
-
-        expect(result).toHaveProperty("image", "https://example.com/test.jpg");
+  it("clears name field when updated by clearing previous value", async () => {
+    await withLoggedIn(async (_user, caller) => {
+      // Update with an empty-looking but valid name (actually tests only image update)
+      const result = await caller.users.updateProfile({
+        image: "https://example.com/test.jpg",
       });
+
+      expect(result).toHaveProperty("image", "https://example.com/test.jpg");
     });
   });
 });
 
 describe("users router - error cases", () => {
   it("returns null for user with invalid session ObjectId", async () => {
-    await withCleanDb(async () => {
-      const { appRouter } = await import("@/server/trpc/router");
-      // Invalid ObjectId format in context
-      const invalidUserId = "invalid-not-object-id";
-      const caller = appRouter.createCaller({
-        session: { id: "s1" } as never,
-        user: { id: invalidUserId, email: "test@test.com" } as never,
-        getCollabCookbookIds: () => Promise.resolve([]),
-        sharedOwnerIds: [],
-      });
-
-      // Should throw an error due to invalid ObjectId
-      await expect(
-        caller.users.updateProfile({ name: "Test" }),
-      ).rejects.toThrow("Invalid user ID in session context");
+    const { appRouter } = await import("@/server/trpc/router");
+    // Invalid ObjectId format in context
+    const invalidUserId = "invalid-not-object-id";
+    const caller = appRouter.createCaller({
+      session: { id: "s1" } as never,
+      user: { id: invalidUserId, email: "test@test.com" } as never,
+      getCollabCookbookIds: () => Promise.resolve([]),
+      sharedOwnerIds: [],
     });
+
+    // Should throw an error due to invalid ObjectId
+    await expect(
+      caller.users.updateProfile({ name: "Test" }),
+    ).rejects.toThrow("Invalid user ID in session context");
   });
 
   it("updates successfully even if findOneAndUpdate has driver quirks", async () => {
@@ -333,142 +341,120 @@ describe("transformUserDoc — tier and isAdmin fields", () => {
 
 describe("users.search", () => {
   it("rejects unauthenticated calls", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAnonCaller();
-      await expect(caller.users.search({ query: "test" })).rejects.toThrow("UNAUTHORIZED");
-    });
+    const caller = await makeAnonCaller();
+    await expect(caller.users.search({ query: "test" })).rejects.toThrow("UNAUTHORIZED");
   });
 
   it("rejects non-executive-chef tier", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "sous-chef", emailVerified: true },
-      );
-      await expect(caller.users.search({ query: "test" })).rejects.toThrow("FORBIDDEN");
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "sous-chef", emailVerified: true },
+    );
+    await expect(caller.users.search({ query: "test" })).rejects.toThrow("FORBIDDEN");
   });
 
   it("rejects unverified email", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: false },
-      );
-      await expect(caller.users.search({ query: "test" })).rejects.toThrow();
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: false },
+    );
+    await expect(caller.users.search({ query: "test" })).rejects.toThrow();
   });
 
   it("returns matching users and excludes the caller", async () => {
-    await withCleanDb(async () => {
-      const caller = await seedUserWithBetterAuth();
-      const target = await seedUserWithBetterAuth();
-      const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
+    const u = uniqueId();
+    const caller = await track.createUser({ name: `${u} Searcher` });
+    const target = await track.createUser({ name: `${u} Findable` });
+    const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
 
-      const results = await callerObj.users.search({ query: target.name.slice(0, 4) });
+    const results = await callerObj.users.search({ query: `${u}` });
 
-      const ids = results.map((r: any) => r.id);
-      expect(ids).toContain(target.id);
-      expect(ids).not.toContain(caller.id);
-    });
+    const ids = results.map((r: any) => r.id);
+    expect(ids).toContain(target.id);
+    expect(ids).not.toContain(caller.id);
   });
 
   it("limits results to 10", async () => {
-    await withCleanDb(async () => {
-      const prefix = "srchtest";
-      const caller = await seedUserWithBetterAuth();
-      for (let i = 0; i < 12; i++) {
-        await seedNamedUser(`${prefix}user${i}`, `${prefix}${i}@recipe.test`);
-      }
-      const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
-      const results = await callerObj.users.search({ query: prefix });
-      expect(results.length).toBe(10);
-    });
+    const prefix = `srchtest${uniqueId().replace(/-/g, "x")}`;
+    const caller = await track.createUser();
+    for (let i = 0; i < 12; i++) {
+      await track.createUser({ name: `${prefix}user${i}`, email: `${prefix}${i}@recipe.test` });
+    }
+    const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
+    const results = await callerObj.users.search({ query: prefix });
+    expect(results.length).toBe(10);
   });
 
   it("rejects queries shorter than 2 characters", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(caller.users.search({ query: "x" })).rejects.toThrow();
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(caller.users.search({ query: "x" })).rejects.toThrow();
   });
 
   it("accepts a query at the minimum boundary (2 characters)", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(caller.users.search({ query: "ab" })).resolves.toEqual(
-        expect.any(Array),
-      );
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(caller.users.search({ query: "ab" })).resolves.toEqual(
+      expect.any(Array),
+    );
   });
 
   it("accepts a query at the maximum boundary (254 characters)", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(
-        caller.users.search({ query: "a".repeat(254) }),
-      ).resolves.toEqual(expect.any(Array));
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(
+      caller.users.search({ query: "a".repeat(254) }),
+    ).resolves.toEqual(expect.any(Array));
   });
 
   it("rejects a query exceeding the maximum boundary (255 characters)", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(
-        caller.users.search({ query: "a".repeat(255) }),
-      ).rejects.toThrow();
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(
+      caller.users.search({ query: "a".repeat(255) }),
+    ).rejects.toThrow();
   });
 
   it("trims whitespace before validation, treating a padded query like its trimmed form", async () => {
-    await withCleanDb(async () => {
-      const caller = await seedUserWithBetterAuth();
-      const target = await seedNamedUser("trimtest-target", "trimtest-target@recipe.test");
-      const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
+    const u = uniqueId();
+    const caller = await track.createUser();
+    const target = await track.createUser({ name: `trimtest-${u}-target`, email: `trimtest-${u}-target@recipe.test` });
+    const callerObj = await makeAuthCaller(caller.id, { tier: "executive-chef", emailVerified: true });
 
-      // 253 significant chars padded with whitespace to 258 raw chars: rejected
-      // pre-trim (258 > 254) but accepted post-trim (253 <= 254).
-      const padded = `  ${"a".repeat(253)}   `;
-      await expect(
-        callerObj.users.search({ query: padded }),
-      ).resolves.toEqual(expect.any(Array));
+    // 253 significant chars padded with whitespace to 258 raw chars: rejected
+    // pre-trim (258 > 254) but accepted post-trim (253 <= 254).
+    const padded = `  ${"a".repeat(253)}   `;
+    await expect(
+      callerObj.users.search({ query: padded }),
+    ).resolves.toEqual(expect.any(Array));
 
-      // Confirm trimming is actually applied to the value used for matching,
-      // not just accepted by the schema.
-      const results = await callerObj.users.search({ query: "  trimtest-  " });
-      expect(results.map((r: any) => r.id)).toContain(target.id);
-    });
+    // Confirm trimming is actually applied to the value used for matching,
+    // not just accepted by the schema.
+    const results = await callerObj.users.search({ query: `  trimtest-${u}-  ` });
+    expect(results.map((r: any) => r.id)).toContain(target.id);
   });
 
   it("rejects a query that is too short only after trimming", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(caller.users.search({ query: " a" })).rejects.toThrow();
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(caller.users.search({ query: " a" })).rejects.toThrow();
   });
 
   it("rejects a whitespace-only query that trims to an empty string", async () => {
-    await withCleanDb(async () => {
-      const caller = await makeAuthCaller(
-        (await seedUserWithBetterAuth()).id,
-        { tier: "executive-chef", emailVerified: true },
-      );
-      await expect(caller.users.search({ query: "   " })).rejects.toThrow();
-    });
+    const caller = await makeAuthCaller(
+      (await track.createUser()).id,
+      { tier: "executive-chef", emailVerified: true },
+    );
+    await expect(caller.users.search({ query: "   " })).rejects.toThrow();
   });
 });
