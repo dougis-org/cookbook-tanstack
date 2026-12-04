@@ -29,7 +29,7 @@ const makeAdminCaller = () => {
 }
 
 const readDbTier = async (userId: string): Promise<UserTier> => {
-  const dbUser = await getMongoClient().db().collection('user').findOne({ _id: new Types.ObjectId(userId) })
+  const [dbUser] = await getMongoClient().db().collection('user').find({ _id: new Types.ObjectId(userId) }).limit(1).toArray()
   return dbUser?.tier as UserTier
 }
 
@@ -99,7 +99,7 @@ describe('admin.users.setTier — notes tier visibility', () => {
     await sousChefCaller.privateRecipeNotes.upsert({ recipeId, body: 'Test body' })
 
     const userObjId = new Types.ObjectId(user.id)
-    const noteBefore = await RecipeNote.findOne({ userId: userObjId, recipeId: recipe._id }).lean()
+    const noteBefore = (await RecipeNote.find({ userId: userObjId, recipeId: recipe._id }).limit(1).lean())[0] ?? null
     expect(noteBefore).not.toBeNull()
 
     const adminCaller = await makeAdminCaller()
@@ -108,7 +108,7 @@ describe('admin.users.setTier — notes tier visibility', () => {
     await adminCaller.admin.users.setTier({ userId: user.id, tier: 'home-cook' })
     expect(await readDbTier(user.id)).toBe('home-cook')
 
-    const noteAfter = await RecipeNote.findOne({ userId: userObjId, recipeId: recipe._id }).lean()
+    const noteAfter = (await RecipeNote.find({ userId: userObjId, recipeId: recipe._id }).limit(1).lean())[0] ?? null
     expect(noteAfter).toEqual(noteBefore)
   })
 })

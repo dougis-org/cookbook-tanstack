@@ -14,7 +14,7 @@ async function withSeededUser<TReturn>(
   fn: (user: any, caller: any) => Promise<TReturn>,
 ): Promise<TReturn> {
   const created = await track.createUser();
-  const doc = await mongoose.connection.db!.collection("user").findOne({ _id: new mongoose.Types.ObjectId(created.id) });
+  const [doc] = await mongoose.connection.db!.collection("user").find({ _id: new mongoose.Types.ObjectId(created.id) }).limit(1).toArray();
   const user = { ...doc, id: created.id } as any;
   const caller = await makeAuthCaller(user.id, { email: user.email });
   return fn(user, caller);
