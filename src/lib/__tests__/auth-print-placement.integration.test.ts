@@ -63,9 +63,9 @@ describe("print placement server-side validation", () => {
       body: { email: uniqueEmail("placement"), password: testPassword, name: "Placement Tester" },
     })
     signedUpUserIds.push(fresh.user.id)
-    const user = await getBetterAuthCollection("user").findOne({ _id: new ObjectId(fresh.user.id) })
-    expect(user?.printCategory).toBe("footer")
-    expect(user?.printDifficulty).toBe("none")
+    const user = fresh.user as Record<string, unknown>
+    expect(user.printCategory).toBe("footer")
+    expect(user.printDifficulty).toBe("none")
   })
 
   it.each(PRINT_PLACEMENT_KEYS)("accepts every allowed value for %s", async (key) => {
