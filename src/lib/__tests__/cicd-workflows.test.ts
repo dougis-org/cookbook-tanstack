@@ -34,7 +34,7 @@ describe("CI/CD Centralized Workflows", () => {
     expect(permissionsBlock).toMatch(/pull-requests:\s*write/);
   });
 
-  it("Sync-openspec-shared caller delegates to @main with read-only permissions and inherited App secrets", () => {
+  it("Sync-openspec-shared caller delegates to @main with read-only permissions and explicitly mapped App secrets", () => {
     const path = resolve(repoRoot, ".github/workflows/sync-openspec-shared.yml");
     const workflow = readFileSync(path, "utf8");
 
@@ -42,6 +42,9 @@ describe("CI/CD Centralized Workflows", () => {
     // The reusable workflow pushes with a GitHub App token, so the caller needs no write grants.
     expect(workflow).toMatch(/permissions:\s*\n\s*contents:\s*read/);
     expect(workflow).not.toMatch(/:\s*write/);
-    expect(workflow).toMatch(/secrets:\s*inherit/);
+    // `secrets: inherit` would not work: the callee expects app-id / app-private-key, ours are SYNC_APP_*.
+    expect(workflow).not.toMatch(/secrets:\s*inherit/);
+    expect(workflow).toMatch(/app-id:\s*\$\{\{\s*secrets\.SYNC_APP_ID\s*\}\}/);
+    expect(workflow).toMatch(/app-private-key:\s*\$\{\{\s*secrets\.SYNC_APP_PRIVATE_KEY\s*\}\}/);
   });
 });
