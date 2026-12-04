@@ -1,21 +1,15 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
 import { ObjectId } from "mongodb";
 import { resolveDefaultAdminUser } from "../defaultAdmin";
+import { withCleanDb } from "@/test-helpers/with-clean-db";
 
-let mongoServer: MongoMemoryServer;
-
+// The shared test database is connected per worker by src/test-helpers/db-connect.ts
+// (MONGODB_URI comes from the vitest global setup), so this file does not start its own mongod.
 beforeEach(async () => {
-  // Disconnect from previous connection if exists
-  if (mongoose.connection.readyState !== 0) {
-    await mongoose.disconnect();
-  }
-
-  mongoServer = await MongoMemoryServer.create();
-  const mongoUri = mongoServer.getUri();
-  await mongoose.connect(mongoUri);
+  // Clean slate for the collections this file writes (the "user" collection)
+  await withCleanDb(async () => undefined);
 
   // Reset env vars
   delete process.env.MIGRATION_DEFAULT_ADMIN_USER_ID;
@@ -23,14 +17,7 @@ beforeEach(async () => {
   delete process.env.MIGRATION_DEFAULT_ADMIN_USERNAME;
 });
 
-afterEach(async () => {
-  if (mongoose.connection.readyState !== 0) {
-    await mongoose.disconnect();
-  }
-  if (mongoServer) {
-    await mongoServer.stop();
-  }
-
+afterEach(() => {
   // Clean up env
   delete process.env.MIGRATION_DEFAULT_ADMIN_USER_ID;
   delete process.env.MIGRATION_DEFAULT_ADMIN_EMAIL;
