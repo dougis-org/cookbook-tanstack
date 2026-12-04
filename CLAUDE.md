@@ -36,6 +36,10 @@ npm run build        # Production build
 # Testing (see AGENTS.md for detailed testing strategy)
 npm run test         # Run unit & integration tests (Vitest)
 npm run test:e2e     # Run E2E tests (Playwright)
+# If mongod from mongodb-memory-server cannot start (e.g. no OpenSSL 3 on the host), run the
+# docker compose Mongo and use it: TEST_MONGODB_URI="mongodb://127.0.0.1:27017/?directConnection=true" npm run test
+# (tests only touch test_worker_<id> databases; scripts/migration/lib/__tests__/defaultAdmin.test.ts
+# still starts its own memory server and will fail on such hosts)
 npx vitest run src/path/to/file.test.ts     # Run single Vitest file
 npx playwright test --headed                 # Run E2E tests with browser visible
 
