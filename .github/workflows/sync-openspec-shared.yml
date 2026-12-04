@@ -14,4 +14,6 @@ permissions:
 jobs:
   sync:
     uses: dougis-org/cicd-tooling/.github/workflows/sync-openspec-shared.yml@main
-    secrets: inherit
+    secrets:
+      app-id: ${{ secrets.SYNC_APP_ID }}
+      app-private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
