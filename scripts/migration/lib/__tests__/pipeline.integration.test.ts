@@ -7,9 +7,10 @@
  * Task 2.3: Verification coverage — default admin ownership, recipe queries,
  *           cookbook ordering, meal filter, and no-image migration outcome.
  */
-import { describe, expect, it } from "vitest";
-import mongoose, { Types } from "mongoose";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
+import { afterEach, describe, expect, it } from "vitest";
+import { Types } from "mongoose";
+import { createCleanupTracker } from "@/test-helpers/cleanup";
+import { uniqueEmail, uniqueId } from "@/test-helpers/unique";
 import {
   Classification,
   Source,
@@ -147,6 +148,24 @@ CREATE TABLE \`cookbook_recipes\` (
   PRIMARY KEY (\`id\`)
 ) ENGINE=InnoDB;
 INSERT INTO \`cookbook_recipes\` VALUES (1,1,2),(2,1,1);`;
+
+/**
+ * Per-test copy of the fixture. Taxonomy slugs derive from names and are unique
+ * across the (shared) database, so make the names unique to avoid clashing with
+ * seeded reference data or other tests. Legacy ids (and therefore the
+ * deterministic ObjectIds) are unchanged; they are removed by the tracker.
+ */
+function uniqueFixtureSql(): string {
+  const t = uniqueId();
+  return FIXTURE_SQL.replace("'Chicken'", `'Chicken ${t}'`)
+    .replace("'Betty Crocker'", `'Betty Crocker ${t}'`)
+    .replace("'Dinner'", `'Dinner ${t}'`)
+    .replace("'Main Course'", `'Main Course ${t}'`)
+    .replace("'Baked'", `'Baked ${t}'`);
+}
+
+const track = createCleanupTracker();
+afterEach(() => track.cleanup());
 
 // ── Shared helpers ─────────────────────────────────────────────────────────────
 
@@ -386,6 +405,18 @@ async function runImport(
     return result.document ? [result.document as Record<string, unknown>] : [];
   });
 
+  // Register everything for scoped cleanup before writing.
+  const registerAll = (model: import("mongoose").Model<any>, docs: Record<string, unknown>[]) => {
+    for (const d of docs) track.add(model, d._id as Types.ObjectId);
+  };
+  registerAll(Classification, preparedClassifications);
+  registerAll(Source, preparedSources);
+  registerAll(Meal, preparedMeals);
+  registerAll(Course, preparedCourses);
+  registerAll(Preparation, preparedPreparations);
+  registerAll(Recipe, preparedRecipes);
+  registerAll(Cookbook, preparedCookbooks);
+
   const [
     classResult,
     sourceResult,
@@ -416,20 +447,8 @@ async function runImport(
 }
 
 async function createAdminUser() {
-  const userId = new Types.ObjectId();
-  const now = new Date();
-
-  const db = mongoose.connection.db!;
-  await db.collection("user").insertOne({
-    _id: userId,
-    email: "admin@test.com",
-    emailVerified: true,
-    name: "Admin",
-    createdAt: now,
-    updatedAt: now,
-  });
-
-  return String(userId);
+  const user = await track.createUser({ email: uniqueEmail("admin"), name: "Admin" });
+  return user.id;
 }
 
 // ── Task 2.2 — Full pipeline and idempotency ──────────────────────────────────
@@ -439,15 +458,15 @@ async function buildAndSeed(): Promise<{
   transformed: ReturnType<typeof buildTransformed>;
 }> {
   const adminId = await createAdminUser();
-  const transformed = buildTransformed(FIXTURE_SQL);
+  const transformed = buildTransformed(uniqueFixtureSql());
   await runImport(adminId, transformed);
   return { adminId, transformed };
 }
 
 describe("migration pipeline — full pipeline and idempotency", () => {
   it("imports all fixture collections with correct document counts", async () => {
-    await withCleanDb(async () => {
-      await buildAndSeed();
+          const { adminId, transformed } = await buildAndSeed();
+      const idsOf = (docs: { _id: unknown }[]) => ({ _id: { $in: docs.map((d) => d._id as Types.ObjectId) } });
 
       const [
         classCount,
@@ -458,13 +477,13 @@ describe("migration pipeline — full pipeline and idempotency", () => {
         recipeCount,
         cbCount,
       ] = await Promise.all([
-        Classification.countDocuments(),
-        Source.countDocuments(),
-        Meal.countDocuments(),
-        Course.countDocuments(),
-        Preparation.countDocuments(),
-        Recipe.countDocuments(),
-        Cookbook.countDocuments(),
+        Classification.countDocuments(idsOf(transformed.classifications)),
+        Source.countDocuments(idsOf(transformed.sources)),
+        Meal.countDocuments(idsOf(transformed.meals)),
+        Course.countDocuments(idsOf(transformed.courses)),
+        Preparation.countDocuments(idsOf(transformed.preparations)),
+        Recipe.countDocuments({ userId: new Types.ObjectId(adminId) }),
+        Cookbook.countDocuments({ userId: new Types.ObjectId(adminId) }),
       ]);
 
       expect(classCount).toBe(1);
@@ -474,12 +493,10 @@ describe("migration pipeline — full pipeline and idempotency", () => {
       expect(prepCount).toBe(1);
       expect(recipeCount).toBe(2);
       expect(cbCount).toBe(1);
-    });
   });
 
   it("second import run produces no additional documents (idempotent)", async () => {
-    await withCleanDb(async () => {
-      const { adminId, transformed } = await buildAndSeed();
+          const { adminId, transformed } = await buildAndSeed();
 
       const second = await runImport(adminId, transformed);
       const secondUpserted =
@@ -494,9 +511,8 @@ describe("migration pipeline — full pipeline and idempotency", () => {
       // No new documents created on re-run
       expect(secondUpserted).toBe(0);
       // Collection counts unchanged after second import
-      expect(await Recipe.countDocuments()).toBe(2);
-      expect(await Cookbook.countDocuments()).toBe(1);
-    });
+      expect(await Recipe.countDocuments({ userId: new Types.ObjectId(adminId) })).toBe(2);
+      expect(await Cookbook.countDocuments({ userId: new Types.ObjectId(adminId) })).toBe(1);
   });
 });
 
@@ -504,49 +520,42 @@ describe("migration pipeline — full pipeline and idempotency", () => {
 
 describe("migration pipeline — post-import verification", () => {
   it("all imported recipes are owned by the default admin user", async () => {
-    await withCleanDb(async () => {
-      const adminId = await createAdminUser();
-      const transformed = buildTransformed(FIXTURE_SQL);
+          const adminId = await createAdminUser();
+      const transformed = buildTransformed(uniqueFixtureSql());
       await runImport(adminId, transformed);
 
-      const recipes = await Recipe.find().lean().exec();
+      const recipes = await Recipe.find({ userId: adminId }).lean().exec();
       expect(recipes).toHaveLength(2);
       for (const recipe of recipes) {
         expect(String(recipe.userId)).toBe(adminId);
       }
-    });
   });
 
   it("all imported cookbooks are owned by the default admin user", async () => {
-    await withCleanDb(async () => {
-      const adminId = await createAdminUser();
-      const transformed = buildTransformed(FIXTURE_SQL);
+          const adminId = await createAdminUser();
+      const transformed = buildTransformed(uniqueFixtureSql());
       await runImport(adminId, transformed);
 
-      const cookbooks = await Cookbook.find().lean().exec();
+      const cookbooks = await Cookbook.find({ userId: adminId }).lean().exec();
       expect(cookbooks).toHaveLength(1);
       expect(String(cookbooks[0].userId)).toBe(adminId);
-    });
   });
 
   it("all imported recipes are queryable as public", async () => {
-    await withCleanDb(async () => {
-      const adminId = await createAdminUser();
-      const transformed = buildTransformed(FIXTURE_SQL);
+          const adminId = await createAdminUser();
+      const transformed = buildTransformed(uniqueFixtureSql());
       await runImport(adminId, transformed);
 
-      const publicRecipes = await Recipe.find({ isPublic: true }).lean().exec();
+      const publicRecipes = await Recipe.find({ userId: adminId, isPublic: true }).lean().exec();
       expect(publicRecipes).toHaveLength(2);
-    });
   });
 
   it("cookbook recipe entries respect insertion order via ascending orderIndex", async () => {
-    await withCleanDb(async () => {
-      const adminId = await createAdminUser();
-      const transformed = buildTransformed(FIXTURE_SQL);
+          const adminId = await createAdminUser();
+      const transformed = buildTransformed(uniqueFixtureSql());
       await runImport(adminId, transformed);
 
-      const cookbook = await Cookbook.findOne().lean().exec();
+      const cookbook = await Cookbook.findOne({ userId: adminId }).lean().exec();
       expect(cookbook).not.toBeNull();
       const entries = cookbook!.recipes as Array<{
         recipeId: unknown;
@@ -561,22 +570,19 @@ describe("migration pipeline — post-import verification", () => {
       const recipe1Id = deterministicObjectId("recipe", 1);
       expect(String(entries[0].recipeId)).toBe(recipe2Id);
       expect(String(entries[1].recipeId)).toBe(recipe1Id);
-    });
   });
 
   it("recipes can be filtered by meal association", async () => {
-    await withCleanDb(async () => {
-      const adminId = await createAdminUser();
-      const transformed = buildTransformed(FIXTURE_SQL);
+          const adminId = await createAdminUser();
+      const transformed = buildTransformed(uniqueFixtureSql());
       await runImport(adminId, transformed);
 
       // Both fixture recipes are linked to meal 1 in recipe_meals
       const mealObjectId = new Types.ObjectId(deterministicObjectId("meal", 1));
-      const recipesForMeal = await Recipe.find({ mealIds: mealObjectId })
+      const recipesForMeal = await Recipe.find({ userId: adminId, mealIds: mealObjectId })
         .lean()
         .exec();
       expect(recipesForMeal).toHaveLength(2);
-    });
   });
 
   it("fixture SQL contains no legacy image migration requirement", () => {

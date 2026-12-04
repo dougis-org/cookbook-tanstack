@@ -3,28 +3,38 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import mongoose from "mongoose";
 import { ObjectId } from "mongodb";
 import { resolveDefaultAdminUser } from "../defaultAdmin";
-import { withCleanDb } from "@/test-helpers/with-clean-db";
+import { uniqueEmail, uniqueName } from "@/test-helpers/unique";
+
+const createMongoClient = () => mongoose.connection.getClient();
 
 // The shared test database is connected per worker by src/test-helpers/db-connect.ts
 // (MONGODB_URI comes from the vitest global setup), so this file does not start its own mongod.
-beforeEach(async () => {
-  // Clean slate for the collections this file writes (the "user" collection)
-  await withCleanDb(async () => undefined);
+const insertedUserIds: unknown[] = [];
 
+// Insert a user document into the BetterAuth "user" collection and track it for cleanup.
+async function insertUser(doc: Record<string, unknown>) {
+  await createMongoClient().db().collection("user").insertOne(doc as never);
+  insertedUserIds.push(doc._id); // may be an ObjectId or (one test) a plain string
+
+}
+
+beforeEach(() => {
   // Reset env vars
   delete process.env.MIGRATION_DEFAULT_ADMIN_USER_ID;
   delete process.env.MIGRATION_DEFAULT_ADMIN_EMAIL;
   delete process.env.MIGRATION_DEFAULT_ADMIN_USERNAME;
 });
 
-afterEach(() => {
+afterEach(async () => {
+  // Delete only the users this test inserted (raw _id, so string ids are removed too).
+  const ids = insertedUserIds.splice(0);
+  if (ids.length) await createMongoClient().db().collection("user").deleteMany({ _id: { $in: ids } } as never);
   // Clean up env
   delete process.env.MIGRATION_DEFAULT_ADMIN_USER_ID;
   delete process.env.MIGRATION_DEFAULT_ADMIN_EMAIL;
   delete process.env.MIGRATION_DEFAULT_ADMIN_USERNAME;
 });
 
-const createMongoClient = () => mongoose.connection.getClient();
 
 describe("resolveDefaultAdminUser", () => {
   it("resolves admin by user ID", async () => {
@@ -39,12 +49,9 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("resolves admin by email from database", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
     const adminUserId = new ObjectId();
-    const adminEmail = "admin@example.com";
-    await usersCollection.insertOne({
+    const adminEmail = uniqueEmail("admin");
+    await insertUser({
       _id: adminUserId,
       email: adminEmail,
       emailVerified: true,
@@ -65,15 +72,13 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("resolves admin by username from database", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
+    const adminEmail = uniqueEmail("admin");
     const adminUserId = new ObjectId();
-    const adminUsername = "admin_user";
-    await usersCollection.insertOne({
+    const adminUsername = uniqueName("admin_user");
+    await insertUser({
       _id: adminUserId,
       username: adminUsername,
-      email: "admin@test.com",
+      email: adminEmail,
       emailVerified: true,
     });
 
@@ -92,7 +97,7 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("throws when admin email not found in database", async () => {
-    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = "nonexistent@test.com";
+    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = uniqueEmail("nonexistent");
 
     await expect(
       resolveDefaultAdminUser(ObjectId, "test", createMongoClient()),
@@ -102,7 +107,7 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("throws when admin username not found in database", async () => {
-    process.env.MIGRATION_DEFAULT_ADMIN_USERNAME = "nonexistent_user";
+    process.env.MIGRATION_DEFAULT_ADMIN_USERNAME = uniqueName("nonexistent_user");
 
     await expect(
       resolveDefaultAdminUser(ObjectId, "test", createMongoClient()),
@@ -162,16 +167,14 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("returns hex string ID, not ObjectId", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
+    const adminEmail = uniqueEmail("admin");
     const adminUserId = new ObjectId();
-    await usersCollection.insertOne({
+    await insertUser({
       _id: adminUserId,
-      email: "admin@test.com",
+      email: adminEmail,
     });
 
-    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = "admin@test.com";
+    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = adminEmail;
 
     const result = await resolveDefaultAdminUser(
       ObjectId,
@@ -184,12 +187,9 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("handles missing user fields gracefully (fallback empty strings)", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
     const adminUserId = new ObjectId();
     // Insert user with minimal fields (no email/username)
-    await usersCollection.insertOne({
+    await insertUser({
       _id: adminUserId,
     });
 
@@ -204,17 +204,15 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("handles user with ObjectId as string in database", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
+    const adminEmail = uniqueEmail("admin");
     const adminIdHex = new ObjectId().toHexString();
     // Insert user with string ID instead of ObjectId
-    await usersCollection.insertOne({
+    await insertUser({
       _id: adminIdHex,
-      email: "admin@test.com",
+      email: adminEmail,
     } as never);
 
-    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = "admin@test.com";
+    process.env.MIGRATION_DEFAULT_ADMIN_EMAIL = adminEmail;
 
     const result = await resolveDefaultAdminUser(
       ObjectId,
@@ -226,17 +224,14 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("preserves environment-based email and username when available", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
     const adminUserId = new ObjectId();
-    const envEmail = "env@test.com";
-    const envUsername = "env_admin";
+    const envEmail = uniqueEmail("env");
+    const envUsername = uniqueName("env_admin");
 
     process.env.MIGRATION_DEFAULT_ADMIN_USER_ID = adminUserId.toHexString();
     // NOTE: Only set USER_ID, not EMAIL or USERNAME, to avoid multiple selector error
 
-    await usersCollection.insertOne({
+    await insertUser({
       _id: adminUserId,
       email: envEmail,
       username: envUsername,
@@ -249,14 +244,11 @@ describe("resolveDefaultAdminUser", () => {
   });
 
   it("updates email and username from database on email/username lookup", async () => {
-    const db = createMongoClient().db();
-    const usersCollection = db.collection("user");
-
     const adminUserId = new ObjectId();
-    const dbEmail = "db@test.com";
-    const dbUsername = "db_admin";
+    const dbEmail = uniqueEmail("db");
+    const dbUsername = uniqueName("db_admin");
 
-    await usersCollection.insertOne({
+    await insertUser({
       _id: adminUserId,
       email: dbEmail,
       username: dbUsername,
