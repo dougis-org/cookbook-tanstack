@@ -8,8 +8,14 @@
  * Mongoose auth models.
  */
 import mongoose from "mongoose";
+import { isSharedDb } from "./shared-db";
 
 export async function withCleanDb<T>(fn: () => Promise<T>): Promise<T> {
+  // Shared-DB mode (TEST_SHARED_DB=1): never wipe — other workers' data lives here.
+  // Tests that still rely on a clean slate will fail visibly until migrated to
+  // unique data + scoped cleanup (see cleanup.ts).
+  if (isSharedDb()) return fn();
+
   // Clear Mongoose-managed collections
   const mongooseCollections = Object.values(mongoose.connection.collections);
   await Promise.all(mongooseCollections.map((c) => c.deleteMany({})));

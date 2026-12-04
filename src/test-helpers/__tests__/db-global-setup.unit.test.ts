@@ -5,7 +5,14 @@
  * Each test uses vi.resetModules() + vi.doMock() to get a fresh module
  * instance with a fresh (unset) `mongod` variable.
  */
-import { describe, it, expect, vi, afterEach } from "vitest"
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest"
+
+beforeEach(() => {
+  // Default-mode tests below; the shared-mode block re-enables the flag.
+  vi.stubEnv("TEST_SHARED_DB", "")
+  // Don't let a developer's exported TEST_MONGODB_URI change which path runs (order-independent under shuffle).
+  vi.stubEnv("TEST_MONGODB_URI", "")
+})
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -110,5 +117,32 @@ describe("teardown", () => {
       "Failed to stop mongodb-memory-server:",
       expect.any(Error),
     )
+  })
+})
+
+describe("setup in shared mode (TEST_SHARED_DB=1)", () => {
+  it("connects to the shared database and seeds reference data once", async () => {
+    vi.resetModules()
+    vi.stubEnv("TEST_SHARED_DB", "1")
+    vi.stubEnv("TEST_SHARED_DB_NAME", "shared_x")
+    process.env.TEST_MONGODB_URI = "mongodb://127.0.0.1:27017/?directConnection=true"
+
+    const mockConnect = vi.fn().mockResolvedValue(undefined)
+    const seeds = ["meals", "courses", "preparations", "classifications"].map((n) => {
+      const fn = vi.fn().mockResolvedValue(undefined)
+      const key = `seed${n[0].toUpperCase()}${n.slice(1)}`
+      vi.doMock(`@/db/seeds/${n}`, () => ({ [key]: fn }))
+      return fn
+    })
+    vi.doMock("mongodb-memory-server", () => ({ MongoMemoryReplSet: { create: vi.fn() } }))
+    vi.doMock("mongoose", () => ({
+      default: { connect: mockConnect, disconnect: vi.fn().mockResolvedValue(undefined) },
+    }))
+
+    const { setup } = await import("@/test-helpers/db-global-setup")
+    await setup()
+
+    expect(mockConnect).toHaveBeenLastCalledWith(expect.stringContaining("/shared_x"))
+    for (const fn of seeds) expect(fn).toHaveBeenCalledTimes(1)
   })
 })
