@@ -1,9 +1,12 @@
 // @vitest-environment node
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { TRPCError } from '@trpc/server'
-import { withCleanDb } from '@/test-helpers/with-clean-db'
+import { Types } from 'mongoose'
+import { Recipe } from '@/db/models'
+import { createCleanupTracker } from '@/test-helpers/cleanup'
 import { RECIPE_EXPORT_VERSION } from '@/lib/export'
-import { seedUserWithBetterAuth, makeAuthCaller, makeTieredCaller } from './test-helpers'
+import type { UserTier } from '@/types/user'
+import { makeAuthCaller } from './test-helpers'
 
 vi.mock('@/lib/auth', () => ({ auth: { api: { getSession: vi.fn() } } }))
 vi.mock('@/lib/recipe-url-import', () => ({
@@ -31,7 +34,27 @@ const PARSED_RECIPE = {
   _version: RECIPE_EXPORT_VERSION,
 }
 
+const track = createCleanupTracker()
+const ownerIds: string[] = []
+
+async function seedUser() {
+  const user = await track.createUser()
+  ownerIds.push(user.id)
+  return user
+}
+
+async function makeTieredCaller(tier: UserTier) {
+  const user = await seedUser()
+  return makeAuthCaller(user.id, { tier })
+}
+
 describe('recipes.importFromUrl', () => {
+  afterEach(async () => {
+    // importFromUrl creates recipes owned by the test users; delete only those.
+    await Recipe.collection.deleteMany({ userId: { $in: ownerIds.splice(0).map((id) => new Types.ObjectId(id)) } })
+    await track.cleanup()
+  })
+
   beforeEach(async () => {
     vi.clearAllMocks()
     mockFetchAndNormalize.mockResolvedValue(PARSED_RECIPE)
@@ -40,12 +63,10 @@ describe('recipes.importFromUrl', () => {
   })
 
   it('throws PAYMENT_REQUIRED when user tier cannot import', async () => {
-    await withCleanDb(async () => {
-      const caller = await makeTieredCaller(NON_IMPORT_TIER)
-      await expect(
-        caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
-      ).rejects.toMatchObject({ code: 'PAYMENT_REQUIRED' })
-    })
+    const caller = await makeTieredCaller(NON_IMPORT_TIER)
+    await expect(
+      caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
+    ).rejects.toMatchObject({ code: 'PAYMENT_REQUIRED' })
   })
 
   it('throws UNAUTHORIZED when user is not authenticated', async () => {
@@ -57,33 +78,29 @@ describe('recipes.importFromUrl', () => {
   })
 
   it('throws TOO_MANY_REQUESTS when rate limit exceeded', async () => {
-    await withCleanDb(async () => {
-      const user = await seedUserWithBetterAuth()
-      const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
+    const user = await seedUser()
+    const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
 
-      const { urlImportRateLimiter } = await import('@/lib/rate-limiter')
-      for (let i = 0; i < 10; i++) {
-        urlImportRateLimiter.record(user.id)
-      }
+    const { urlImportRateLimiter } = await import('@/lib/rate-limiter')
+    for (let i = 0; i < 10; i++) {
+      urlImportRateLimiter.record(user.id)
+    }
 
-      await expect(
-        caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
-      ).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' })
-    })
+    await expect(
+      caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
+    ).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS' })
   })
 
   it('creates a recipe and returns its id on success', async () => {
-    await withCleanDb(async () => {
-      const user = await seedUserWithBetterAuth()
-      const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
+    const user = await seedUser()
+    const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
 
-      const result = await caller.recipes.importFromUrl({
-        url: 'https://example.com/recipe',
-      })
-
-      expect(result).toHaveProperty('id')
-      expect(typeof result.id).toBe('string')
+    const result = await caller.recipes.importFromUrl({
+      url: 'https://example.com/recipe',
     })
+
+    expect(result).toHaveProperty('id')
+    expect(typeof result.id).toBe('string')
   })
 
   it('propagates TRPCError from fetchAndNormalizeRecipe', async () => {
@@ -91,26 +108,22 @@ describe('recipes.importFromUrl', () => {
       new TRPCError({ code: 'BAD_REQUEST', message: 'URL not allowed' })
     )
 
-    await withCleanDb(async () => {
-      const user = await seedUserWithBetterAuth()
-      const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
+    const user = await seedUser()
+    const caller = await makeAuthCaller(user.id, { tier: EXEC_TIER })
 
-      await expect(
-        caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
-      ).rejects.toMatchObject({ code: 'BAD_REQUEST', message: 'URL not allowed' })
-    })
+    await expect(
+      caller.recipes.importFromUrl({ url: 'https://example.com/recipe' })
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST', message: 'URL not allowed' })
   })
 
   it('admin bypasses tier check', async () => {
-    await withCleanDb(async () => {
-      const user = await seedUserWithBetterAuth()
-      const caller = await makeAuthCaller(user.id, { isAdmin: true })
+    const user = await seedUser()
+    const caller = await makeAuthCaller(user.id, { isAdmin: true })
 
-      const result = await caller.recipes.importFromUrl({
-        url: 'https://example.com/recipe',
-      })
-
-      expect(result).toHaveProperty('id')
+    const result = await caller.recipes.importFromUrl({
+      url: 'https://example.com/recipe',
     })
+
+    expect(result).toHaveProperty('id')
   })
 })
