@@ -66,23 +66,23 @@ describe("backfillSourceSlugs()", () => {
   it("TC-2.1 — derives slug from name", async () => {
     // Insert without slug via raw collection to bypass Mongoose required validation
     const id = uniqueId();
-    await insertUnslugged(`Bon Appetit ${id}`);
+    const docId = await insertUnslugged(`Bon Appetit ${id}`);
 
     const { backfillSourceSlugs } = await import("@/db/seeds/sources");
     await backfillSourceSlugs();
 
-    const doc = await Source.findOne({ name: `Bon Appetit ${id}` });
+    const doc = await Source.findById(docId);
     expect(doc?.slug).toBe(`bon-appetit-${id}`);
   });
 
   it("TC-2.2 — .com source name produces run-together slug", async () => {
     const id = uniqueId();
-    await insertUnslugged(`allrecipies.com ${id}`);
+    const docId = await insertUnslugged(`allrecipies.com ${id}`);
 
     const { backfillSourceSlugs } = await import("@/db/seeds/sources");
     await backfillSourceSlugs();
 
-    const doc = await Source.findOne({ name: `allrecipies.com ${id}` });
+    const doc = await Source.findById(docId);
     expect(doc?.slug).toBe(`allrecipiescom-${id}`);
   });
 
