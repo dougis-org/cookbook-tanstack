@@ -12,6 +12,7 @@ vi.mock("@/lib/mail", () => ({ sendEmail: vi.fn().mockResolvedValue(undefined) }
 
 import { getBetterAuthCollection } from "@/db"
 import { randomBytes } from "node:crypto"
+import { ObjectId } from "mongodb"
 import { uniqueEmail } from "@/test-helpers/unique"
 import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
 
@@ -20,7 +21,7 @@ import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
 let auth: (typeof import("@/lib/auth"))["auth"]
 let headers: Headers
 let email: string
-const signedUpEmails: string[] = []
+const signedUpUserIds: string[] = []
 // Throwaway credential generated per run (never a literal in source).
 const testPassword = randomBytes(16).toString("hex")
 
@@ -31,11 +32,11 @@ async function storedUser() {
 beforeAll(async () => {
   auth = (await import("@/lib/auth")).auth
   email = uniqueEmail("placement")
-  signedUpEmails.push(email)
   const res = await auth.api.signUpEmail({
     body: { email, password: testPassword, name: "Placement Tester" },
     returnHeaders: true,
   })
+  signedUpUserIds.push(res.response.user.id)
   const cookie = res.headers
     .getSetCookie()
     .map((c) => c.split(";")[0])
@@ -45,24 +46,24 @@ beforeAll(async () => {
 
 // Scoped cleanup: remove only the accounts this file signed up (user, session, account rows).
 afterAll(async () => {
-  for (const e of signedUpEmails) {
-    const user = await getBetterAuthCollection("user").findOne({ email: { $eq: e } })
-    if (!user) continue
-    for (const userId of [user._id, user._id.toString()]) {
+  for (const id of signedUpUserIds) {
+    const _id = new ObjectId(id)
+    for (const userId of [_id, id]) {
       await getBetterAuthCollection("session").deleteMany({ userId } as never)
       await getBetterAuthCollection("account").deleteMany({ userId } as never)
     }
-    await getBetterAuthCollection("user").deleteOne({ _id: user._id })
+    await getBetterAuthCollection("user").deleteOne({ _id })
   }
 })
 
 describe("print placement server-side validation", () => {
   it("stores new-account defaults", async () => {
     // Fresh account so the result does not depend on other tests having updated the shared one.
-    const freshEmail = uniqueEmail("placement")
-    signedUpEmails.push(freshEmail)
-    await auth.api.signUpEmail({ body: { email: freshEmail, password: testPassword, name: "Placement Tester" } })
-    const user = await getBetterAuthCollection("user").findOne({ email: { $eq: freshEmail } })
+    const fresh = await auth.api.signUpEmail({
+      body: { email: uniqueEmail("placement"), password: testPassword, name: "Placement Tester" },
+    })
+    signedUpUserIds.push(fresh.user.id)
+    const user = await getBetterAuthCollection("user").findOne({ _id: new ObjectId(fresh.user.id) })
     expect(user?.printCategory).toBe("footer")
     expect(user?.printDifficulty).toBe("none")
   })

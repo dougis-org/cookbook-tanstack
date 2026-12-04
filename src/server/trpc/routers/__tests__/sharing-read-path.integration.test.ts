@@ -17,7 +17,12 @@ import {
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 
 const track = createCleanupTracker();
-afterEach(() => track.cleanup());
+const noteRecipeIds: unknown[] = [];
+afterEach(async () => {
+  // Notes created through the router are not tracked individually; remove those on this test's recipes.
+  await RecipeNote.collection.deleteMany({ recipeId: { $in: noteRecipeIds.splice(0) } });
+  await track.cleanup();
+});
 const fixtures = createSharingFixtures(track);
 const seedUserWithBetterAuth = () => track.createUser();
 
@@ -109,8 +114,7 @@ describe("Task 3.1 — recipient visibility via ctx.sharedOwnerIds", () => {
     const result = await caller.privateRecipeNotes.upsert({ recipeId: privateRecipe.id, body: "Great recipe" });
 
     expect(result).toEqual({ success: true });
-    const note = await RecipeNote.findOne({ recipeId: { $eq: privateRecipe.id }, userId: { $eq: recipient.id } });
-    if (note) track.add(RecipeNote, note._id);
+    noteRecipeIds.push(privateRecipe._id);
   });
 
   it("cookbooks.addRecipe allows adding the owner's shared recipe to the recipient's own cookbook", async () => {
