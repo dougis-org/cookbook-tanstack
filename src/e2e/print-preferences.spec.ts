@@ -221,6 +221,12 @@ test.describe("Cookbook print shows header, footer and #N per recipe", () => {
       await expect(footer).toContainText("Serves: 4");
       await expect(footer).toContainText("Desserts");
       await expect(footer.getByTestId("cookbook-recipe-position-label")).toHaveText(`#${i + 1}`);
+      const items = footer.getByTestId("print-footer-item");
+      await expect(items).toHaveCount(3);
+      const tracks = await footer.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+      expect(tracks).toBe(3);
+      const aligns = await items.evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
+      expect(aligns).toEqual(["left", "center", "right"]);
       await expect(footer).toHaveCSS("break-inside", "avoid");
 
       const sectionBox = await section.boundingBox();
@@ -273,7 +279,8 @@ test.describe("Added by prints in a collaborative cookbook with every element no
     await expect(section.getByTestId("print-meta-line")).toHaveText("Added by: Olive Owner");
     const footer = section.getByTestId("print-footer-row");
     await expect(footer).toHaveText("#1");
-    await expect(footer.getByTestId("print-footer-items")).toHaveCount(0);
+    await expect(footer.getByTestId("print-footer-item")).toHaveCount(1);
+    await expect(footer.getByTestId("print-footer-item")).toHaveCSS("text-align", "left");
   });
 });
 

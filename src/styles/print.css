@@ -89,7 +89,8 @@
     page: cookbook-page;
   }
 
-  /* Per-recipe footer row (footer-placed items + printFooter); never split across pages. */
+  /* Per-recipe footer row: a grid with one equal column per item (footer-placed items,
+     then printFooter last), aligned by position; never split across pages. */
   .print-footer-row {
     break-inside: avoid;
     page-break-inside: avoid;

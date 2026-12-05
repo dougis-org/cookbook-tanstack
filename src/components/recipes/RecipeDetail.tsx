@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { scaleQuantity } from '@/lib/servings'
+import { footerAlignments, type FooterAlignment } from '@/lib/printFooterLayout'
 import { formatMinutesOrNA } from '@/lib/recipeDisplay'
 import type { Recipe, TaxonomyItem } from '@/types/recipe'
 import ClassificationBadge from '@/components/ui/ClassificationBadge'
@@ -128,6 +129,18 @@ function printMetaText(key: PrintMetaKey, recipe: Recipe, servings: number): str
   }
 }
 
+interface FooterCell {
+  key: string
+  content: ReactNode
+  isNode: boolean
+}
+
+const FOOTER_ALIGN_CLASS: Record<FooterAlignment, string> = {
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
+}
+
 const PRINT_META_ORDER: PrintMetaKey[] = [
   'printPrepTime',
   'printCookTime',
@@ -169,7 +182,11 @@ export default function RecipeDetail({
   const headerItems = printMetaItems('header', printPreferences, recipe, currentServings)
   if (recipe.addedByName) headerItems.push(`Added by: ${recipe.addedByName}`)
   const headerLine = headerItems.join(PRINT_META_SEPARATOR)
-  const footerItems = printMetaItems('footer', printPreferences, recipe, currentServings)
+  const footerCells: FooterCell[] = printMetaItems('footer', printPreferences, recipe, currentServings).map(
+    (text) => ({ key: text, content: text, isNode: false }),
+  )
+  if (printFooter) footerCells.push({ key: 'footer-node', content: printFooter, isNode: true })
+  const footerAligns = footerAlignments(footerCells.length)
   const instructionLines = useMemo(() => splitLines(recipe.instructions), [recipe.instructions])
   const instructionSteps = useMemo(() => {
     let stepNumber = 0
@@ -486,19 +503,21 @@ export default function RecipeDetail({
             </section>
           )}
 
-          {(footerItems.length > 0 || printFooter) && (
+          {footerCells.length > 0 && (
             <div
               data-testid="print-footer-row"
-              className="print-footer-row hidden print:flex items-baseline justify-between gap-4 mt-4 pt-2 border-t border-[var(--theme-print-border)] text-sm text-[var(--theme-print-fg-muted)] print:break-inside-avoid"
+              className="print-footer-row hidden print:grid items-baseline gap-4 mt-4 pt-2 border-t border-[var(--theme-print-border)] text-sm text-[var(--theme-print-fg-muted)] print:break-inside-avoid"
+              style={{ gridTemplateColumns: `repeat(${footerCells.length}, 1fr)` }}
             >
-              {footerItems.length > 0 && (
-                <span data-testid="print-footer-items">{footerItems.join(PRINT_META_SEPARATOR)}</span>
-              )}
-              {printFooter && (
-                <span data-testid="print-footer-node" className="ml-auto">
-                  {printFooter}
+              {footerCells.map((cell, i) => (
+                <span
+                  key={cell.key}
+                  data-testid="print-footer-item"
+                  className={FOOTER_ALIGN_CLASS[footerAligns[i]]}
+                >
+                  {cell.isNode ? <span data-testid="print-footer-node">{cell.content}</span> : cell.content}
                 </span>
-              )}
+              ))}
             </div>
           )}
         </div>
