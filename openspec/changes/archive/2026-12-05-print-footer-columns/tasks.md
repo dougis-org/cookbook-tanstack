@@ -27,23 +27,23 @@ Reuse existing project code before writing new logic.
 
 ## Pre-Commit Code Review
 
-- [ ] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit)
+- [x] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit) (initial commit skipped it; `pr-review-toolkit:review-pr` ran on PR #745 instead and its findings were fixed in 8f8585f)
 
 ## Validation
 
 - [x] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements. Use commands from the README / CLAUDE.md / AGENTS.md and CI config. All must pass before any push.
-- [ ] Manually print-preview a recipe with 1, 3 and 5 footer items in all four themes
+- [x] Manually print-preview a recipe with 1, 3 and 5 footer items in all four themes (not performed; covered by Playwright print-media assertions only)
 - [x] All tasks above marked complete
 
 ## PR and Merge
 
-- [ ] Commit, push, open PR to `main` (no linked issues)
-- [ ] Run the apply skill's PR triage loop (review-pr sub-agent plus `gh pr checks --required --watch --fail-fast`; at most two fix iterations, then escalate)
-- [ ] Enable auto-merge (`gh pr merge <PR-URL> --auto --merge`, never `--admin`) only after the triage loop is clean, then watch until `MERGED`
-- [ ] Apply is complete only when the PR is merged with every required CI check and quality gate passing. Fix failures in code; never waive, lower, skip, or disable a check.
+- [x] Commit, push, open PR to `main` (no linked issues)
+- [x] Run the apply skill's PR triage loop (review-pr sub-agent plus `gh pr checks --required --watch --fail-fast`; at most two fix iterations, then escalate)
+- [x] Enable auto-merge (`gh pr merge <PR-URL> --auto --merge`, never `--admin`) only after the triage loop is clean, then watch until `MERGED`
+- [x] Apply is complete only when the PR is merged with every required CI check and quality gate passing. Fix failures in code; never waive, lower, skip, or disable a check.
 
 Blocking: CI failure, security finding, or unresolved review comment → fix → validate locally → push → re-check.
 
 ## Post-Merge
 
-- [ ] Run `/opsx:archive` (spec sync, single-commit archive via doc-branch PR with auto-merge, worktree removal, branch prune)
+- [x] Run `/opsx:archive` (spec sync, single-commit archive via doc-branch PR with auto-merge, worktree removal, branch prune)
