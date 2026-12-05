@@ -76,11 +76,42 @@ The system SHALL render, at the end of each printed recipe, a single print-only 
 
 The system SHALL include each present header-placed field (prepTime, cookTime, servings, difficulty, and the classification name for Category) in the compact line, joined by ` · `. `prepTime` and `cookTime` use truthy guards (omit `0` and null); `servings` and `difficulty` use `!= null` guards (`servings: 0` is valid). Servings reflects `currentServings` (the user-scaled value). Category prints the classification name as plain text and prints nothing when the recipe has no classification. The same value rules apply to footer-placed fields, each rendered as its own footer column instead of joined.
 
+#### Scenario: All fields present
+
+- **Given** a recipe with `prepTime: 15`, `cookTime: 30`, `servings: 4`, `difficulty: "medium"` and all four placed in `header`
+- **When** `RecipeDetail` renders
+- **Then** the `print-meta-line` element contains `Prep: 15m`, `Cook: 30m`, `Serves: 4`, and `Medium` separated by ` · `
+
+#### Scenario: Partial fields — only some non-null
+
+- **Given** a recipe with `prepTime: 20`, `cookTime: null`, `servings: null`, `difficulty: "easy"` and all four placed in `header`
+- **When** `RecipeDetail` renders
+- **Then** the `print-meta-line` contains `Prep: 20m` and `Easy`, does not contain `Cook:` or `Serves:`, and contains no `N/A`
+
+#### Scenario: Scaled servings reflected
+
+- **Given** a recipe with `servings: 4`, the user has incremented the count to `5`, and Servings is placed in `header`
+- **When** `RecipeDetail` renders
+- **Then** the `print-meta-line` contains `Serves: 5`
+
+#### Scenario: Category in header
+
+- **Given** a recipe with classification "Soups" and Category placed in `header`
+- **When** `RecipeDetail` renders
+- **Then** `print-meta-line` contains `Soups`
+
+#### Scenario: No classification
+
+- **Given** a recipe without a classification and Category placed in `footer`
+- **When** `RecipeDetail` renders
+- **Then** the footer row does not contain a Category entry
+
 #### Scenario: Footer fields are separate columns
 
 - **Given** Prep time and Servings set to `footer` with values present
 - **When** the footer renders
 - **Then** `Prep:` and `Serves:` appear in separate columns and no ` · ` separator appears in the footer
+
 
 ## Traceability
 
