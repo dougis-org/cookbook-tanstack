@@ -24,12 +24,6 @@ exclude_patterns:
 # Exclude SQL migration files from SQL Server-specific analysis
 exclude_paths:
   - drizzle/**
-  # Test code: fixtures/cleanup use variable-keyed Mongo lookups that security
-  # rules (e.g. NoSQL-injection) flag as false positives.
-  - "**/__tests__/**"
-  - "**/*.test.ts"
-  - "**/*.test.tsx"
-  - src/test-helpers/**
 
 # Pattern exclusions: disable SQL Server T-SQL specific checks
 # These patterns do not apply to PostgreSQL 16
@@ -49,6 +43,14 @@ engines:
     enabled: true
   semgrep:
     enabled: true
+    # Security rules (e.g. NoSQL-injection) false-positive on variable-keyed Mongo
+    # lookups in test fixtures/cleanup. Only Semgrep skips test code; duplication
+    # and complexity are still checked there.
+    exclude_paths:
+      - "**/__tests__/**"
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+      - src/test-helpers/**
 
 # Coverage-specific exclusions — separate from static-analysis exclude_patterns.
 # Without this section, Codacy counts node_modules as coverable lines when
