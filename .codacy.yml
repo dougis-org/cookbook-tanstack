@@ -24,6 +24,12 @@ exclude_patterns:
 # Exclude SQL migration files from SQL Server-specific analysis
 exclude_paths:
   - drizzle/**
+  # Test code: fixtures/cleanup use variable-keyed Mongo lookups that security
+  # rules (e.g. NoSQL-injection) flag as false positives.
+  - "**/__tests__/**"
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - src/test-helpers/**
 
 # Pattern exclusions: disable SQL Server T-SQL specific checks
 # These patterns do not apply to PostgreSQL 16
