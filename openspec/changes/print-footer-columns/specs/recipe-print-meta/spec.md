@@ -1,0 +1,89 @@
+## MODIFIED Requirements
+
+### Requirement: Print footer row
+
+The system SHALL render, at the end of each printed recipe, a single print-only footer row with one column per item: the elements placed in `footer` (fixed order), then the `printFooter` node (cookbook print `#N`) last. With n items the first floor(n/2) SHALL be left-aligned, the last floor(n/2) right-aligned, and for odd n greater than 1 the middle item centered; one item is left-aligned. The row SHALL render only with at least one item, SHALL use `break-inside: avoid`, and SHALL render once per recipe.
+
+#### Scenario: Single item (default category footer)
+
+- **Given** a recipe with a classification and default preferences, printed from the recipe page
+- **When** the footer renders
+- **Then** the row has one column containing the classification name, left-aligned
+- **And** no `printFooter` content is present
+
+#### Scenario: Two items
+
+- **Given** Category and Servings set to `footer`
+- **When** the footer renders
+- **Then** there are 2 columns; the first is left-aligned and the second right-aligned
+
+#### Scenario: Three items
+
+- **Given** Prep time, Servings and Category set to `footer`
+- **When** the footer renders
+- **Then** there are 3 columns aligned left, center, right
+
+#### Scenario: Four items
+
+- **Given** four elements set to `footer`
+- **When** the footer renders
+- **Then** there are 4 columns aligned left, left, right, right
+
+#### Scenario: Five items
+
+- **Given** all five elements set to `footer`
+- **When** the footer renders
+- **Then** there are 5 columns aligned left, left, center, right, right
+
+#### Scenario: Six items
+
+- **Given** all five elements set to `footer` and a cookbook recipe on page 12
+- **When** the cookbook print page renders
+- **Then** there are 6 columns aligned left, left, left, right, right, right, with `#12` in the last column
+
+#### Scenario: Footer items combined with cookbook page number
+
+- **Given** a cookbook recipe on page 12 with Category and Servings set to `footer`
+- **When** the cookbook print page renders
+- **Then** there are 3 columns: Servings (left), Category (center), `#12` (right)
+- **And** exactly one footer row exists for that recipe
+
+#### Scenario: Cookbook with no footer items
+
+- **Given** a cookbook recipe on page 12 with every element set to `none`
+- **When** the cookbook print page renders
+- **Then** the footer row has one column containing `#12`, left-aligned
+
+#### Scenario: Items share equal columns
+
+- **Given** a footer row with n items in print media
+- **When** the layout is computed
+- **Then** the row has n grid columns of `1fr` and an item needing more room than its share widens its column
+
+#### Scenario: Nothing to show
+
+- **Given** a single recipe with every element `none` or not in the footer and no `printFooter`
+- **When** it is printed
+- **Then** no footer row is rendered
+
+#### Scenario: Footer is print-only
+
+- **Given** any recipe
+- **When** it renders in a screen context
+- **Then** the footer row is not visible
+
+### Requirement: FR3 — Compact line shows all non-null/non-zero fields
+
+The system SHALL include each present header-placed field (prepTime, cookTime, servings, difficulty, and the classification name for Category) in the compact line, joined by ` · `. `prepTime` and `cookTime` use truthy guards (omit `0` and null); `servings` and `difficulty` use `!= null` guards (`servings: 0` is valid). Servings reflects `currentServings` (the user-scaled value). Category prints the classification name as plain text and prints nothing when the recipe has no classification. The same value rules apply to footer-placed fields, each rendered as its own footer column instead of joined.
+
+#### Scenario: Footer fields are separate columns
+
+- **Given** Prep time and Servings set to `footer` with values present
+- **When** the footer renders
+- **Then** `Prep:` and `Serves:` appear in separate columns and no ` · ` separator appears in the footer
+
+## Traceability
+
+- Proposal element (per-item columns, alignment rule) -> Print footer row; Design Decisions 1, 2 -> Print footer row; Requirement -> Tasks 1, 2, 3.
+- Proposal element (`#N` as last item) -> Print footer row; Design Decision 3 -> Tasks 2, 3.
+- FR3 wording -> Tasks 2, 4.
