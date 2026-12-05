@@ -32,7 +32,7 @@
 
 ## What Changes
 
-- `RecipeDetail` footer row renders one element per item in a CSS grid (`repeat(n, 1fr)`), aligned by position. The joined `print-footer-items` span is removed; each item gets `data-testid="print-footer-item"`, and the `#N` item keeps `data-testid="print-footer-node"`.
+- `RecipeDetail` footer row renders one element per item in a CSS grid (`repeat(n, 1fr)`), aligned by position. The joined `print-footer-items` span is removed; each item gets `data-testid="print-footer-item"`, and the `#N` content is wrapped in a `data-testid="print-footer-node"` span inside its cell.
 - New pure helper `footerAlignments(count)` returning `'left' | 'center' | 'right'` per position.
 - `openspec/specs/recipe-print-meta/spec.md`: MODIFIED `Print footer row` and `FR3` requirements.
 

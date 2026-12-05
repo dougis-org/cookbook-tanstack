@@ -25,7 +25,7 @@
 
 ### Decision 3: `#N` is the last item, built from one ordered array
 
-- Chosen: build `footerCells: ReactNode[]` as meta item strings followed by `printFooter` when truthy; the row renders when the array is non-empty. The `#N` cell keeps `data-testid="print-footer-node"`. A future user-defined order only changes how this array is built.
+- Chosen: build `footerCells: ReactNode[]` as meta item strings followed by `printFooter` when truthy; the row renders when the array is non-empty. The `#N` content is wrapped in an inner `data-testid="print-footer-node"` span inside its `print-footer-item` cell. Cells are keyed by `PrintMetaKey` (`footer-node` for `#N`), never by display text. A future user-defined order only changes how this array is built.
 - Proposal element addressed: `#N` counts as an item; future ordering.
 - Requirements and testability: scenarios "Footer items combined with cookbook page number" and "Cookbook with no footer items".
 

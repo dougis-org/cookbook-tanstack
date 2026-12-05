@@ -1502,6 +1502,16 @@ describe("RecipeDetail — per-element print placement (PR 2)", () => {
     render(<RecipeDetail recipe={full} printPreferences={prefs({ printPrepTime: "footer", printServings: "footer", printCategory: "footer" })} />)
     expect(footerCells().map((c) => c.textContent)).toEqual(["Prep: 15m", "Serves: 4", "Soups"])
     expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-center"], ["text-right"]])
+    expect(screen.getByTestId("print-footer-row").textContent).not.toContain(" · ")
+  })
+
+  it("footer cells with identical text render separately without duplicate-key warnings", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {})
+    const dup = makeRecipe({ difficulty: "easy", classificationId: "c1", classificationName: "Easy" })
+    render(<RecipeDetail recipe={dup} printPreferences={prefs({ printDifficulty: "footer", printCategory: "footer" })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Easy", "Easy"])
+    expect(errorSpy.mock.calls.flat().join(" ")).not.toContain("same key")
+    errorSpy.mockRestore()
   })
 
   it("four and five footer items follow the alignment rule", () => {

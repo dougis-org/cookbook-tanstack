@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, within } from '@testing-library/react'
 
 // Composition test: real RecipeDetail inside the cookbook print route, so the
-// footer row (footer items on the left, `#N` printFooter on the right) is
-// exercised end to end. Other cookbook print tests mock RecipeDetail.
+// footer row (one grid column per footer item, with `#N` printFooter as the
+// last column, aligned by position) is exercised end to end. Other cookbook print tests mock RecipeDetail.
 
 vi.mock('@tanstack/react-router', async () => {
   const { createRouterMock } = await import('@/test-helpers/mocks')

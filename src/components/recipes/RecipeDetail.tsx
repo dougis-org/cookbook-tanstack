@@ -141,6 +141,11 @@ const FOOTER_ALIGN_CLASS: Record<FooterAlignment, string> = {
   right: 'text-right',
 }
 
+interface PrintMetaItem {
+  key: PrintMetaKey
+  text: string
+}
+
 const PRINT_META_ORDER: PrintMetaKey[] = [
   'printPrepTime',
   'printCookTime',
@@ -154,10 +159,10 @@ function printMetaItems(
   prefs: PrintPreferences,
   recipe: Recipe,
   servings: number,
-): string[] {
+): PrintMetaItem[] {
   return PRINT_META_ORDER.filter((key) => prefs[key] === zone)
-    .map((key) => printMetaText(key, recipe, servings))
-    .filter((text): text is string => text !== null)
+    .map((key) => ({ key, text: printMetaText(key, recipe, servings) }))
+    .filter((item): item is PrintMetaItem => item.text !== null)
 }
 
 // skipcq: JS-R1005 -- pre-existing component-wide complexity from its many conditional
@@ -179,11 +184,11 @@ export default function RecipeDetail({
     const factor = currentServings / recipe.servings
     return ingredientLines.map((line) => (line === '' ? line : scaleQuantity(line, factor)))
   }, [currentServings, ingredientLines, recipe.servings])
-  const headerItems = printMetaItems('header', printPreferences, recipe, currentServings)
+  const headerItems = printMetaItems('header', printPreferences, recipe, currentServings).map(({ text }) => text)
   if (recipe.addedByName) headerItems.push(`Added by: ${recipe.addedByName}`)
   const headerLine = headerItems.join(PRINT_META_SEPARATOR)
   const footerCells: FooterCell[] = printMetaItems('footer', printPreferences, recipe, currentServings).map(
-    (text) => ({ key: text, content: text, isNode: false }),
+    ({ key, text }) => ({ key, content: text, isNode: false }),
   )
   if (printFooter) footerCells.push({ key: 'footer-node', content: printFooter, isNode: true })
   const footerAligns = footerAlignments(footerCells.length)
