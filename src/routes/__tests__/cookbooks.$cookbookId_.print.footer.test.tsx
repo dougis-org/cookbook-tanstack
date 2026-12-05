@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, within } from '@testing-library/react'
 
 // Composition test: real RecipeDetail inside the cookbook print route, so the
-// footer row (footer items on the left, `#N` printFooter on the right) is
-// exercised end to end. Other cookbook print tests mock RecipeDetail.
+// footer row (one grid column per footer item, with `#N` printFooter as the
+// last column, aligned by position) is exercised end to end. Other cookbook print tests mock RecipeDetail.
 
 vi.mock('@tanstack/react-router', async () => {
   const { createRouterMock } = await import('@/test-helpers/mocks')
@@ -92,7 +92,10 @@ describe('CookbookPrintPage — footer row composition with the real RecipeDetai
     const rows = container.querySelectorAll<HTMLElement>('[data-testid="print-footer-row"]')
     expect(rows).toHaveLength(1)
     const row = within(rows[0])
-    expect(row.getByTestId('print-footer-items')).toHaveTextContent('Serves: 4 · Soups')
+    const cells = row.getAllByTestId('print-footer-item')
+    expect(cells.map((c) => c.textContent)).toEqual(['Serves: 4', 'Soups', '#1'])
+    expect(cells.map((c) => c.className.match(/text-(left|center|right)/)?.[0])).toEqual(['text-left', 'text-center', 'text-right'])
+    expect(rows[0].style.gridTemplateColumns).toBe('repeat(3, 1fr)')
     expect(row.getByTestId('cookbook-recipe-position-label')).toHaveTextContent('#1')
   })
 
@@ -107,8 +110,10 @@ describe('CookbookPrintPage — footer row composition with the real RecipeDetai
 
     const row = container.querySelector<HTMLElement>('[data-testid="print-footer-row"]')
     expect(row).not.toBeNull()
-    expect(within(row!).queryByTestId('print-footer-items')).toBeNull()
-    expect(row).toHaveTextContent(/^#1$/)
+    const cells = within(row!).getAllByTestId('print-footer-item')
+    expect(cells).toHaveLength(1)
+    expect(cells[0]).toHaveTextContent(/^#1$/)
+    expect(cells[0]).toHaveClass('text-left')
   })
 
   it('renders exactly one footer row per recipe, each with its own #N', () => {

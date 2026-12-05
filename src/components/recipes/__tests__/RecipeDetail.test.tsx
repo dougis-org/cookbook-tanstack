@@ -1472,14 +1472,67 @@ describe("RecipeDetail — per-element print placement (PR 2)", () => {
     expect(screen.getByTestId("print-footer-row").textContent).toContain("Serves: 5")
   })
 
-  it("footer row holds footer items joined by ' · ' with no printFooter", () => {
-    render(<RecipeDetail recipe={full} printPreferences={prefs({ printCategory: "footer", printDifficulty: "footer" })} />)
-    const row = screen.getByTestId("print-footer-row")
-    expect(row.textContent).toBe("Medium · Soups")
-    expect(screen.queryByTestId("print-footer-node")).not.toBeInTheDocument()
+  const footerCells = () => screen.getAllByTestId("print-footer-item")
+  const alignOf = (el: HTMLElement) => ["text-left", "text-center", "text-right"].filter((c) => el.classList.contains(c))
+  const allFooter = { printPrepTime: "footer", printCookTime: "footer", printServings: "footer", printDifficulty: "footer", printCategory: "footer" }
+  const fullAll = makeRecipe({
+    prepTime: 15, cookTime: 30, servings: 4, difficulty: "medium",
+    classificationId: "c1", classificationName: "Soups",
   })
 
-  it("footer row renders items left and printFooter right, once", () => {
+  it("single footer item is one left-aligned cell with no printFooter node", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({ printCategory: "footer" })} />)
+    const cells = footerCells()
+    expect(cells).toHaveLength(1)
+    expect(cells[0].textContent).toBe("Soups")
+    expect(alignOf(cells[0])).toEqual(["text-left"])
+    expect(screen.queryByTestId("print-footer-node")).not.toBeInTheDocument()
+    expect(screen.getByTestId("print-footer-row").style.gridTemplateColumns).toBe("repeat(1, 1fr)")
+  })
+
+  it("two footer items are left then right, in fixed order, in 2 columns", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({ printCategory: "footer", printDifficulty: "footer" })} />)
+    const cells = footerCells()
+    expect(cells.map((c) => c.textContent)).toEqual(["Medium", "Soups"])
+    expect(cells.map(alignOf)).toEqual([["text-left"], ["text-right"]])
+    expect(screen.getByTestId("print-footer-row").style.gridTemplateColumns).toBe("repeat(2, 1fr)")
+  })
+
+  it("three footer items are left, center, right", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({ printPrepTime: "footer", printServings: "footer", printCategory: "footer" })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Prep: 15m", "Serves: 4", "Soups"])
+    expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-center"], ["text-right"]])
+    expect(screen.getByTestId("print-footer-row").textContent).not.toContain(" · ")
+  })
+
+  it("footer cells with identical text render separately without duplicate-key warnings", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {})
+    const dup = makeRecipe({ difficulty: "easy", classificationId: "c1", classificationName: "Easy" })
+    render(<RecipeDetail recipe={dup} printPreferences={prefs({ printDifficulty: "footer", printCategory: "footer" })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Easy", "Easy"])
+    expect(errorSpy.mock.calls.flat().join(" ")).not.toContain("same key")
+    errorSpy.mockRestore()
+  })
+
+  it("four and five footer items follow the alignment rule", () => {
+    const { unmount } = render(<RecipeDetail recipe={fullAll} printPreferences={prefs({ ...allFooter, printCookTime: "none" })} />)
+    expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-left"], ["text-right"], ["text-right"]])
+    unmount()
+    render(<RecipeDetail recipe={fullAll} printPreferences={prefs(allFooter)} />)
+    expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-left"], ["text-center"], ["text-right"], ["text-right"]])
+  })
+
+  it("five footer items plus printFooter make six columns with the node last and right-aligned", () => {
+    render(<RecipeDetail recipe={fullAll} printPreferences={prefs(allFooter)} printFooter={<span>#12</span>} />)
+    const cells = footerCells()
+    expect(cells).toHaveLength(6)
+    expect(cells.map(alignOf)).toEqual([["text-left"], ["text-left"], ["text-left"], ["text-right"], ["text-right"], ["text-right"]])
+    expect(cells[5]).toContainElement(screen.getByTestId("print-footer-node"))
+    expect(cells[5]).toHaveTextContent("#12")
+    expect(screen.getByTestId("print-footer-row").style.gridTemplateColumns).toBe("repeat(6, 1fr)")
+  })
+
+  it("footer row renders items and printFooter as separate columns, once", () => {
     render(
       <RecipeDetail
         recipe={full}
@@ -1489,18 +1542,20 @@ describe("RecipeDetail — per-element print placement (PR 2)", () => {
     )
     const rows = screen.getAllByTestId("print-footer-row")
     expect(rows).toHaveLength(1)
-    const items = screen.getByTestId("print-footer-items")
-    const node = screen.getByTestId("print-footer-node")
-    expect(items.textContent).toBe("Serves: 4 · Soups")
-    expect(node).toHaveTextContent("#12")
-    expect(items.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const cells = footerCells()
+    expect(cells.map((c) => c.textContent)).toEqual(["Serves: 4", "Soups", "#12"])
+    expect(cells.map(alignOf)).toEqual([["text-left"], ["text-center"], ["text-right"]])
+    expect(rows[0].textContent).not.toContain(" · ")
     expect(rows[0]).toContainElement(screen.getByTestId("recipe-footer"))
   })
 
-  it("footer row with only printFooter renders just that node", () => {
+  it("footer row with only printFooter renders one left-aligned node", () => {
     render(<RecipeDetail recipe={full} printPreferences={prefs({})} printFooter={<span>#3</span>} />)
     expect(screen.getByTestId("print-footer-row").textContent).toBe("#3")
-    expect(screen.queryByTestId("print-footer-items")).not.toBeInTheDocument()
+    const cells = footerCells()
+    expect(cells).toHaveLength(1)
+    expect(cells[0]).toContainElement(screen.getByTestId("print-footer-node"))
+    expect(alignOf(cells[0])).toEqual(["text-left"])
   })
 
   it("no footer row when no footer items and no printFooter", () => {
@@ -1516,7 +1571,7 @@ describe("RecipeDetail — per-element print placement (PR 2)", () => {
   it("footer row is print-only, avoids breaks, uses print tokens, and is last in the content", () => {
     render(<RecipeDetail recipe={full} personalNote="x" printPreferences={prefs({ printCategory: "footer" })} />)
     const row = screen.getByTestId("print-footer-row")
-    expect(row).toHaveClass("hidden", "print:flex")
+    expect(row).toHaveClass("hidden", "print:grid")
     expect(row.className).toContain("print-footer-row")
     expect(row.className).toContain("--theme-print-")
     expect(row.parentElement?.lastElementChild).toBe(row)

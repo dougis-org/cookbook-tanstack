@@ -221,6 +221,14 @@ test.describe("Cookbook print shows header, footer and #N per recipe", () => {
       await expect(footer).toContainText("Serves: 4");
       await expect(footer).toContainText("Desserts");
       await expect(footer.getByTestId("cookbook-recipe-position-label")).toHaveText(`#${i + 1}`);
+      const items = footer.getByTestId("print-footer-item");
+      await expect(items).toHaveCount(3);
+      const tracks = await footer.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+      expect(tracks).toBe(3);
+      const widths = await items.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+      const aligns = await items.evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
+      expect(aligns).toEqual(["left", "center", "right"]);
       await expect(footer).toHaveCSS("break-inside", "avoid");
 
       const sectionBox = await section.boundingBox();
@@ -232,6 +240,35 @@ test.describe("Cookbook print shows header, footer and #N per recipe", () => {
       expect(footerBox!.y + footerBox!.height).toBeLessThanOrEqual(sectionBox!.y + sectionBox!.height + 1);
       expect(await footer.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(false);
     }
+  });
+});
+
+// Four footer cells (Prep, Serves, Category, #N): left, left, right, right.
+test.describe("Cookbook print footer with four columns", () => {
+  let creds: { email: string; password: string };
+  let cookbookId: string;
+
+  test.beforeAll(async ({ browser }) => {
+    const seeded = await seedCookbook(browser, {
+      labels: ["CbFourCols"],
+      recipe: { prepTime: "15", servings: "4", category: "Desserts" },
+    });
+    ({ cookbookId } = seeded);
+    creds = seeded;
+    await updateUserByEmail(creds.email, {
+      $set: { ...ALL_NONE, printPrepTime: "footer", printServings: "footer", printCategory: "footer" },
+    });
+  });
+
+  test("prints four equal columns aligned left, left, right, right with #N last", async ({ page }) => {
+    const section = (await openCookbookPrint(page, creds, cookbookId)).first();
+    const footer = section.getByTestId("print-footer-row");
+    const items = footer.getByTestId("print-footer-item");
+    await expect(items).toHaveCount(4);
+    await expect(items.nth(3).getByTestId("cookbook-recipe-position-label")).toHaveText("#1");
+    expect(await footer.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4);
+    const aligns = await items.evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
+    expect(aligns).toEqual(["left", "left", "right", "right"]);
   });
 });
 
@@ -273,7 +310,8 @@ test.describe("Added by prints in a collaborative cookbook with every element no
     await expect(section.getByTestId("print-meta-line")).toHaveText("Added by: Olive Owner");
     const footer = section.getByTestId("print-footer-row");
     await expect(footer).toHaveText("#1");
-    await expect(footer.getByTestId("print-footer-items")).toHaveCount(0);
+    await expect(footer.getByTestId("print-footer-item")).toHaveCount(1);
+    await expect(footer.getByTestId("print-footer-item")).toHaveCSS("text-align", "left");
   });
 });
 
