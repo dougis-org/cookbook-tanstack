@@ -5,6 +5,10 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
+# Keep the npm version in sync with .github/workflows/build-and-test.yml ("Pin npm") so the
+# lock file written by CI is the one `npm ci` accepts here.
+RUN npm install -g npm@11.21.3
+
 COPY package*.json ./
 RUN npm ci
 
@@ -32,6 +36,8 @@ RUN npm run build
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
 FROM node:24-alpine AS runtime
+
+RUN npm install -g npm@11.21.3
 
 WORKDIR /app
 
