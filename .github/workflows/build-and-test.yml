@@ -50,6 +50,11 @@ jobs:
         with:
           node-version: '24'
 
+      # Keep in sync with the npm pinned in the Dockerfile: different npm versions write different
+      # lock files (optional @emnapi/* entries), which breaks `npm ci` in the Fly Docker build.
+      - name: Pin npm
+        run: npm install -g npm@11.21.3
+
       - name: Install dependencies
         run: npm install
 
