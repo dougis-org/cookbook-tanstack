@@ -1,5 +1,5 @@
 import { test, expect } from "@bgotink/playwright-coverage";
-import type { Browser, Page } from "@playwright/test";
+import type { Browser, Locator, Page } from "@playwright/test";
 import { ObjectId } from "mongodb";
 import { login, registerAndLogin } from "./helpers/auth";
 import { gotoAndWaitForHydration } from "./helpers/app";
@@ -269,6 +269,81 @@ test.describe("Cookbook print footer with four columns", () => {
     expect(await footer.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4);
     const aligns = await items.evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
     expect(aligns).toEqual(["left", "left", "right", "right"]);
+  });
+});
+
+// Footer column layouts beyond the three- and four-column cases: two columns,
+// six columns (all five elements plus #N), and a long item widening its column.
+test.describe("Cookbook print footer column layouts", () => {
+  // One unbroken word: a 1fr track only grows to its content's min-content, so wrapping text would not widen it.
+  const LONG_CATEGORY = `Unbroken${"x".repeat(56)}${Date.now()}`;
+  type Seeded = { email: string; password: string; cookbookId: string };
+  let longCb: Seeded; // category is one very long word
+  let normalCb: Seeded; // all five elements with ordinary-length values
+
+  const footerFor = async (page: Page, cb: Seeded, placements: Record<string, string>) => {
+    await updateUserByEmail(cb.email, { $set: { ...ALL_NONE, ...placements } });
+    const section = (await openCookbookPrint(page, cb, cb.cookbookId)).first();
+    return section.getByTestId("print-footer-row");
+  };
+  const aligns = (footer: Locator) =>
+    footer.getByTestId("print-footer-item").evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
+  const widths = (footer: Locator) =>
+    footer.getByTestId("print-footer-item").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+  const trackCount = (footer: Locator) =>
+    footer.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  const overflows = (footer: Locator) => footer.evaluate((el) => el.scrollWidth > el.clientWidth);
+
+  test.beforeAll(async ({ browser }) => {
+    await withMongoDb((db) =>
+      db.collection("classifications").insertOne({
+        name: LONG_CATEGORY,
+        slug: `e2e-long-${Date.now()}`,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }),
+    );
+    const recipe = { prepTime: "15", cookTime: "30", servings: "4", difficulty: "medium" };
+    longCb = await seedCookbook(browser, { labels: ["CbFooterLong"], recipe: { ...recipe, category: LONG_CATEGORY } });
+    normalCb = await seedCookbook(browser, { labels: ["CbFooterSix"], recipe: { ...recipe, category: "Desserts" } });
+  });
+
+  test.afterAll(async () => {
+    await withMongoDb((db) => db.collection("classifications").deleteOne({ name: LONG_CATEGORY }));
+  });
+
+  test("one footer element plus #N prints two columns, left then right", async ({ page }) => {
+    const footer = await footerFor(page, normalCb, { printPrepTime: "footer" });
+    await expect(footer.getByTestId("print-footer-item")).toHaveCount(2);
+    expect(await trackCount(footer)).toBe(2);
+    expect(await aligns(footer)).toEqual(["left", "right"]);
+    await expect(footer.getByTestId("print-footer-item").nth(1)).toHaveText("#1");
+  });
+
+  test("all five elements plus #N print six columns, left x3 then right x3, without overflow", async ({ page }) => {
+    const footer = await footerFor(page, normalCb, {
+      printPrepTime: "footer",
+      printCookTime: "footer",
+      printServings: "footer",
+      printDifficulty: "footer",
+      printCategory: "footer",
+    });
+    const items = footer.getByTestId("print-footer-item");
+    await expect(items).toHaveCount(6);
+    expect(await trackCount(footer)).toBe(6);
+    expect(await aligns(footer)).toEqual(["left", "left", "left", "right", "right", "right"]);
+    await expect(items.nth(5)).toHaveText("#1");
+    expect(await overflows(footer)).toBe(false);
+  });
+
+  test("an item wider than its share widens its own column and the row still fits", async ({ page }) => {
+    const footer = await footerFor(page, longCb, { printPrepTime: "footer", printCategory: "footer" });
+    await expect(footer.getByTestId("print-footer-item")).toHaveCount(3);
+    await expect(footer.getByTestId("print-footer-item").nth(1)).toHaveText(LONG_CATEGORY);
+    const [prep, category, pageNo] = await widths(footer);
+    expect(category).toBeGreaterThan(prep);
+    expect(category).toBeGreaterThan(pageNo);
+    expect(await overflows(footer)).toBe(false);
   });
 });
 
