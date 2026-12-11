@@ -7,7 +7,7 @@ import ClassificationBadge from '@/components/ui/ClassificationBadge'
 import CardImage from '@/components/ui/CardImage'
 import TaxonomyBadge from '@/components/ui/TaxonomyBadge'
 import { PRINT_HEADING_DENSITY_PAGE, PRINT_HEADING_DENSITY_SECTION } from '@/components/printHeadingDensity'
-import { DEFAULT_PRINT_PREFERENCES, type PrintPreferences } from '@/lib/printPreferences'
+import { DEFAULT_PRINT_PREFERENCES, type PrintPlacementKey, type PrintPreferences } from '@/lib/printPreferences'
 
 export interface RecipeDetailProps {
   recipe: Recipe & {
@@ -109,10 +109,8 @@ function isSafeUrl(url: string): boolean {
 
 const PRINT_META_SEPARATOR = ' · '
 
-type PrintMetaKey = 'printCategory' | 'printDifficulty' | 'printServings' | 'printPrepTime' | 'printCookTime'
-
 /** Text for one placeable print element, or null when the recipe has no value for it. */
-function printMetaText(key: PrintMetaKey, recipe: Recipe, servings: number): string | null {
+function printMetaText(key: PrintPlacementKey, recipe: Recipe, servings: number): string | null {
   switch (key) {
     case 'printPrepTime':
       return recipe.prepTime ? `Prep: ${recipe.prepTime}m` : null
@@ -142,17 +140,9 @@ const FOOTER_ALIGN_CLASS: Record<FooterAlignment, string> = {
 }
 
 interface PrintMetaItem {
-  key: PrintMetaKey
+  key: PrintPlacementKey
   text: string
 }
-
-const PRINT_META_ORDER: PrintMetaKey[] = [
-  'printPrepTime',
-  'printCookTime',
-  'printServings',
-  'printDifficulty',
-  'printCategory',
-]
 
 function printMetaItems(
   zone: 'header' | 'footer',
@@ -160,7 +150,7 @@ function printMetaItems(
   recipe: Recipe,
   servings: number,
 ): PrintMetaItem[] {
-  return PRINT_META_ORDER.filter((key) => prefs[key] === zone)
+  return prefs.printOrder.filter((key) => prefs[key] === zone)
     .map((key) => ({ key, text: printMetaText(key, recipe, servings) }))
     .filter((item): item is PrintMetaItem => item.text !== null)
 }
