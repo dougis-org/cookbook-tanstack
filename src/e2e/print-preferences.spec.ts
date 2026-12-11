@@ -185,6 +185,62 @@ test.describe("Print placement puts elements in header line and footer row", () 
   });
 });
 
+// Covers user-defined print order (#753): reorder on /account, save, reload,
+// and the footer follows the saved order (Servings left, Prep center, Category right).
+test.describe("Print element order", () => {
+  test("keyboard reorder persists and drives the footer order", async ({ page }) => {
+    await registerAndLogin(page);
+    await gotoAndWaitForHydration(page, "/recipes/new");
+    await submitRecipeForm(page, {
+      name: getUniqueRecipeName("OrderRecipe"),
+      ingredients: "Flour",
+      instructions: "Mix",
+      prepTime: "15",
+      servings: "4",
+      category: "Desserts",
+    });
+    await page.waitForURL(/\/recipes\/[a-f0-9-]+$/);
+    const recipeUrl = page.url();
+
+    await gotoAndWaitForHydration(page, "/account");
+    const rowLabels = () =>
+      page
+        .getByRole("radiogroup", { name: / placement$/ })
+        .evaluateAll((els) => els.map((el) => (el.getAttribute("aria-label") ?? "").replace(" placement", "")));
+    expect(await rowLabels()).toEqual(["Prep time", "Cook time", "Servings", "Difficulty", "Category"]);
+
+    for (const label of ["Prep time", "Servings", "Category"]) {
+      await page.getByRole("radiogroup", { name: `${label} placement` }).getByRole("radio", { name: "Footer" }).click();
+    }
+
+    const handle = page.getByRole("button", { name: "Reorder Servings" });
+    await handle.focus();
+    // dnd-kit attaches its keyboard listeners asynchronously after activation.
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(250);
+    await page.keyboard.press("ArrowUp");
+    await page.waitForTimeout(250);
+    await page.keyboard.press("ArrowUp");
+    await page.waitForTimeout(250);
+    await page.keyboard.press("Space");
+    await expect.poll(rowLabels).toEqual(["Servings", "Prep time", "Cook time", "Difficulty", "Category"]);
+
+    await page.getByRole("button", { name: /save changes/i }).click();
+    await expect(page.getByTestId("settings-success")).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Reorder Servings" })).toBeVisible();
+    expect(await rowLabels()).toEqual(["Servings", "Prep time", "Cook time", "Difficulty", "Category"]);
+
+    await gotoAndWaitForHydration(page, recipeUrl);
+    await page.emulateMedia({ media: "print" });
+    const items = page.getByTestId("print-footer-row").getByTestId("print-footer-item");
+    await expect(items).toHaveText(["Serves: 4", "Prep: 15m", "Desserts"]);
+    const aligns = await items.evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign));
+    expect(aligns).toEqual(["left", "center", "right"]);
+  });
+});
+
 
 // Covers cookbook print (#699, PR 3): header items, footer items and #N per
 // recipe, with the footer row inside its recipe section and never split.
