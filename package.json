@@ -27,6 +27,7 @@
     "db:seed": "npx tsx src/db/seeds/index.ts",
     "db:migrate-tiers": "tsx scripts/migrate-user-tiers.ts",
     "db:migrate-hidden-by-tier": "tsx scripts/migrate-hidden-by-tier.ts",
+    "icons:generate": "node scripts/generate-pwa-icons.mjs",
     "email:dev": "email dev --dir src/emails"
   },
   "dependencies": {
@@ -93,6 +94,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
     "mongodb-memory-server": "^11.4.0",
+    "sharp": "0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
@@ -102,6 +104,6 @@
     "esbuild@0.28.0": true,
     "esbuild@0.27.7": true,
     "mongodb-memory-server@11.0.1": true,
-    "sharp@0.34.5": true
+    "sharp@0.35.6": true
   }
 }
