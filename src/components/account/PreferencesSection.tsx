@@ -74,10 +74,11 @@ interface SortableElementRowProps {
   elementKey: PrintPlacementKey
   placement: PrintPlacement
   onSelectPlacement: (key: PrintPlacementKey, placement: PrintPlacement) => void
+  disabled: boolean
 }
 
-function SortableElementRow({ elementKey, placement: current, onSelectPlacement }: SortableElementRowProps) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: elementKey })
+function SortableElementRow({ elementKey, placement: current, onSelectPlacement, disabled }: SortableElementRowProps) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: elementKey, disabled })
   const label = PRINT_ELEMENT_LABELS[elementKey]
 
   return (
@@ -121,6 +122,7 @@ function SortableElementRow({ elementKey, placement: current, onSelectPlacement 
             key={placement}
             type="button"
             role="radio"
+            disabled={disabled}
             aria-checked={current === placement}
             tabIndex={current === placement ? 0 : -1}
             onClick={() => onSelectPlacement(elementKey, placement)}
@@ -155,13 +157,19 @@ export default function PreferencesSection() {
     setPrintPreferences(resolvePrintPreferences(session))
   }, [session, hasEdited])
 
+  // Edits are frozen while a save is in flight so a later save cannot overlap it
+  // and the success/error feedback always describes what was actually sent.
+  const isSaving = status === "saving"
+
   function selectTheme(id: (typeof THEMES)[number]["id"]) {
+    if (isSaving) return
     setHasEdited(true)
     setSelectedTheme(id)
     setStatus("idle")
   }
 
   function selectPlacement(key: PrintPlacementKey, placement: PrintPlacement) {
+    if (isSaving) return
     setHasEdited(true)
     setPrintPreferences((prev) => ({ ...prev, [key]: placement }))
     setStatus("idle")
@@ -173,7 +181,7 @@ export default function PreferencesSection() {
   )
 
   function handleOrderDragEnd({ active, over }: DragEndEvent) {
-    if (!over || active.id === over.id) return
+    if (isSaving || !over || active.id === over.id) return
     setHasEdited(true)
     setPrintPreferences((prev) => {
       const from = prev.printOrder.indexOf(active.id as PrintPlacementKey)
@@ -185,6 +193,7 @@ export default function PreferencesSection() {
   }
 
   function togglePrintPreference(key: PrintToggleKey) {
+    if (isSaving) return
     setHasEdited(true)
     setPrintPreferences((prev) => ({ ...prev, [key]: !prev[key] }))
     setStatus("idle")
@@ -315,6 +324,7 @@ export default function PreferencesSection() {
                   elementKey={key}
                   placement={printPreferences[key]}
                   onSelectPlacement={selectPlacement}
+                  disabled={isSaving}
                 />
               ))}
             </div>
@@ -344,7 +354,7 @@ export default function PreferencesSection() {
         <button
           type="button"
           onClick={handleSave}
-          disabled={status === "saving"}
+          disabled={isSaving}
           className="rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
         >
           Save Changes

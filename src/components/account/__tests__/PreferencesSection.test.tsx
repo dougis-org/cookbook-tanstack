@@ -570,3 +570,60 @@ describe('PreferencesSection — print element order', () => {
     expect(screen.getByText(/footer position sets left, center and right/i)).toBeInTheDocument()
   })
 })
+
+describe('PreferencesSection — edits while a save is pending', () => {
+  beforeEach(() => {
+    mockUpdateUser.mockReset()
+  })
+
+  it('ignores edits and keeps Save disabled until the pending save settles', async () => {
+    let finish: () => void = () => {}
+    mockUpdateUser.mockImplementation((_body: unknown, opts: UpdateUserOpts) =>
+      new Promise((resolve) => {
+        finish = () => {
+          opts.onSuccess?.()
+          resolve({ data: {} })
+        }
+      }),
+    )
+    mockUseAuth.mockReturnValue(authState('dark', false, { printCategory: 'footer', printServings: 'none' }))
+    render(<PreferencesSection />)
+
+    await clickSave()
+    const save = screen.getByRole('button', { name: /save/i })
+    expect(save).toBeDisabled()
+
+    // A placement click, a theme pick and a keyboard reorder are all ignored while saving.
+    act(() => {
+      within(screen.getByRole('radiogroup', { name: 'Servings placement' })).getByRole('radio', { name: 'Header' }).click()
+    })
+    clickThemeRadio(/light \(warm\)/i)
+    const handle = screen.getByRole('button', { name: 'Reorder Prep time' })
+    handle.focus()
+    await act(async () => {
+      fireEvent.keyDown(handle, { key: ' ', code: 'Space' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(handle, { key: 'ArrowDown', code: 'ArrowDown' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(handle, { key: ' ', code: 'Space' })
+    })
+
+    expect(save).toBeDisabled()
+    expect(
+      within(screen.getByRole('radiogroup', { name: 'Servings placement' }))
+        .getAllByRole('radio')
+        .filter((r) => r.getAttribute('aria-checked') === 'true')
+        .map((r) => r.textContent),
+    ).toEqual(['None'])
+    expect(screen.getByRole('radio', { name: /light \(warm\)/i })).toHaveAttribute('aria-checked', 'false')
+    expect(mockUpdateUser).toHaveBeenCalledTimes(1)
+
+    await act(async () => {
+      finish()
+    })
+    expect(screen.getByRole('button', { name: /save/i })).not.toBeDisabled()
+    expect(screen.getByTestId('settings-success')).toBeInTheDocument()
+  })
+})
