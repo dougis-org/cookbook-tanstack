@@ -39,4 +39,4 @@ Work from `.worktrees/print-element-order`. Follow TDD per `AGENTS.md`: write th
 
 - Open a PR from `print-element-order` with auto-merge enabled; address review comments and wait for quality gates.
 - Archive the change after merge.
-- Outstanding, not yet done: manually check the Preferences page and print preview in all four themes (dark, dark-greens, light-cool, light-warm).
+- Done (2026-12-11, manual check by the repo owner): the Preferences page and print preview pass in all four themes (dark, dark-greens, light-cool, light-warm).
