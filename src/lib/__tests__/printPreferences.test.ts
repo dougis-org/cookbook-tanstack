@@ -3,6 +3,8 @@ import {
   resolvePrintPreferences,
   DEFAULT_PRINT_PREFERENCES,
   PRINT_PLACEMENT_KEYS,
+  DEFAULT_PRINT_ORDER as DEFAULT_PRINT_ORDER_EXPORT,
+  resolvePrintOrder,
   type PrintPlacement,
 } from "@/lib/printPreferences"
 
@@ -21,6 +23,8 @@ const NEW_ACCOUNT_DEFAULTS = {
   printCookTime: "none",
 }
 
+const DEFAULT_ORDER = ["printPrepTime", "printCookTime", "printServings", "printDifficulty", "printCategory"]
+
 const LEGACY_SHOWN = {
   printCategory: "footer",
   printDifficulty: "header",
@@ -33,7 +37,7 @@ const LEGACY_HIDDEN = { ...LEGACY_SHOWN, printDifficulty: "none", printServings:
 
 describe("resolvePrintPreferences — defaults", () => {
   it("exposes the new-account defaults and no printShowMeta", () => {
-    expect(DEFAULT_PRINT_PREFERENCES).toEqual({ ...NEW_ACCOUNT_DEFAULTS, ...SECTION_TOGGLES })
+    expect(DEFAULT_PRINT_PREFERENCES).toEqual({ ...NEW_ACCOUNT_DEFAULTS, ...SECTION_TOGGLES, printOrder: DEFAULT_ORDER })
     expect("printShowMeta" in DEFAULT_PRINT_PREFERENCES).toBe(false)
   })
 
@@ -46,7 +50,7 @@ describe("resolvePrintPreferences — defaults", () => {
   })
 
   it("resolves a session with none of the new fields as legacy-shown (no data migration needed)", () => {
-    expect(resolvePrintPreferences({ user: { id: "u1" } })).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES })
+    expect(resolvePrintPreferences({ user: { id: "u1" } })).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES, printOrder: DEFAULT_ORDER })
   })
 })
 
@@ -70,11 +74,11 @@ describe("resolvePrintPreferences — stored placements", () => {
 
 describe("resolvePrintPreferences — legacy printShowMeta", () => {
   it("printShowMeta true resolves the four meta items to header and Category to footer", () => {
-    expect(resolvePrintPreferences({ user: { printShowMeta: true } })).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES })
+    expect(resolvePrintPreferences({ user: { printShowMeta: true } })).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES, printOrder: DEFAULT_ORDER })
   })
 
   it("printShowMeta false resolves the four meta items to none", () => {
-    expect(resolvePrintPreferences({ user: { printShowMeta: false } })).toEqual({ ...LEGACY_HIDDEN, ...SECTION_TOGGLES })
+    expect(resolvePrintPreferences({ user: { printShowMeta: false } })).toEqual({ ...LEGACY_HIDDEN, ...SECTION_TOGGLES, printOrder: DEFAULT_ORDER })
   })
 
   it("a stored new field wins over the legacy flag", () => {
@@ -95,7 +99,7 @@ describe("resolvePrintPreferences — invalid values", () => {
     const result = resolvePrintPreferences({
       user: { printCategory: bad, printDifficulty: bad, printServings: bad, printPrepTime: bad, printCookTime: bad },
     })
-    expect(result).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES })
+    expect(result).toEqual({ ...LEGACY_SHOWN, ...SECTION_TOGGLES, printOrder: DEFAULT_ORDER })
   })
 
   it("invalid value falls back per the legacy rule when printShowMeta is false", () => {
@@ -111,6 +115,63 @@ describe("resolvePrintPreferences — invalid values", () => {
       expect(Object.keys(result).sort()).toEqual(Object.keys(DEFAULT_PRINT_PREFERENCES).sort())
     },
   )
+})
+
+describe("resolvePrintOrder", () => {
+  it("DEFAULT_PRINT_ORDER is Prep, Cook, Servings, Difficulty, Category", () => {
+    expect([...DEFAULT_PRINT_ORDER_EXPORT]).toEqual(DEFAULT_ORDER)
+  })
+
+  it("returns the default for absent and non-string input", () => {
+    for (const v of [undefined, null, 5, {}, [], true, ""]) {
+      expect(resolvePrintOrder(v)).toEqual(DEFAULT_ORDER)
+    }
+  })
+
+  it("honors a stored full permutation", () => {
+    const stored = "printServings,printCategory,printPrepTime,printCookTime,printDifficulty"
+    expect(resolvePrintOrder(stored)).toEqual(stored.split(","))
+  })
+
+  it("drops unknown and duplicate keys and appends missing keys in default order", () => {
+    expect(resolvePrintOrder("printCategory,bogus,printCategory,printCookTime")).toEqual([
+      "printCategory",
+      "printCookTime",
+      "printPrepTime",
+      "printServings",
+      "printDifficulty",
+    ])
+  })
+
+  it("trims whitespace around keys", () => {
+    expect(resolvePrintOrder(" printCategory , printServings ").slice(0, 2)).toEqual(["printCategory", "printServings"])
+  })
+
+  it("always returns five unique keys", () => {
+    for (const v of ["a,b,c", "printCategory,printCategory", ",,,", "printServings"]) {
+      const r = resolvePrintOrder(v)
+      expect(r).toHaveLength(5)
+      expect(new Set(r).size).toBe(5)
+    }
+  })
+})
+
+describe("resolvePrintPreferences — printOrder", () => {
+  it("defaults printOrder for null, undefined, anonymous and legacy sessions", () => {
+    expect(resolvePrintPreferences(null).printOrder).toEqual(DEFAULT_ORDER)
+    expect(resolvePrintPreferences(undefined).printOrder).toEqual(DEFAULT_ORDER)
+    expect(resolvePrintPreferences({ user: { id: "u1" } }).printOrder).toEqual(DEFAULT_ORDER)
+    expect(DEFAULT_PRINT_PREFERENCES.printOrder).toEqual(DEFAULT_ORDER)
+  })
+
+  it("honors stored printElementOrder", () => {
+    const stored = "printCategory,printServings,printPrepTime,printCookTime,printDifficulty"
+    expect(resolvePrintPreferences({ user: { printElementOrder: stored } }).printOrder).toEqual(stored.split(","))
+  })
+
+  it("ignores a non-string printElementOrder without throwing", () => {
+    expect(resolvePrintPreferences({ user: { printElementOrder: 7 } }).printOrder).toEqual(DEFAULT_ORDER)
+  })
 })
 
 describe("resolvePrintPreferences — section toggles", () => {

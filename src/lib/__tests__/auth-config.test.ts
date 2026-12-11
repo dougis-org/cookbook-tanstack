@@ -126,6 +126,23 @@ describe("auth configuration", () => {
     expect(fields?.printCategory.defaultValue).toBe("footer")
   })
 
+  it("defines printElementOrder as an optional string with no default and a permutation validator", async () => {
+    await import("@/lib/auth")
+    const { DEFAULT_PRINT_ORDER } = await import("@/lib/printPreferences")
+    const field = mockBetterAuth.mock.calls[0]?.[0].user?.additionalFields?.printElementOrder
+    expect(field).toMatchObject({ type: "string", required: false })
+    expect(field.defaultValue).toBeUndefined()
+    const schema = field.validator.input
+    const keys = [...DEFAULT_PRINT_ORDER]
+    expect(schema.safeParse(keys.join(",")).success).toBe(true)
+    expect(schema.safeParse([...keys].reverse().join(",")).success).toBe(true)
+    expect(schema.safeParse(keys.slice(1).join(",")).success).toBe(false)
+    expect(schema.safeParse([...keys.slice(1), keys[1]].join(",")).success).toBe(false)
+    expect(schema.safeParse([...keys.slice(1), "bogus"].join(",")).success).toBe(false)
+    expect(schema.safeParse("").success).toBe(false)
+    expect(schema.safeParse(5).success).toBe(false)
+  })
+
   it("keeps printShowMeta as a legacy boolean input", async () => {
     await import("@/lib/auth")
     const config = mockBetterAuth.mock.calls[0]?.[0]

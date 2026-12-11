@@ -14,7 +14,7 @@ import { getBetterAuthCollection } from "@/db"
 import { randomBytes } from "node:crypto"
 import { ObjectId } from "mongodb"
 import { uniqueEmail } from "@/test-helpers/unique"
-import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS } from "@/lib/printPreferences"
+import { PRINT_PLACEMENT_KEYS, PRINT_PLACEMENTS, DEFAULT_PRINT_ORDER } from "@/lib/printPreferences"
 
 // auth captures the Mongo client at import time, so import it only after the
 // shared setup file has connected the worker database.
@@ -95,5 +95,37 @@ describe("print placement server-side validation", () => {
     const user = await storedUser()
     expect(user?.theme).toBe("dark")
     expect(user?.printCategory).toBe("footer")
+  })
+})
+
+describe("print element order server-side validation", () => {
+  const reversed = [...DEFAULT_PRINT_ORDER].reverse().join(",")
+  const original = DEFAULT_PRINT_ORDER.join(",")
+
+  it("does not store a default order for a new account", async () => {
+    const fresh = await auth.api.signUpEmail({
+      body: { email: uniqueEmail("order"), password: testPassword, name: "Order Tester" },
+    })
+    signedUpUserIds.push(fresh.user.id)
+    const user = await getBetterAuthCollection("user").findOne({ _id: new ObjectId(fresh.user.id) })
+    expect(user?.printElementOrder ?? null).toBeNull()
+  })
+
+  it("accepts and stores a valid permutation", async () => {
+    await auth.api.updateUser({ body: { printElementOrder: reversed }, headers })
+    expect((await storedUser())?.printElementOrder).toBe(reversed)
+  })
+
+  it.each([
+    ["unknown key", "printCategory,printDifficulty,printServings,printPrepTime,bogus"],
+    ["duplicate", "printCategory,printCategory,printServings,printPrepTime,printCookTime"],
+    ["missing key", "printCategory,printDifficulty,printServings,printPrepTime"],
+    ["empty", ""],
+    ["non-string", 7],
+    ["array", ["printCategory"]],
+  ])("rejects %s and leaves the stored order unchanged", async (_label, bad) => {
+    await auth.api.updateUser({ body: { printElementOrder: original }, headers })
+    await expect(auth.api.updateUser({ body: { printElementOrder: bad as never }, headers })).rejects.toThrow()
+    expect((await storedUser())?.printElementOrder).toBe(original)
   })
 })

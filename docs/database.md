@@ -44,6 +44,10 @@ All taxonomy collections share the same structure: `_id` (ObjectId), `name`, `de
 | `account` | OAuth / credential account links |
 | `verification` | Email verification tokens |
 
+#### Print preference fields on `user`
+
+Each print element (`printCategory`, `printDifficulty`, `printServings`, `printPrepTime`, `printCookTime`) has a placement of `header`, `footer` or `none`. `printElementOrder` is an optional comma-separated string holding all five keys exactly once, for example `printServings,printPrepTime,printCookTime,printDifficulty,printCategory`. It sets the order within the header line and the footer row, and footer position sets left, center and right alignment. It has no stored default: when absent or malformed, `resolvePrintOrder` (`src/lib/printPreferences.ts`) falls back to Prep, Cook, Servings, Difficulty, Category. Writes are validated strictly in `src/lib/auth.ts` (must be a permutation of the five keys).
+
 ### Social Collections
 
 | Collection | Purpose |

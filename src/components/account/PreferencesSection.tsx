@@ -1,4 +1,23 @@
 import { useEffect, useState } from "react"
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type Announcements,
+  type DragEndEvent,
+} from "@dnd-kit/core"
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
+import { GripVertical } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { authClient } from "@/lib/auth-client"
 import { DEFAULT_THEME, isValidThemeId, THEMES } from "@/contexts/ThemeContext"
@@ -14,17 +33,17 @@ import {
 
 const DEFAULT_ERROR_MESSAGE = "Unable to save. Try again."
 
-type PrintToggleKey = Exclude<keyof PrintPreferences, PrintPlacementKey>
+type PrintToggleKey = Exclude<keyof PrintPreferences, PrintPlacementKey | "printOrder">
 
 const PLACEMENT_LABELS: Record<PrintPlacement, string> = { header: "Header", footer: "Footer", none: "None" }
 
-const PRINT_PLACEMENT_ELEMENTS: { key: PrintPlacementKey; label: string }[] = [
-  { key: "printCategory", label: "Category" },
-  { key: "printDifficulty", label: "Difficulty" },
-  { key: "printServings", label: "Servings" },
-  { key: "printPrepTime", label: "Prep time" },
-  { key: "printCookTime", label: "Cook time" },
-]
+const PRINT_ELEMENT_LABELS: Record<PrintPlacementKey, string> = {
+  printCategory: "Category",
+  printDifficulty: "Difficulty",
+  printServings: "Servings",
+  printPrepTime: "Prep time",
+  printCookTime: "Cook time",
+}
 
 const PRINT_PREFERENCE_TOGGLES: { key: PrintToggleKey; label: string }[] = [
   { key: "printShowIngredients", label: "Ingredients" },
@@ -34,6 +53,90 @@ const PRINT_PREFERENCE_TOGGLES: { key: PrintToggleKey; label: string }[] = [
 ]
 
 type SaveStatus = "idle" | "saving" | "success" | "error"
+
+function elementLabel(id: string | number): string {
+  return PRINT_ELEMENT_LABELS[id as PrintPlacementKey] ?? String(id)
+}
+
+// dnd-kit's defaults read the raw sortable id (e.g. "printPrepTime"); use the visible labels.
+const ORDER_ANNOUNCEMENTS: Announcements = {
+  onDragStart: ({ active }) => `Picked up ${elementLabel(active.id)}.`,
+  onDragOver: ({ active, over }) =>
+    over ? `${elementLabel(active.id)} is over ${elementLabel(over.id)}.` : undefined,
+  onDragEnd: ({ active, over }) =>
+    over
+      ? `${elementLabel(active.id)} was dropped over ${elementLabel(over.id)}.`
+      : `${elementLabel(active.id)} was dropped.`,
+  onDragCancel: ({ active }) => `Reordering ${elementLabel(active.id)} was cancelled.`,
+}
+
+interface SortableElementRowProps {
+  elementKey: PrintPlacementKey
+  placement: PrintPlacement
+  onSelectPlacement: (key: PrintPlacementKey, placement: PrintPlacement) => void
+}
+
+function SortableElementRow({ elementKey, placement: current, onSelectPlacement }: SortableElementRowProps) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: elementKey })
+  const label = PRINT_ELEMENT_LABELS[elementKey]
+
+  return (
+    <div
+      ref={setNodeRef}
+      data-testid={`print-order-row-${elementKey}`}
+      style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 }}
+      className="flex flex-col gap-2 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          {...attributes}
+          {...listeners}
+          className="text-[var(--theme-fg-subtle)] hover:text-[var(--theme-fg-muted)] cursor-grab active:cursor-grabbing flex-shrink-0 touch-none focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)] rounded"
+          aria-label={`Reorder ${label}`}
+        >
+          <GripVertical className="w-5 h-5" />
+        </button>
+        <span className="text-sm font-medium text-[var(--theme-fg)]">{label}</span>
+      </div>
+      <div
+        role="radiogroup"
+        aria-label={`${label} placement`}
+        className="inline-flex gap-2"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowDown" && e.key !== "ArrowLeft" && e.key !== "ArrowUp") {
+            return
+          }
+          e.preventDefault()
+          const currentIndex = PRINT_PLACEMENTS.indexOf(current)
+          const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1
+          const nextIndex = (currentIndex + delta + PRINT_PLACEMENTS.length) % PRINT_PLACEMENTS.length
+          onSelectPlacement(elementKey, PRINT_PLACEMENTS[nextIndex])
+          const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="radio"]')
+          buttons[nextIndex]?.focus()
+        }}
+      >
+        {PRINT_PLACEMENTS.map((placement) => (
+          <button
+            key={placement}
+            type="button"
+            role="radio"
+            aria-checked={current === placement}
+            tabIndex={current === placement ? 0 : -1}
+            onClick={() => onSelectPlacement(elementKey, placement)}
+            className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)] ${
+              current === placement
+                ? "border-[var(--theme-accent)] bg-[var(--theme-surface-hover)] text-[var(--theme-fg)]"
+                : "border-[var(--theme-border)] text-[var(--theme-fg-muted)]"
+            }`}
+          >
+            {PLACEMENT_LABELS[placement]}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function PreferencesSection() {
   const { session, isPending } = useAuth()
@@ -64,6 +167,23 @@ export default function PreferencesSection() {
     setStatus("idle")
   }
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  )
+
+  function handleOrderDragEnd({ active, over }: DragEndEvent) {
+    if (!over || active.id === over.id) return
+    setHasEdited(true)
+    setPrintPreferences((prev) => {
+      const from = prev.printOrder.indexOf(active.id as PrintPlacementKey)
+      const to = prev.printOrder.indexOf(over.id as PrintPlacementKey)
+      if (from < 0 || to < 0) return prev
+      return { ...prev, printOrder: arrayMove(prev.printOrder, from, to) }
+    })
+    setStatus("idle")
+  }
+
   function togglePrintPreference(key: PrintToggleKey) {
     setHasEdited(true)
     setPrintPreferences((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -83,8 +203,9 @@ export default function PreferencesSection() {
     const themeToSave = isValidThemeId(selectedTheme) ? selectedTheme : DEFAULT_THEME
     setStatus("saving")
     try {
+      const { printOrder, ...printFields } = printPreferences
       await authClient.updateUser(
-        { theme: themeToSave, ...printPreferences },
+        { theme: themeToSave, ...printFields, printElementOrder: printOrder.join(",") },
         {
           onSuccess: () => setStatus("success"),
           onError: (ctx: AuthErrorContext) => {
@@ -177,51 +298,28 @@ export default function PreferencesSection() {
             Footer: end of the recipe
           </div>
         </div>
-        <div className="space-y-3 mb-6">
-          {PRINT_PLACEMENT_ELEMENTS.map(({ key, label }) => (
-            <div
-              key={key}
-              className="flex flex-col gap-2 rounded-lg border border-[var(--theme-border)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <span className="text-sm font-medium text-[var(--theme-fg)]">{label}</span>
-              <div
-                role="radiogroup"
-                aria-label={`${label} placement`}
-                className="inline-flex gap-2"
-                onKeyDown={(e) => {
-                  if (e.key !== "ArrowRight" && e.key !== "ArrowDown" && e.key !== "ArrowLeft" && e.key !== "ArrowUp") {
-                    return
-                  }
-                  e.preventDefault()
-                  const currentIndex = PRINT_PLACEMENTS.indexOf(printPreferences[key])
-                  const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1
-                  const nextIndex = (currentIndex + delta + PRINT_PLACEMENTS.length) % PRINT_PLACEMENTS.length
-                  selectPlacement(key, PRINT_PLACEMENTS[nextIndex])
-                  const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="radio"]')
-                  buttons[nextIndex]?.focus()
-                }}
-              >
-                {PRINT_PLACEMENTS.map((placement) => (
-                  <button
-                    key={placement}
-                    type="button"
-                    role="radio"
-                    aria-checked={printPreferences[key] === placement}
-                    tabIndex={printPreferences[key] === placement ? 0 : -1}
-                    onClick={() => selectPlacement(key, placement)}
-                    className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)] ${
-                      printPreferences[key] === placement
-                        ? "border-[var(--theme-accent)] bg-[var(--theme-surface-hover)] text-[var(--theme-fg)]"
-                        : "border-[var(--theme-border)] text-[var(--theme-fg-muted)]"
-                    }`}
-                  >
-                    {PLACEMENT_LABELS[placement]}
-                  </button>
-                ))}
-              </div>
+        <p className="text-sm text-[var(--theme-fg-muted)] mb-3">
+          Drag to set the order. Footer position sets left, center and right.
+        </p>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleOrderDragEnd}
+          accessibility={{ announcements: ORDER_ANNOUNCEMENTS }}
+        >
+          <SortableContext items={printPreferences.printOrder} strategy={verticalListSortingStrategy}>
+            <div className="space-y-3 mb-6">
+              {printPreferences.printOrder.map((key) => (
+                <SortableElementRow
+                  key={key}
+                  elementKey={key}
+                  placement={printPreferences[key]}
+                  onSelectPlacement={selectPlacement}
+                />
+              ))}
             </div>
-          ))}
-        </div>
+          </SortableContext>
+        </DndContext>
 
         <h4 className="text-base font-bold text-[var(--theme-fg)] mb-3">Sections</h4>
         <div className="space-y-3">

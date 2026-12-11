@@ -736,6 +736,7 @@ describe("RecipeDetail — printPreferences", () => {
         personalNote="Secret"
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: true,
           printShowNotes: true,
@@ -753,6 +754,7 @@ describe("RecipeDetail — printPreferences", () => {
         recipe={contentRecipe}
         printPreferences={{
           ...META_NONE,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: true,
           printShowNotes: true,
@@ -769,6 +771,7 @@ describe("RecipeDetail — printPreferences", () => {
         recipe={contentRecipe}
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: false,
           printShowInstructions: true,
           printShowNotes: true,
@@ -788,6 +791,7 @@ describe("RecipeDetail — printPreferences", () => {
         recipe={contentRecipe}
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: false,
           printShowNotes: true,
@@ -806,6 +810,7 @@ describe("RecipeDetail — printPreferences", () => {
         recipe={contentRecipe}
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: true,
           printShowNotes: false,
@@ -825,6 +830,7 @@ describe("RecipeDetail — printPreferences", () => {
         personalNote="Secret"
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: true,
           printShowNotes: true,
@@ -842,6 +848,7 @@ describe("RecipeDetail — printPreferences", () => {
         personalNote="Secret"
         printPreferences={{
           ...META_NONE,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: false,
           printShowInstructions: false,
           printShowNotes: false,
@@ -866,6 +873,7 @@ describe("RecipeDetail — printPreferences", () => {
         recipe={makeRecipe({ notes: null })}
         printPreferences={{
           ...META_HEADER,
+          printOrder: DEFAULT_PRINT_PREFERENCES.printOrder,
           printShowIngredients: true,
           printShowInstructions: true,
           printShowNotes: true,
@@ -1598,5 +1606,77 @@ describe("RecipeDetail — per-element print placement (PR 2)", () => {
     for (const l of ["Prep Time", "Cook Time", "Servings", "Difficulty"]) {
       expect(screen.getByText(l)).toBeInTheDocument()
     }
+  })
+})
+
+describe("RecipeDetail — user-defined print order", () => {
+  const order = (...keys: string[]) => keys as typeof DEFAULT_PRINT_PREFERENCES.printOrder
+  const prefs = (over: Record<string, unknown>) =>
+    ({ ...DEFAULT_PRINT_PREFERENCES, ...META_NONE, printCategory: "none", ...over }) as typeof DEFAULT_PRINT_PREFERENCES
+  const full = makeRecipe({
+    prepTime: 15, cookTime: 30, servings: 4, difficulty: "medium",
+    classificationId: "c1", classificationName: "Soups",
+  })
+  const footerCells = () => screen.getAllByTestId("print-footer-item")
+  const alignOf = (el: HTMLElement) => ["text-left", "text-center", "text-right"].filter((c) => el.classList.contains(c))
+  const custom = order("printCategory", "printServings", "printDifficulty", "printCookTime", "printPrepTime")
+
+  it("header follows the custom order", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({
+      printOrder: custom, printCategory: "header", printServings: "header", printPrepTime: "header",
+    })} />)
+    expect(screen.getByTestId("print-meta-line").textContent).toBe("Soups · Serves: 4 · Prep: 15m")
+  })
+
+  it("default order is unchanged", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({
+      printCategory: "header", printServings: "header", printPrepTime: "header",
+    })} />)
+    expect(screen.getByTestId("print-meta-line").textContent).toBe("Prep: 15m · Serves: 4 · Soups")
+  })
+
+  it("order applies per zone", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({
+      printOrder: custom, printCategory: "footer", printServings: "header", printDifficulty: "header", printPrepTime: "footer",
+    })} />)
+    expect(screen.getByTestId("print-meta-line").textContent).toBe("Serves: 4 · Medium")
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Soups", "Prep: 15m"])
+  })
+
+  it("none elements are omitted regardless of order", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({ printOrder: custom, printCategory: "header" })} />)
+    expect(screen.getByTestId("print-meta-line").textContent).toBe("Soups")
+  })
+
+  it("reversing the order swaps footer alignment", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({
+      printOrder: order("printCategory", "printServings", "printDifficulty", "printCookTime", "printPrepTime"),
+      printCategory: "footer", printServings: "footer",
+    })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Soups", "Serves: 4"])
+    expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-right"]])
+  })
+
+  it("a third element ordered between two lands in the center", () => {
+    render(<RecipeDetail recipe={full} printPreferences={prefs({
+      printOrder: order("printServings", "printPrepTime", "printCategory", "printCookTime", "printDifficulty"),
+      printCategory: "footer", printServings: "footer", printPrepTime: "footer",
+    })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Serves: 4", "Prep: 15m", "Soups"])
+    expect(footerCells().map(alignOf)).toEqual([["text-left"], ["text-center"], ["text-right"]])
+  })
+
+  it("Added by stays last in the header", () => {
+    render(<RecipeDetail recipe={makeRecipe({ ...full, addedByName: "Alice" })} printPreferences={prefs({
+      printOrder: custom, printCategory: "header", printServings: "header",
+    })} />)
+    expect(screen.getByTestId("print-meta-line").textContent).toBe("Soups · Serves: 4 · Added by: Alice")
+  })
+
+  it("printFooter node stays last in the footer", () => {
+    render(<RecipeDetail recipe={full} printFooter={<span>#12</span>} printPreferences={prefs({
+      printOrder: custom, printCategory: "footer", printServings: "footer",
+    })} />)
+    expect(footerCells().map((c) => c.textContent)).toEqual(["Soups", "Serves: 4", "#12"])
   })
 })

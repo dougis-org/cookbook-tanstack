@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, act, within, fireEvent } from '@testing-library/react'
 
 const mockUseAuth = vi.fn()
@@ -121,6 +121,7 @@ describe('PreferencesSection — theme selection', () => {
         printServings: 'header',
         printPrepTime: 'header',
         printCookTime: 'header',
+        printElementOrder: 'printPrepTime,printCookTime,printServings,printDifficulty,printCategory',
         printShowIngredients: true,
         printShowInstructions: true,
         printShowNotes: true,
@@ -434,5 +435,138 @@ describe('PreferencesSection — print placements', () => {
     await clickSave()
     expect(screen.getByTestId('settings-error').textContent).toBe('Invalid placement')
     expect(selectedIn('Cook time')).toEqual(['Header'])
+  })
+})
+
+describe('PreferencesSection — print element order', () => {
+  const realRect = Element.prototype.getBoundingClientRect
+  beforeEach(() => {
+    mockUpdateUser.mockReset()
+    // jsdom has no layout: give each sortable row a distinct vertical slot so
+    // dnd-kit's keyboard coordinate getter can find the next row.
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      const row = this.closest('[data-testid^="print-order-row-"]')
+      const rows = Array.from(this.ownerDocument.querySelectorAll('[data-testid^="print-order-row-"]'))
+      const top = row && row === this ? rows.indexOf(row) * 100 : 0
+      return { x: 0, y: top, top, left: 0, right: 300, bottom: top + 80, width: 300, height: 80, toJSON() {} } as DOMRect
+    }
+  })
+  afterEach(() => {
+    Element.prototype.getBoundingClientRect = realRect
+  })
+
+  const DEFAULT_LABELS = ['Prep time', 'Cook time', 'Servings', 'Difficulty', 'Category']
+
+  function renderWithOrder(order?: string, extra: Record<string, string> = {}) {
+    mockUseAuth.mockReturnValue(
+      authState('dark', false, {
+        printCategory: 'footer',
+        printDifficulty: 'none',
+        printServings: 'none',
+        printPrepTime: 'none',
+        printCookTime: 'none',
+        ...(order ? { printElementOrder: order } : {}),
+        ...extra,
+      }),
+    )
+    return render(<PreferencesSection />)
+  }
+
+  function rowLabels() {
+    return screen
+      .getAllByRole('radiogroup')
+      .map((g) => g.getAttribute('aria-label') ?? '')
+      .filter((l) => l.endsWith(' placement'))
+      .map((l) => l.replace(' placement', ''))
+  }
+
+  function handle(label: string) {
+    return screen.getByRole('button', { name: `Reorder ${label}` })
+  }
+
+  async function keyboardMoveDown(label: string) {
+    const h = handle(label)
+    h.focus()
+    await act(async () => {
+      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(h, { key: 'ArrowDown', code: 'ArrowDown' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
+    })
+  }
+
+  it('renders all five rows in the default order, including none rows', () => {
+    renderWithOrder()
+    expect(rowLabels()).toEqual(DEFAULT_LABELS)
+  })
+
+  it('renders rows in the stored order', () => {
+    renderWithOrder('printCategory,printServings,printPrepTime,printCookTime,printDifficulty')
+    expect(rowLabels()).toEqual(['Category', 'Servings', 'Prep time', 'Cook time', 'Difficulty'])
+  })
+
+  it('gives each handle a per-element accessible name', () => {
+    renderWithOrder()
+    for (const label of DEFAULT_LABELS) expect(handle(label)).toBeInTheDocument()
+  })
+
+  it('moves a row with the keyboard (Space, arrow, Space)', async () => {
+    renderWithOrder()
+    await keyboardMoveDown('Prep time')
+    expect(rowLabels()).toEqual(['Cook time', 'Prep time', 'Servings', 'Difficulty', 'Category'])
+  })
+
+  it('a none row is movable and keeps its placement', async () => {
+    renderWithOrder()
+    await keyboardMoveDown('Prep time')
+    expect(
+      within(screen.getByRole('radiogroup', { name: 'Prep time placement' }))
+        .getAllByRole('radio')
+        .filter((r) => r.getAttribute('aria-checked') === 'true')
+        .map((r) => r.textContent),
+    ).toEqual(['None'])
+  })
+
+  it('saves the order as a comma-separated string and no array printOrder key', async () => {
+    mockUpdateUserSuccess()
+    renderWithOrder()
+    await keyboardMoveDown('Prep time')
+    await clickSave()
+    const body = mockUpdateUser.mock.calls[0][0]
+    expect(body.printElementOrder).toBe('printCookTime,printPrepTime,printServings,printDifficulty,printCategory')
+    expect(body).not.toHaveProperty('printOrder')
+    expect(body.printPrepTime).toBe('none')
+  })
+
+  it('a failed save shows an error and keeps the user order', async () => {
+    mockUpdateUserError('Nope')
+    renderWithOrder()
+    await keyboardMoveDown('Prep time')
+    await clickSave()
+    expect(screen.getByTestId('settings-error').textContent).toBe('Nope')
+    expect(rowLabels()).toEqual(['Cook time', 'Prep time', 'Servings', 'Difficulty', 'Category'])
+  })
+
+  it('announces reordering with element labels, not internal keys', async () => {
+    renderWithOrder()
+    const h = handle('Prep time')
+    h.focus()
+    await act(async () => {
+      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(h, { key: 'ArrowDown', code: 'ArrowDown' })
+    })
+    const live = Array.from(document.querySelectorAll('[aria-live]')).map((n) => n.textContent).join(' ')
+    expect(live).toContain('Prep time')
+    expect(live).not.toMatch(/print[A-Z]/)
+  })
+
+  it('explains that footer position sets left, center and right', () => {
+    renderWithOrder()
+    expect(screen.getByText(/footer position sets left, center and right/i)).toBeInTheDocument()
   })
 })
