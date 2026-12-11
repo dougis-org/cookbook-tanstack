@@ -22,6 +22,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useTierEntitlements } from '@/hooks/useTierEntitlements'
 import { useTheme, THEMES } from '@/contexts/ThemeContext'
 import NotificationBell from '@/components/notifications/NotificationBell'
+import InstallAppButton from '@/components/pwa/InstallAppButton'
 
 type ThemeId = (typeof THEMES)[number]['id']
 
@@ -547,6 +548,10 @@ export default function Header() {
               </div>
             )}
           </div>
+        </div>
+
+        <div className="px-4 pb-4 empty:hidden">
+          <InstallAppButton onNavigate={() => setIsOpen(false)} />
         </div>
       </aside>
     </>

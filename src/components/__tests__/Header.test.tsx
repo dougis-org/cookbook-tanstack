@@ -33,6 +33,16 @@ vi.mock("@/components/notifications/NotificationBell", () => ({
   default: () => <div data-testid="notification-bell">NotificationBell</div>
 }))
 
+let mockInstallable = false
+vi.mock("@/lib/pwa/useInstallPrompt", () => ({
+  useInstallPrompt: () => ({
+    canInstall: mockInstallable,
+    isInstalled: false,
+    isIos: false,
+    promptInstall: vi.fn(),
+  }),
+}))
+
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, ...props }: { children: React.ReactNode; to: string }) => (
     <a href={to} {...props}>{children}</a>
@@ -473,5 +483,33 @@ describe("Header brand wordmark", () => {
       expect(parent?.querySelector('svg[aria-label="My CookBooks"]')).toBeInTheDocument()
       expect(parent?.querySelector('svg.lucide-chef-hat')).not.toBeInTheDocument()
     })
+  })
+})
+
+describe("Header install entry", () => {
+  beforeEach(() => {
+    mockAuthResult = { session: null, isPending: false }
+    mockInstallable = true
+  })
+
+  it("T20: shows Install App after the theme picker for anonymous users", () => {
+    render(<Header />)
+    const install = screen.getByRole("button", { name: "Install App" })
+    const themeTrigger = screen.getByTestId("theme-dropdown-trigger")
+    expect(
+      themeTrigger.compareDocumentPosition(install) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it("T20: shows Install App for signed-in users too", () => {
+    mockAuthResult = { session: mockSession, isPending: false }
+    render(<Header />)
+    expect(screen.getByRole("button", { name: "Install App" })).toBeInTheDocument()
+  })
+
+  it("renders no install entry when not installable", () => {
+    mockInstallable = false
+    render(<Header />)
+    expect(screen.queryByRole("button", { name: "Install App" })).toBeNull()
   })
 })
