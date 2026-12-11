@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
 import { useSession } from '@/lib/auth-client'
+import { applyThemeColor } from '@/lib/theme-colors'
 
 const rootRoute = getRouteApi('__root__')
 
@@ -11,7 +12,7 @@ export const THEMES = [
   { id: 'light-warm', label: 'Light (warm)' },
 ] as const
 
-type ThemeId = (typeof THEMES)[number]['id']
+export type ThemeId = (typeof THEMES)[number]['id']
 
 export const DEFAULT_THEME: ThemeId = 'dark'
 
@@ -65,6 +66,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const applyTheme = useCallback((id: ThemeId) => {
     currentThemeRef.current = id
     document.documentElement.className = id
+    applyThemeColor(id)
     try {
       localStorage.setItem('cookbook-theme', id)
     } catch (error) {
@@ -81,6 +83,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const storedTheme = readStoredTheme()
     currentThemeRef.current = storedTheme
     document.documentElement.className = storedTheme
+    applyThemeColor(storedTheme)
     setThemeState(storedTheme)
   }, [])
 

@@ -8,6 +8,7 @@ import { getQueryClient } from '@/lib/trpc'
 import { ThemeProvider, THEMES } from '@/contexts/ThemeContext'
 import { AuthProvider } from '@/hooks/useAuth'
 import { buildRootHead } from '@/lib/root-head'
+import { THEME_COLORS, buildThemeInitScript } from '@/lib/theme-colors'
 import { useEffect } from 'react'
 
 import Header from '../components/Header'
@@ -70,7 +71,8 @@ function hasInitializedGoogleAnalytics(measurementId: string) {
  *   1. Update criticalCss below (hex/rgb values)
  *   2. Update src/styles/themes/<theme>.css  (--theme-bg, --theme-fg, --theme-accent)
  *   3. Update src/contexts/ThemeContext.tsx   (THEMES array)
- *   4. Update docs/theming.md                (maintenance checklist)
+ *   4. Update src/lib/theme-colors.ts         (THEME_COLORS = --theme-bg; drift-tested)
+ *   5. Update docs/theming.md                (maintenance checklist)
  *
  * Current boot theme values (Tailwind reference -> hex):
  *   dark        bg slate.900 #0f172a   fg white     #ffffff   accent cyan.400  #22d3ee
@@ -232,11 +234,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  // Allowlist serialized as JSON data — avoids injection risk if a theme ID ever contains quotes.
-  // Migrates legacy 'light' → 'light-cool'. Only theme IDs from THEMES are serialized here.
-  const validIds = JSON.stringify(THEMES.map((t) => t.id)).replace(/</g, '\\u003c')
-
-  const themeInitScript = `{try{const ids=${validIds};let t=localStorage.getItem("cookbook-theme");if(t==="light"){t="light-cool";try{localStorage.setItem("cookbook-theme","light-cool");}catch(e){}}document.documentElement.className=ids.includes(t)?t:"dark";}catch(e){document.documentElement.className="dark";}}`
+  const themeInitScript = buildThemeInitScript(
+    THEMES.map((t) => t.id),
+    THEME_COLORS,
+  )
   // React 19 (via TanStack Start >=1.167.46) hoists <link rel="stylesheet"> to the top of
   // <head> before inline <style> tags, inverting the CSS cascade so the inline critical CSS
   // wins and #app-shell stays hidden. markLoaded() must explicitly set display values instead

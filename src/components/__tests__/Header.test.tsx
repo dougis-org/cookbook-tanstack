@@ -327,6 +327,32 @@ describe("Header theme dropdown", () => {
     expect(document.documentElement.className).toBe("dark")
   })
 
+  describe("theme-color meta follows preview and revert", () => {
+    const color = () =>
+      document.head.querySelector('meta[name="theme-color"]')?.getAttribute("content")
+
+    it("preview sets the meta; Escape, cancel-by-trigger and unmount restore the committed color", () => {
+      const { unmount } = render(<Header />)
+      fireEvent.click(screen.getByLabelText("Open menu"))
+      openDropdown()
+      fireEvent.click(screen.getByRole("option", { name: "Light (cool)" }))
+      expect(color()).toBe("#f1f5f9")
+      fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" })
+      expect(color()).toBe("#0f172a")
+
+      openDropdown()
+      fireEvent.click(screen.getByRole("option", { name: "Light (warm)" }))
+      expect(color()).toBe("#fffbeb")
+      fireEvent.mouseDown(document.body)
+      expect(color()).toBe("#0f172a")
+
+      openDropdown()
+      fireEvent.click(screen.getByRole("option", { name: "Light (warm)" }))
+      unmount()
+      expect(color()).toBe("#0f172a")
+    })
+  })
+
   // T2i
   it("trigger button has aria-expanded=false when closed, aria-expanded=true when open", () => {
     render(<Header />)

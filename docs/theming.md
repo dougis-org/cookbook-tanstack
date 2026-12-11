@@ -14,8 +14,10 @@ first paint via an inline script in `src/routes/__root.tsx`.
 3. Add the new theme entry to `criticalCss` in `src/routes/__root.tsx`.
    Source boot loader `background-color`, `color`, and spinner accent values
    from `--theme-bg`, `--theme-fg`, and `--theme-accent` in the new CSS file.
-4. Update the hex reference table below with the new theme's values.
-5. Confirm the boot gate rules in `src/styles.css` still hide `#boot-loader`
+4. Add the theme's `--theme-bg` hex to `THEME_COLORS` in `src/lib/theme-colors.ts`
+   (drives the browser `theme-color` meta; a drift test checks it against the tokens).
+5. Update the hex reference table below with the new theme's values.
+6. Confirm the boot gate rules in `src/styles.css` still hide `#boot-loader`
    and reveal `#app-shell` when the app stylesheet loads.
 
 ### When changing an existing theme's background color
@@ -23,7 +25,8 @@ first paint via an inline script in `src/routes/__root.tsx`.
 1. Update `src/styles/themes/<theme-name>.css` — change `--theme-bg` and/or `--theme-fg`.
 2. Update the corresponding entry in `criticalCss` in `src/routes/__root.tsx`.
    Keep boot loader background, foreground, and accent hex values in sync.
-3. Update the hex reference table below.
+3. Update `THEME_COLORS` in `src/lib/theme-colors.ts` to the new `--theme-bg`.
+4. Update the hex reference table below.
 
 ## Current Theme Background Reference
 
