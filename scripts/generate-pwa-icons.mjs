@@ -70,13 +70,14 @@ export async function generateIcons(outDir = join(ROOT, 'public')) {
   const white = await loadMarkInner(MONOCHROME_FG)
   const files = {}
 
+  // Maskable: 54% mark width keeps the bbox corners inside the 80%-diameter safe circle.
   for (const size of [192, 512]) {
     files[`icon-${size}.png`] = await render(
       compose({ size, inner: accent, markFraction: 0.76, background: BRAND_BG, rounded: true }),
       size,
     )
     files[`icon-maskable-${size}.png`] = await render(
-      compose({ size, inner: accent, markFraction: 0.6, background: BRAND_BG }),
+      compose({ size, inner: accent, markFraction: 0.54, background: BRAND_BG }),
       size,
       { flatten: true },
     )

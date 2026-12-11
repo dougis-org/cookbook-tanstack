@@ -1,10 +1,10 @@
-# Spec Delta
+# pwa-icon-set Specification
 
 ## Purpose
 
 Defines the branded icon assets an installed My CookBooks PWA presents on home screens and launchers, and the guarantees that keep them consistent, accessible to every platform mask, and reproducible from the brand mark.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Icon files and dimensions
 The repository SHALL contain PNG icons under `public/icons/` with exact pixel sizes: `icon-192.png` (192x192), `icon-512.png` (512x512), `icon-maskable-192.png` (192x192), `icon-maskable-512.png` (512x512), `apple-touch-icon.png` (180x180), and `icon-monochrome-512.png` (512x512).
@@ -22,7 +22,7 @@ Maskable icons SHALL be fully opaque with a full-bleed brand background, and all
 
 #### Scenario: No artwork outside the safe zone
 - **WHEN** a maskable icon is decoded
-- **THEN** all pixels outside the central 66% square match the background colour
+- **THEN** all pixels outside the central 66% square, and all pixels outside the central circle of 80% of the canvas diameter, match the background colour
 
 #### Scenario: Not clipped by common masks
 - **WHEN** the icon is previewed with circle, squircle and square masks
