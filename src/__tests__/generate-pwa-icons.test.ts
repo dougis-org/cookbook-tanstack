@@ -68,7 +68,7 @@ describe.each([192, 512])('maskable %i', (size) => {
     }
   })
 
-  it('has artwork only inside the central 66% and some artwork exists', async () => {
+  it('has artwork only inside the central 66% square and 80%-diameter circle, and some artwork exists', async () => {
     const r = await raw(file())
     const bg = hexToRgb(BRAND_BG)
     const margin = Math.floor((size * 0.34) / 2)
@@ -80,6 +80,7 @@ describe.each([192, 512])('maskable %i', (size) => {
         if (!isBg) {
           artwork++
           expect(x >= margin && x < size - margin && y >= margin && y < size - margin).toBe(true)
+          expect(Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2)).toBeLessThanOrEqual(size * 0.4)
         }
       }
     }

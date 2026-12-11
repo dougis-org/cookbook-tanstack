@@ -22,7 +22,7 @@ Maskable icons SHALL be fully opaque with a full-bleed brand background, and all
 
 #### Scenario: No artwork outside the safe zone
 - **WHEN** a maskable icon is decoded
-- **THEN** all pixels outside the central 66% square match the background colour
+- **THEN** all pixels outside the central 66% square, and all pixels outside the central circle of 80% of the canvas diameter, match the background colour
 
 #### Scenario: Not clipped by common masks
 - **WHEN** the icon is previewed with circle, squircle and square masks
