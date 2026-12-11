@@ -10,7 +10,7 @@
       Palettes mirror the theme tokens in src/styles/themes/*.css and the
       boot values in src/routes/__root.tsx; keep them in sync. The theme is
       read from localStorage['cookbook-theme'] (same key as ThemeContext),
-      falling back to prefers-color-scheme only when none is stored.
+      falling back to dark when none is stored (the app does not use prefers-color-scheme).
     -->
     <style>
       :root, [data-theme="dark"] { --bg: #0f172a; --fg: #ffffff; --muted: #94a3b8; --accent: #22d3ee; --border: #334155; }
@@ -34,12 +34,7 @@
           var stored = window.localStorage.getItem('cookbook-theme')
           if (stored && themes.indexOf(stored) !== -1) theme = stored
         } catch (e) {}
-        if (!theme) {
-          theme = 'dark'
-          try {
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light-cool'
-          } catch (e) {}
-        }
+        if (!theme) theme = 'dark'
         document.documentElement.setAttribute('data-theme', theme)
       })()
     </script>

@@ -22,7 +22,7 @@ Defines the self-contained, branded offline page (`public/offline.html`) shown w
 
 ### Requirement: Theme-aware colors
 
-The page SHALL default to the dark theme and SHALL apply the theme stored in `localStorage['cookbook-theme']` when valid, falling back to `prefers-color-scheme` only when none is stored, with storage access guarded against exceptions.
+The page SHALL default to the dark theme and SHALL apply the theme stored in `localStorage['cookbook-theme']` when valid, falling back to dark (matching the app's class-based themes, not `prefers-color-scheme`) when none is stored, with storage access guarded against exceptions.
 
 #### Scenario: Stored theme applied
 
@@ -34,7 +34,7 @@ The page SHALL default to the dark theme and SHALL apply the theme stored in `lo
 
 - **Given** localStorage throws
 - **When** the page loads
-- **Then** it renders with the default dark (or `prefers-color-scheme`) palette without errors
+- **Then** it renders with the default dark palette without errors
 
 ## Traceability
 

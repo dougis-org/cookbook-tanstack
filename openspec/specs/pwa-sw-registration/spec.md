@@ -14,6 +14,12 @@ Defines how the client registers the service worker: gated by environment, non-b
 - **When** the page has loaded
 - **Then** `navigator.serviceWorker.register('/sw.js', { scope: '/' })` is called once
 
+#### Scenario: Already-loaded document registers immediately
+
+- **Given** a production build and `document.readyState === 'complete'` when the helper runs
+- **When** `registerServiceWorker()` runs
+- **Then** `register` is called immediately without waiting for another `load` event
+
 #### Scenario: Dev does not register without flag
 
 - **Given** a dev build and `VITE_ENABLE_SW` unset

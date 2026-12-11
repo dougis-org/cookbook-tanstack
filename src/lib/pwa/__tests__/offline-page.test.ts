@@ -13,7 +13,6 @@ function render(opts: { stored?: string; throws?: boolean } = {}) {
         return key === 'cookbook-theme' ? (opts.stored ?? null) : null
       },
     },
-    matchMedia: () => ({ matches: false }),
   }
   const script = doc.querySelector('script')!.textContent!
   new Function('window', 'document', script)(win, doc)
@@ -36,6 +35,10 @@ describe('offline.html', () => {
   it('T13: applies stored theme', () => {
     const dom = render({ stored: 'light-warm' })
     expect(dom.documentElement.getAttribute('data-theme')).toBe('light-warm')
+  })
+
+  it('T13c: defaults to dark when nothing stored', () => {
+    expect(render().documentElement.getAttribute('data-theme')).toBe('dark')
   })
 
   it('T13b: ignores invalid stored theme', () => {
