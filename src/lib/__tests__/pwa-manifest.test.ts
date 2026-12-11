@@ -74,8 +74,10 @@ describe('public/manifest.webmanifest', () => {
 
   it('drift guard detects a changed token (T7)', () => {
     const css = read('design-system/tokens/colors-and-type.css')
-    const changed = css.replace(/(html\.dark,\s*\[data-theme="dark"\]\s*\{[^}]*--theme-bg:\s*)#0f172a/, '$1#000000')
-    expect(darkThemeBg(changed)).toBe('#000000')
+    const current = darkThemeBg(css)!
+    const drifted = current.toLowerCase() === '#000000' ? '#ffffff' : '#000000'
+    const changed = css.replace(current, drifted)
+    expect(darkThemeBg(changed)).toBe(drifted)
     expect(darkThemeBg(changed)).not.toBe(manifest().theme_color)
   })
 })

@@ -34,19 +34,19 @@ Reuse existing project code before writing new logic.
 ## Validation
 
 - [x] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements, using commands from README / CLAUDE.md / AGENTS.md and CI config. All must pass before any push.
-- [x] Manual: Chrome DevTools Application > Manifest shows no errors (installability "OK" only after #762/#764); note Android `short_name` truncation result in `docs/pwa.md`
-- [x] All tasks above marked complete
+- [ ] Manual: Chrome DevTools Application > Manifest shows no errors (installability "OK" only after #762/#764); note Android `short_name` truncation result in `docs/pwa.md`
+- [ ] All tasks above marked complete
 
 ## PR and Merge
 
-- [x] Commit, push, open PR to `main`; body includes `Closes #761`
-- [x] Mark issue in-review
-- [x] Run the apply skill's PR triage loop (review-pr sub-agent plus `gh pr checks --required --watch --fail-fast`; at most two fix iterations, then escalate)
-- [x] Enable auto-merge (`gh pr merge <PR-URL> --auto --merge`, never `--admin`) only after the triage loop is clean, then watch until `MERGED`
-- [x] Apply is complete only when the PR is merged with every required CI check and quality gate passing. Fix failures in code; never waive, lower, skip, or disable a check.
+- [ ] Commit, push, open PR to `main`; body includes `Closes #761`
+- [ ] Mark issue in-review
+- [ ] Run the apply skill's PR triage loop (review-pr sub-agent plus `gh pr checks --required --watch --fail-fast`; at most two fix iterations, then escalate)
+- [ ] Enable auto-merge (`gh pr merge <PR-URL> --auto --merge`, never `--admin`) only after the triage loop is clean, then watch until `MERGED`
+- [ ] Apply is complete only when the PR is merged with every required CI check and quality gate passing. Fix failures in code; never waive, lower, skip, or disable a check.
 
 Blocking: CI failure, security finding, or unresolved review comment → fix → validate locally → push → re-check.
 
 ## Post-Merge
 
-- [x] Run `/opsx:archive` (spec sync, single-commit archive via doc-branch PR with auto-merge, worktree removal, branch prune)
+- [ ] Run `/opsx:archive` (spec sync, single-commit archive via doc-branch PR with auto-merge, worktree removal, branch prune)
