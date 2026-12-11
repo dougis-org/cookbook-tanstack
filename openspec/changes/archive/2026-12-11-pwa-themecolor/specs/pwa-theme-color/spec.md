@@ -29,7 +29,7 @@ The inline theme-init script SHALL set the `theme-color` meta content synchronou
 #### Scenario: Stored theme color before first paint
 
 - **Given** `localStorage["cookbook-theme"]` is each valid theme id
-- **When** the page loads and `domcontentloaded` fires
+- **When** the page loads (the inline head script runs synchronously before first paint; `domcontentloaded` is the earliest point a test can observe it)
 - **Then** the `theme-color` meta content equals that theme's color and the class matches
 
 #### Scenario: Legacy light migrates
@@ -104,4 +104,4 @@ The SSR `theme-color` meta fallback (`#0f172a`) and the init script SHALL NOT ca
 
 - **Given** the color map serialized into the inline script
 - **When** the script is generated
-- **Then** `<` is escaped as `<`, matching the allowlist serialization
+- **Then** `<` is escaped as `\u003c`, matching the allowlist serialization
