@@ -10,7 +10,7 @@ export type InstallOutcome = 'accepted' | 'dismissed' | 'unavailable'
 export function isIosSafari(ua: string, platform: string, maxTouchPoints: number): boolean {
   const isIosDevice =
     /iPhone|iPad|iPod/.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1)
-  return isIosDevice && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)
+  return isIosDevice && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line\/|GSA\/|Twitter|MicroMessenger|Snapchat/.test(ua)
 }
 
 export function useInstallPrompt() {

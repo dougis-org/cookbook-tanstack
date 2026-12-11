@@ -65,6 +65,13 @@ export default function InstallAppButton({ className = '', onNavigate }: Install
             aria-modal="true"
             aria-labelledby="install-dialog-title"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              // Single focusable control: keep Tab focus on it so the page behind stays unreachable.
+              if (e.key === 'Tab') {
+                e.preventDefault()
+                gotItRef.current?.focus()
+              }
+            }}
             className="install-dialog bg-[var(--theme-surface-raised)] border border-[var(--theme-border)] rounded-xl shadow-[var(--theme-shadow-md)] p-6 max-w-md w-full mx-4"
           >
             <h2

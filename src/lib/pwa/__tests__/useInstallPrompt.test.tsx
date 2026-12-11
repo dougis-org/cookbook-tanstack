@@ -46,6 +46,11 @@ describe("isIosSafari", () => {
   it("T7: detects iPadOS desktop-class UA", () => {
     expect(isIosSafari(IPAD_DESKTOP_UA, "MacIntel", 5)).toBe(true)
   })
+  it("rejects common iOS in-app webviews", () => {
+    for (const tag of ["FBAN/FBIOS", "Instagram 300.0", "Line/13.0", "GSA/300", "MicroMessenger/8"]) {
+      expect(isIosSafari(`${IPHONE_UA} ${tag}`, "iPhone", 5)).toBe(false)
+    }
+  })
   it("rejects a real Mac (no touch)", () => {
     expect(isIosSafari(IPAD_DESKTOP_UA, "MacIntel", 0)).toBe(false)
   })

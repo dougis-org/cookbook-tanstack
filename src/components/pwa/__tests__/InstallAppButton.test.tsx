@@ -105,6 +105,15 @@ describe("iOS instructions dialog", () => {
     expect(document.activeElement).toBe(trigger)
   })
 
+  it("traps Tab inside the dialog", () => {
+    render(<InstallAppButton />)
+    fireEvent.click(screen.getByRole("button", { name: "Install App" }))
+    const gotIt = screen.getByRole("button", { name: "Got It" })
+    expect(fireEvent.keyDown(gotIt, { key: "Tab" })).toBe(false)
+    expect(fireEvent.keyDown(gotIt, { key: "Tab", shiftKey: true })).toBe(false)
+    expect(document.activeElement).toBe(gotIt)
+  })
+
   it("T19: Got It closes the dialog", () => {
     render(<InstallAppButton />)
     fireEvent.click(screen.getByRole("button", { name: "Install App" }))
