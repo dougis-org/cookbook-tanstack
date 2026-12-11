@@ -123,6 +123,9 @@ Current E2E tests cover:
 - ✅ Toggle favorite on and off (Save/Saved button)
 - ✅ Hide Save button when logged out
 
+### PWA asset headers (`pwa-headers.spec.ts`)
+- ✅ Verify `/sw.js`, `/manifest.webmanifest`, `/offline.html` and `/icons/*` status, content type, cache-control, no redirect or cookies (rules live in `src/lib/pwa-headers.ts`; stale worker on the old host: DevTools > Application > Service Workers > Unregister, or `navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister()))`)
+
 ## Future Test Coverage
 
 Planned E2E test suites:

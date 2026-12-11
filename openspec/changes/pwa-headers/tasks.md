@@ -8,37 +8,37 @@ Dependencies (see `design.md`): manifest, service-worker, icons and offline-page
 
 ## Preparation
 
-- [ ] Enter the change's worktree `.worktrees/pwa-headers` (create from `origin/<default-branch>` if missing) and confirm the branch is pushed to remote
+- [x] Enter the change's worktree `.worktrees/pwa-headers` (create from `origin/<default-branch>` if missing) and confirm the branch is pushed to remote
 
 ## Preflight
 
-- [ ] Verify `pr-review-toolkit:review-pr` is available; if not, halt, tell the user the plugin is required with install guidance, and wait for confirmation
+- [x] Verify `pr-review-toolkit:review-pr` is available; if not, halt, tell the user the plugin is required with install guidance, and wait for confirmation
 
 ## Execution
 
 One item per task: state how completion is verified and which `tests.md` cases it satisfies. Write the failing test first.
 
-- [ ] Mark issue #765 in-progress (apply skill, "Issue lifecycle")
-- [ ] 1. Add `src/lib/pwa-headers.ts` (`PWA_PATHS`, `pwaRouteRules`) test-first, and wire it into `nitro({ routeRules })` in `vite.config.ts` — verify: `npx vitest run src/lib/__tests__/pwa-headers.test.ts` passes; `npm run build` succeeds; tests: T1, T2
-- [ ] 2. Write `src/e2e/pwa-headers.spec.ts` (Playwright `request` fixture, `maxRedirects: 0`, no cookies) covering status, content-type, cache-control per path; run red against `npm run build` + `node .output/server/index.mjs`, record `curl -I` output — verify: spec fails for the right reason before the rules, passes after; tests: T3, T4, T5, T6
-- [ ] 3. If `routeRules` do not affect `public/` files on the production server, implement the fallback chosen in design Decision 1 (publicAssets headers or a server handler) — verify: T3-T6 green on the built server; tests: T3, T4, T5, T6
-- [ ] 4. Add validator/conditional-request assertions for `/sw.js` — verify: etag/last-modified present, `If-None-Match` returns 304; tests: T7
-- [ ] 5. Add unauthenticated/no-redirect assertions for all PWA paths, including a non-primary `Host` header case, and decide the domain-redirect exemption per design Decision 4 (add a `domain-redirect` delta spec plus test in `src/__tests__/domain-redirect.test.ts` only if the middleware intercepts `/sw.js`) — verify: all paths 200 with no `location`; tests: T8, T9
-- [ ] 6. Add manifest relative `scope`/`start_url` assertion — verify: values start with `/`; tests: T10
-- [ ] 7. Add CSP-posture, `robots.txt`/`ads.txt` regression assertions — verify: spec green; tests: T11, T12
-- [ ] 8. Document the old-host unregister path and paste real `curl -I` output into the PR description; append one bullet to `src/e2e/README.md` — verify: PR body contains both; tests: T13
-- [ ] 9. Reconcile with sibling PRs (file names `/manifest.webmanifest`, `/sw.js`, `/offline.html`, `/icons/*`, hashed icon names) and update `PWA_PATHS` if they differ — verify: spec green with all sibling branches merged locally; tests: T3-T6
+- [x] Mark issue #765 in-progress (apply skill, "Issue lifecycle")
+- [x] 1. Add `src/lib/pwa-headers.ts` (`PWA_PATHS`, `pwaRouteRules`) test-first, and wire it into `nitro({ routeRules })` in `vite.config.ts` — verify: `npx vitest run src/lib/__tests__/pwa-headers.test.ts` passes; `npm run build` succeeds; tests: T1, T2
+- [x] 2. Write `src/e2e/pwa-headers.spec.ts` (Playwright `request` fixture, `maxRedirects: 0`, no cookies) covering status, content-type, cache-control per path; run red against `npm run build` + `node .output/server/index.mjs`, record `curl -I` output — verify: spec fails for the right reason before the rules, passes after; tests: T3, T4, T5, T6
+- [x] 3. If `routeRules` do not affect `public/` files on the production server, implement the fallback chosen in design Decision 1 (publicAssets headers or a server handler) — verify: T3-T6 green on the built server; tests: T3, T4, T5, T6
+- [x] 4. Add validator/conditional-request assertions for `/sw.js` — verify: etag/last-modified present, `If-None-Match` returns 304; tests: T7
+- [x] 5. Add unauthenticated/no-redirect assertions for all PWA paths, including a non-primary `Host` header case, and decide the domain-redirect exemption per design Decision 4 (add a `domain-redirect` delta spec plus test in `src/__tests__/domain-redirect.test.ts` only if the middleware intercepts `/sw.js`) — verify: all paths 200 with no `location`; tests: T8, T9
+- [x] 6. Add manifest relative `scope`/`start_url` assertion — verify: values start with `/`; tests: T10
+- [x] 7. Add CSP-posture, `robots.txt`/`ads.txt` regression assertions — verify: spec green; tests: T11, T12
+- [x] 8. Document the old-host unregister path and paste real `curl -I` output into the PR description; append one bullet to `src/e2e/README.md` — verify: PR body contains both; tests: T13
+- [x] 9. Reconcile with sibling PRs (file names `/manifest.webmanifest`, `/sw.js`, `/offline.html`, `/icons/*`, hashed icon names) and update `PWA_PATHS` if they differ — verify: spec green with all sibling branches merged locally; tests: T3-T6
 
 Reuse existing project code before writing new logic.
 
 ## Pre-Commit Code Review
 
-- [ ] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit)
+- [x] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit)
 
 ## Validation
 
-- [ ] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements. Use commands from the README / CLAUDE.md / AGENTS.md and CI config; run the E2E spec against the production build (`npm run build`, then `PORT=3000 node .output/server/index.mjs` and `npx playwright test src/e2e/pwa-headers.spec.ts`). All must pass before any push.
-- [ ] All tasks above marked complete
+- [x] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements. Use commands from the README / CLAUDE.md / AGENTS.md and CI config; run the E2E spec against the production build (`npm run build`, then `PORT=3000 node .output/server/index.mjs` and `npx playwright test src/e2e/pwa-headers.spec.ts`). All must pass before any push.
+- [x] All tasks above marked complete
 
 ## PR and Merge
 
