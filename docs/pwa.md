@@ -1,5 +1,15 @@
 # Progressive Web App
 
+## Web app manifest
+
+The manifest is `public/manifest.webmanifest`, served at `/manifest.webmanifest` (it replaced the template `manifest.json`). It is not yet linked from `<head>` (issue #762); the `application/manifest+json` content type comes with the serving-headers change (#765).
+
+- `theme_color` and `background_color` are `#0f172a`, which mirrors the `dark` theme `--theme-bg` token in `design-system/tokens/colors-and-type.css`. If that token changes, update the manifest; `src/lib/__tests__/pwa-manifest.test.ts` fails on drift.
+- `short_name` is "My CookBooks" (12 characters), the same as `name`. Android launchers truncate around 12 characters; the brand name fits, so no shorter variant is used. Not verified on a device (see #767).
+- `start_url` is `/?source=pwa`, so installed launches can be told apart in analytics. The home route ignores the query string, so it renders like `/`. If that ever stops being true, change `start_url` to `/`.
+- `id` and `scope` are `/`; all URLs are origin-relative so the manifest works on any host.
+- Icons: any and maskable at 192 and 512 from `public/icons/`.
+
 ## Service worker
 
 The worker is a static, hand-written classic script at `public/sw.js`, served at `/sw.js` with scope `/`. It is registered by `src/lib/pwa/register-sw.ts`, called from the client-only `ServiceWorkerRegistrar` in `src/routes/__root.tsx`.
