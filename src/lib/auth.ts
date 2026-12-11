@@ -44,6 +44,18 @@ const printPlacementFields = Object.fromEntries(
   }
 >;
 
+// Strict on write: the order must be a comma-separated permutation of all print
+// keys. Reads stay lenient (resolvePrintOrder). No defaultValue so absent
+// values resolve to the default order in code.
+const printElementOrderSchema = z.string().refine((value) => {
+  const parts = value.split(",");
+  return (
+    parts.length === PRINT_PLACEMENT_KEYS.length &&
+    new Set(parts).size === parts.length &&
+    parts.every((part) => (PRINT_PLACEMENT_KEYS as readonly string[]).includes(part))
+  );
+}, "Invalid print element order");
+
 export const auth = betterAuth({
   trustedOrigins:
     process.env.BETTER_AUTH_TRUSTED_ORIGINS?.split(",")
@@ -102,6 +114,11 @@ export const auth = betterAuth({
         required: false,
       },
       ...printPlacementFields,
+      printElementOrder: {
+        type: "string" as const,
+        required: false,
+        validator: { input: printElementOrderSchema },
+      },
       // Legacy input: no longer exposed in PrintPreferences. Read only by
       // resolvePrintPreferences when a placement field is absent.
       printShowMeta: {
