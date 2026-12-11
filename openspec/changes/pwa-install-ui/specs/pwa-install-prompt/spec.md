@@ -4,8 +4,6 @@ Defines the optional in-app "Install App" entry point: native install prompt cap
 
 ## ADDED Requirements
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../design.md) document, not a replacement.
-
 ### Requirement: Install state hook
 
 The system SHALL provide `useInstallPrompt` returning `{ canInstall, isInstalled, isIos, promptInstall }`, listening for `beforeinstallprompt` (calling `preventDefault` and stashing the event) and `appinstalled`, without accessing `window` during render.
@@ -165,11 +163,3 @@ The system SHALL make the entry operable by keyboard alone, with an `aria-label`
 - **Given** the entry is visible
 - **When** navigating by keyboard only
 - **Then** it is reachable, has `aria-label`, and shows a visible focus ring; dialog focus behavior: see functional scenarios "Open and focus" and "Close and restore focus"
-
-## Traceability
-
-- Hook/SSR -> Install state hook, SSR safety -> tasks 1, 2
-- Component/iOS -> Install entry visibility, iOS instructions dialog -> tasks 3, 4
-- Placement -> Placement and unobtrusiveness -> task 5
-- Markup rules -> Design-system and filter-safe markup -> tasks 3, 6
-- Design decisions 1-5 -> respective requirements above

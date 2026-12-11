@@ -6,37 +6,37 @@ Ownership: Implementer: TBD (apply agent) | Reviewer(s): repo owner | Required a
 
 ## Preparation
 
-- [ ] Enter the change's worktree `.worktrees/pwa-install-ui` and confirm the branch `pwa-install-ui` is pushed to remote
+- [x] Enter the change's worktree `.worktrees/pwa-install-ui` and confirm the branch `pwa-install-ui` is pushed to remote
 
 ## Preflight
 
-- [ ] Verify `pr-review-toolkit:review-pr` is available; if not, halt, tell the user the plugin is required with install guidance, and wait for confirmation
-- [ ] Check status of sibling PWA changes (`pwa-manifest`, `pwa-sw`, `pwa-head`); note in the PR whether they have merged (not a blocker)
+- [x] Verify `pr-review-toolkit:review-pr` is available; if not, halt, tell the user the plugin is required with install guidance, and wait for confirmation
+- [x] Check status of sibling PWA changes (`pwa-manifest`, `pwa-sw`, `pwa-head`); note in the PR whether they have merged (not a blocker)
 
 ## Execution
 
 Write the failing test first for each item.
 
-- [ ] Mark issue #766 in-progress (apply skill, "Issue lifecycle")
-- [ ] 1. `src/lib/pwa/useInstallPrompt.ts`: iOS detection helper + hook (events, standalone, `promptInstall`, cleanup) — verify: `npx vitest run src/lib/pwa`; tests: T1-T9
-- [ ] 2. SSR/mount gating in the hook — verify: server-render test shows nothing, no hydration warning; tests: T10
-- [ ] 3. `src/components/pwa/InstallAppButton.tsx`: Chromium path, state-based rendering, `install-*` classes, tokens, focus ring — verify: `npx vitest run src/components/pwa`; tests: T11-T16, T21
-- [ ] 4. iOS instructions dialog with focus management — verify: component tests; tests: T17-T19
-- [ ] 5. Insert `<InstallAppButton />` in `src/components/Header.tsx` drawer below the theme picker — verify: Header test; tests: T20
-- [ ] 6. Playwright Chromium spec (synthetic `beforeinstallprompt`, standalone emulation) — verify: `npm run test:e2e` for the new spec; tests: T22, T23
-- [ ] 7. Manual visual check across four themes; update `design-system/components/` if a new dialog pattern was introduced — verify: checklist in PR; tests: T24
+- [x] Mark issue #766 in-progress (apply skill, "Issue lifecycle")
+- [x] 1. `src/lib/pwa/useInstallPrompt.ts`: iOS detection helper + hook (events, standalone, `promptInstall`, cleanup) — verify: `npx vitest run src/lib/pwa`; tests: T1-T9
+- [x] 2. SSR/mount gating in the hook — verify: server-render test shows nothing, no hydration warning; tests: T10
+- [x] 3. `src/components/pwa/InstallAppButton.tsx`: Chromium path, state-based rendering, `install-*` classes, tokens, focus ring — verify: `npx vitest run src/components/pwa`; tests: T11-T16, T21
+- [x] 4. iOS instructions dialog with focus management — verify: component tests; tests: T17-T19
+- [x] 5. Insert `<InstallAppButton />` in `src/components/Header.tsx` drawer below the theme picker — verify: Header test; tests: T20
+- [x] 6. Playwright Chromium spec (synthetic `beforeinstallprompt`, standalone emulation) — verify: `npm run test:e2e` for the new spec; tests: T22, T23
+- [x] 7. Manual visual check across four themes; update `design-system/components/` if a new dialog pattern was introduced — verify: checklist in PR; tests: T24
 
 Reuse existing project code (e.g. `ConfirmDialog` pattern) before writing new logic.
 
 ## Pre-Commit Code Review
 
-- [ ] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit)
+- [x] Before every commit, run the `openspec-review-code` sub-agent and silently apply all clearly-correct findings, then re-run tests (first review covers the branch; later ones only changes since the last reviewed commit)
 
 ## Validation
 
-- [ ] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements, using commands from CLAUDE.md / AGENTS.md and CI config. All must pass before any push.
-- [ ] `openspec validate pwa-install-ui --strict` passes
-- [ ] All tasks above marked complete
+- [x] Run the repo's local equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements, using commands from CLAUDE.md / AGENTS.md and CI config. All must pass before any push.
+- [x] `openspec validate pwa-install-ui --strict` passes
+- [x] All tasks above marked complete
 
 ## PR and Merge
 
