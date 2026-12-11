@@ -223,6 +223,27 @@ describe('ThemeContext', () => {
     expect(localStorage.getItem('cookbook-theme')).toBe('light-cool')
   })
 
+  it('mount applies the stored theme color and setTheme updates the meta', () => {
+    const color = () =>
+      document.head.querySelector('meta[name="theme-color"]')?.getAttribute('content')
+    localStorage.setItem('cookbook-theme', 'dark-greens')
+    renderWithTheme(<TestConsumer />)
+    expect(color()).toBe('#103c48')
+    act(() => {
+      screen.getByText('Light (cool)').click()
+    })
+    expect(color()).toBe('#f1f5f9')
+  })
+
+  it('session reconciliation updates the theme-color meta', async () => {
+    mockUseSession.mockReturnValue({ data: { user: { theme: 'light-warm' } } })
+    renderWithTheme(<TestConsumer />)
+    await act(async () => {})
+    expect(
+      document.head.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+    ).toBe('#fffbeb')
+  })
+
   it('setTheme("light-cool") sets document.documentElement.className', () => {
     renderWithTheme(<TestConsumer />)
     act(() => {

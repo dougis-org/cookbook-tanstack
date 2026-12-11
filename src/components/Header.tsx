@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import LogoMark from '@/components/ui/LogoMark'
 import { signOut } from '@/lib/auth-client'
+import { applyThemeColor } from '@/lib/theme-colors'
 import { useAuth } from '@/hooks/useAuth'
 import { useTierEntitlements } from '@/hooks/useTierEntitlements'
 import { useTheme, THEMES } from '@/contexts/ThemeContext'
@@ -53,6 +54,7 @@ export default function Header() {
     return () => {
       if (previewIdRef.current !== null) {
         document.documentElement.className = themeRef.current
+        applyThemeColor(themeRef.current)
       }
     }
   }, [])
@@ -103,6 +105,7 @@ export default function Header() {
       if (dropdownContainerRef.current && !dropdownContainerRef.current.contains(e.target as Node)) {
         if (previewIdRef.current !== null) {
           document.documentElement.className = themeRef.current
+          applyThemeColor(themeRef.current)
           setPreviewId(null)
           setIsOpen(false)
         }
@@ -122,6 +125,7 @@ export default function Header() {
         e.preventDefault()
         if (previewIdRef.current !== null) {
           document.documentElement.className = themeRef.current
+          applyThemeColor(themeRef.current)
           setPreviewId(null)
           setIsOpen(false)
         }
@@ -159,6 +163,7 @@ export default function Header() {
       setPreviewId(id)
     }
     document.documentElement.className = id
+    applyThemeColor(id)
   }
 
   function handleOk() {
@@ -172,6 +177,7 @@ export default function Header() {
 
   function handleCancel() {
     document.documentElement.className = theme
+    applyThemeColor(theme)
     setPreviewId(null)
     setDropdownOpen(false)
     setIsOpen(false)
@@ -481,6 +487,7 @@ export default function Header() {
               onClick={() => {
                 if (dropdownOpen && previewId !== null) {
                   document.documentElement.className = theme
+                  applyThemeColor(theme)
                   setPreviewId(null)
                 }
                 setDropdownOpen((o) => !o)
