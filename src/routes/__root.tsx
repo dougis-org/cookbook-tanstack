@@ -13,6 +13,7 @@ import { useEffect } from 'react'
 import Header from '../components/Header'
 import Footer from '@/components/Footer'
 import VerificationBanner from '@/components/auth/VerificationBanner'
+import ServiceWorkerRegistrar from '@/components/pwa/ServiceWorkerRegistrar'
 
 import appCss from '../styles.css?url'
 import printCss from '../styles/print.css?url'
@@ -340,6 +341,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <div id="app-shell">
           <QueryClientProvider client={getQueryClient()}>
             <RouterIdleMarker />
+            <ServiceWorkerRegistrar />
             <ThemeProvider>
               {googleAnalyticsId ? <GoogleAnalyticsPageTracker measurementId={googleAnalyticsId} /> : null}
               <AuthProvider>
