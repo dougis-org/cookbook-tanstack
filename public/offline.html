@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline - My CookBooks</title>
+    <!--
+      Self-contained offline fallback precached by /sw.js. No external fonts,
+      scripts or styles (system font stack; Fraunces is unavailable offline).
+      Palettes mirror the theme tokens in src/styles/themes/*.css and the
+      boot values in src/routes/__root.tsx; keep them in sync. The theme is
+      read from localStorage['cookbook-theme'] (same key as ThemeContext),
+      falling back to prefers-color-scheme only when none is stored.
+    -->
+    <style>
+      :root, [data-theme="dark"] { --bg: #0f172a; --fg: #ffffff; --muted: #94a3b8; --accent: #22d3ee; --border: #334155; }
+      [data-theme="dark-greens"] { --bg: #103c48; --fg: #adbcbc; --muted: #8a9a9a; --accent: #75b938; --border: #2d5a66; }
+      [data-theme="light-cool"] { --bg: #f1f5f9; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --border: #cbd5e1; }
+      [data-theme="light-warm"] { --bg: #fffbeb; --fg: #1c1917; --muted: #57534e; --accent: #b45309; --border: #e7d9b5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+      main { max-width: 24rem; padding: 2rem; text-align: center; }
+      .brand { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+      h1 { margin: 0.5rem 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+      p { margin: 0 0 1.5rem; color: var(--muted); }
+      button { font: inherit; font-weight: 600; padding: 0.625rem 1.25rem; border: 1px solid var(--accent); border-radius: 0.5rem; background: var(--accent); color: #ffffff; cursor: pointer; }
+      button:hover { opacity: 0.9; }
+    </style>
+    <script>
+      (function () {
+        var themes = ['dark', 'dark-greens', 'light-cool', 'light-warm']
+        var theme = null
+        try {
+          var stored = window.localStorage.getItem('cookbook-theme')
+          if (stored && themes.indexOf(stored) !== -1) theme = stored
+        } catch (e) {}
+        if (!theme) {
+          theme = 'dark'
+          try {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light-cool'
+          } catch (e) {}
+        }
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="brand">My CookBooks</div>
+      <h1>You're offline</h1>
+      <p>Check your connection and try again.</p>
+      <button type="button" onclick="location.reload()">Try Again</button>
+    </main>
+  </body>
+</html>
