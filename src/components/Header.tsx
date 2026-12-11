@@ -205,7 +205,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="site-header print:hidden p-4 flex items-center justify-between bg-[var(--theme-surface-raised)] text-[var(--theme-fg)] shadow-lg">
+      <header className="site-header print:hidden pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-4 pl-[max(1rem,env(safe-area-inset-left))] flex items-center justify-between bg-[var(--theme-surface-raised)] text-[var(--theme-fg)] shadow-lg">
         {mobileSearchOpen ? (
           <div className="flex items-center w-full gap-2">
             <div className="relative flex-1">
@@ -352,7 +352,7 @@ export default function Header() {
       )}
 
       <aside
-        className={`fixed top-0 left-0 h-full w-80 bg-[var(--theme-bg)] text-[var(--theme-fg)] shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${
+        className={`fixed top-0 left-0 h-full w-80 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] bg-[var(--theme-bg)] text-[var(--theme-fg)] shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

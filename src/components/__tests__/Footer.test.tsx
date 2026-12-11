@@ -41,3 +41,13 @@ describe("Footer", () => {
     separators.forEach((sep) => expect(sep).toHaveAttribute("aria-hidden", "true"))
   })
 })
+
+describe("Footer safe area", () => {
+  it("pads bottom, left and right by safe-area insets with a 1rem floor", () => {
+    render(<Footer />)
+    const cls = screen.getByRole("contentinfo").className
+    expect(cls).toContain("pb-[max(1rem,env(safe-area-inset-bottom))]")
+    expect(cls).toContain("pl-[max(1rem,env(safe-area-inset-left))]")
+    expect(cls).toContain("pr-[max(1rem,env(safe-area-inset-right))]")
+  })
+})
