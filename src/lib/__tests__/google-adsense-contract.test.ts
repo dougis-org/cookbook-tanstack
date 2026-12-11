@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const repoRoot = process.cwd()
-const rootRoutePath = resolve(repoRoot, 'src/routes/__root.tsx')
+const rootRoutePath = resolve(repoRoot, 'src/lib/root-head.ts')
 const adsenseLibPath = resolve(repoRoot, 'src/lib/google-adsense.ts')
 const pageLayoutPath = resolve(repoRoot, 'src/components/layout/PageLayout.tsx')
 const envExamplePath = resolve(repoRoot, '.env.example')

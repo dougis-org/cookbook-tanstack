@@ -2,13 +2,22 @@
 
 ## Web app manifest
 
-The manifest is `public/manifest.webmanifest`, served at `/manifest.webmanifest` (it replaced the template `manifest.json`). It is not yet linked from `<head>` (issue #762); the `application/manifest+json` content type comes with the serving-headers change (#765).
+The manifest is `public/manifest.webmanifest`, served at `/manifest.webmanifest` (it replaced the template `manifest.json`). It is linked from `<head>` (see Head tags below); the `application/manifest+json` content type comes with the serving-headers change (#765).
 
 - `theme_color` and `background_color` are `#0f172a`, which mirrors the `dark` theme `--theme-bg` token in `design-system/tokens/colors-and-type.css`. If that token changes, update the manifest; `src/lib/__tests__/pwa-manifest.test.ts` fails on drift.
 - `short_name` is "My CookBooks" (12 characters), the same as `name`. Android launchers truncate around 12 characters; the brand name fits, so no shorter variant is used. Not verified on a device (see #767).
 - `start_url` is `/?source=pwa`, so installed launches can be told apart in analytics. The home route ignores the query string, so it renders like `/`. If that ever stops being true, change `start_url` to `/`.
 - `id` and `scope` are `/`; all URLs are origin-relative so the manifest works on any host.
 - Icons: any and maskable at 192 and 512 from `public/icons/`.
+
+## Head tags
+
+Built by `buildRootHead()` in `src/lib/root-head.ts` and used by `Route.head()` in `src/routes/__root.tsx`. Each tag is emitted once: manifest, `apple-touch-icon` (`/icons/apple-touch-icon.png`), svg and 32px png icons, `theme-color` (static `#0f172a`; the dynamic per-theme value is #763), `mobile-web-app-capable`, `apple-mobile-web-app-*`.
+
+- Status bar style is `default`, not `black-translucent`: translucent draws content under the status bar with light text, which is illegible on `light-cool` and `light-warm`.
+- Viewport uses `viewport-fit=cover`. Header, drawer and footer pad with `env(safe-area-inset-*)` (for example `pt-[max(1rem,env(safe-area-inset-top))]`); insets are 0 in non-notched browsers so layout is unchanged. If padding misbehaves, drop `viewport-fit=cover` as a one-line mitigation.
+- Standalone navigation: the header brand link to `/` and the menu button are on every page that renders the root chrome. Print views hide chrome (`print:hidden`) as before.
+- Tests: `src/lib/root-head.test.ts`, Header and Footer unit tests, `src/e2e/pwa-head.spec.ts`. Notched-device checks in all four themes are manual.
 
 ## Service worker
 

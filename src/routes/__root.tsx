@@ -7,7 +7,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { getQueryClient } from '@/lib/trpc'
 import { ThemeProvider, THEMES } from '@/contexts/ThemeContext'
 import { AuthProvider } from '@/hooks/useAuth'
-import { GOOGLE_ADSENSE_ACCOUNT } from '@/lib/google-adsense'
+import { buildRootHead } from '@/lib/root-head'
 import { useEffect } from 'react'
 
 import Header from '../components/Header'
@@ -226,51 +226,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     const session = await getSession()
     return { session }
   },
-  head: () => ({
-    meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: 'My CookBooks - Recipe Management',
-      },
-      {
-        name: 'google-adsense-account',
-        content: GOOGLE_ADSENSE_ACCOUNT,
-      },
-    ],
-    links: [
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.googleapis.com',
-      },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossOrigin: 'anonymous',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600;700;800;900&display=swap',
-        media: 'print',
-        onload: "this.media='all'",
-      },
-      {
-        rel: 'stylesheet',
-        href: appCss,
-      },
-      {
-        rel: 'stylesheet',
-        href: printCss,
-        // print.css also wraps rules in @media print; link media keeps it off the render-blocking path.
-        media: 'print',
-      },
-    ],
-  }),
+  head: () => buildRootHead({ appCss, printCss }),
 
   shellComponent: RootDocument,
 })

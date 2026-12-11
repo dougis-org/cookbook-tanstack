@@ -513,3 +513,26 @@ describe("Header install entry", () => {
     expect(screen.queryByRole("button", { name: "Install App" })).toBeNull()
   })
 })
+
+describe("Header safe area", () => {
+  beforeEach(() => {
+    mockAuthResult = { session: null, isPending: false }
+    mockCurrentTheme = "dark"
+  })
+
+  it("pads header top, left and right by safe-area insets with a 1rem floor", () => {
+    render(<Header />)
+    const cls = screen.getByRole("banner").className
+    expect(cls).toContain("pt-[max(1rem,env(safe-area-inset-top))]")
+    expect(cls).toContain("pl-[max(1rem,env(safe-area-inset-left))]")
+    expect(cls).toContain("pr-[max(1rem,env(safe-area-inset-right))]")
+  })
+
+  it("pads the drawer top, bottom and left by safe-area insets", () => {
+    const { container } = render(<Header />)
+    const cls = container.querySelector("aside")!.className
+    expect(cls).toContain("pt-[env(safe-area-inset-top)]")
+    expect(cls).toContain("pb-[env(safe-area-inset-bottom)]")
+    expect(cls).toContain("pl-[env(safe-area-inset-left)]")
+  })
+})
