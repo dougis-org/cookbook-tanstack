@@ -10,7 +10,17 @@ export const PRINT_PLACEMENT_KEYS = [
 ] as const
 export type PrintPlacementKey = (typeof PRINT_PLACEMENT_KEYS)[number]
 
+/** Default left-to-right print order; matches the historical hardcoded order. */
+export const DEFAULT_PRINT_ORDER: readonly PrintPlacementKey[] = [
+  "printPrepTime",
+  "printCookTime",
+  "printServings",
+  "printDifficulty",
+  "printCategory",
+]
+
 export interface PrintPreferences extends Record<PrintPlacementKey, PrintPlacement> {
+  printOrder: PrintPlacementKey[]
   printShowIngredients: boolean
   printShowInstructions: boolean
   printShowNotes: boolean
@@ -28,6 +38,7 @@ export const DEFAULT_PRINT_PLACEMENTS: Record<PrintPlacementKey, PrintPlacement>
 
 export const DEFAULT_PRINT_PREFERENCES: PrintPreferences = {
   ...DEFAULT_PRINT_PLACEMENTS,
+  printOrder: [...DEFAULT_PRINT_ORDER],
   printShowIngredients: true,
   printShowInstructions: true,
   printShowNotes: true,
@@ -59,6 +70,26 @@ function resolvePlacement(user: Record<string, unknown>, key: PrintPlacementKey)
   return user.printShowMeta === false ? "none" : "header"
 }
 
+function isPlacementKey(value: string): value is PrintPlacementKey {
+  return (PRINT_PLACEMENT_KEYS as readonly string[]).includes(value)
+}
+
+/**
+ * Lenient read-side resolution of the stored comma-separated order: keeps known
+ * keys on first occurrence, appends missing keys in default order, and returns
+ * the default for any non-string input. Always yields all five keys once.
+ */
+export function resolvePrintOrder(value: unknown): PrintPlacementKey[] {
+  if (typeof value !== "string") return [...DEFAULT_PRINT_ORDER]
+  const seen = new Set<PrintPlacementKey>()
+  for (const part of value.split(",")) {
+    const key = part.trim()
+    if (isPlacementKey(key)) seen.add(key)
+  }
+  for (const key of DEFAULT_PRINT_ORDER) seen.add(key)
+  return [...seen]
+}
+
 export function resolvePrintPreferences(session: SessionLike): PrintPreferences {
   const rawUser = session && typeof session === "object" ? session.user : undefined
   if (!rawUser || typeof rawUser !== "object") return { ...DEFAULT_PRINT_PREFERENCES }
@@ -69,6 +100,7 @@ export function resolvePrintPreferences(session: SessionLike): PrintPreferences 
     printServings: resolvePlacement(user, "printServings"),
     printPrepTime: resolvePlacement(user, "printPrepTime"),
     printCookTime: resolvePlacement(user, "printCookTime"),
+    printOrder: resolvePrintOrder(user.printElementOrder),
     printShowIngredients: resolveShown(user.printShowIngredients),
     printShowInstructions: resolveShown(user.printShowInstructions),
     printShowNotes: resolveShown(user.printShowNotes),
