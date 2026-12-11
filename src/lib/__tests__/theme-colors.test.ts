@@ -94,6 +94,21 @@ describe('buildThemeInitScript', () => {
     expect(meta()?.getAttribute('content')).toBe('#0f172a')
   })
 
+  it('hands over to the SSR meta on DOMContentLoaded, leaving exactly one tag', () => {
+    localStorage.setItem('cookbook-theme', 'light-warm')
+    runInit()
+    expect(document.head.querySelectorAll('meta[name="theme-color"]')).toHaveLength(1)
+    const ssr = document.createElement('meta')
+    ssr.name = 'theme-color'
+    ssr.content = '#0f172a'
+    document.head.appendChild(ssr)
+    document.dispatchEvent(new Event('DOMContentLoaded'))
+    const all = document.head.querySelectorAll('meta[name="theme-color"]')
+    expect(all).toHaveLength(1)
+    expect(all[0]).toBe(ssr)
+    expect(ssr.getAttribute('content')).toBe('#fffbeb')
+  })
+
   it('escapes < in serialized data', () => {
     const s = buildThemeInitScript(['a</script>'], { 'a</script>': '#000000' } as never)
     expect(s).not.toContain('</script>')
