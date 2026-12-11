@@ -166,7 +166,8 @@ describe("useInstallPrompt", () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {})
     const { hydrateRoot } = await import("react-dom/client")
     const el = document.createElement("div")
-    el.innerHTML = renderToString(<Probe />)
+    // Server markup for the initial (empty) state is a single empty span.
+    el.appendChild(document.createElement("span"))
     document.body.appendChild(el)
     await act(async () => {
       hydrateRoot(el, <Probe />)
