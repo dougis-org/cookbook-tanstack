@@ -550,6 +550,21 @@ describe('PreferencesSection — print element order', () => {
     expect(rowLabels()).toEqual(['Cook time', 'Prep time', 'Servings', 'Difficulty', 'Category'])
   })
 
+  it('announces reordering with element labels, not internal keys', async () => {
+    renderWithOrder()
+    const h = handle('Prep time')
+    h.focus()
+    await act(async () => {
+      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
+    })
+    await act(async () => {
+      fireEvent.keyDown(h, { key: 'ArrowDown', code: 'ArrowDown' })
+    })
+    const live = Array.from(document.querySelectorAll('[aria-live]')).map((n) => n.textContent).join(' ')
+    expect(live).toContain('Prep time')
+    expect(live).not.toMatch(/print[A-Z]/)
+  })
+
   it('explains that footer position sets left, center and right', () => {
     renderWithOrder()
     expect(screen.getByText(/footer position sets left, center and right/i)).toBeInTheDocument()

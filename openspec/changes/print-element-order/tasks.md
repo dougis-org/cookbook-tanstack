@@ -32,8 +32,8 @@ Work from `.worktrees/print-element-order`. Follow TDD per `AGENTS.md`: write th
 ## 6. Integration checks
 
 - [x] 6.1 Run `npm run test`, `npx tsc --noEmit`, `npm run build`, and the print Playwright specs; all pass. Run `openspec validate print-element-order --strict`.
-- [ ] 6.2 Manually check the Preferences page and print preview in all four themes, at mobile width, with touch emulation drag of a handle. If touch drag fails, add a `TouchSensor` per design.md Risks.
-- [ ] 6.3 Run the `openspec-review-code` skill on the diff and fix findings before opening the PR (closes #753).
+- [ ] 6.2 (touch drag at mobile width verified by Playwright; four-theme visual check still manual) Manually check the Preferences page and print preview in all four themes, at mobile width, with touch emulation drag of a handle. If touch drag fails, add a `TouchSensor` per design.md Risks.
+- [x] 6.3 Run the `openspec-review-code` skill on the diff and fix findings before opening the PR (closes #753).
 
 ## Workflow follow-up
 

@@ -6,6 +6,7 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  type Announcements,
   type DragEndEvent,
 } from "@dnd-kit/core"
 import {
@@ -52,6 +53,22 @@ const PRINT_PREFERENCE_TOGGLES: { key: PrintToggleKey; label: string }[] = [
 ]
 
 type SaveStatus = "idle" | "saving" | "success" | "error"
+
+function elementLabel(id: string | number): string {
+  return PRINT_ELEMENT_LABELS[id as PrintPlacementKey] ?? String(id)
+}
+
+// dnd-kit's defaults read the raw sortable id (e.g. "printPrepTime"); use the visible labels.
+const ORDER_ANNOUNCEMENTS: Announcements = {
+  onDragStart: ({ active }) => `Picked up ${elementLabel(active.id)}.`,
+  onDragOver: ({ active, over }) =>
+    over ? `${elementLabel(active.id)} is over ${elementLabel(over.id)}.` : undefined,
+  onDragEnd: ({ active, over }) =>
+    over
+      ? `${elementLabel(active.id)} was dropped over ${elementLabel(over.id)}.`
+      : `${elementLabel(active.id)} was dropped.`,
+  onDragCancel: ({ active }) => `Reordering ${elementLabel(active.id)} was cancelled.`,
+}
 
 interface SortableElementRowProps {
   elementKey: PrintPlacementKey
@@ -284,7 +301,12 @@ export default function PreferencesSection() {
         <p className="text-sm text-[var(--theme-fg-muted)] mb-3">
           Drag to set the order. Footer position sets left, center and right.
         </p>
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleOrderDragEnd}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleOrderDragEnd}
+          accessibility={{ announcements: ORDER_ANNOUNCEMENTS }}
+        >
           <SortableContext items={printPreferences.printOrder} strategy={verticalListSortingStrategy}>
             <div className="space-y-3 mb-6">
               {printPreferences.printOrder.map((key) => (
