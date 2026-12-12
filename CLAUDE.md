@@ -59,6 +59,9 @@ npm run db:seed      # Seed taxonomy data (meals, courses, preparations) — ide
 - **Testing:** Vitest + React Testing Library (units) + Playwright (E2E)
 - **TypeScript:** Strict mode with `noUnusedLocals` and `noUnusedParameters`
 
+### PWA
+Installable PWA with a minimal hand-written service worker (`public/sw.js`). Playwright blocks service workers by default. See [docs/pwa.md](./docs/pwa.md).
+
 ### Path Alias
 `@/*` maps to `./src/*` (configured in tsconfig.json, resolved by Vite's native `resolve.tsconfigPaths`). Use `@/` imports, never relative paths.
 

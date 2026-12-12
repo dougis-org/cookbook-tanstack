@@ -28,6 +28,7 @@
     "db:migrate-tiers": "tsx scripts/migrate-user-tiers.ts",
     "db:migrate-hidden-by-tier": "tsx scripts/migrate-hidden-by-tier.ts",
     "icons:generate": "node scripts/generate-pwa-icons.mjs",
+    "lighthouse:pwa": "node scripts/lighthouse-pwa.mjs",
     "email:dev": "email dev --dir src/emails"
   },
   "dependencies": {
