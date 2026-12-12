@@ -98,6 +98,10 @@ This project uses [Vitest](https://vitest.dev/) for testing. You can run the tes
 npm run test
 ```
 
+## Progressive Web App
+
+The app is installable and has an offline fallback page. See [docs/pwa.md](docs/pwa.md) for architecture, the kill switch and the manual device checklist.
+
 ## Project Status
 
 This application is a full-stack recipe management system featuring:

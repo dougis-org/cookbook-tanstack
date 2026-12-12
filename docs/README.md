@@ -17,6 +17,10 @@ These standards are referenced by:
 - `AGENTS.md` — Agent development workflow
 - `CLAUDE.md` — Architecture and conventions
 
+## Progressive Web App
+
+- **[PWA](./pwa.md)** — manifest, service worker, offline page, kill switch, manual verification checklist
+
 ## Database
 
 - **[Database Schema](./database.md)** — MongoDB/Mongoose schema documentation,

@@ -46,6 +46,10 @@ export default defineConfig({
   reporter,
   use: {
     baseURL: appUrl,
+    // Block the PWA service worker by default so it cannot intercept requests
+    // in unrelated specs. pwa-service-worker.spec.ts opts in with
+    // test.use({ serviceWorkers: 'allow' }).
+    serviceWorkers: "block",
     trace: "on-first-retry",
   },
 

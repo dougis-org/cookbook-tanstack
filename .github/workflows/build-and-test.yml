@@ -251,6 +251,52 @@ jobs:
           codacy-project-name: cookbook-tanstack
           coverage-file: e2e-coverage/lcov.info
 
+  # Non-blocking installability check (see docs/pwa.md). Not in any `needs`, so a
+  # failure never affects required checks.
+  lighthouse-pwa:
+    needs: build-and-unit
+    if: github.event_name == 'pull_request'
+    continue-on-error: true
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    env:
+      MONGODB_URI: mongodb://localhost:27017/cookbook
+      BETTER_AUTH_URL: http://localhost:3000
+
+    steps:
+      - name: Generate ephemeral auth secret
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
+      - name: Start MongoDB
+        run: docker run -d --name mongodb -p 27017:27017 mongo:7
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Download build output
+        uses: actions/download-artifact@v6
+        with:
+          name: build-output
+          path: .output
+
+      - name: Start production server
+        run: |
+          PORT=3000 node .output/server/index.mjs &
+          timeout 60 bash -c 'until curl -sf http://localhost:3000/api/health > /dev/null; do sleep 1; done'
+
+      - name: Lighthouse installability
+        run: npm run lighthouse:pwa
+
   finalize-coverage:
     needs: [build-and-unit, integration, e2e]
     if: always() && needs.build-and-unit.result == 'success'
