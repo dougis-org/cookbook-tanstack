@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { PWA_PATHS } from "@/lib/pwa-headers"
+import { PWA_PATHS, cspAllowsSelf } from "@/lib/pwa-headers"
 
 const NO_REDIRECT = { maxRedirects: 0 } as const
 const revalidates = (cc: string) =>
@@ -45,11 +45,18 @@ test.describe("PWA asset delivery headers", () => {
   test("/sw.js has a validator and supports conditional requests (T7)", async ({ request }) => {
     const first = await request.get("/sw.js", NO_REDIRECT)
     const etag = first.headers()["etag"]
-    expect(etag || first.headers()["last-modified"]).toBeTruthy()
+    const lastModified = first.headers()["last-modified"]
+    expect(etag || lastModified).toBeTruthy()
     if (etag) {
       const second = await request.get("/sw.js", {
         ...NO_REDIRECT,
         headers: { "if-none-match": etag },
+      })
+      expect(second.status()).toBe(304)
+    } else {
+      const second = await request.get("/sw.js", {
+        ...NO_REDIRECT,
+        headers: { "if-modified-since": lastModified },
       })
       expect(second.status()).toBe(304)
     }
@@ -64,6 +71,22 @@ test.describe("PWA asset delivery headers", () => {
     })
   }
 
+  test("manifest icons are public: no redirect, no cookies (T8)", async ({ request }) => {
+    const manifest = await (await request.get("/manifest.webmanifest")).json()
+    expect(manifest.icons.length).toBeGreaterThan(0)
+    for (const icon of manifest.icons as { src: string }[]) {
+      const path = new URL(icon.src, "http://x/manifest.webmanifest").pathname
+      const res = await request.get(path, NO_REDIRECT)
+      expect(res.status(), path).toBe(200)
+      expect(res.headers()["location"], path).toBeUndefined()
+      expect(res.headers()["set-cookie"], path).toBeUndefined()
+    }
+  })
+
+  // Static files are served before the request middleware, so this holds whether or not
+  // APP_PRIMARY_URL is set. With it set to another host (see PR notes) `/` is redirected
+  // while `/sw.js` still returns 200; the middleware's own behavior is covered by
+  // src/__tests__/domain-redirect.test.ts.
   test("/sw.js is reachable on a non-primary host (T9)", async ({ request }) => {
     const res = await request.get("/sw.js", {
       ...NO_REDIRECT,
@@ -76,10 +99,9 @@ test.describe("PWA asset delivery headers", () => {
   test("manifest scope and start_url are relative (T10)", async ({ request }) => {
     const manifest = await (await request.get("/manifest.webmanifest")).json()
     for (const key of ["start_url", "scope"] as const) {
-      if (manifest[key] === undefined) continue
+      expect(manifest[key], `${key} must be present`).toEqual(expect.any(String))
       expect(manifest[key], key).toMatch(/^\/(?!\/)/)
     }
-    expect(manifest.start_url).toBeDefined()
   })
 
   test("CSP, if present, permits worker and manifest (T11)", async ({ request }) => {
@@ -89,11 +111,8 @@ test.describe("PWA asset delivery headers", () => {
       expect(csp).toBeUndefined()
       return
     }
-    const directive = (name: string) =>
-      csp.split(";").map((d) => d.trim()).find((d) => d.startsWith(`${name} `))
-    for (const name of ["worker-src", "manifest-src"]) {
-      const value = directive(name) ?? directive("default-src")
-      expect(value, name).toContain("'self'")
+    for (const name of ["worker-src", "manifest-src"] as const) {
+      expect(cspAllowsSelf(csp, name), name).toBe(true)
     }
   })
 

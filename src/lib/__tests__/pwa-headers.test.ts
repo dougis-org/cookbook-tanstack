@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { PWA_PATHS, pwaRouteRules } from "@/lib/pwa-headers"
+import { PWA_PATHS, pwaRouteRules, cspAllowsSelf } from "@/lib/pwa-headers"
 
 const cacheControl = (key: string) =>
   (pwaRouteRules[key] as { headers: Record<string, string> }).headers["cache-control"]
@@ -42,5 +42,31 @@ describe("pwaRouteRules", () => {
     expect(maxAge).toBeGreaterThan(0)
     expect(maxAge).toBeLessThanOrEqual(86400)
     expect(value).not.toContain("immutable")
+  })
+})
+
+describe("cspAllowsSelf", () => {
+  it("falls back worker-src to script-src when child-src is absent", () => {
+    const csp = "default-src *; script-src 'none'"
+    expect(cspAllowsSelf(csp, "worker-src")).toBe(false)
+  })
+
+  it("falls back worker-src to child-src before script-src", () => {
+    const csp = "default-src 'none'; script-src 'none'; child-src 'self'"
+    expect(cspAllowsSelf(csp, "worker-src")).toBe(true)
+  })
+
+  it("falls back worker-src to default-src when nothing else is set", () => {
+    expect(cspAllowsSelf("default-src 'self'", "worker-src")).toBe(true)
+    expect(cspAllowsSelf("default-src https://cdn.example", "worker-src")).toBe(false)
+  })
+
+  it("falls back manifest-src to default-src only", () => {
+    expect(cspAllowsSelf("default-src 'self'; script-src 'none'", "manifest-src")).toBe(true)
+    expect(cspAllowsSelf("script-src 'self'; default-src 'none'", "manifest-src")).toBe(false)
+  })
+
+  it("prefers an explicit directive over fallbacks", () => {
+    expect(cspAllowsSelf("worker-src 'none'; default-src 'self'", "worker-src")).toBe(false)
   })
 })
