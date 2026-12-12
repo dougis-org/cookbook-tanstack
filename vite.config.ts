@@ -4,6 +4,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
+import { pwaRouteRules } from './src/lib/pwa-headers'
 
 export default defineConfig(({ mode }) => {
   // Inject env file vars into process.env so server-side modules can access them.
@@ -19,7 +20,7 @@ export default defineConfig(({ mode }) => {
     resolve: { tsconfigPaths: true },
     plugins: [
       devtools(),
-      nitro(),
+      nitro({ routeRules: pwaRouteRules }),
       tailwindcss(),
       tanstackStart(),
       viteReact(),
