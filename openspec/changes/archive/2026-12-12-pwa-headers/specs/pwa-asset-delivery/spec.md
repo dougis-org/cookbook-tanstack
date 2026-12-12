@@ -19,7 +19,7 @@ The system SHALL serve `/sw.js` with HTTP 200, `Content-Type: text/javascript` (
 #### Scenario: Conditional request returns 304
 
 - **Given** the response headers from a first `/sw.js` request
-- **When** the client repeats it with `If-None-Match` set to the returned etag
+- **When** the client repeats it with `If-None-Match` set to the returned etag (or `If-Modified-Since` set to `last-modified` when no etag is present)
 - **Then** the status is 304
 
 #### Scenario: Worker scope is root
@@ -88,7 +88,7 @@ The system SHALL be served over HTTPS in production (`force_https` in `fly.toml`
 
 - **Given** the HTML response for `/`
 - **When** a `content-security-policy` header exists
-- **Then** its `worker-src` and `manifest-src` (or `default-src` fallback) include `'self'`; if absent, the test asserts absence explicitly
+- **Then** the effective `worker-src` (falling back through `child-src`, `script-src`, then `default-src`) and `manifest-src` (falling back to `default-src`) include `'self'`; if absent, the test asserts absence explicitly
 
 #### Scenario: robots and ads unaffected
 
@@ -128,7 +128,7 @@ The system SHALL serve PWA assets without setting cookies or requiring a session
 
 ### Requirement: Updated worker is never pinned by caching
 
-The system SHALL ensure a returning client revalidates `/sw.js` on navigation so a new worker version is discovered.
+The system SHALL serve `/sw.js` so that whenever the browser checks for a worker update (including on navigation) it revalidates against the server instead of using a cached copy, so a new worker version is discovered. The update-check trigger itself belongs to the browser and the service-worker change.
 
 #### Scenario: Stale worker cannot be pinned by caching
 
