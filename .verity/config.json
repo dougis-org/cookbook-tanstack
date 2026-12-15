@@ -1,0 +1,9 @@
+{
+  "git_moments": [
+    "commit",
+    "push"
+  ],
+  "git_moments_source": "init",
+  "turn_review": "on",
+  "formal": "push"
+}

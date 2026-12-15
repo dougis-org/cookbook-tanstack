@@ -1,0 +1,593 @@
+
+━━ verity init · 2026-12-07T20:54:03.724Z · pid 15306
+   v0.38.1 · /home/doug/dev/cookbook-tanstack
+   argv: init
+
+  ██╗   ██╗███████╗██████╗ ██╗████████╗██╗   ██╗
+  ██║   ██║██╔════╝██╔══██╗██║╚══██╔══╝╚██╗ ██╔╝
+  ██║   ██║█████╗  ██████╔╝██║   ██║    ╚████╔╝ 
+  ╚██╗ ██╔╝██╔══╝  ██╔══██╗██║   ██║     ╚██╔╝  
+   ╚████╔╝ ███████╗██║  ██║██║   ██║      ██║   
+    ╚═══╝  ╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝   
+  reviews every turn, remembers every lesson
+
+┌  Verity · dougis-org/cookbook-tanstack
+│
+◇  Removed the .codacy/ config that an older Verity wrote (staged)
+│  Verity runs Trivy from .verity/static-analysis.json now. To keep the files: git restore --staged --worktree .codacy
+◇  Looked at your repository
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│  ● TypeScript 97%   ● JavaScript 3%
+│  React · npm · Playwright · 2,057 files
+│
+◇  Verity reviews every turn, every commit and every push
+│  To change it, run verity config moments, or just ask Claude.
+│
+◇  Hooks here: the Verity Claude Code plugin — /home/doug/.claude/plugins/cache/verity/verity/0.38.0 (v0.38.0)
+│  Skills and hooks come from the plugin, so this run installs neither, and removes any this project still has from an npm install.
+│  Want this project to own its own copy instead? Uninstall the plugin, or use --no-plugin.
+│
+│  Verity service: https://server.verity.md/functions/v1 (from credentials)
+◇  Signed in as doug@dougis.com
+│  dougis-org/cookbook-tanstack is covered.
+│
+◆  Your team already has a Standard for this repository
+│  version 1, pushed by claude-code on 2026-06-25
+│  Use it to review with the same rules as everyone else. A new one becomes v2 for the whole team.
+│
+│  Enter use it    n create a new one
+◇  Using your team's Standard v1
+│  version 1, pushed by claude-code on 2026-06-25
+│  Edit it in .verity/standard.yaml, then share the change: verity standard push
+│
+◇  Formal verification at push: on
+│  At push, Verity checks a small model of the riskiest changed function and replays any counterexample on the real code. That function's source is
+│  sent to Verity for the replay.
+│  Only a reproduced bug can block, and most pushes get no model. Turn it off: verity config formal off
+│
+◇  Getting ready in the background
+│  Trivy security scanner
+│
+│  Changed: .gitignore, CLAUDE.md, .verity/standard.yaml, VERITY.md, .codacy/codacy.config.json, .codacy/tools-configs/eslint.config.mjs. Details:
+│  verity doctor
+└  Ready in 8s.
+   Verity reviews from your next turn.
+
+
+━━ verity analyze · 2026-12-11T00:17:11.753Z · pid 133222
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxi8kxg7-1m5ys6q8 · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    evidence · SKIPPED: zero-increment · 3502ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    0 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       standard · predicted=skip → standard · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=orphaned
+   ▸ sent       0 · (none)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T00:20:45.032Z · pid 154374
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxi8pi0p-sx0ivjxz · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    mode · SKIPPED: skip-mode · 3630ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    0 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T01:58:17.534Z · pid 250454
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxic6xu7-4ysql9kz · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    mode · SKIPPED: skip-mode · 3998ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    0 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T02:27:08.153Z · pid 291172
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: End-to-end implementation and PR follow-through
+Memory: 10 nodes — n002-project-purpose, n108-openspec-schemas-resolve-through-the-github-opensp, n080-bound-and-trim-users-router-search-input-before-qu, n071-allowlist-and-safely-escape-theme-ids-in-bootstrap, n090-retain-sharing-grants-and-evaluate-tier-eligibilit
+   ── what verity saw ──
+   ▸ turn       t-mxid816x-o78e3cmi · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    render · 25943ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    8 from git · analyzable 0 · reviewable 1 · security 0 · forReview 1
+   ▸ mode       standard · predicted=skip → standard · authored=yes · investigated=yes
+   ▸ signals    baseline=yes · authored=yes · observable=yes · window=windowed
+   ▸ sent       1 · openspec/changes/archive/2026-12-10-print-element-order/.openspec.yaml
+   ▸ repo       absent (unsupported-language) · no rules for: yaml
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): openspec/changes/archive/2026-12-10-print-element-order/design.md, openspec/changes/archive/2026-12-10-print-element-order/proposal.md, openspec/changes/archive/2026-12-10-print-element-order/specs/print-preferences/spec.md, openspec/changes/archive/2026-12-10-print-element-order/specs/recipe-print-meta/spec.md, openspec/changes/archive/2026-12-10-print-element-order/tasks.md, openspec/specs/print-preferences/spec.md, openspec/specs/recipe-print-meta/spec.md
+   ▸ delegated  0 dispatched · 2 agent log(s) read · 2 path(s) attributed to subagents
+   ▸ tools      206× Bash (6 failed) · 25× Read (1 failed) → tmp/claude-1000/-home-doug-dev-cookbook-tanstack/d86c1299-6878-4f0e-9335-f1bbdd9195f6/tasks/b7sz6clw3.output, tmp/claude-1000/-home-doug-dev-cookbook-tanstack/d86c1299-6878-4f0e-9335-f1bbdd9195f6/tasks/bd03pbyc7.output · 8× Edit (?) → .worktrees/archive-print-element-order/openspec/changes/archive/2026-12-10-print-elemen, .worktrees/print-element-order/docs/database.md · 7× Skill (?) · 4× SendMessage (?) · 4× SubagentHandback (?) … +4 more
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T02:27:42.215Z · pid 291899
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxid8rh3-n4zp94mu · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    mode · SKIPPED: skip-mode · 4042ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T17:28:38.811Z · pid 805845
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxj9fdt7-ppsekrap · session d86c1299-6878-4f0e-9335-f1bbdd9195f6
+   ▸ reached    mode · SKIPPED: skip-mode · 5978ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T17:38:54.579Z · pid 816756
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Explore GitHub issue 757
+Memory: 1 nodes — n076-reject-external-avatar-urls-unless-an-image-provid
+   ── what verity saw ──
+   ▸ turn       t-mxj9skxx-skl6wv00 · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    render · 18807ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=skip → plan (flipped to plan: no delta at empty-after-scoping) · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=orphaned
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸ tools      3× Bash (ok)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T18:03:59.078Z · pid 831743
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Assess Next.js migration for this flow
+Memory: 9 nodes — n080-bound-and-trim-users-router-search-input-before-qu, n071-allowlist-and-safely-escape-theme-ids-in-bootstrap, n088-represent-shared-cookbook-content-as-live-owner-re, n086-require-verified-executive-chef-authorization-for, n090-retain-sharing-grants-and-evaluate-tier-eligibilit
+   ── what verity saw ──
+   ▸ turn       t-mxjaotti-cyv4lqwn · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    render · 22838ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=plan → plan · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸ tools      3× Bash (ok)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T18:07:51.905Z · pid 836265
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjattgx-p9u1ni6w · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    evidence · SKIPPED: no-delta-since-last-review · 4087ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       standard · predicted=skip → standard · authored=yes · investigated=yes
+   ▸ signals    baseline=yes · authored=yes · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached evidence)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:15:29.996Z · pid 877243
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjd8spp-nejmpf0c · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    intentInputs · SKIPPED: bare-acknowledgment · 1644ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       ? (this run stopped in intentInputs, before the mode was decided)
+   ▸ signals    baseline=yes · authored=? · observable=? · window=windowed
+   ▸            (`?` = the phase that determines it did not complete — this run stopped in intentInputs)
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached intentInputs)
+
+━━ verity analyze · 2026-12-11T19:17:49.767Z · pid 884370
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjdbskv-63mwphya · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 6066ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:19:13.499Z · pid 908446
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjddl65-i4g0k75q · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4694ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:19:21.116Z · pid 911445
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Complete open PWA spec proposals
+Memory: 5 nodes — n092-exclude-pending-verification-content-from-shared-o, n090-retain-sharing-grants-and-evaluate-tier-eligibilit, n091-retain-sharing-grants-across-owner-tier-changes, n096-allow-list-fields-returned-by-sharing-list-endpoin, n010-project-overview
+   ── what verity saw ──
+   ▸ turn       t-mxjddr1p-8237y6w8 · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    render · 25334ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=none → plan · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸            22 authored path(s) refused as outside the repo
+   ▸ tools      22× Write (?) → tmp/claude-1000/s/387497921414/scratchpad/i0.md, tmp/claude-1000/s/387497921414/scratchpad/i1.md · 11× Bash (ok)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T19:19:47.579Z · pid 915535
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Create and apply open spec proposals
+Memory: 5 nodes — n092-exclude-pending-verification-content-from-shared-o, n090-retain-sharing-grants-and-evaluate-tier-eligibilit, n091-retain-sharing-grants-across-owner-tier-changes, n096-allow-list-fields-returned-by-sharing-list-endpoin, n010-project-overview
+   ── what verity saw ──
+   ▸ turn       t-mxjdebgs-ltprfe2c · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    render · 15336ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=none → plan · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸            22 authored path(s) refused as outside the repo
+   ▸ tools      22× Write (?) → tmp/claude-1000/s/387497921414/scratchpad/i0.md, tmp/claude-1000/s/387497921414/scratchpad/i1.md · 11× Bash (ok)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    WARN
+
+━━ verity analyze · 2026-12-11T19:20:10.781Z · pid 916314
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjdetd8-932q17vc · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4389ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:20:57.299Z · pid 919538
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjdft9e-iwqbcqpv · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 8344ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:42:50.871Z · pid 987820
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxje7yti-8mauek3q · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 3860ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=no
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:53:23.336Z · pid 1016044
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjeliu0-hzpnmvbi · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 3695ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T19:54:04.700Z · pid 1020335
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Create and apply open spec proposals
+Memory: 7 nodes — n078-use-the-shared-better-auth-collection-helper-for-u, n010-project-overview, n108-openspec-schemas-resolve-through-the-github-opensp, n088-represent-shared-cookbook-content-as-live-owner-re, n040-seed-theme-state-in-playwright-before-navigation-f
+   ── what verity saw ──
+   ▸ turn       t-mxjemerd-s1vq5y6u · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    render · 25560ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=none → plan · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸            22 authored path(s) refused as outside the repo
+   ▸ tools      22× Write (?) → tmp/claude-1000/s/387497921414/scratchpad/i0.md, tmp/claude-1000/s/387497921414/scratchpad/i1.md · 18× Bash (ok)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T21:11:25.226Z · pid 1090300
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjhdvek-s8yydpby · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4437ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T22:02:09.623Z · pid 1159238
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjj74h4-8ljkaaet · session ecbc2936-3aaf-47de-8f70-6f66d2614623
+   ▸ reached    mode · SKIPPED: skip-mode · 4949ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=no · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T22:02:14.646Z · pid 1159763
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjj78cl-7ri6d02o · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 5413ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T22:39:52.215Z · pid 1209200
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjkjmax-h185axes · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 3617ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-11T22:39:43.584Z · pid 1208343
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Complete and archive PWA head change
+   ── what verity saw ──
+   ▸ turn       t-mxjkjfn3-g7awj8fk · session ed5276bc-f9ed-47c2-8253-08ab2f8dd6d3
+   ▸ reached    render · 20552ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=standard → plan · authored=no · investigated=yes
+   ▸ signals    baseline=no · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸ tools      62× Bash (6 failed) · 3× Skill (?)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS
+
+━━ verity analyze · 2026-12-11T22:40:06.563Z · pid 1210195
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+Task: Complete and report pwa-head follow-up
+   ── what verity saw ──
+   ▸ turn       t-mxjkjxdf-29834ilv · session ed5276bc-f9ed-47c2-8253-08ab2f8dd6d3
+   ▸ reached    render · 17189ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       plan · predicted=standard → plan · authored=no · investigated=yes
+   ▸ signals    baseline=no · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ repo       absent (no-diffs)
+   ▸ withheld   not-a-reviewed-file-type (policy/extension-allowlist): CLAUDE.md
+   ▸ tools      62× Bash (6 failed) · 3× Skill (?)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+   ▸ verdict    PASS · agent channel silenced (caused-by-our-own-emission)
+
+━━ verity analyze · 2026-12-11T23:33:41.434Z · pid 1279320
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxjmgtzf-0152j88w · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4594ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T06:16:36.688Z · pid 1580093
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxk0uzq8-gv2u3lp1 · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 7241ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T16:54:51.233Z · pid 2029556
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxknnrzm-pkm1ylfx · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 5290ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T17:37:28.861Z · pid 2072961
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxkp6lgt-qlxkwc08 · session cb7b9683-73c0-417d-bbbc-5be1309f9813
+   ▸ reached    mode · SKIPPED: skip-mode · 4294ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=no · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T17:37:35.689Z · pid 2073580
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxkp6qqg-7iqa7d3k · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4225ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T20:26:33.081Z · pid 2261944
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxkv80sr-vyioeaz0 · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 3982ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-12T23:41:04.415Z · pid 2369213
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxl266ge-616jaejm · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 5652ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-13T02:30:42.187Z · pid 2572193
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxl88boe-sviapzz5 · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    mode · SKIPPED: skip-mode · 4608ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       skip · predicted=skip → skip · authored=no · investigated=yes
+   ▸ signals    baseline=yes · authored=no · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached mode)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more
+
+━━ verity analyze · 2026-12-13T19:16:24.292Z · pid 3159365
+   v0.38.0 · /home/doug/dev/cookbook-tanstack
+   argv: analyze
+   ── what verity saw ──
+   ▸ turn       t-mxm85nxv-f6ufbroy · session 53ec8868-6976-4048-b1bf-376e64d151a8
+   ▸ reached    evidence · SKIPPED: no-delta-since-last-review · 5335ms
+   ▸ tree       /home/doug/dev/cookbook-tanstack · branch main
+   ▸ changed    1 from git · analyzable 0 · reviewable 0 · security 0 · forReview 0
+   ▸ mode       standard · predicted=skip → standard · authored=yes · investigated=yes
+   ▸ signals    baseline=yes · authored=yes · observable=yes · window=windowed
+   ▸ sent       0 · (none)
+   ▸ not sent   CLAUDE.md
+   ▸            (stage unknown — the coverage ledger is built in phase 13, and this run reached evidence)
+   ▸ specs      6 · CLAUDE.md (positional), AGENTS.md (positional), CONTRIBUTING.md (positional), docs/CODACY_CONFIG.md (positional), docs/MIGRATION_NOTES.md (positional) … +1 more

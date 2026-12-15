@@ -1,0 +1,206 @@
+version: 1.0.0
+created_by: verity-setup
+knowledge_spec:
+  languages:
+    - typescript
+    - javascript
+  frameworks:
+    - react
+    - tanstack-start
+    - tanstack-router
+    - mongoose
+    - better-auth
+    - trpc
+    - vite
+  architecture: monolith
+  build_system: npm
+  project_name: cookbook-tanstack
+  test_framework: vitest
+custom_patterns:
+  - id: better-auth-session-verification
+    severity: high
+    rationale: Project uses Better-Auth; unguarded procedures expose user data and
+      violate CWE-639
+    description: All tRPC procedures and server functions handling user data must
+      verify auth session before processing
+    enforced_by: []
+  - id: mongoose-no-string-interpolation-queries
+    severity: critical
+    rationale: NoSQL injection risk; all queries must use parameterized Mongoose
+      filter syntax
+    description: MongoDB queries via Mongoose must use filter objects, not string
+      interpolation or template literals in query fields
+    enforced_by:
+      - tool: Semgrep
+        rules:
+          - javascript.lang.security.audit.sqli
+  - id: tanstack-route-export-pattern
+    severity: low
+    rationale: TanStack Router requires this pattern; missing exports cause silent
+      routing failures
+    description: Every route file must export a Route object via createFileRoute and
+      a named page component
+    enforced_by: []
+  - id: theme-token-usage
+    severity: low
+    rationale: App supports 4 themes (dark, dark-greens, light-cool, light-warm);
+      hard-coded colors break non-dark themes
+    description: UI components must use var(--theme-*) CSS tokens, never hard-coded
+      hex/slate/cyan color values
+    enforced_by: []
+  - id: db-singleton-access
+    severity: high
+    rationale: Prevents connection leaks and ensures consistent global strict mode
+      across all DB access
+    description: MONGODB_URI and MongoDB connections must only be accessed via the
+      db singleton in src/db/index.ts, not directly in route handlers or
+      components
+    enforced_by: []
+security_patterns:
+  - id: no-hardcoded-secrets
+    cwe:
+      - CWE-798
+    severity: critical
+    description: No secrets, API keys, passwords, or tokens in source code
+    enforced_by:
+      - tool: Trivy
+        config:
+          scanners:
+            - secret
+      - tool: Semgrep
+        rules:
+          - generic.secrets
+  - id: input-sanitization
+    cwe:
+      - CWE-20
+      - CWE-80
+      - CWE-89
+      - CWE-117
+    severity: critical
+    description: All user input validated and sanitized before use
+    enforced_by:
+      - tool: Semgrep
+        rules:
+          - javascript.lang.security.audit.unsafe-html
+  - id: parameterized-queries
+    cwe:
+      - CWE-89
+    severity: critical
+    description: Database queries use parameters, never string concatenation
+    enforced_by:
+      - tool: Semgrep
+        rules:
+          - javascript.lang.security.audit.sqli
+  - id: dependency-verification
+    cwe:
+      - CWE-1395
+    severity: high
+    description: No known-vulnerable dependencies
+    enforced_by:
+      - tool: Trivy
+        config:
+          scanners:
+            - vuln
+          severity:
+            - HIGH
+            - CRITICAL
+  - id: no-unsafe-deserialization
+    cwe:
+      - CWE-502
+    severity: high
+    description: No unsafe deserialization of untrusted data
+    enforced_by: []
+  - id: access-control-checks
+    cwe:
+      - CWE-639
+    severity: high
+    description: Authorization verified on all sensitive operations
+    enforced_by: []
+  - id: config-file-integrity
+    cwe:
+      - CWE-15
+    severity: high
+    description: Configuration files not manipulable by untrusted input
+    enforced_by: []
+quality_dimensions:
+  - id: comprehensibility
+    signals:
+      - unit: lines
+        metric: file_length
+        rationale: AI context windows degrade on large files
+        threshold: 300
+      - unit: per_function
+        metric: cyclomatic_complexity
+        rationale: Complexity-aware feedback improves AI performance by 35.71%
+        threshold: 15
+      - unit: lines
+        metric: function_length
+        rationale: Short functions are easier for agents to modify safely
+        threshold: 50
+      - tool: ai
+        metric: naming_quality
+        rationale: Descriptive names improve AI comprehension by 2x
+    description: Code readable in one context load
+  - id: modularity
+    signals:
+      - tool: ai
+        metric: single_responsibility
+        rationale: AI performance drops sharply at 3+ files per change
+      - tool: ai
+        metric: shallow_abstractions
+        rationale: LLMs struggle with deep inheritance hierarchies
+    description: Modify one concern without touching 3+ files
+  - id: type_safety
+    signals:
+      - metric: strict_types
+        languages:
+          - typescript
+        rationale: ">50% reduction in compilation errors with type constraints"
+        rules_by_language:
+          typescript:
+            tool: eslint
+            rules:
+              - "@typescript-eslint/no-explicit-any"
+              - "@typescript-eslint/no-unsafe-assignment"
+              - "@typescript-eslint/no-unsafe-call"
+              - "@typescript-eslint/no-unsafe-return"
+    description: Type system catches errors before runtime
+  - id: test_adequacy
+    signals:
+      - unit: percent
+        metric: test_coverage
+        rationale: 90% recommended for AI-generated code
+        threshold: 80
+        ai_threshold: 90
+      - tool: ai
+        metric: test_quality
+        rationale: Tests are the primary safety net for AI agents
+    description: Tests define expected behavior for agents
+tool_configuration:
+  trivy:
+    enabled: true
+    config_file: .codacy/tools-configs/trivy.yaml
+  eslint:
+    enabled: true
+    config_file: .codacy/tools-configs/eslint.config.mjs
+  semgrep:
+    enabled: true
+    config_file: .codacy/tools-configs/semgrep.yaml
+process_constraints:
+  analysis_mode: balanced
+  exclude_paths:
+    - node_modules
+    - dist
+    - build
+    - .git
+    - vendor
+    - coverage
+    - .tanstack
+  compound_enabled: true
+  self_healing_limit: 2
+  memory_graph_enabled: true
+  intent_fail_threshold: 4
+  intent_warn_threshold: 7
+  memory_graph_budget_tokens: 2000
+  finding_autosuppress_threshold: 2
+  knowledge_injection_budget_tokens: 2000
