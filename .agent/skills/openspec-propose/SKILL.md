@@ -5,122 +5,66 @@ license: MIT
 compatibility: Requires openspec CLI.
 metadata:
   author: openspec
-  version: "1.0"
-  generatedBy: "1.3.1"
+  version: "1.1"
+  generatedBy: "1.2.0"
 ---
 
-Propose a new change - create the change and generate all artifacts in one step.
+# Propose Change
 
-I'll create a change with artifacts:
-- proposal.md (what & why)
-- design.md (how)
-- tasks.md (implementation steps)
+Propose a new change and generate all artifacts in one step: `proposal.md` (what/why), `design.md` (how), `specs/**/*.md` (behavior scenarios), `tasks.md` (steps), `tests.md` (test cases). When ready to implement, run `/opsx:apply`.
 
-When ready to implement, run /opsx:apply
+All work on the change happens in its dedicated git worktree, never the primary checkout, so agents can work on different changes from one clone in parallel.
 
----
+## Input
 
-**Input**: The user's request should include a change name (kebab-case) OR a description of what they want to build.
+A kebab-case change name or a description of what to build, or a GitHub issue reference (bare number, `#N`, issue URL, or `OWNER/REPO#N`) whose issue is fetched and used as the basis.
 
-**Steps**
+## Steps
 
-1. **If no clear input provided, ask what they want to build**
+1. **Understand the request**
 
-   Use the **AskUserQuestion tool** (open-ended, no preset options) to ask:
-   > "What change do you want to work on? Describe what you want to build or fix."
+   - **GitHub issue reference:** `gh issue assign <ref> --me`, then `gh issue view <ref> --json title,body,comments`. Derive the kebab-case name from the title, use title + body as the description, and record the reference for step 2.
+   - **Clear description:** use it as the basis; use a given kebab-case name or derive one (e.g. `add-user-auth`). Ask a clarifying question only if the request is ambiguous or missing key details.
+   - **No input:** use the **AskUserQuestion tool**: "What change do you want to work on? Describe what you want to build or fix." Do not proceed until the change is understood.
 
-   From their description, derive a kebab-case name (e.g., "add user authentication" → `add-user-auth`).
+2. **Collect GitHub issue references**
 
-   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
+   If one was recorded in step 1, use it. Otherwise ask: "Is this change driven by one or more GitHub issues? Share numbers or URLs (e.g. `#42`, `myorg/repo#7`), or leave blank." Record them for the `## GitHub Issues` section of `proposal.md` so the PR closes them on merge.
 
-2. **Create a dedicated worktree for this change**
+3. **Create or reuse the change's worktree**
 
-   All subsequent work must happen inside this worktree — never in the primary checkout.
+   From the primary checkout, `git worktree list`. If `.worktrees/<name>` does not exist (explore may have started it):
 
-   a. Create a new branch and worktree:
-      ```bash
-      git worktree add .worktrees/<name> -b opsx/<name>
-      ```
-      This creates `.worktrees/<name>/` as an isolated checkout on branch `opsx/<name>`.
-
-   b. Create the change directory **inside the worktree**:
-      ```bash
-      cd .worktrees/<name> && openspec new change "<name>"
-      ```
-      This creates `openspec/changes/<name>/` with `.openspec.yaml` inside the worktree.
-
-   c. Announce: "Working in worktree `.worktrees/<name>` on branch `opsx/<name>`."
-
-   **All file reads and writes for this change must use paths relative to `.worktrees/<name>/`.**
-
-3. **Get the artifact build order** (run from `.worktrees/<name>/`)
    ```bash
-   cd .worktrees/<name> && openspec status --change "<name>" --json
-   ```
-   Parse the JSON to get:
-   - `applyRequires`: array of artifact IDs needed before implementation (e.g., `["tasks"]`)
-   - `artifacts`: list of all artifacts with their status and dependencies
-
-4. **Create artifacts in sequence until apply-ready**
-
-   Use the **TodoWrite tool** to track progress through the artifacts.
-
-   Loop through artifacts in dependency order (artifacts with no pending dependencies first):
-
-   a. **For each artifact that is `ready` (dependencies satisfied)**:
-       - Get instructions (run from `.worktrees/<name>/`):
-         ```bash
-         cd .worktrees/<name> && openspec instructions <artifact-id> --change "<name>" --json
-         ```
-      - The instructions JSON includes:
-        - `context`: Project background (constraints for you - do NOT include in output)
-        - `rules`: Artifact-specific rules (constraints for you - do NOT include in output)
-        - `template`: The structure to use for your output file
-        - `instruction`: Schema-specific guidance for this artifact type
-        - `outputPath`: Where to write the artifact
-        - `dependencies`: Completed artifacts to read for context
-      - Read any completed dependency files for context
-      - Create the artifact file using `template` as the structure
-      - Apply `context` and `rules` as constraints - but do NOT copy them into the file
-      - Show brief progress: "Created <artifact-id>"
-
-   b. **Continue until all `applyRequires` artifacts are complete**
-       - After creating each artifact, re-run `cd .worktrees/<name> && openspec status --change "<name>" --json`
-       - Check if every artifact ID in `applyRequires` has `status: "done"` in the artifacts array
-       - Stop when all `applyRequires` artifacts are done
-
-   c. **If an artifact requires user input** (unclear context):
-      - Use **AskUserQuestion tool** to clarify
-      - Then continue with creation
-
-5. **Show final status** (run from `.worktrees/<name>/`)
-   ```bash
-   cd .worktrees/<name> && openspec status --change "<name>"
+   git fetch origin
+   git worktree add ".worktrees/<name>" -b "<name>" "origin/<default-branch>"
+   git push -u origin "<name>"
    ```
 
-**Output**
+   If `.worktrees/` is not already ignored, add it to `.git/info/exclude` (local, untracked) instead of editing the primary checkout, and include a `.gitignore` entry in the change's own PR; then `cd ".worktrees/<name>"`. Run every command and write every file for this change from inside it.
 
-After completing all artifacts, summarize:
-- Change name and location
-- List of artifacts created with brief descriptions
-- What's ready: "All artifacts created! Ready for implementation."
-- Prompt: "Run `/opsx:apply` or ask me to implement to start working on the tasks."
+4. **Create the change directory** (inside the worktree): `openspec new change "<name>"` creates `openspec/changes/<name>/` with `.openspec.yaml`.
 
-**Artifact Creation Guidelines**
+5. **Get the build order:** `openspec status --change "<name>"` once; create the artifacts it lists in the order shown, and treat an artifact whose instruction marks it conditional as optional.
 
-- Follow the `instruction` field from `openspec instructions` for each artifact type
-- The schema defines what each artifact should contain - follow it
-- Read dependency artifacts for context before creating new ones
-- Use `template` as the structure for your output file - fill in its sections
-- **IMPORTANT**: `context` and `rules` are constraints for YOU, not content for the file
-  - Do NOT copy `<context>`, `<rules>`, `<project_context>` blocks into the artifact
-  - These guide what you write, but should never appear in the output
+6. **Create artifacts in dependency order until apply-ready**
 
-**Guardrails**
-- Create ALL artifacts needed for implementation (as defined by schema's `apply.requires`)
-- Always read dependency artifacts before creating a new one
-- If context is critically unclear, ask the user - but prefer making reasonable decisions to keep momentum
-- If a change with that name already exists, ask if user wants to continue it or create a new one
-- Verify each artifact file exists after writing before proceeding to next
-- **NEVER write change artifacts or code to the primary checkout** — all reads/writes go to `.worktrees/<name>/`
-- If `.worktrees/<name>/` doesn't exist when resuming, re-create it with `git worktree add .worktrees/<name> opsx/<name>` (branch already exists)
+   Track progress with the todo tool. For each `ready` artifact:
+
+   - `openspec instructions <artifact-id> --change "<name>" --json`; use `context`, `rules`, `template`, `instruction`, `outputPath`, `dependencies`.
+   - Read only dependency artifacts that are not already in your context (do not re-read files you just wrote).
+   - Write the file from `template`. Treat `context` and `rules` as constraints; never copy them into the file.
+   - Verify the file exists, and show `Created <artifact-id>`.
+
+   Continue until every artifact the status listed is done; that is the apply-ready state. For `tasks.md` and `tests.md`, follow the schema instruction and rules (test-first BDD/TDD, pre-commit review, CI-equivalent validation as part of done) and reference the apply skill for process; do not restate it. If an artifact needs input because context is unclear, ask and continue.
+
+## Output
+
+Summarize: change name and location, worktree `.worktrees/<name>`, artifacts created, `All artifacts created. Ready for implementation.`, and `Ready for implementation from .worktrees/<name> — run /opsx:apply or ask me to implement to start working on the tasks.`
+
+## Guardrails
+
+- Create every artifact the status lists (if its instruction marks it conditional, decide whether the change needs it); prefer reasonable decisions that keep momentum, and ask only if context is critically unclear.
+- If a change with that name already exists, ask whether to continue it or create a new one.
+- Always create or reuse the dedicated worktree before creating the change directory; never work in the primary checkout.
+- If this change arrived from an explore session that resolved every open question and the user explicitly said to proceed with the proposal, continue through design, specs, and tasks without a separate approval pause. Otherwise the proposal needs explicit human approval before design/specs/tasks/apply.
