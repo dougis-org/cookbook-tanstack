@@ -18,7 +18,7 @@ Write the failing test first.
 
 - [x] 1. Add failing class assertions for the stacked header row and responsive padding in `RecipeDetail.test.tsx`, then update `RecipeDetail.tsx` (`p-4 lg:p-8`, `flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4`) — verify: `npx vitest run src/components/recipes`; tests: T1, T2, T3
 - [x] 2. Add a failing assertion for `flex-wrap` on the actions div, then add it in `src/routes/recipes/$recipeId.tsx` — verify: `npx vitest run src/routes/recipes`; tests: T4
-- [ ] 3. Manually check 320px, 375px, 768px and 1024px, and print preview — verify: no clipped buttons, print unchanged; tests: T5, T6
+- [x] 3. Manually check 320px, 375px, 768px and 1024px, and print preview — verify: no clipped buttons, print unchanged; tests: T5, T6
 
 ## Pre-Commit Code Review
 
@@ -30,8 +30,8 @@ Write the failing test first.
 
 ## PR and Merge
 
-- [ ] Open the PR (not issue-driven, no `Closes #N`)
-- [ ] Drive it to merge with the `pr-reviewer` skill
+- [x] Open the PR (not issue-driven, no `Closes #N`)
+- [x] Drive it to merge with the `pr-reviewer` skill
 
 ## Traceability
 
@@ -42,4 +42,4 @@ Write the failing test first.
 
 ## Post-Merge
 
-- [ ] Run `/opsx:archive`
+- [x] Run `/opsx:archive`
