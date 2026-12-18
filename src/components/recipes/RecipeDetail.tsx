@@ -219,8 +219,8 @@ export default function RecipeDetail({
         />
 
         {/* Recipe Content */}
-        <div className="p-8">
-          <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="p-4 lg:p-8 print:p-8">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4 print:flex-row print:items-start print:justify-between print:gap-4 mb-4">
             <div
               className="flex-1 flex flex-col print:flex-row print:items-baseline print:justify-between"
               data-testid="title-source-wrapper"

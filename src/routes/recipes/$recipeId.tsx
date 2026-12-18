@@ -137,7 +137,7 @@ export function RecipeDetailPage() {
         personalNote={personalNoteBody}
         printPreferences={printPreferences}
         actions={
-          <div className="flex items-center gap-2 print:hidden">
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
             <ShareButton />
             <PrintButton />
             {isOwner && (
