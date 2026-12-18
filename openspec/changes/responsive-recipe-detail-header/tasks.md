@@ -6,27 +6,27 @@ Ownership: Implementer: | Reviewer(s): | Required approvals:
 
 ## Preparation
 
-- [ ] Enter the change's worktree `.worktrees/responsive-recipe-detail-header` and confirm the branch is pushed to remote
+- [x] Enter the change's worktree `.worktrees/responsive-recipe-detail-header` and confirm the branch is pushed to remote
 
 ## Preflight
 
-- [ ] Verify `pr-review-toolkit:review-pr` is available; if not, halt and ask the user to install it
+- [x] Verify `pr-review-toolkit:review-pr` is available; if not, halt and ask the user to install it
 
 ## Execution
 
 Write the failing test first.
 
-- [ ] 1. Add failing class assertions for the stacked header row and responsive padding in `RecipeDetail.test.tsx`, then update `RecipeDetail.tsx` (`p-4 lg:p-8`, `flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4`) — verify: `npx vitest run src/components/recipes`; tests: T1, T2, T3
-- [ ] 2. Add a failing assertion for `flex-wrap` on the actions div, then add it in `src/routes/recipes/$recipeId.tsx` — verify: `npx vitest run src/routes/recipes`; tests: T4
+- [x] 1. Add failing class assertions for the stacked header row and responsive padding in `RecipeDetail.test.tsx`, then update `RecipeDetail.tsx` (`p-4 lg:p-8`, `flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4`) — verify: `npx vitest run src/components/recipes`; tests: T1, T2, T3
+- [x] 2. Add a failing assertion for `flex-wrap` on the actions div, then add it in `src/routes/recipes/$recipeId.tsx` — verify: `npx vitest run src/routes/recipes`; tests: T4
 - [ ] 3. Manually check 320px, 375px, 768px and 1024px, and print preview — verify: no clipped buttons, print unchanged; tests: T5, T6
 
 ## Pre-Commit Code Review
 
-- [ ] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
+- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
 
 ## Validation
 
-- [ ] Run the repo's CI-equivalent checks (tests, build, lint/static analysis, security, coverage) and make them pass before pushing (apply skill, step 7)
+- [x] Run the repo's CI-equivalent checks (tests, build, lint/static analysis, security, coverage) and make them pass before pushing (apply skill, step 7)
 
 ## PR and Merge
 

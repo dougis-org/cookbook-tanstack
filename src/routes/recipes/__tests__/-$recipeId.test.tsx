@@ -166,6 +166,15 @@ describe('RecipeDetailPage', () => {
     expect(printButton).toBeInTheDocument()
     expect(shareButton.nextElementSibling).toBe(printButton)
   })
+
+  it('lets the actions row wrap and stays hidden in print', () => {
+    mockUseQuery.mockReturnValue({ data: baseRecipe, isLoading: false })
+
+    render(<RecipeDetailPage />)
+
+    const actions = screen.getByRole('button', { name: /share/i }).parentElement
+    expect(actions).toHaveClass('flex', 'flex-wrap', 'print:hidden')
+  })
 })
 
 describe('RecipeDetailPage ad-eligible role', () => {
