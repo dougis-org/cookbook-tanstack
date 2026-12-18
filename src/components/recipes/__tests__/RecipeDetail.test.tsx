@@ -415,6 +415,41 @@ describe("RecipeDetail", () => {
     })
   })
 
+  describe("responsive header", () => {
+    function renderHeader() {
+      render(
+        <RecipeDetail
+          recipe={makeRecipe({ name: "Pasta" })}
+          actions={<button>Edit</button>}
+        />,
+      )
+      return screen.getByTestId("title-source-wrapper").parentElement
+    }
+
+    it("stacks the header row by default", () => {
+      expect(renderHeader()).toHaveClass("flex", "flex-col", "gap-3")
+    })
+
+    it("goes side by side at lg and keeps the row layout in print", () => {
+      expect(renderHeader()).toHaveClass(
+        "lg:flex-row",
+        "lg:items-start",
+        "lg:justify-between",
+        "lg:gap-4",
+        "print:flex-row",
+        "print:items-start",
+        "print:justify-between",
+        "print:gap-4",
+      )
+    })
+
+    it("uses reduced padding below lg", () => {
+      renderHeader()
+      const container = screen.getByTestId("title-source-wrapper").parentElement?.parentElement
+      expect(container).toHaveClass("p-4", "lg:p-8", "print:p-8")
+    })
+  })
+
   describe("actions prop", () => {
     it("renders provided actions content in the title row", () => {
       render(
@@ -458,7 +493,7 @@ describe("RecipeDetail", () => {
         />,
       )
       const footer = screen.getByTestId("recipe-footer")
-      const contentContainer = screen.getByText("Pasta").closest("div.p-8")
+      const contentContainer = screen.getByText("Pasta").closest("div.p-4")
       expect(contentContainer).toContainElement(footer)
     })
   })
@@ -466,7 +501,7 @@ describe("RecipeDetail", () => {
   describe("card chrome print suppression", () => {
     it("outer card wrapper has print-scoped overrides removing background, rounding, and shadow", () => {
       const { container } = render(<RecipeDetail recipe={makeRecipe({ name: "Pasta" })} />)
-      const card = container.querySelector("div.p-8")?.parentElement
+      const card = container.querySelector("div.p-4")?.parentElement
       expect(card).toHaveClass(
         "print:bg-transparent",
         "print:rounded-none",
@@ -476,7 +511,7 @@ describe("RecipeDetail", () => {
 
     it("outer card wrapper retains screen-mode chrome classes", () => {
       const { container } = render(<RecipeDetail recipe={makeRecipe({ name: "Pasta" })} />)
-      const card = container.querySelector("div.p-8")?.parentElement
+      const card = container.querySelector("div.p-4")?.parentElement
       expect(card).toHaveClass(
         "bg-[var(--theme-surface)]",
         "rounded-lg",

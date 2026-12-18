@@ -1,168 +1,85 @@
 ---
-description: Implement tasks from an OpenSpec change (Experimental)
+description: "Implement tasks from an OpenSpec change (Experimental)"
 ---
 
-Implement tasks from an OpenSpec change.
+# Apply Change
 
-**Input**: Optionally specify a change name (e.g., `/opsx:apply add-auth`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+Implement tasks from an OpenSpec change and drive the PR to merge. Archive is a separate stage (`/opsx:archive`). This skill is the single home for the implement/review/PR-loop process; `tasks.md` and config reference it.
 
-**Steps**
+## Input
 
-1. **Select the change**
+Optional change name. If omitted, infer from context; auto-select if only one active change exists; otherwise run `openspec list --json` and ask the user. Announce `Using change: <name>` (override: `/opsx:apply <other>`).
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes and use the **AskUserQuestion tool** to let the user select
+## Steps
 
-   Always announce: "Using change: <name>" and how to override (e.g., `/opsx:apply <other>`).
-
-2. **Switch to the change worktree**
-
-   All implementation work must happen inside `.worktrees/<name>/` on branch `opsx/<name>` — never in the primary checkout.
-
-   a. Check if the worktree exists:
-      ```bash
-      git worktree list | grep .worktrees/<name>
-      ```
-   b. If the worktree does **not** exist:
-      - Check if the branch exists: `git branch --list opsx/<name>`
-      - If the branch exists: `git worktree add .worktrees/<name> opsx/<name>`
-      - If neither exists: this is unexpected — warn the user and offer to create a fresh worktree+branch with `git worktree add .worktrees/<name> -b opsx/<name>`
-   c. Announce: "Working in worktree `.worktrees/<name>` on branch `opsx/<name>`."
-
-   **All file reads, writes, and CLI commands for this change must use paths relative to `.worktrees/<name>/`.**
-
-3. **Check status to understand the schema** (run from `.worktrees/<name>/`)
-   ```bash
-   cd .worktrees/<name> && openspec status --change "<name>" --json
-   ```
-   Parse the JSON to understand:
-   - `schemaName`: The workflow being used (e.g., "spec-driven")
-   - Which artifact contains the tasks (typically "tasks" for spec-driven, check status for others)
-
-4. **Get apply instructions** (run from `.worktrees/<name>/`)
+1. **Status**
 
    ```bash
-   cd .worktrees/<name> && openspec instructions apply --change "<name>" --json
+   openspec status --change "<name>"
    ```
 
-   This returns:
-   - `contextFiles`: artifact ID -> array of concrete file paths (varies by schema)
-   - Progress (total, complete, remaining)
-   - Task list with status
-   - Dynamic instruction based on current state
+   - Any artifact still `[ ]` or blocked → show the missing artifacts and suggest the propose skill.
+   - Every artifact `[x]` and every task checked → suggest archive.
+   - If the `tests` artifact is missing, create it from the tests template.
+   - Do not run `openspec instructions apply`: it echoes every task line and adds nothing this skill does not already carry.
 
-   **Handle states:**
-   - If `state: "blocked"` (missing artifacts): show message, suggest using `/opsx:continue`
-   - If `state: "all_done"`: congratulate, suggest archive
-   - Otherwise: proceed to implementation
+2. **Read context (minimal)**
 
-5. **Read context files**
+   Read `tasks.md`, `tests.md`, and every `specs/**/*.md` under the change directory. Read `proposal.md` and `design.md` only on first start of the change, when a task is ambiguous, or to extract `## GitHub Issues`.
 
-   Read every file path listed under `contextFiles` from the apply instructions output.
-   All paths should be resolved relative to `.worktrees/<name>/`.
-   The files depend on the schema being used:
-   - **spec-driven**: proposal, specs, design, tasks
-   - Other schemas: follow the contextFiles from CLI output
+3. **Enter the change's worktree**
 
-6. **Show current progress**
+   All implementation happens in `.worktrees/<name>`, never the primary checkout. `cd` into it if it exists (`git worktree list`); otherwise create it as in propose step 3 (or `git worktree add .worktrees/<name> <name>` if the branch already exists on remote). Confirm the branch is pushed. Never checkout a different branch in the primary checkout.
 
-   Display:
-   - Schema being used
-   - Progress: "N/M tasks complete"
-   - Remaining tasks overview
-   - Dynamic instruction from CLI
+4. **Preflight**
 
-7. **Implement tasks (loop until done or blocked)**
+   Verify `pr-review-toolkit:review-pr` is available. If not, halt, tell the user the plugin is required with install guidance, and wait for confirmation.
 
-   For each pending task:
-   - Show which task is being worked on
-   - Make the code changes required
-   - Keep changes minimal and focused
-   - Mark task complete in the tasks file: `- [ ]` → `- [x]`
-   - Continue to next task
+5. **Issue lifecycle: in-progress** *(only if the change is issue-driven; otherwise skip silently)*
 
-   **Pause if:**
-   - Task is unclear → ask for clarification
-   - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
-   - User interrupts
+   `gh issue edit #N --add-label "in-progress"`. Discover the project (`gh project list --owner <owner> --format json`), resolve the status option matching "In Progress" (`gh project field-list <n> --owner <owner> --format json`), move the item with `gh project item-edit`. If no item is found, warn and continue. If the token lacks the `project` scope, tell the user to run `gh auth refresh -s project`, skip the project update, and still apply the label.
 
-8. **On completion or pause, show status**
+6. **Implement tasks (strict BDD/TDD)**
 
-   Display:
-   - Tasks completed this session
-   - Overall progress: "N/M tasks complete"
-   - If all done: suggest archive
-   - If paused: explain why and wait for guidance
+   For each pending task, with one-line progress updates (`task N/M: <desc>`):
 
-**Output During Implementation**
+   1. Red: add the behavior-focused case to `tests.md`, write the test, run it, confirm it fails.
+   2. Green: write the minimum code to pass; run tests.
+   3. Refactor with tests green.
+   4. Mark the task `- [x]` immediately.
 
-```
-## Implementing: <change-name> (schema: <schema-name>)
+   Pause (do not guess) if a task is unclear, implementation reveals a design issue (suggest artifact updates), an error or blocker occurs, or the user interrupts.
 
-Working on task 3/7: <task description>
-[...implementation happening...]
-✓ Task complete
+7. **Local validation (CI-equivalent)**
 
-Working on task 4/7: <task description>
-[...implementation happening...]
-✓ Task complete
-```
+   Run the repo's own equivalents of its CI checks: tests, build, lint/static analysis/type checks, security checks, and coverage requirements. Find commands and thresholds in the README / CLAUDE.md / AGENTS.md / CI config. If every changed file is `.md`, build only is required. All must pass before any push. Never lower thresholds or skip/disable checks to get green; if a gate looks wrong, pause and ask the user.
 
-**Output On Completion**
+8. **Pre-commit review** *(before every commit)*
 
-```
-## Implementation Complete
+   Spawn a sub-agent to run `openspec-review-code`, passing the SHA of the last reviewed commit if there is one (the first review has none, so it covers the whole branch). The finding list is internal: do not show it to the user or ask for confirmation. Apply every clearly-correct fix, skip ambiguous ones silently, re-run validation, commit, and record the new HEAD as the last reviewed commit. Pause only if a finding contradicts the spec and needs a user decision.
 
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 7/7 tasks complete ✓
+9. **Commit, push, open PR** *(all tasks done, validation green)*
 
-### Completed This Session
-- [x] Task 1
-- [x] Task 2
-...
+   - Commit and push the working branch.
+   - Extract `#N` / `owner/repo#N` references from `## GitHub Issues` in `proposal.md` (ignore list markers, blank lines, the HTML comment). If any exist, the PR body MUST end with a `Closes <ref>` line per reference.
+   - Open the PR to the default branch and announce the URL.
+   - If issue-driven: `gh issue edit #N --add-label "in-review" --remove-label "in-progress"` and move the project item to the status matching "In Review" (same discovery as step 5; warn and skip if not found).
 
-All tasks complete! You can archive this change with `/opsx:archive`.
-```
+10. **PR triage loop**
 
-**Output On Pause (Issue Encountered)**
+    Drive the PR to merge by invoking the `pr-reviewer` skill: it owns the event-driven loop (parallel `review-pr` sub-agent and `gh pr checks --required --watch --fail-fast`, thread/check gathering, the two-iteration cap, auto-merge, and the watch-until-`MERGED` sequence). Before each push it makes, run local validation (step 7) and the incremental pre-commit review (step 8). Do not restate or hand-sync the loop here; `pr-reviewer` is its single home.
 
-```
-## Implementation Paused
+11. **Finish**
 
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 4/7 tasks complete
+    Apply is complete only when the PR is **merged with every required check passing** (the repo's CI definition of done, from the tasks rule). Tell the user and run `/opsx:archive` (spec sync, single-commit archive via doc-branch PR, worktree removal, branch prune). Do not archive or push to the default branch from this skill.
 
-### Issue Encountered
-<description of the issue>
+## Guardrails
 
-**Options:**
-1. <option 1>
-2. <option 2>
-3. Other approach
+- Never skip the pre-commit review or local CI-equivalent validation; never force-merge or use `--admin`.
+- Keep changes minimal and scoped to each task; update checkboxes immediately.
+- A failing required check is never someone else's problem: fix it, or pause and ask if the gate itself looks wrong.
+- The change as a whole is done only after the archive stage completes.
 
-What would you like to do?
-```
+## Output
 
-**Guardrails**
-- Keep going through tasks until done or blocked
-- Always read context files before starting (from the apply instructions output)
-- If task is ambiguous, pause and ask before implementing
-- If implementation reveals issues, pause and suggest artifact updates
-- Keep code changes minimal and scoped to each task
-- Update task checkbox immediately after completing each task
-- Pause on errors, blockers, or unclear requirements - don't guess
-- Use contextFiles from CLI output, don't assume specific file names
-- **NEVER write code to the primary checkout** — all implementation goes inside `.worktrees/<name>/`
-- If the worktree is missing, re-attach it before starting any implementation
-
-**Fluid Workflow Integration**
-
-This skill supports the "actions on a change" model:
-
-- **Can be invoked anytime**: Before all artifacts are done (if tasks exist), after partial implementation, interleaved with other actions
-- **Allows artifact updates**: If implementation reveals design issues, suggest updating artifacts - not phase-locked, work fluidly
+Keep status output to short one-liners: current task `N/M`, PR URL, loop state (`checks: 2 pass / 1 fail; threads: 1 open`), and final `Apply complete: PR merged, all required checks passed. Run /opsx:archive.` When paused, state the issue and 2-3 options.
