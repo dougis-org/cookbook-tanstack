@@ -101,14 +101,10 @@ test.describe("Recipe detail print card chrome suppression", () => {
     await page.emulateMedia({ media: "screen" });
   });
 
-  test("recipe header image still renders correctly with chrome suppressed in print", async ({ page }) => {
+  test("screen header image is hidden in print (image prints only via the opt-in print row)", async ({ page }) => {
     // Give the recipe a header image directly via the DB — the upload field
     // requires a real file POST to /api/upload, which is unrelated to what
-    // this test verifies. A small, normally-proportioned (4:3) data URI PNG
-    // is used so this doesn't depend on network access to an external image
-    // host in CI, and doesn't distort under print.css's `img { height: auto;
-    // object-fit: contain }` override the way an extreme-aspect-ratio image
-    // would.
+    // this test verifies.
     const imageDataUri =
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAAK0lEQVR4nO3NMQ0AAAgDsGmafwHIQgYcTfo3056IWCwWi8VisVgsFov/xgsth36Mmzf4yAAAAABJRU5ErkJggg==";
     await withMongoDb((db) =>
@@ -119,29 +115,11 @@ test.describe("Recipe detail print card chrome suppression", () => {
     );
 
     await gotoAndWaitForHydration(page, `/recipes/${recipeId}`);
+    await expect(page.getByTestId("recipe-detail-image")).toBeVisible();
     await page.emulateMedia({ media: "print" });
 
-    // print.css forces `img { height: auto; object-fit: contain }`, so in
-    // print the image is no longer clipped to the fixed h-96 box — the card
-    // (with rounding suppressed but overflow-hidden retained) is the actual
-    // clipping boundary to check against.
-    const card = page.getByTestId("recipe-detail-card");
-    const image = card.locator('[data-testid="recipe-detail-image"] img');
-    await image.evaluate((img: HTMLImageElement) =>
-      img.complete ? undefined : new Promise((resolve) => img.addEventListener("load", resolve, { once: true })),
-    );
-
-    const cardBox = await card.boundingBox();
-    const imageBox = await image.boundingBox();
-    expect(cardBox).not.toBeNull();
-    expect(imageBox).not.toBeNull();
-    if (cardBox && imageBox) {
-      // Allow a sub-pixel tolerance for rounding in bounding-box math.
-      expect(imageBox.x).toBeGreaterThanOrEqual(cardBox.x - 0.5);
-      expect(imageBox.y).toBeGreaterThanOrEqual(cardBox.y - 0.5);
-      expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 0.5);
-      expect(imageBox.y + imageBox.height).toBeLessThanOrEqual(cardBox.y + cardBox.height + 0.5);
-    }
+    await expect(page.getByTestId("recipe-detail-image")).toBeHidden();
+    await expect(page.getByTestId("recipe-print-image")).toHaveCount(0);
 
     await page.emulateMedia({ media: "screen" });
   });

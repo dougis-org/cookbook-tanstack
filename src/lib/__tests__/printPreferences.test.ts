@@ -13,7 +13,10 @@ const SECTION_TOGGLES = {
   printShowInstructions: true,
   printShowNotes: true,
   printShowPersonalNotes: true,
+  printShowImage: false,
 }
+
+const SECTION_TOGGLES_ON = { printShowIngredients: true, printShowInstructions: true, printShowNotes: true, printShowPersonalNotes: true }
 
 const NEW_ACCOUNT_DEFAULTS = {
   printCategory: "footer",
@@ -189,5 +192,30 @@ describe("resolvePrintPreferences — section toggles", () => {
 
   it("coerces a non-boolean toggle value to true", () => {
     expect(resolvePrintPreferences({ user: { printShowNotes: "true" } }).printShowNotes).toBe(true)
+  })
+})
+
+describe("resolvePrintPreferences - printShowImage (opt-in)", () => {
+  it("defaults to false", () => {
+    expect(DEFAULT_PRINT_PREFERENCES.printShowImage).toBe(false)
+  })
+
+  it.each([null, undefined, { user: { id: "u1" } }, { user: null }])(
+    "resolves false for session %j (no stored field)",
+    (session) => {
+      expect(resolvePrintPreferences(session as never).printShowImage).toBe(false)
+    },
+  )
+
+  it.each([null, undefined, "true", 1, {}, [], "", false])("resolves false for stored %j", (v) => {
+    expect(resolvePrintPreferences({ user: { printShowImage: v } }).printShowImage).toBe(false)
+  })
+
+  it("resolves true only for strict true", () => {
+    expect(resolvePrintPreferences({ user: { printShowImage: true } }).printShowImage).toBe(true)
+  })
+
+  it("keeps the section toggles defaulting to true", () => {
+    expect(resolvePrintPreferences({ user: { printShowImage: true } })).toMatchObject(SECTION_TOGGLES_ON)
   })
 })

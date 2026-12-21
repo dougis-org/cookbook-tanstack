@@ -131,6 +131,66 @@ describe('CookbookPrintPage — printPreferences wiring', () => {
   })
 })
 
+describe('CookbookPrintPage — printShowImage wiring', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  function renderWith(user: Record<string, unknown> | null) {
+    mockUseAuth.mockReturnValue({
+      session: user ? { user } : null,
+      isPending: false,
+      isLoggedIn: !!user,
+      userId: user ? 'u1' : null,
+    })
+    mockUseQuery.mockReturnValue({ isLoading: false, data: { ...baseData, recipes: threeRecipes } })
+    render(<CookbookPrintPage />)
+  }
+
+  it('passes printShowImage: true to every RecipeDetail when the user opted in', () => {
+    renderWith({ id: 'u1', printShowImage: true })
+    expect(mockRecipeDetail).toHaveBeenCalledTimes(3)
+    for (const call of mockRecipeDetail.mock.calls) {
+      expect(call[0].printPreferences.printShowImage).toBe(true)
+    }
+  })
+
+  it.each([
+    ['unset', { id: 'u1' }],
+    ['false', { id: 'u1', printShowImage: false }],
+    ['anonymous', null],
+  ])('passes printShowImage: false when %s', (_label, user) => {
+    renderWith(user)
+    for (const call of mockRecipeDetail.mock.calls) {
+      expect(call[0].printPreferences.printShowImage).toBe(false)
+    }
+  })
+})
+
+describe('CookbookPrintPage — recipe image data', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockUseAuth.mockReturnValue({ session: null, isPending: false, isLoggedIn: false, userId: null })
+  })
+
+  it("passes each recipe's imageUrl through to RecipeDetail", () => {
+    mockUseQuery.mockReturnValue({
+      isLoading: false,
+      data: {
+        ...baseData,
+        recipes: [
+          { ...threeRecipes[0], imageUrl: 'https://example.com/a.jpg' },
+          { ...threeRecipes[1], imageUrl: null },
+        ],
+      },
+    })
+    render(<CookbookPrintPage />)
+    const urls = new Map(mockRecipeDetail.mock.calls.map((c) => [c[0].recipe.id, c[0].recipe.imageUrl]))
+    expect(urls.get('r1')).toBe('https://example.com/a.jpg')
+    expect(urls.get('r2')).toBeNull()
+  })
+})
+
 describe('CookbookPrintPage — alphabetical index', () => {
   beforeEach(() => {
     vi.clearAllMocks()

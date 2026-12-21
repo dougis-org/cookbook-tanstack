@@ -42,6 +42,25 @@
     break-inside: avoid;
   }
 
+  /* Opt-in recipe image row: fixed height, center crop. Scoped selector beats the
+     global `img` rule above so a tall portrait photo cannot overflow onto the
+     content below it. */
+  .recipe-print-image {
+    height: 6.5cm;
+    margin: 0.25cm 0 0.4cm;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .recipe-print-image img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
   .recipe-ingredient-item,
   .recipe-instruction-step {
     break-inside: avoid;

@@ -620,6 +620,25 @@ describe("cookbooks.printById", () => {
     expect(r.preparations).toEqual([{ id: prep.id, name: "Bake" }]);
   });
 
+  it("returns each recipe's imageUrl (null when absent) for the opt-in print image", async () => {
+    const owner = await seedUser();
+    const cb = await seedCookbook(owner.id);
+    const withImage = await keep(new Recipe({
+      name: `Img-${uid()}`,
+      userId: owner.id,
+      isPublic: true,
+      imageUrl: "https://example.com/photo.jpg",
+    }));
+    const noImage = await keep(new Recipe({ name: `NoImg-${uid()}`, userId: owner.id, isPublic: true }));
+    await seedCookbookWithRecipes(cb.id, withImage.id, noImage.id);
+
+    const caller = await makeAnonCaller();
+    const result = await caller.cookbooks.printById({ id: cb.id });
+    const byId = new Map(result!.recipes.map((r) => [r.id, r.imageUrl]));
+    expect(byId.get(withImage.id)).toBe("https://example.com/photo.jpg");
+    expect(byId.get(noImage.id)).toBeNull();
+  });
+
   it("returns recipes in orderIndex order", async () => {
     const owner = await seedUser();
     const { cb, r1, r2 } = await seedCookbookWithOrderedPair(owner.id);

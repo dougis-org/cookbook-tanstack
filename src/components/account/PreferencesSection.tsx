@@ -50,6 +50,7 @@ const PRINT_PREFERENCE_TOGGLES: { key: PrintToggleKey; label: string }[] = [
   { key: "printShowInstructions", label: "Instructions" },
   { key: "printShowNotes", label: "Notes" },
   { key: "printShowPersonalNotes", label: "Personal Notes" },
+  { key: "printShowImage", label: "Recipe Image" },
 ]
 
 type SaveStatus = "idle" | "saving" | "success" | "error"

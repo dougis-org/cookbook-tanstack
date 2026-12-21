@@ -146,6 +146,11 @@ export const auth = betterAuth({
         defaultValue: true,
         required: false,
       },
+      printShowImage: {
+        type: "boolean" as const,
+        defaultValue: false,
+        required: false,
+      },
     },
   },
   session: {

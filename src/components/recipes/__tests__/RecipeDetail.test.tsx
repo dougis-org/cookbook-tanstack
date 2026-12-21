@@ -668,6 +668,58 @@ describe("RecipeDetail", () => {
     expect(img).toHaveAttribute("src", "https://example.com/photo.jpg")
   })
 
+  describe("print image row", () => {
+    const IMG = "https://example.com/photo.jpg"
+    const ON = { ...DEFAULT_PRINT_PREFERENCES, printShowImage: true }
+
+    it("hides the screen image in print and keeps its screen classes", () => {
+      render(<RecipeDetail recipe={makeRecipe({ imageUrl: IMG })} printPreferences={ON} />)
+      const screenImage = screen.getByTestId("recipe-detail-image")
+      expect(screenImage).toHaveClass("print:hidden", "h-96")
+    })
+
+    it("renders the print-only image row when the preference is on and an image exists", () => {
+      render(<RecipeDetail recipe={makeRecipe({ imageUrl: IMG, name: "Pasta" })} printPreferences={ON} />)
+      const row = screen.getByTestId("recipe-print-image")
+      expect(row).toHaveClass("recipe-print-image", "hidden", "print:block")
+      const img = within(row).getByRole("img", { name: "Pasta", hidden: true })
+      expect(img).toHaveAttribute("src", IMG)
+    })
+
+    it("places the print row after the title/source row and before the ingredients", () => {
+      render(
+        <RecipeDetail recipe={makeRecipe({ imageUrl: IMG, ingredients: "Flour" })} printPreferences={ON} />,
+      )
+      const row = screen.getByTestId("recipe-print-image")
+      const titleRow = screen.getByTestId("title-source-wrapper").parentElement as HTMLElement
+      const ingredients = screen.getByRole("heading", { name: "Ingredients" })
+      expect(titleRow.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(row.compareDocumentPosition(ingredients) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    })
+
+    it.each([
+      { label: "default preferences", prefs: undefined },
+      { label: "printShowImage false", prefs: { ...DEFAULT_PRINT_PREFERENCES, printShowImage: false } },
+    ])("renders no print row for $label", ({ prefs }) => {
+      render(<RecipeDetail recipe={makeRecipe({ imageUrl: IMG })} printPreferences={prefs} />)
+      expect(screen.queryByTestId("recipe-print-image")).not.toBeInTheDocument()
+    })
+
+    it.each(["javascript:alert(1)", "data:text/html,x", "file:///etc/passwd", "not a url"])(
+      "renders no print row for unsafe image URL %s",
+      (imageUrl) => {
+        render(<RecipeDetail recipe={makeRecipe({ imageUrl })} printPreferences={ON} />)
+        expect(screen.queryByTestId("recipe-print-image")).not.toBeInTheDocument()
+      },
+    )
+
+    it("renders no print row or spacer when there is no image", () => {
+      const { container } = render(<RecipeDetail recipe={makeRecipe({ imageUrl: null })} printPreferences={ON} />)
+      expect(screen.queryByTestId("recipe-print-image")).not.toBeInTheDocument()
+      expect(container.querySelector(".recipe-print-image")).toBeNull()
+    })
+  })
+
   it.each([
     {
       label: "as a link when sourceUrl is provided with https",
@@ -776,6 +828,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: true,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )
@@ -794,6 +847,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: true,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )
@@ -811,6 +865,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: true,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )
@@ -831,6 +886,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: false,
           printShowNotes: true,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )
@@ -850,6 +906,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: false,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )
@@ -870,6 +927,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: true,
           printShowPersonalNotes: false,
+          printShowImage: false,
         }}
       />,
     )
@@ -888,6 +946,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: false,
           printShowNotes: false,
           printShowPersonalNotes: false,
+          printShowImage: false,
         }}
       />,
     )
@@ -913,6 +972,7 @@ describe("RecipeDetail — printPreferences", () => {
           printShowInstructions: true,
           printShowNotes: true,
           printShowPersonalNotes: true,
+          printShowImage: false,
         }}
       />,
     )

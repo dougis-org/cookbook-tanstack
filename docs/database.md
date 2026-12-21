@@ -48,6 +48,8 @@ All taxonomy collections share the same structure: `_id` (ObjectId), `name`, `de
 
 Each print element (`printCategory`, `printDifficulty`, `printServings`, `printPrepTime`, `printCookTime`) has a placement of `header`, `footer` or `none`. `printElementOrder` is an optional comma-separated string holding all five keys exactly once, for example `printServings,printPrepTime,printCookTime,printDifficulty,printCategory`. It sets the order within the header line and the footer row, and footer position sets left, center and right alignment. It has no stored default: when absent or malformed, `resolvePrintOrder` (`src/lib/printPreferences.ts`) falls back to Prep, Cook, Servings, Difficulty, Category. Writes are validated strictly in `src/lib/auth.ts` (must be a permutation of the five keys).
 
+`printShowImage` (boolean, default `false`, shown in settings as "Recipe Image") opts in to printing the recipe photo. Unlike the section toggles it resolves opt-in: only a stored `true` turns it on, so missing or non-boolean values print no image. When on, the image prints as a fixed-height (6.5cm), center-cropped row directly below the title on single-recipe and cookbook print; the screen header image is hidden in print.
+
 ### Social Collections
 
 | Collection | Purpose |
