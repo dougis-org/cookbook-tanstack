@@ -527,7 +527,7 @@ export const cookbooksRouter = router({
             cholesterol: (d.cholesterol ?? null) as number | null,
             sodium: (d.sodium ?? null) as number | null,
             protein: (d.protein ?? null) as number | null,
-            imageUrl: null as null,
+            imageUrl: (d.imageUrl ?? null) as string | null,
             isPublic: d.isPublic as boolean,
             mealIds: pluckIds(d.mealIds),
             courseIds: pluckIds(d.courseIds),

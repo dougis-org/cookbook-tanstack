@@ -98,6 +98,30 @@ describe("print placement server-side validation", () => {
   })
 })
 
+describe("print image preference", () => {
+  it("defaults to false for a new account and persists true without touching other print fields", async () => {
+    const fresh = await auth.api.signUpEmail({
+      body: { email: uniqueEmail("image"), password: testPassword, name: "Image Tester" },
+      returnHeaders: true,
+    })
+    signedUpUserIds.push(fresh.response.user.id)
+    const freshHeaders = new Headers({
+      cookie: fresh.headers
+        .getSetCookie()
+        .map((c) => c.split(";")[0])
+        .join("; "),
+    })
+    const find = () => getBetterAuthCollection("user").findOne({ _id: new ObjectId(fresh.response.user.id) })
+    expect((await find())?.printShowImage).toBe(false)
+    const before = await find()
+    await auth.api.updateUser({ body: { printShowImage: true }, headers: freshHeaders })
+    const after = await find()
+    expect(after?.printShowImage).toBe(true)
+    expect(after?.printCategory).toBe(before?.printCategory)
+    expect(after?.printShowIngredients).toBe(before?.printShowIngredients)
+  })
+})
+
 describe("print element order server-side validation", () => {
   const reversed = [...DEFAULT_PRINT_ORDER].reverse().join(",")
   const original = DEFAULT_PRINT_ORDER.join(",")

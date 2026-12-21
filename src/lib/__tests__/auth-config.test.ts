@@ -149,6 +149,16 @@ describe("auth configuration", () => {
     expect(config.user?.additionalFields?.printShowMeta).toMatchObject({ type: "boolean" })
   })
 
+  it("defines printShowImage as an optional boolean defaulting to false", async () => {
+    await import("@/lib/auth")
+    const config = mockBetterAuth.mock.calls[0]?.[0]
+    expect(config.user?.additionalFields?.printShowImage).toMatchObject({
+      type: "boolean",
+      defaultValue: false,
+      required: false,
+    })
+  })
+
   it("preserves existing config keys (emailAndPassword, session, plugins)", async () => {
     await import("@/lib/auth")
 

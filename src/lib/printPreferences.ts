@@ -25,6 +25,7 @@ export interface PrintPreferences extends Record<PrintPlacementKey, PrintPlaceme
   printShowInstructions: boolean
   printShowNotes: boolean
   printShowPersonalNotes: boolean
+  printShowImage: boolean
 }
 
 /** New-account defaults. `auth.ts` uses these as the `defaultValue`s for the same fields. */
@@ -43,6 +44,7 @@ export const DEFAULT_PRINT_PREFERENCES: PrintPreferences = {
   printShowInstructions: true,
   printShowNotes: true,
   printShowPersonalNotes: true,
+  printShowImage: false,
 }
 
 type SessionLike = { user?: unknown } | null | undefined
@@ -53,6 +55,12 @@ type SessionLike = { user?: unknown } | null | undefined
 // print content.
 function resolveShown(value: unknown): boolean {
   return value !== false
+}
+
+// Opt-in counterpart of resolveShown: only a strict `true` enables the recipe
+// image, so missing or pre-migration values never print images by surprise.
+function resolveShownOptIn(value: unknown): boolean {
+  return value === true
 }
 
 function isPlacement(value: unknown): value is PrintPlacement {
@@ -105,5 +113,6 @@ export function resolvePrintPreferences(session: SessionLike): PrintPreferences 
     printShowInstructions: resolveShown(user.printShowInstructions),
     printShowNotes: resolveShown(user.printShowNotes),
     printShowPersonalNotes: resolveShown(user.printShowPersonalNotes),
+    printShowImage: resolveShownOptIn(user.printShowImage),
   }
 }

@@ -126,6 +126,7 @@ describe('PreferencesSection — theme selection', () => {
         printShowInstructions: true,
         printShowNotes: true,
         printShowPersonalNotes: true,
+        printShowImage: false,
       },
       expect.objectContaining({ onSuccess: expect.any(Function), onError: expect.any(Function) }),
     )
@@ -300,6 +301,52 @@ describe('PreferencesSection — print preferences', () => {
   })
 })
 
+describe('PreferencesSection — recipe image preference', () => {
+  beforeEach(() => {
+    mockUpdateUser.mockReset()
+  })
+
+  it('renders a Recipe Image toggle that is off by default', () => {
+    renderPreferencesWithTheme('dark')
+    expect(screen.getByRole('checkbox', { name: 'Recipe Image' })).not.toBeChecked()
+  })
+
+  it('reflects an on preference from the session', () => {
+    mockUseAuth.mockReturnValue(authState('dark', false, { printShowImage: true }))
+    render(<PreferencesSection />)
+    expect(screen.getByRole('checkbox', { name: 'Recipe Image' })).toBeChecked()
+  })
+
+  it('saves printShowImage: true and shows success', async () => {
+    mockUpdateUserSuccess()
+    renderPreferencesWithTheme('dark')
+
+    act(() => {
+      screen.getByRole('checkbox', { name: 'Recipe Image' }).click()
+    })
+    await clickSave()
+
+    expect(mockUpdateUser).toHaveBeenCalledWith(
+      expect.objectContaining({ printShowImage: true }),
+      expect.anything(),
+    )
+    expect(screen.getByTestId('settings-success')).toBeInTheDocument()
+  })
+
+  it('a failed save keeps the Recipe Image toggle as the user left it', async () => {
+    mockUpdateUserError()
+    renderPreferencesWithTheme('dark')
+
+    act(() => {
+      screen.getByRole('checkbox', { name: 'Recipe Image' }).click()
+    })
+    await clickSave()
+
+    expect(screen.getByTestId('settings-error')).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Recipe Image' })).toBeChecked()
+  })
+})
+
 describe('PreferencesSection — print placements', () => {
   beforeEach(() => {
     mockUpdateUser.mockReset()
@@ -352,10 +399,10 @@ describe('PreferencesSection — print placements', () => {
     expect(selectedIn('Cook time')).toEqual(['None'])
   })
 
-  it('no longer renders the Meta toggle but keeps the other four section toggles', () => {
+  it('no longer renders the Meta toggle but keeps the other section toggles', () => {
     renderNewAccount()
     expect(screen.queryByRole('checkbox', { name: /prep\/cook time, servings, difficulty/i })).not.toBeInTheDocument()
-    expect(screen.getAllByRole('checkbox')).toHaveLength(4)
+    expect(screen.getAllByRole('checkbox')).toHaveLength(5)
   })
 
   it('saves a changed placement with the other four placements and shows success', async () => {

@@ -214,7 +214,7 @@ export default function RecipeDetail({
         <CardImage
           src={recipe.imageUrl}
           alt={recipe.name}
-          className="h-96 bg-[var(--theme-surface-hover)]"
+          className="h-96 bg-[var(--theme-surface-hover)] print:hidden"
           data-testid="recipe-detail-image"
         />
 
@@ -254,6 +254,13 @@ export default function RecipeDetail({
             </div>
             {actions && <div className="shrink-0 print:hidden" data-testid="actions-wrapper">{actions}</div>}
           </div>
+
+          {/* Print-only image row: opt-in, fixed height and center crop (see print.css) */}
+          {printPreferences.printShowImage && recipe.imageUrl && isSafeUrl(recipe.imageUrl) && (
+            <div className="recipe-print-image hidden print:block" data-testid="recipe-print-image">
+              <img src={recipe.imageUrl} alt={recipe.name} />
+            </div>
+          )}
 
           {/* Classification + taxonomy tags */}
           {((recipe.classificationId && recipe.classificationName) ||
