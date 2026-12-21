@@ -29,20 +29,20 @@ Write the failing test first. One checkbox per task, naming its verification and
 - [x] 11. Write a failing Playwright print-media test with a tall portrait fixture image: row height 6 to 7 cm, `object-fit: cover`, `object-position: 50% 50%`, no bounding-box overlap with title/ingredients/instructions, `break-inside: avoid`, none rendered when preference is off, same checks on the cookbook print page — verify: fails before CSS change; tests: T13, T14, T15, T16
 - [x] 12. Add `.recipe-print-image` and `.recipe-print-image img` rules to `src/styles/print.css` per design Decision 3 — verify: `npm run test:e2e` print specs pass; tests: T13, T14, T15, T16
 - [x] 13. Update docs: mention the Recipe Image print preference where print preferences are documented (search `docs/` for print preferences) — verify: docs reference `printShowImage` and its default off; tests: none
-- [ ] 14. Manually print a portrait-photo recipe in Chrome with the preference on and off, in at least `dark` and `light-warm` themes, and confirm no overlap — verify: visual check, matches the layout in the design; tests: T13
+- [x] 14. Manually print a portrait-photo recipe in Chrome with the preference on and off, in at least `dark` and `light-warm` themes, and confirm no overlap — verify: visual check, matches the layout in the design; tests: T13
 
 ## Pre-Commit Code Review
 
-- [ ] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
+- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
 
 ## Validation
 
-- [ ] Run the repo's CI-equivalent checks (tests, build, lint/static analysis, security, coverage) and make them pass before pushing (apply skill, step 7)
+- [x] Run the repo's CI-equivalent checks (tests, build, lint/static analysis, security, coverage) and make them pass before pushing (apply skill, step 7)
 
 ## PR and Merge
 
-- [ ] Open the PR with a description of the change (no linked issue)
-- [ ] Drive it to merge with the `pr-reviewer` skill
+- [x] Open the PR with a description of the change (no linked issue)
+- [x] Drive it to merge with the `pr-reviewer` skill
 
 ## Traceability
 
@@ -58,4 +58,4 @@ Write the failing test first. One checkbox per task, naming its verification and
 
 ## Post-Merge
 
-- [ ] Run `/opsx:archive`
+- [x] Run `/opsx:archive`
