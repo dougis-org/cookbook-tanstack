@@ -29,7 +29,7 @@ Every code change needs an active OpenSpec change under `openspec/changes/<name>
 
 If a required step cannot run, stop and tell the user. Do not skip it.
 
-Exempt: PRs that change only tests, CI configuration, documentation or dependency versions (`package.json` dependency fields and lockfiles), or any mix of these; archive PRs; automated `openspec-shared` sync PRs; Dependabot PRs. Any application code requires a change, including code that adapts to a breaking dependency update.
+Exempt: PRs that change only tests, CI configuration, documentation or dependency versions (`package.json` dependency fields, lockfiles, or container image tags), or any mix of these; archive PRs; automated `openspec-shared` sync PRs; Dependabot PRs. Any application code requires a change, including code that adapts to a breaking dependency update.
 
 ## Architecture Guidelines
 
