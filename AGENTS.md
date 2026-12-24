@@ -168,7 +168,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) quick reference.
 
 - **Framework:** TanStack Start with React 19, deployed via Nitro
 - **Routing:** TanStack Router — file-based in `src/routes/`
-- **Database:** MongoDB 7 (Docker or Atlas) with Mongoose ODM
+- **Database:** MongoDB 8 (Docker or Atlas) with Mongoose ODM
 - **API Layer:** tRPC (type-safe RPC) with `@trpc/server` and `@trpc/tanstack-react-query`
 - **Authentication:** Better-Auth (Nitro-based sessions, stored in MongoDB)
 - **Styling:** Tailwind CSS 4 (via `@tailwindcss/vite` plugin)
