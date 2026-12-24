@@ -18,6 +18,19 @@ Use [CONTRIBUTING.md](./CONTRIBUTING.md) quick-start reference.
 You must **NEVER** bypass PR gates and force merge.
 ALL comments must be addressed and once addressed they must also be resolved to allow auto merge to happen
 
+## OpenSpec workflow (required)
+
+Every code change needs an active OpenSpec change under `openspec/changes/<name>/` before you edit code. Use the repo's OpenSpec skills for each phase:
+
+1. `openspec-explore` when the problem or approach is unclear.
+2. `openspec-propose` to write the proposal, design, specs and tasks. A human approves the proposal; never approve it yourself.
+3. `openspec-apply-change` to implement the approved change and open the PR.
+4. `openspec-archive-change` after the PR merges, to archive the change and sync its deltas into `openspec/specs/`. The work is not finished until this is done.
+
+If a required step cannot run, stop and tell the user. Do not skip it.
+
+Exempt: PRs that change only tests, only CI configuration or only documentation, archive PRs, and automated `openspec-shared` sync PRs. A PR that mixes exempt files with any other file is not exempt.
+
 ## Architecture Guidelines
 
 Follow these patterns:
@@ -129,7 +142,7 @@ When editing `.md` files:
 
 ## Implementation Workflow
 
-Feature checklist:
+Run this checklist inside the apply phase of the [OpenSpec workflow](#openspec-workflow-required):
 
 1. **Start with tests (RED phase)**
    - [ ] Write failing Vitest tests for business logic
