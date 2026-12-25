@@ -22,7 +22,7 @@ CookBook = full-stack recipe management app in TanStack Start.
 ## Quick Setup
 
 1. **Install dependencies:** `npm install`
-2. **Start MongoDB:** `docker compose up -d` (starts MongoDB 7)
+2. **Start MongoDB:** `docker compose up -d` (starts MongoDB 8)
 3. **Create environment file:** Copy `.env.example` to `.env.local`, adjust if needed
 4. **Seed database:** `npm run db:seed`
 5. **Start dev server:** `npm run dev` — app runs on http://localhost:3000
@@ -52,7 +52,7 @@ npm run db:seed      # Seed taxonomy data (meals, courses, preparations) — ide
 ### Tech Stack
 - **Framework:** TanStack Start with React 19, deployed via Nitro
 - **Routing:** TanStack Router — file-based routing in `src/routes/`
-- **Database:** MongoDB 7 (Docker or Atlas) with Mongoose ODM
+- **Database:** MongoDB 8 (Docker or Atlas) with Mongoose ODM
 - **Styling:** Tailwind CSS 4 (via `@tailwindcss/vite` plugin)
 - **Icons:** Lucide React
 - **Build:** Vite 8
