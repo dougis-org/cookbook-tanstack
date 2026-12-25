@@ -531,12 +531,23 @@ describe('PreferencesSection — print element order', () => {
     return screen.getByRole('button', { name: `Reorder ${label}` })
   }
 
+  async function startKeyboardDrag(h: HTMLElement) {
+    h.focus()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      await act(async () => {
+        fireEvent.keyDown(h, { key: ' ', code: 'Space' })
+      })
+      // dnd-kit installs its document keydown listener on the next timer turn.
+      act(() => vi.advanceTimersByTime(0))
+    } finally {
+      vi.useRealTimers()
+    }
+  }
+
   async function keyboardMoveDown(label: string) {
     const h = handle(label)
-    h.focus()
-    await act(async () => {
-      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
-    })
+    await startKeyboardDrag(h)
     await act(async () => {
       fireEvent.keyDown(h, { key: 'ArrowDown', code: 'ArrowDown' })
     })
@@ -600,14 +611,14 @@ describe('PreferencesSection — print element order', () => {
   it('announces reordering with element labels, not internal keys', async () => {
     renderWithOrder()
     const h = handle('Prep time')
-    h.focus()
-    await act(async () => {
-      fireEvent.keyDown(h, { key: ' ', code: 'Space' })
-    })
+    await startKeyboardDrag(h)
     await act(async () => {
       fireEvent.keyDown(h, { key: 'ArrowDown', code: 'ArrowDown' })
     })
     const live = Array.from(document.querySelectorAll('[aria-live]')).map((n) => n.textContent).join(' ')
+    await act(async () => {
+      fireEvent.keyDown(h, { key: 'Escape', code: 'Escape' })
+    })
     expect(live).toContain('Prep time')
     expect(live).not.toMatch(/print[A-Z]/)
   })
