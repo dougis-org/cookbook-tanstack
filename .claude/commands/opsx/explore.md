@@ -9,9 +9,9 @@ tags: [workflow, explore, experimental, thinking]
 
 If no prompt or context was provided, use the **AskUserQuestion tool** first:
 
-> What would you like to explore? You can paste a GitHub issue URL or number, or just describe the problem or idea you want to think through.
+> What would you like to explore? You can paste an issue key or URL, or just describe the problem or idea you want to think through.
 
-If the user gives a GitHub issue reference (URL, `#N`, `N`, or `OWNER/REPO#N`): assign it with `gh issue assign <ref> --me`, fetch it with `gh issue view <ref> --json title,body,comments` (normalize a leading `#N` to `N`; pass URLs and `OWNER/REPO#N` through as-is), summarize what it asks, and open the conversation from there. If the user gives a description, use it directly.
+If the user gives an issue reference: use the `issue-tracker` skill to parse, assign it to me and fetch it, summarize what it asks, and open the conversation from there. If the user gives a description, use it directly.
 
 ---
 
@@ -52,6 +52,7 @@ No required ending. Discovery may flow into a proposal, update artifacts, just p
 
 ## Guardrails
 
+- Read budget: locate before reading (outlines, symbol search, Grep), read only the relevant slice, and never re-read a file already in context. After about five full-file reads, summarize findings and check in with the user before reading further.
 - Don't implement; creating OpenSpec artifacts is fine, writing application code is not.
 - Don't fake understanding; dig deeper when unclear. Don't rush or force structure.
 - Don't auto-capture; offer to save insights.
