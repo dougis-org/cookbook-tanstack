@@ -12,4 +12,6 @@ jobs:
   openspec:
     uses: dougis-org/cicd-tooling/.github/workflows/openspec-gate.yml@main
     with:
-      extra-test-patterns: src/test-helpers/**
+      extra-test-patterns: |
+        src/test-helpers/**
+        src/test-setup.ts
