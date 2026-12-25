@@ -1,6 +1,6 @@
 # Database
 
-CookBook uses MongoDB 7 with Mongoose ODM for type-safe database access.
+CookBook uses MongoDB 8 with Mongoose ODM for type-safe database access.
 
 ## Quick Start
 
@@ -11,6 +11,21 @@ npm run db:connect       # Verify connection is reachable
 ```
 
 To use MongoDB Atlas instead of Docker, set `MONGODB_URI` in `.env.local` to your Atlas SRV connection string. No other code changes needed.
+
+### Upgrading a local MongoDB 7 volume
+
+MongoDB 8 does not start on a data volume created by MongoDB 7 (`Invalid feature compatibility version value '7.0'`). To keep your local data, run it once on 8.0 first:
+
+```bash
+sed 's/mongo:8$/mongo:8.0/' docker-compose.yml | docker compose -f - up -d --wait mongodb
+# Waits up to 60 seconds for a primary, and starts MongoDB 8 only if the update succeeds.
+docker exec cookbook-mongodb mongosh --quiet --eval '
+  for (let i = 0; i < 60 && !db.hello().isWritablePrimary; i++) sleep(1000);
+  db.adminCommand({ setFeatureCompatibilityVersion: "8.0", confirm: true });
+' && docker compose up -d
+```
+
+If you do not need the data, run `docker compose down -v` (this deletes it), then follow the Quick Start.
 
 ## Collections Overview
 
