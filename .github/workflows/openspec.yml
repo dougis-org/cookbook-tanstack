@@ -1,0 +1,15 @@
+name: OpenSpec
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  openspec:
+    uses: dougis-org/cicd-tooling/.github/workflows/openspec-gate.yml@main
+    with:
+      extra-test-patterns: src/test-helpers/**
