@@ -11,18 +11,23 @@
   - Failure groups overlap: 96 specs lack a Purpose, 7 lack a Requirements section, 4 have a placeholder Purpose, 3 have very long requirement text; 2 have requirements outside `## Requirements` and 2 have requirements without SHALL or MUST.
   - Non-functional requirements sit in their own sections and often share names such as "Performance"; names must be unique once they move under `## Requirements`.
   - `user-settings` still lists two settings-page requirements that `2026-08-20-consolidate-account-page` removed, and holds two duplicated requirements.
+  - The goal is a spec of current behavior. A requirement that its own change or a later one replaced or removed is never added back.
   - Archived changes are the historical record and stay unchanged.
 
 ## Scope
 
 ### In Scope
 
-- Rewrite every failing main spec to the `## Purpose` and `## Requirements` structure, keeping its requirements and scenarios.
+- Rewrite every failing main spec to the `## Purpose` and `## Requirements` structure, keeping its current requirements and scenarios.
 - Drop `ADDED`, `MODIFIED` and similar prefixes from requirement names.
 - Move non-functional requirements under `## Requirements` with unique names.
 - Write a Purpose for each spec that lacks one, based only on that spec's requirements.
 - Fix missing SHALL or MUST wording, missing or incomplete scenarios, and very long requirements without changing what they require.
 - Delete `REMOVED` sections, and any requirement an archived change removed. Where two versions of a requirement exist, keep the one from the latest archived change.
+- Check every requirement in the failing specs against later archived changes and the current code.
+- Restore requirements that an earlier archive overwrote, only when no change replaced or removed them and the current code still meets them. Up to 53 requirements in 15 specs are candidates; some may be renames.
+- Review the 20 capabilities in archived changes that have no main spec, by the same rule.
+- List every requirement that the code does not meet and no change explains, for the owner to decide.
 - Delete `## Traceability` sections and "this document details changes" notes, which belong to the change, not the main spec.
 - Add a CI check that runs `openspec validate --specs --strict` on every PR, including Markdown-only PRs, with the CLI pinned to an exact version.
 - Report requirement and scenario counts before and after for each spec, with a reason for each one dropped or merged.
@@ -31,7 +36,8 @@
 
 - Application code.
 - Files under `openspec/changes/archive/`.
-- Checking whether each existing requirement still matches the code.
+- Checking requirements in specs that already pass validation, unless a lost requirement belongs there.
+- Fixing code that does not meet its spec.
 - Merging or renaming capabilities.
 - Changing the shared PR gate.
 
@@ -43,18 +49,19 @@
 
 ### Modified Capabilities
 
-- None. The repair changes the structure of existing specs, not what they require.
+- None through deltas. The PR edits the existing specs directly so that they match changes already archived; it introduces no new behavior. The design explains why deltas cannot be used.
 
 ## Risks
 
 - Lost content / a requirement or scenario disappears in the rewrite / a script compares every requirement and scenario before and after, and each difference needs a recorded reason.
 - Changed meaning / rewording or splitting alters a requirement / the agent review compares each reworded requirement with its original.
+- Outdated behavior returns / a restored requirement was replaced by a later change under another name / the latest archived change and the current code both have to support it, and the review checks every restored requirement.
 - Conflicts / other work edits the same files: `migrate-production-domain` has an active delta for `fly-deployment`, and cookbook-tanstack#803 is open / merge from `main` before review and recheck the active deltas against the renamed requirements.
-- Review size / the PR touches about 114 files / separate commits for mechanical restructuring, written text and CI.
+- Review size / the PR touches about 114 files / separate commits for restructuring, history, written text and CI.
 
 ## Open Questions
 
-- Should this work also restore requirements that earlier archives overwrote? Up to 53 requirements across 15 specs appear in an archived change, were never removed under the same name, and are missing from the main spec. Examples: `recipe-soft-delete` and `recipe-filter-layer-ui`. Some may be renames. A further 20 capabilities in archived changes have no main spec at that path. Recommendation: yes, in a second PR under TOOLS-16, restoring only requirements the current code still meets. (needed from: Doug, blocker for apply: no)
+- None. No unresolved ambiguity remains: the owner decided on 2026-12-25 that both repos should end with the current behavior spec.
 
 ## Change Control
 
