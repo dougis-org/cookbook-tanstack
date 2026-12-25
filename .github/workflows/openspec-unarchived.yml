@@ -1,0 +1,14 @@
+name: OpenSpec unarchived changes
+
+on:
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    uses: dougis-org/cicd-tooling/.github/workflows/openspec-unarchived.yml@main
