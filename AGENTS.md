@@ -142,7 +142,7 @@ When editing `.md` files:
 
 ## Implementation Workflow
 
-Run this checklist inside the apply phase of the [OpenSpec workflow](#openspec-workflow-required):
+Run this checklist inside the apply phase of the [OpenSpec workflow](#openspec-workflow-required). Changes exempt from that workflow skip the OpenSpec phases but still follow every step here that applies to them:
 
 1. **Start with tests (RED phase)**
    - [ ] Write failing Vitest tests for business logic
