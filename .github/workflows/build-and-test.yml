@@ -153,7 +153,7 @@ jobs:
 
       - name: Start MongoDB replica set
         run: |
-          docker run -d --name mongodb -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          docker run -d --name mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
           echo "Waiting for MongoDB to be ready..."
           timeout 60 bash -c 'until docker exec mongodb mongosh --eval "db.adminCommand(\"ping\")" --quiet 2>/dev/null; do sleep 2; done'
           docker exec mongodb mongosh --eval "rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]})"
@@ -268,7 +268,7 @@ jobs:
         run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
 
       - name: Start MongoDB
-        run: docker run -d --name mongodb -p 27017:27017 mongo:7
+        run: docker run -d --name mongodb -p 27017:27017 mongo:8
 
       - name: Checkout
         uses: actions/checkout@v6
