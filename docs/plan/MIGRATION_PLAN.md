@@ -35,7 +35,7 @@ For detailed implementation steps, acceptance criteria, and testing requirements
 
 - **API Layer**: TanStack Start server functions + tRPC for complex operations
 - **Database ODM**: Mongoose ODM (TypeScript-friendly model layer)
-- **Database**: MongoDB 7 (Docker locally, Atlas for shared/staging/prod)
+- **Database**: MongoDB 8 (Docker locally, Atlas for shared/staging/prod)
 - **Authentication**: Better-Auth or Lucia
 - **File Storage**: Cloudinary or AWS S3 for images
 - **Email**: Deferred to post-launch email stream (Resend or SendGrid candidate)
