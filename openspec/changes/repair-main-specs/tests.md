@@ -9,12 +9,12 @@ Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T
 
 ## Test Cases
 
-- [ ] T1 (task 1, scenario: A later change left a requirement alone): a requirement in a main spec or the archive with no ledger row fails the check
-- [ ] T2 (task 1, scenario: A later change left a requirement alone): a `kept` requirement that lost a scenario fails the check
-- [ ] T3 (task 1, scenario: A later change replaced a requirement): changes are ordered by the commit that archived them, not by folder date, and an undated folder is ordered correctly
-- [ ] T4 (task 1, scenario: A later change replaced a requirement): a requirement marked `replaced` that is still in its main spec fails the check
-- [ ] T5 (task 1, scenario: A change removed a requirement): a requirement marked `removed` or `not-current` that is still in its main spec fails the check, unless a later change added it again
-- [ ] T6 (task 1, scenario: A later change left a requirement alone): a `split`, `merged` or `restored` row whose target does not exist, or any outcome other than `kept` without evidence, fails the check
+- [x] T1 (task 1, scenario: A later change left a requirement alone): a requirement in a main spec or the archive with no ledger row fails the check
+- [x] T2 (task 1, scenario: A later change left a requirement alone): a `kept` requirement that lost a scenario fails the check
+- [x] T3 (task 1, scenario: A later change replaced a requirement): changes are ordered by the commit that archived them, not by folder date, and an undated folder is ordered correctly
+- [x] T4 (task 1, scenario: A later change replaced a requirement): a requirement marked `replaced` that is still in its main spec fails the check
+- [x] T5 (task 1, scenario: A change removed a requirement): a requirement marked `removed` or `not-current` that is still in its main spec fails the check, unless a later change added it again
+- [x] T6 (task 1, scenario: A later change left a requirement alone): a `split`, `merged` or `restored` row whose target does not exist, or any outcome other than `kept` without evidence, fails the check
 - [ ] T7 (task 2, scenario: A later change left a requirement alone): on this repo, no main-spec or archived requirement lacks a row
 - [ ] T8 (task 3, scenario: All main specs are valid): after restructuring, no spec fails for a missing section or a delta header, and no requirement or scenario outside a `REMOVED` section is lost
 - [ ] T9 (tasks 4 to 6, scenario: A later change replaced a requirement): no main spec contains a requirement whose latest archived state is replaced

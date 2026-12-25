@@ -17,12 +17,12 @@ Ownership: Implementer: assigned agent | Reviewer(s): separate Devin review sess
 Write the failing test first. One checkbox per task, naming its verification and `tests.md` cases.
 
 - [ ] Mark issue in-progress
-- [ ] 1. Write `check-ledger.mjs` with `--self-test` in this change's directory — verify: the self-test passes, and the script fails on the unrepaired specs because no rows exist; tests: T1 to T6
+- [x] 1. Write `check-ledger.mjs` with `--self-test` in this change's directory — verify: the self-test passes, and the script fails on the unrepaired specs because no rows exist; tests: T1 to T6
 - [ ] 2. Fill `ledger.csv` with every requirement in the 134 main specs and every archived requirement missing from them, in merge order — verify: the script reports no requirement without a row; tests: T1, T7
 - [ ] 3. Restructure the 114 failing specs, with no wording changes — verify: the script shows every requirement and scenario still present; tests: T8
 - [ ] 4. Decide the outcome of every existing requirement in the failing specs from archive history, then current code or tests; drop those replaced or removed — verify: every row has an outcome and evidence; tests: T9, T10
-- [ ] 5. Review the 53 missing requirements in 15 specs, and restore only those that are still current: `library-sharing`, `cookbook-print-view`, `cookbook-toc-print-layout`, `recipe-filter-layer-ui`, `fouc-prevention`, `recipe-soft-delete`, `e2e-coverage`, `dependency-upgrade`, `mongodb-data-layer`, `fly-deployment`, `recipe-delete-cascade`, `recipe-marked-status`, `domain-redirect`, `tier-entitlements`, `print-instruction-numbering` — verify: every `restored` row names a code or test path, and no `replaced` or `removed` requirement is in a main spec; tests: T9, T11
-- [ ] 6. Review the 20 archived capabilities with no main spec (111 requirements). Map each requirement to the spec that now covers it, or create a spec if it is current and uncovered — verify: every one has a row; tests: T9, T11
+- [ ] 5. Review the 123 archived requirements missing from 30 existing specs (listed in `ledger.csv`), and restore only those that are still current — verify: every `restored` row names a code or test path, and no `replaced` or `removed` requirement is in a main spec; tests: T9, T11
+- [ ] 6. Review the 104 archived capability names with no main spec (527 requirements). Map each requirement to the spec that now covers it, or create a spec if it is current and uncovered — verify: every one has a row; tests: T9, T11
 - [ ] 7. Repair wording, scenarios, long requirements, duplicate names and Purposes — verify: `openspec validate --specs --strict` exits 0; tests: T12, T13
 - [ ] 8. Add the `main-specs` job to `.github/workflows/openspec.yml` — verify: `actionlint` is clean, and a deliberately broken spec fails the job on the PR, then is reverted; tests: T14 to T17
 - [ ] 9. Check the active deltas in `migrate-production-domain` (`domain-redirect`, `fly-deployment`) against the repaired specs and fix any requirement name they target — verify: each active change passes `openspec validate <change> --strict` or fails only as it did before this change; tests: T18

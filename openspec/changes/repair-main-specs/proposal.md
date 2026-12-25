@@ -25,8 +25,8 @@
 - Fix missing SHALL or MUST wording, missing or incomplete scenarios, and very long requirements without changing what they require.
 - Delete `REMOVED` sections, and any requirement an archived change removed. Where two versions of a requirement exist, keep the one from the latest archived change.
 - Check every requirement in the failing specs against later archived changes and the current code.
-- Restore requirements that an earlier archive overwrote, only when no change replaced or removed them and the current code still meets them. Up to 53 requirements in 15 specs are candidates; some may be renames.
-- Review the 20 capabilities in archived changes that have no main spec, by the same rule.
+- Restore requirements that an earlier archive overwrote, only when no change replaced or removed them and the current code still meets them. 123 requirements in 30 specs are candidates; many may be renames.
+- Review the 104 capability names in archived changes that have no main spec (527 requirements), by the same rule. This includes archived specs saved as `specs/<name>.md` instead of `specs/<name>/spec.md`.
 - List every requirement that the code does not meet and no change explains, for the owner to decide.
 - Delete `## Traceability` sections and "this document details changes" notes, which belong to the change, not the main spec.
 - Add a CI check that runs `openspec validate --specs --strict` on every PR, including Markdown-only PRs, with the CLI pinned to an exact version.

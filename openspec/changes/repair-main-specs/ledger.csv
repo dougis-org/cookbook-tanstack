@@ -1,0 +1,1435 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+account-page,Consolidated account page at `/account`,main,,,3,,2026-08-20-consolidate-account-page
+account-page,Account page guarded by `requireAuth()`,main,,,1,,2026-08-20-consolidate-account-page
+account-page,No in-page link to a separate settings route,main,,,1,,2026-08-20-consolidate-account-page
+ad-display-policy,Central Ad Eligibility Policy,main,,,4,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Provider-Neutral Ad Slots,main,,,2,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Page Layout Policy,main,,,3,,2026-08-20-fix-recipe-detail-ad-role
+ad-display-policy,Session-Only Ad Decisions,main,removed,,1,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Route-Local Ad Conditionals,main,removed,,1,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Performance,main,,,1,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Security,main,,,1,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Reliability,main,,,1,,2026-04-19-revamp-home-page-experience
+ad-display-policy,Operability,main,,,1,,2026-04-19-revamp-home-page-experience
+ad-policy-refactor,isPageAdEligible as the exported name,main,,,3,,2026-04-21-tier-entitlements
+ad-policy-refactor,tier gate inside isPageAdEligible,main,,,2,,2026-04-21-tier-entitlements
+ad-policy-refactor,isAdEligible export name,main,removed,,0,,2026-04-21-tier-entitlements
+ad-policy-refactor,Reliability,main,,,1,,2026-04-21-tier-entitlements
+admin-audit-log-list,`admin.auditLog.list` tRPC procedure,main,,,6,,
+admin-audit-log-list,`/admin/audit` route,main,,,6,,
+admin-audit-log-list,"""View audit log"" links in `/admin/users`",main,,,2,,
+admin-audit-log-list,"""Audit Log"" nav link in `AdminLayout`",main,,,2,,
+admin-audit-log-list,Security,main,,,0,,
+admin-audit-log-list,Performance,main,,,1,,
+admin-audit-log-list,Reliability,main,,,1,,
+alexa-skill-integration,Public voice recipe search,main,,,2,,2026-08-10-alexa-echo-recipe-skill
+alexa-skill-integration,Account linking for private content access,main,,,3,,2026-08-10-alexa-echo-recipe-skill
+alexa-skill-integration,Tier entitlement parity with the web app,main,,,2,,2026-08-10-alexa-echo-recipe-skill
+alexa-skill-integration,Read-only recipe detail with persisted step navigation,main,,,4,,2026-08-10-alexa-echo-recipe-skill
+alexa-skill-integration,Cookbook browsing by voice,main,,,2,,2026-08-10-alexa-echo-recipe-skill
+alexa-skill-integration,Read-only external API boundary for recipe/cookbook content,main,,,1,,2026-08-10-alexa-echo-recipe-skill
+app-error-cause,AppErrorCause type and tRPC errorFormatter,main,,,3,,2026-04-29-tier-wall-ux
+app-error-cause,Tier enforcement error code,main,,,2,,2026-04-29-tier-wall-ux
+app-error-cause,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+app-error-cause,Security,main,,,1,,2026-04-29-tier-wall-ux
+auth-route-guards,Route guard on `/import`,main,,,3,,2026-04-12-auth-route-protection
+auth-route-guards,`beforeLoad` guard on `/recipes/new`,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,`beforeLoad` guard on `/recipes/:recipeId/edit`,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,Session available in router context,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,`requireAuth()` redirect includes reason and from params,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,Legacy `/auth/profile` route redirects authenticated visitors to `/account`,main,,,2,,2026-08-20-consolidate-account-page
+auth-route-guards,Legacy `/account/settings` route redirects authenticated visitors to `/account`,main,,,2,,2026-08-20-consolidate-account-page
+auth-route-guards,Route protection for `/recipes/new` and `/recipes/:id/edit`,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,`server.middleware: [authMiddleware]` on route files,main,removed,,0,,2026-04-12-auth-route-protection
+auth-route-guards,`requireVerifiedAuth()` route guard (email-verification-hard-gate),main,removed,,4,,
+auth-route-guards,`requireVerifiedAuth()` applied to content-creation and tier-change routes,main,removed,,3,,
+auth-route-guards,Security,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,Reliability,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,TypeScript,main,,,1,,2026-04-12-auth-route-protection
+can-helper,`can()` generic capability helper,main,,,6,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,hook uses `can()` internally,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,Reliability,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,Security,main,,,0,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,`CAPABILITY_TIERS` constant,main,,,3,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,named wrapper exports delegate to `can()`,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,Reliability,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+category-picker-dropdown,Category Picker Dropdown Lazy Fetching,main,,,3,,2026-06-19-category-dropdown-lazy-fetch
+ci-build-status-comment,PR build-status comment is deleted when all required jobs succeed,main,,,2,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment is created on first failure,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment is updated in place on repeat failure,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment failure history is capped at 5 entries,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,Reliability,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,Operability,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+collaboration-notifications,Collaboration Invitation In-App Notification,main,,,2,,2026-06-01-collaboration-notifications
+collaboration-notifications,Collaboration Invitation Email Alert,main,,,1,,2026-06-01-collaboration-notifications
+collaboration-notifications,Collaboration Activity Notification,main,,,2,,2026-06-01-collaboration-notifications
+collaboration-notifications,Performance (Unread Count Query),main,,,1,,2026-06-01-collaboration-notifications
+conditional-image-display,CardImage component renders only when src is truthy,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,RecipeCard uses CardImage for conditional image display,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,RecipeDetail uses CardImage for conditional image display,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,CookbookCard image header hidden when no image; BookOpen icon inline with title,main,,,3,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,CategoryCard renders no image area,main,,,1,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,Cookbook recipe row thumbnail hidden when no image,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,Cookbook recipe picker thumbnail hidden when no image,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-recipe-image,RecipeCard image container hidden when no image,main,,,2,,2026-03-18-suppress-empty-image-space
+conditional-recipe-image,RecipeDetail image section hidden when no image,main,,,2,,2026-03-18-suppress-empty-image-space
+confirm-dialog,Confirmation modal component,main,,,6,,2026-03-27-unsaved-changes-guard-2026-03-26
+cookbook-alpha-index,Alphabetical index renders recipes A–Z grouped by first letter,main,,,8,,2026-04-06-toc-display-two-column
+cookbook-alpha-index,Alphabetical index begins on a new print page,main,,,1,,fix-alpha-index-layout
+cookbook-alpha-index,Alphabetical index is a plain-text print artifact (no navigation links),main,,,1,,fix-alpha-index-layout
+cookbook-auth-gating,New Cookbook button hidden from unauthenticated users,main,,,2,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Empty-state create button hidden from unauthenticated users,main,,,2,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Create form inaccessible to unauthenticated users,main,,,1,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Chapter mutations are owner-only,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Chapter data model,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Create chapter,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Rename chapter,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Delete chapter,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Reorder chapters,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Add recipe with chapter assignment,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Reorder recipes across chapters,main,,,4,,2026-04-04-fix-empty-chapter-drag-drop
+cookbook-chapters,Cookbook list shows chapter count,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Cookbook detail header shows chapter count and management buttons,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Expanded recipe list with chapter headers,main,,,4,,2026-03-25-cookbook-chapters
+cookbook-chapters,Collapsed (chapter-sort) mode,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Add Recipe modal chapter picker,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,TOC renders chapter sections,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Build chapters by category,main,,,9,,2026-07-11-build-chapters-by-category
+cookbook-chapters,"Cookbook detail header ""Build Chapters by Category"" action",main,,,6,,2026-07-11-build-chapters-by-category
+cookbook-chapters,Title sort normalization,main,,,5,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Sort entire cookbook by recipe title,main,,,6,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Sort single chapter by recipe title,main,,,5,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-collaborator-onboarding,Collaborator Onboarding State Tracking,main,,,2,,
+cookbook-collaborator-onboarding,Welcome Onboarding Dialog,main,,,2,,
+cookbook-collaborator-onboarding,Cookbook Fetching Query (`cookbooks.byId`),main,,,1,,
+cookbook-collaborator-onboarding,Performance,main,,,1,,
+cookbook-collaborator-onboarding,Security,main,,,1,,
+cookbook-collaborator-onboarding,Reliability,main,,,1,,
+cookbook-detail-owner-gating,Owner-only header controls hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-detail-owner-gating,Owner-only Add Recipe control hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-detail-owner-gating,Recipe row owner controls hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-page-map,buildPageMap computes recipeId-to-pageNumber mapping from ordered recipe list,main,,,4,,
+cookbook-page-map,"buildPageMap is reusable across TOC, index, and print consumers",main,,,1,,
+cookbook-page-map,"Display ordering is shared across TOC, print, and index consumers",main,,,2,,
+cookbook-print-auto-trigger,Print route auto-triggers the browser print dialog,main,,,4,,2026-04-02-auto-trigger-cookbook-print
+cookbook-print-toc-e2e-coverage,E2E coverage for cookbook print TOC ordering,main,,,3,,2026-07-06-fix-toc-e2e-doubled-numbers
+cookbook-print-view,Print layout begins with a Table of Contents,main,,,7,,fix-cookbook-print-toc-layout-2026-03-27
+cookbook-print-view,Print route renders an alphabetical recipe index after all recipe content,main,,,4,,fix-alpha-index-layout
+cookbook-print-view,Print route accepts displayonly query parameter,main,,,1,,2026-04-02-auto-trigger-cookbook-print
+cookbook-print-view,Print route renders recipe position labels,main,,,3,,2026-07-15-remove-print-parchment-wrapper
+cookbook-recipe-grid,Responsive card grid layout,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Card anatomy — image and metadata,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Card anatomy — index number,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Owner drag handle on card,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Owner remove button on card,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Drag-and-drop reordering works in grid layout,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,DragOverlay renders recipe card,main,,,1,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Empty chapter drop zone is full-width,main,,,2,,cookbook-recipe-grid-layout
+cookbook-toc-print-layout,TOC layout is implemented by a shared component used by both the standalone TOC and the full-print routes,main,,,4,,2026-04-06-toc-display-two-column
+cookbook-toc-print-layout,TOC entry displays cookbook position reference,main,,,4,,
+cookbook-toc-print-layout,Prep and cook time is hidden in print TOC,main,,,2,,2026-04-05-cookbook-alpha-index
+cookbook-toc-print-layout,Cookbook Print Credits Footer,main,,,2,,
+cookbook-toc-print-layout,Standalone page background matches the print token family,main,,,5,,2026-07-11-fix-cookbook-print-toc-code-splitting
+dependency-upgrade,TanStack packages upgraded to target versions,main,,,1,,2026-04-05-upgrade-tanstack-ecosystem
+dependency-upgrade,Build passes with no type errors,main,,,1,,2026-04-05-upgrade-tanstack-ecosystem
+dependency-upgrade,Unit and integration tests pass,main,,,1,,2026-04-05-upgrade-tanstack-ecosystem
+dependency-upgrade,E2E tests pass,main,,,2,,2026-04-05-upgrade-tanstack-ecosystem
+dependency-upgrade,tRPC packages upgraded to target versions,main,,,1,,2026-04-06-upgrade-trpc-11-16
+dependency-upgrade,No application code changes required for dependency-only upgrades,main,,,1,,
+docs-update,Private Recipe Notes listed in tier feature-set docs,main,,,3,,2026-06-26-add-private-recipe-notes-entitlement
+docs-update,Production secrets and env vars documented in ci-cd.md,main,,,2,,2026-07-26-document-production-secrets
+docs-update,High-risk vars have documented failure modes,main,,,3,,2026-07-26-document-production-secrets
+docs-update,Non-APP_PRIMARY_URL-driven domain strings are flagged,main,,,1,,2026-07-26-document-production-secrets
+docs-update,"VITE_STRIPE_PUBLISHABLE_KEY documents intended location, not a settled fix",main,,,1,,2026-07-26-document-production-secrets
+docs-update,.env.example production domain comment is current,main,,,1,,2026-07-26-document-production-secrets
+docs-update,Performance,main,,,0,,2026-07-26-document-production-secrets
+docs-update,Security,main,,,0,,2026-07-26-document-production-secrets
+docs-update,Reliability,main,,,1,,2026-07-26-document-production-secrets
+docs-update,Security — production secrets documentation must not leak values,main,,,1,,
+docs-update,Reliability — production secrets documentation reflects merged state,main,,,2,,
+domain-redirect,Named non-primary hostname triggers redirect to primary domain,main,,,3,,
+domain-redirect,IP-addressed Host headers pass through without redirect,main,,,4,,
+domain-redirect,Security — IP passthrough does not expose redirect bypass,main,,,1,,
+e2e-ci-performance,Measured Playwright CI runtime visibility,main,,,2,,2026-04-08-improve-e2e-ci-performance
+e2e-ci-performance,Full-suite pull request E2E execution efficiency,main,,,3,,2026-04-08-improve-e2e-ci-performance
+e2e-ci-performance,Serialized CI Playwright execution as the default operating mode,main,removed,,1,,2026-04-08-improve-e2e-ci-performance
+e2e-ci-performance,Performance,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
+e2e-ci-performance,Security,main,,,1,,2026-04-08-improve-e2e-ci-performance
+e2e-ci-performance,Reliability,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
+e2e-ci-performance,Operability,main,,,1,,2026-04-08-improve-e2e-ci-performance
+e2e-ci-performance,E2E test suite completes within CI budget,main,,,3,,2026-05-02-fix-e2e-ci-performance-regression
+e2e-ci-performance,`continue-on-error` is not required as a permanent workaround,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
+e2e-ci-performance,Root cause documented and reproducible locally,main,,,0,,2026-05-02-fix-e2e-ci-performance-regression
+e2e-coverage,Playwright E2E tests collect V8 browser coverage,main,,,1,,
+e2e-coverage,Coverage reporter outputs LCOV to `e2e-coverage/`,main,,,2,,
+e2e-test-reliability,Deterministic navigation-readiness signal,main,,,3,,2026-08-16-fix-e2e-hydration-wait
+e2e-test-reliability,"Post-interaction settle assertions use native retrying expectations, not the hydration marker",main,,,1,,2026-08-16-fix-e2e-hydration-wait
+e2e-test-reliability,Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`,main,,,1,,2026-09-30-share-my-library-account-section
+e2e-test-reliability,Cross-context readiness wait for concurrent multi-user tests,main,,,1,,2026-09-30-share-my-library-account-section
+e2e-test-reliability,Reliability,main,,,1,,2026-09-30-share-my-library-account-section
+e2e-test-reliability,Performance,main,,,2,,2026-08-16-fix-e2e-hydration-wait
+e2e-test-waits,"E2E waits use state-based signals, never `networkidle` or fixed sleeps",main,,,3,,2026-10-02-e2e-hydration-wait-migration
+e2e-test-waits,Reliability,main,,,1,,2026-10-02-e2e-hydration-wait-migration
+e2e-test-waits,Performance,main,,,1,,2026-10-02-e2e-hydration-wait-migration
+email-verification-ui,Verification banner for unverified authenticated users,main,,,5,,
+email-verification-ui,Resend verification email from banner,main,,,2,,
+email-verification-ui,Email verification landing page,main,,,4,,
+email-verification-ui,"Post-registration ""check your email"" feedback",main,,,2,,
+email-verification-ui,RegisterForm navigation on success,main,,,1,,
+email-verification-ui,`from` search param on `/auth/verify-email` route (email-verification-hard-gate),main,,,4,,
+email-verification-ui,`VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate),main,,,1,,
+email-verification-ui,Performance,main,,,1,,
+email-verification-ui,Security,main,,,2,,
+email-verification-ui,Reliability,main,,,1,,
+fly-deployment,fly.toml exists and configures the app for Fly.io,main,,,4,,2026-03-16-deploy-fly-io
+fly-deployment,Dockerfile produces a deployable production image,main,,,3,,2026-03-16-deploy-fly-io
+fly-deployment,Dockerfile accepts client-exposed build-time variables via ARG,main,,,2,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Deploy workflow forwards client-exposed configuration as build args,main,,,2,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Deploy job validates required build-time variables before deploying,main,,,3,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,GitHub Actions workflow deploys on PR merge to main or manual dispatch,main,,,5,,2026-07-20-fix-adsense-buildarg-plumbing
+fouc-prevention,FR-1 — Dark theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-2 — Light-cool theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-3 — Light-warm theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-4 — CSS stylesheet preloaded (main app only),main,,,2,,
+fouc-prevention,FR-5 — Theme maintenance checklist documented,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-6 — Themed boot loader before app stylesheet readiness,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-7 — App shell cloaked until app stylesheet loads,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-8 — Boot loader follows active theme resolution,main,,,4,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-9 — Delayed stylesheet feedback and retry,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-10 — Print stylesheet preload removed,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-11 — Theme and boot CSS maintenance documented,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-LSHEET-1 — Boot-loader resolves via `l.sheet` fast-path on cached stylesheet load,main,,,2,,
+fouc-prevention,`<head>` and body structure in `__root.tsx`,main,,,1,,
+fouc-prevention,Print stylesheet preload,main,removed,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Performance,main,,,2,,2026-04-19-dark-greens-theme
+fouc-prevention,Security,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Reliability,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Operability,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+github-actions-maintenance,All GitHub Actions pins use Node-22+ compatible versions,main,,,4,,2026-03-11-update-github-actions-versions
+github-actions-maintenance,CI passes after action version updates,main,,,1,,2026-03-11-update-github-actions-versions
+github-actions-maintenance,CI uploads E2E coverage to Codacy as partial reports,main,,,3,,2026-03-25-e2e-coverage-reporting
+github-actions-maintenance,resolve-outdated-comments workflow uses a current checkout action,main,,,1,,2026-03-11-update-github-actions-versions
+header,Header user link navigates to the consolidated account page,main,,,2,,2026-08-20-consolidate-account-page
+home-page-experience,Authenticated Home Route,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Landing Route Redirect,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Landing Content,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Browsing Access,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Authenticated Home Route Dashboard Affordances,main,,,2,,
+home-page-experience,Root Route as Universal Feature Dashboard,main,removed,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Anonymous Create CTA on Landing Page,main,removed,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Performance,main,,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Security,main,,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Reliability,main,,,1,,2026-04-19-revamp-home-page-experience
+image-upload-field,ImageUploadField uploads selected images inline,main,,,2,,
+image-upload-field,ImageUploadField validates file size before upload,main,,,1,,
+image-upload-field,ImageUploadField removes current images,main,,,2,,
+image-upload-field,ImageUploadField replaces pending uploads,main,,,1,,
+image-upload-field,ImageUploadField upload errors do not block form submission,main,,,1,,
+importdropzone-drag-feedback,Drop zone uses semantically correct element,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drop zone activates file picker via keyboard,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drop zone shows visual feedback when a file is dragged over it,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drag-over feedback does not flicker when crossing child elements,main,,,1,,2026-04-03-importdropzone-drag-fix
+legacy-data-migration,Validated legacy extraction artifacts,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Deterministic relational-to-document transformation,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Default admin ownership with preserved legacy lineage,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Idempotent MongoDB import with failure reporting,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Explicit verification of no legacy image migration,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Executable post-migration verification,main,,,2,,2026-03-16-laravel-data-migration
+library-sharing-foundation,LibraryShare grant storage,main,,,3,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Live owner-eligibility resolution in one query,main,,,5,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Visibility filter shared-owner clause,main,,,5,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Owner-eligibility lookup fails closed,main,,,2,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Performance,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Security,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Reliability,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Operability,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-optimistic-ui,Optimistic invite with pending row,main,,,5,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Rapid invites,main,,,2,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Optimistic revoke,main,,,3,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Shared optimistic list helper,main,,,4,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,List-driven pending state (replaces disabled-while-pending controls),main,,,2,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Performance,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Security,main,,,0,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Reliability,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Operability,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-read-path,Recipient visibility,main,,,8,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Read-only enforcement,main,,,6,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Adding shared recipes to own cookbooks,main,,,4,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Unavailable shared entries,main,,,5,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Hidden content stays hidden in shared reads,main,,,2,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Performance,main,,,1,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Security,main,,,3,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Reliability,main,,,1,,2026-09-28-share-my-library-read-path-integration
+library-sharing-router,Granting library access,main,,,6,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Revoking a share,main,,,4,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Managing shares (server half),main,,,4,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Security,main,,,1,,2026-09-30-share-my-library-sharing-router
+library-sharing,Managing-shares gating by tier and received-share state,main,,,3,,2026-09-30-share-my-library-account-section
+library-sharing,"Invite flow uses single-field search, no role selection",main,,,4,,2026-09-30-share-my-library-account-section
+library-sharing,Revoke flow updates the owner's list immediately on success,main,,,2,,2026-09-30-share-my-library-account-section
+library-sharing,Reliability,main,,,1,,2026-09-30-share-my-library
+library-sharing,Security,main,,,1,,2026-09-30-share-my-library
+library-sharing,Accessibility / design-system compliance,main,,,1,,2026-09-30-share-my-library-account-section
+login-redirect,Login page displays contextual redirect banner,main,,,3,,2026-04-12-auth-route-protection
+login-redirect,Login redirects to `from` path after successful sign-in,main,,,2,,2026-04-12-auth-route-protection
+login-redirect,Login route validates `reason` and `from` search params,main,,,1,,2026-04-12-auth-route-protection
+login-redirect,Post-login navigation destination,main,,,1,,2026-04-12-auth-route-protection
+login-redirect,Security — Open redirect prevention,main,,,3,,2026-04-12-auth-route-protection
+login-redirect,Reliability,main,,,1,,2026-04-12-auth-route-protection
+logo-rebrand,Brand Mark Component (LogoMark),main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Landing Page Hero Branding,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Chrome Header Branding,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,ChefHat Brand Identity,main,removed,,0,,2026-05-22-brand-logo-refactor
+logo-rebrand,Performance,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Operability (Theming),main,,,1,,2026-05-22-brand-logo-refactor
+mongodb-data-layer,MongoDB connection singleton,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Mongoose models replace Drizzle schema,main,,,4,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,Better-Auth uses MongoDB adapter (single source of truth),main,,,3,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,tRPC ID validators accept ObjectId strings,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Taxonomy seeds work with MongoDB,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Integration tests use mongodb-memory-server,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Environment variable migration,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Recipe schema indexes foreign key filter fields,main,,,6,,2026-04-03-recipe-index-missing-fk-fields-2026-04-02
+mongodb-data-layer,Code audit confirms legacy collections not referenced,main,,,2,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,Seed and initialization scripts do not create legacy collections,main,,,2,,2026-03-20-remove-redundant-auth-collections
+multi-select-filter-dropdown,Render a compact button summarizing current selection state,main,,,3,,2026-03-20-multi-select-filter-dropdowns
+multi-select-filter-dropdown,Open a checkbox dropdown panel on button click,main,,,4,,recipe-edit-enhancements-2026-03-21
+multi-select-filter-dropdown,Selecting and deselecting options calls onChange,main,,,2,,2026-03-20-multi-select-filter-dropdowns
+multi-select-filter-dropdown,Display optional recipe counts next to each option,main,,,2,,2026-03-20-multi-select-filter-dropdowns
+multi-select-filter-dropdown,Close the dropdown on click-outside and Escape key,main,,,2,,2026-03-20-multi-select-filter-dropdowns
+multi-select-filter-dropdown,Dropdown panel is scrollable when options exceed visible area,main,,,1,,2026-03-20-multi-select-filter-dropdowns
+multi-select-filter-dropdown,Component is accessible,main,,,3,,2026-03-20-multi-select-filter-dropdowns
+multiselect-selected-first,Selected options sort to the top of the dropdown list,main,,,7,,recipe-edit-enhancements-2026-03-21
+nav-visibility,Hamburger nav hides auth-required items when unauthenticated,main,,,3,,2026-04-12-auth-route-protection
+nav-visibility,Header hamburger nav renders auth-aware items,main,,,1,,2026-04-12-auth-route-protection
+nav-visibility,Reliability,main,,,1,,2026-04-12-auth-route-protection
+nav-visibility,Accessibility,main,,,1,,2026-04-12-auth-route-protection
+notes-tier-visibility,Tier-change integration tests for `privateRecipeNotes.get`,main,,,4,,2026-06-29-notes-tier-change-integration-tests
+notes-tier-visibility,Reliability,main,,,1,,2026-06-29-notes-tier-change-integration-tests
+notes-tier-visibility,Security,main,,,0,,2026-06-29-notes-tier-change-integration-tests
+password-reset-validation,Password Reset Request Verification,main,,,3,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Password Reset Completion Verification,main,,,3,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Issue Closure Traceability,main,,,1,,2026-04-27-verify-password-reset-flow
+personal-source-seed,Seeding Personal Source,main,,,2,,2026-06-20-seed-personal-source
+personal-source-seed,Performance,main,,,0,,2026-06-20-seed-personal-source
+personal-source-seed,Security,main,,,0,,2026-06-20-seed-personal-source
+personal-source-seed,Reliability,main,,,1,,2026-06-20-seed-personal-source
+pre-emptive-affordances,Disabled create buttons at tier limit,main,,,3,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Private toggle hidden for ineligible tiers,main,,,2,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Import entry point hidden for ineligible tiers,main,,,2,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Security,main,,,1,,2026-04-29-tier-wall-ux
+pricing-card-private-notes,Pricing page tier cards display Private Recipe Notes availability,main,,,2,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Pricing page uses `can()` for all boolean entitlement rows,main,,,2,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Performance,main,,,0,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Security,main,,,0,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Reliability,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+print-heading-density,print-facing headings use shared density tiers,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,print heading density remains print-only,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,cookbook print surfaces favor page-efficient heading rhythm,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,print-facing headings inherit unmodified screen spacing,main,removed,,0,,2026-04-08-optimize-print-heading-density
+print-heading-density,Performance,main,,,1,,2026-04-08-optimize-print-heading-density
+print-heading-density,Security,main,,,1,,2026-04-08-optimize-print-heading-density
+print-heading-density,Reliability,main,,,1,,2026-04-08-optimize-print-heading-density
+print-instruction-numbering,Print output hides the instruction step number badge,main,,,2,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Print output uses reduced vertical spacing between instruction steps,main,,,2,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Print output renders instruction step text left-aligned after a small delimiter marker,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-instruction-numbering,Operability,main,,,1,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Reliability,main,,,1,,2026-07-06-remove-print-instruction-numbering
+print-list-item-marker,Shared print marker class drives both ingredient and instruction list items,main,,,3,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Print marker is smaller than the current ingredient dot and left-aligned,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Instruction steps render a print-only delimiter marker,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Container-level print layout is unaffected by the shared item class,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,No on-screen visual change to either section,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Operability,main,,,1,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Reliability,main,,,1,,2026-07-12-unify-print-list-item-styling
+print-margins,Named `@page` rule for cookbook print sections,main,,,4,,2026-04-14-cookbook-print-margin-optimization
+print-margins,`cookbook-toc-page` class on TOC section wrapper,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Browser tab title during cookbook print,main,,,3,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Performance,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Reliability,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Security,main,,,0,,2026-04-14-cookbook-print-margin-optimization
+print-personal-recipe-notes,Personal note appears in print output when present and entitled,main,,,2,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Personal Notes section omitted when not applicable,main,,,4,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,"Personal Notes section positioned immediately after Notes, independent of Notes",main,,,3,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,No duplicate network request for the private note query,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Performance,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Security,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Reliability,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-preferences,Per-user print section preferences storage,main,,,2,,2026-08-15-print-preferences
+print-preferences,Print Preferences settings UI,main,,,2,,2026-08-15-print-preferences
+print-preferences,Print section suppression driven by user preferences,main,,,5,,2026-08-15-print-preferences
+print-preferences,Default-safe preference resolution for missing or anonymous sessions,main,,,2,,2026-08-15-print-preferences
+print-preferences,Per-element print placement preferences,main,,,2,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Server-side placement validation,main,,,2,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Legacy print meta preference migration,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Print placement settings UI,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Default-safe resolution of placement preferences,main,,,2,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Section visibility reliability,main,,,1,,
+print-preferences,Section visibility operability,main,,,1,,
+print-preferences,Placement performance,main,,,1,,
+print-preferences,Placement reliability,main,,,1,,
+print-preferences,Placement operability,main,,,1,,
+print-preferences,Per-user print element order,main,,,3,,2026-12-10-print-element-order
+print-preferences,Default-safe resolution of element order,main,,,3,,2026-12-10-print-element-order
+print-preferences,Server-side element order validation,main,,,2,,2026-12-10-print-element-order
+print-preferences,Print element order settings UI,main,,,6,,2026-12-10-print-element-order
+print-preferences,Print image preference storage and default,main,,,2,,2026-12-20-print-recipe-image
+print-preferences,Opt-in resolution for missing or invalid image preference,main,,,3,,2026-12-20-print-recipe-image
+print-preferences,Recipe image toggle in Print Preferences settings,main,,,2,,2026-12-20-print-recipe-image
+print-preferences,Print image preference applies to single-recipe and cookbook print,main,,,2,,2026-12-20-print-recipe-image
+print-recipe-image,Recipe image hidden in print by default,main,,,3,,2026-12-20-print-recipe-image
+print-recipe-image,Opt-in image prints in its own row below the title,main,,,3,,2026-12-20-print-recipe-image
+print-recipe-image,Printed image has a fixed height and center crop,main,,,2,,2026-12-20-print-recipe-image
+print-recipe-image,Printed image is not split across pages,main,,,1,,2026-12-20-print-recipe-image
+print-recipe-image,Screen image layout is unchanged,main,,,1,,2026-12-20-print-recipe-image
+print-suppression,Chiclets hidden in print media,main,,,3,,2026-04-07-suppress-print-chiclets
+print-suppression,Recipe card chrome hidden in print media,main,,,3,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Screen display of chiclets is unchanged,main,,,1,,2026-04-07-suppress-print-chiclets
+print-suppression,Screen display of the recipe card is unchanged,main,,,1,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Print styling for `.classification-badge`,main,removed,,0,,2026-04-07-suppress-print-chiclets
+print-suppression,Performance,main,,,0,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Reliability,main,,,2,,2026-07-15-remove-print-parchment-wrapper
+privacy-contract,E2E coverage — owner view of personalSourceName,main,,,1,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,E2E coverage — cross-user privacy at the network level,main,,,2,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,E2E coverage — unauthenticated privacy at the network level,main,,,2,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,Security,main,,,0,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,Reliability,main,,,1,,2026-07-05-personal-source-privacy-e2e
+privacy-policy-page,Privacy policy route resolves,main,,,2,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy content is organized into collapsible sections,main,,,1,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy content covers current and forward-looking data handling,main,,,2,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy page follows the design system,main,,,1,,2026-07-19-privacy-policy-page
+private-notes-nudge-branches,Branch — Anonymous visitor sees upgrade nudge,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Below-tier authenticated user with no existing note sees below-tier nudge,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Below-tier authenticated user with an existing note (downgrade path) sees hidden-by-downgrade nudge,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Entitled user sees inline editor,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Query enabled guard,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Loading state for below-tier users,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Performance,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Security,main,,,0,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Reliability,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-visual-integration,PrivateRecipeNotes matches the recipe card's width,main,,,3,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,PrivateRecipeNotes renders as a visual continuation of the recipe card,main,,,3,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Visual integration holds across all supported themes,main,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-recipe-notes-component,PrivateRecipeNotes component — empty state,main,,,2,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — read mode with note,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — edit mode,main,,,4,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — save success,main,,,2,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — save failure,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — cancel,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — tier gating,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Recipe detail page layout,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes buttons are non-submitting,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+private-recipe-notes-component,PrivateRecipeNotes supports an embedded variant,main,,,3,,2026-10-25-add-private-notes-to-recipe-edit
+private-recipe-notes-component,Performance,main,,,0,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Security,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Reliability,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-router,`privateRecipeNotes.get` procedure,main,,,6,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes.upsert` procedure,main,,,7,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes.delete` procedure,main,,,3,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes` registered on `appRouter`,main,,,1,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,Security,main,,,0,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,Reliability,main,,,1,,2026-06-27-private-recipe-notes-router
+pwa-asset-delivery,Service worker header contract,main,,,3,,2026-12-12-pwa-headers
+pwa-asset-delivery,Manifest header contract,main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Offline page header contract,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Icon cache policy,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,"PWA paths bypass auth, redirects and 404 handling",main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Transport and policy posture,main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Rules are single-sourced and unit-testable,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Old-host worker unregister path is documented,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,PWA assets are public and leak no session state,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Updated worker is never pinned by caching,main,,,1,,2026-12-12-pwa-headers
+pwa-documentation,PWA documentation content,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-documentation,Documentation links,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-documentation,Markdown quality,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,PWA e2e spec coverage,main,,,5,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Service worker isolation in the general suite,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Optional Lighthouse installability check,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Manual device verification and kill switch,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Offline test reliability,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-icon-set,Icon files and dimensions,main,,,1,,2026-12-11-pwa-icons
+pwa-icon-set,Maskable icons are opaque and safe-zone safe,main,,,3,,2026-12-11-pwa-icons
+pwa-icon-set,Apple touch icon has no transparency,main,,,2,,2026-12-11-pwa-icons
+pwa-icon-set,Monochrome icon is a single-colour silhouette,main,,,1,,2026-12-11-pwa-icons
+pwa-icon-set,Icons render the brand mark with token colours,main,,,1,,2026-12-11-pwa-icons
+pwa-icon-set,"Reproducible, committed generation",main,,,2,,2026-12-11-pwa-icons
+pwa-icon-set,Template icons not referenced by new assets,main,,,1,,2026-12-11-pwa-icons
+pwa-install-metadata,Manifest and icon links in the head,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Platform meta tags,main,,,2,,2026-12-11-pwa-head
+pwa-install-metadata,Viewport with safe-area opt-in,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Safe-area insets respected,main,,,2,,2026-12-11-pwa-head
+pwa-install-metadata,Standalone navigation always offers a way back,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Print output unchanged,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Existing boot behavior preserved,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Reliability,main,,,1,,2026-12-11-pwa-head
+pwa-install-prompt,Install state hook,main,,,6,,2026-12-11-pwa-install-ui
+pwa-install-prompt,Install entry visibility,main,,,8,,2026-12-11-pwa-install-ui
+pwa-install-prompt,iOS instructions dialog,main,,,2,,2026-12-11-pwa-install-ui
+pwa-install-prompt,SSR safety,main,,,1,,2026-12-11-pwa-install-ui
+pwa-install-prompt,Placement and unobtrusiveness,main,,,2,,2026-12-11-pwa-install-ui
+pwa-install-prompt,Design-system and filter-safe markup,main,,,2,,2026-12-11-pwa-install-ui
+pwa-install-prompt,Accessibility,main,,,1,,2026-12-11-pwa-install-ui
+pwa-offline-fallback,Branded self-contained offline page,main,,,2,,2026-12-11-pwa-sw
+pwa-offline-fallback,Theme-aware colors,main,,,2,,2026-12-11-pwa-sw
+pwa-offline-fallback,Performance,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Install precaches only the offline shell,main,,,2,,2026-12-11-pwa-sw
+pwa-service-worker,Activate removes stale caches,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Navigation-only network-first handling,main,,,3,,2026-12-11-pwa-sw
+pwa-service-worker,Everything else falls through untouched,main,,,2,,2026-12-11-pwa-sw
+pwa-service-worker,Security,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Reliability,main,,,1,,2026-12-11-pwa-sw
+pwa-sw-registration,Gated registration,main,,,4,,2026-12-11-pwa-sw
+pwa-sw-registration,Non-blocking and failure tolerant,main,,,2,,2026-12-11-pwa-sw
+pwa-theme-color,Theme color map mirrors theme backgrounds,main,,,2,,2026-12-11-pwa-themecolor
+pwa-theme-color,Meta set before first paint,main,,,4,,2026-12-11-pwa-themecolor
+pwa-theme-color,Meta follows every runtime theme change,main,,,3,,2026-12-11-pwa-themecolor
+pwa-theme-color,No hydration mismatch,main,,,1,,2026-12-11-pwa-themecolor
+pwa-theme-color,Performance,main,,,1,,2026-12-11-pwa-themecolor
+pwa-theme-color,Security,main,,,1,,2026-12-11-pwa-themecolor
+pwa-web-manifest,Manifest identity and display,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Origin-relative URLs,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Theme colors,main,,,1,,2026-12-11-pwa-manifest
+pwa-web-manifest,Icon entries,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Manifest is served,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Reliability,main,,,1,,2026-12-11-pwa-manifest
+recipe-card-marked-indicator,RecipeCard renders a heart indicator for authenticated users,main,,,3,,2026-03-31-recipe-marked-ui
+recipe-card-marked-indicator,Recipe list page passes marked through to RecipeCard,main,,,1,,2026-03-31-recipe-marked-ui
+recipe-detail-blank-line-sections,Blank lines in ingredient text render as visual spacers,main,,,4,,2026-03-26-preserve-blank-lines
+recipe-detail-blank-line-sections,Blank lines in instructions text render as visual spacers with no step number,main,,,4,,2026-03-26-preserve-blank-lines
+recipe-detail-blank-line-sections,Serving size scaling is unaffected by blank-line entries,main,,,1,,2026-03-26-preserve-blank-lines
+recipe-detail-notes-placement,Notes render as a labeled section,main,,,2,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Recipe detail section order includes notes after instructions,main,,,2,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Notes render as unlabeled introductory text above recipe metadata,main,removed,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Performance,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Security,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Reliability,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-responsive-header,Header stacks below 1024px,main,,,2,,2026-12-18-responsive-recipe-detail-header
+recipe-detail-responsive-header,Reduced padding below 1024px,main,,,1,,2026-12-18-responsive-recipe-detail-header
+recipe-detail-responsive-header,Actions wrap on very narrow screens,main,,,1,,2026-12-18-responsive-recipe-detail-header
+recipe-detail-responsive-header,Print output unchanged,main,,,1,,2026-12-18-responsive-recipe-detail-header
+recipe-edit-private-notes,Edit screen private notes panel,main,,,3,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Create-mode hint,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Tier nudges on edit screen,main,,,2,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Move to Private Notes,main,,,6,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Performance,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Security,main,,,0,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Reliability,main,,,0,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Usability / Theming,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-quick-access,Edit button in recipe detail title row,main,,,4,,recipe-edit-enhancements-2026-03-21
+recipe-edit-quick-access,RecipeDetail accepts an actions slot,main,,,2,,recipe-edit-enhancements-2026-03-21
+recipe-filter-all-filters-panel,"Provide expandable ""More Filters"" panel for comprehensive filtering",main,,,14,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel layout is configurable,main,,,2,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel manages state consistently with Row 1 and Row 2,main,,,3,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel supports mobile-first responsive design,main,,,2,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Display quick filters in Row 1,main,,,7,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Display all five dropdown filters in a unified flowing bar,main,,,3,,
+recipe-filter-layer-ui,Filter order is driven by a single configuration array,main,,,3,,
+recipe-filter-layer-ui,Row 1 and Row 2 filters work as a unified system,main,,,3,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Row 2 filters support mobile-first responsive design,main,,,2,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,URL params for all dropdown filters use array form,main,,,1,,
+recipe-filter-layer-ui,Active filter badges show one badge per selected item across all dropdown filters,main,,,3,,
+recipe-filter-unified-dropdowns,All five dropdown filters appear inline in a single flowing bar,main,,,3,,
+recipe-filter-unified-dropdowns,"Filter order is driven by a config array, with a single global default",main,,,3,,
+recipe-filter-unified-dropdowns,"Meal, Course, and Preparation support multi-select",main,,,4,,
+recipe-filter-unified-dropdowns,Each dropdown displays item counts,main,,,1,,
+recipe-filter-unified-dropdowns,"No ""More Filters"" panel exists",main,,,1,,
+recipe-filter-unified-dropdowns,Servings filter is removed,main,,,2,,
+recipe-filter-unified-dropdowns,"Active filter badges include Meal, Course, and Preparation",main,,,2,,
+recipe-filter-unified-dropdowns,Clearing all filters resets all five dropdowns,main,,,1,,
+recipe-form-image,RecipeForm renders ImageUploadField,main,,,2,,2026-04-19-recipe-image-upload
+recipe-form-image,RecipeForm validates optional imageUrl,main,,,1,,
+recipe-form-image,RecipeForm includes imageUrl in recipe save payloads,main,,,4,,
+recipe-form-image,RecipeForm deletes pending upload on confirmed navigation-away,main,,,2,,
+recipe-form-image,RecipeForm deletes pending upload on revert,main,,,1,,
+recipe-form-image,RecipeForm preserves existing saved images on cancel,main,,,1,,
+recipe-form-persistence,LocalStorage Autosave,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Server-side Autosave (Edit Mode),main,,,2,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Save Status Feedback,main,,,3,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Draft Restoration Prompt,main,,,2,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Revert to Server State,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Clear Draft on Success,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-spellcheck,Editable text fields in the recipe form enable native spellcheck,main,,,3,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,No functional regression to recipe form behavior,main,,,2,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,Recipe form free-text fields use lint-conformant spellcheck syntax,main,,,1,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,Reliability,main,,,1,,2026-07-06-recipe-form-native-spellcheck
+recipe-infinite-search,`recipes.list` supports cursor-based infinite pagination,main,,,3,,2026-04-03-cookbook-recipe-search-infinite-scroll
+recipe-infinite-search,`useRecipeSearch` hook — debounced server-side recipe search with infinite pagination,main,,,6,,2026-04-03-cookbook-recipe-search-infinite-scroll
+recipe-infinite-search,`useScrollSentinel` hook — IntersectionObserver-based scroll trigger,main,,,3,,2026-04-03-cookbook-recipe-search-infinite-scroll
+recipe-infinite-search,`AddRecipeModal` uses infinite scroll with server-side search,main,,,6,,2026-04-03-cookbook-recipe-search-infinite-scroll
+recipe-marked-status,recipes.list returns marked status for authenticated callers,main,,,5,,2026-03-29-embed-marked-status
+recipe-marked-status,recipes.byId returns marked status for authenticated callers,main,,,4,,2026-03-29-embed-marked-status
+recipe-marked-status,Recipe TypeScript interface declares marked field,main,,,1,,2026-03-29-embed-marked-status
+recipe-marked-status,Dead marked field strips are removed from update and list,main,,,2,,2026-03-29-embed-marked-status
+recipe-models,Recipe Personal Source Name,main,,,3,,2026-06-14-add-personal-source-name
+recipe-models,Performance,main,,,1,,2026-06-14-add-personal-source-name
+recipe-models,Security,main,,,0,,2026-06-14-add-personal-source-name
+recipe-models,Reliability,main,,,1,,2026-06-14-add-personal-source-name
+recipe-note-model,RecipeNote Mongoose model,main,,,7,,2026-06-14-recipe-note-model
+recipe-note-model,"Compound unique index on (userId, recipeId)",main,,,2,,2026-06-14-recipe-note-model
+recipe-note-model,Barrel export,main,,,1,,2026-06-14-recipe-note-model
+recipe-note-model,recipe-notes collection documented,main,,,1,,2026-06-14-recipe-note-model
+recipe-note-model,hiddenByTier field,main,removed,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Performance,main,,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Security,main,,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Reliability,main,,,1,,2026-06-14-recipe-note-model
+recipe-notes-upgrade-nudge,`RecipeNotesUpgradeNudge` component,main,,,5,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Security,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Performance,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Reliability,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-print-button,PrintButton component triggers browser print,main,,,3,,
+recipe-print-button,Recipe detail page displays a print button,main,,,4,,
+recipe-print-button,Cookbook standalone pages use the shared PrintButton,main,,,1,,
+recipe-print-meta,FR1 — Meta grid is hidden on print,main,,,1,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,Print footer row,main,,,11,,2026-12-05-print-footer-columns
+recipe-print-meta,FR2 — Compact print meta line is present and print-only,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,FR3 — Compact line shows all non-null/non-zero fields,main,,,6,,2026-12-05-print-footer-columns
+recipe-print-meta,FR4 — Null fields are omitted; element absent when all fields empty,main,,,2,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,NFR1 — Screen layout unchanged,main,,,1,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,FR5 — Recipe Print Metadata Line,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Print elements follow the user's element order,main,,,5,,2026-12-10-print-element-order
+recipe-print-meta,Footer alignment follows element order,main,,,2,,2026-12-10-print-element-order
+recipe-print-meta,Pinned print items stay last,main,,,2,,2026-12-10-print-element-order
+recipe-read,Strip personalSourceName from tRPC recipe responses,main,,,3,,2026-06-15-strip-personal-source-name
+recipe-read,Performance,main,,,1,,2026-06-15-strip-personal-source-name
+recipe-read,Security,main,,,0,,2026-06-15-strip-personal-source-name
+recipe-read,Reliability,main,,,1,,2026-06-15-strip-personal-source-name
+recipe-share,Copy Recipe URL to Clipboard,main,,,3,,2026-06-03-add-recipe-share-button
+recipe-share,Recipe Detail Page Actions Layout,main,,,1,,
+recipe-share,Performance,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-share,Security,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-share,Reliability,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-source-layout,Source precedes chiclet wrapper in DOM,main,,,2,,
+recipe-source-layout,Inner wrapper has print flex-row classes,main,,,2,,
+recipe-source-layout,Source text size remains text-sm,main,,,1,,
+recipe-source-layout,Actions wrapper is hidden on print,main,,,2,,
+recipe-source-layout,Source attribution display includes personalSourceName,main,,,3,,2026-06-20-recipe-detail-personal-source
+recipe-source-layout,Operability — No custom CSS,main,,,1,,
+recipe-source-layout,Reliability — Existing tests continue to pass,main,,,1,,
+recipe-source-layout,Performance — Rendering overhead,main,,,1,,
+recipe-source-layout,Security,main,,,0,,2026-06-20-recipe-detail-personal-source
+recipe-source-picker,"Sorted, paginated Source dropdown in the recipe edit form",main,,,6,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Personal Source Name field in the recipe source picker,main,,,3,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Standalone Add New Source action,main,,,4,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,"sourcesRouter supports bounded, sorted pagination",main,,,5,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Performance bound on initial load,main,,,1,,
+recipe-source-picker,Personal source name is not exposed to unauthorized viewers,main,,,1,,
+recipe-time-display,N/A toggle for prep time and cook time in RecipeForm,main,,,4,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,"Consistent ""N/A"" display for missing or zero prep/cook time",main,,,3,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Performance,main,,,1,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Security,main,,,0,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Reliability,main,,,1,,2026-07-09-add-na-cook-prep-time
+recipe-write,Trim personalSourceName,main,,,1,,2026-06-14-normalize-personal-source-name
+recipe-write,Wire personalSourceName to RecipeForm,main,,,4,,2026-06-18-recipe-form-personal-source-name
+recipe-write,Accept explicit N/A (null) for prepTime and cookTime,main,,,4,,2026-07-09-add-na-cook-prep-time
+recipe-write,Normalize personalSourceName on create/update,main,,,3,,2026-06-14-normalize-personal-source-name
+recipe-write,recipeFields prepTime/cookTime validation,main,,,1,,2026-07-09-add-na-cook-prep-time
+recipe-write,Performance,main,,,2,,2026-07-09-add-na-cook-prep-time
+recipe-write,Security,main,,,0,,2026-07-09-add-na-cook-prep-time
+recipe-write,Reliability,main,,,2,,2026-07-09-add-na-cook-prep-time
+related-recipes-section,Related recipes section appears on recipe detail page,main,,,3,,2026-04-03-add-related-recipes-section
+related-recipes-section,Current recipe excluded from related results,main,,,1,,2026-04-03-add-related-recipes-section
+related-recipes-section,Related recipes are limited to 3–6 results,main,,,1,,2026-04-03-add-related-recipes-section
+related-recipes-section,Each related recipe is a clickable card linking to its detail page,main,,,1,,2026-04-03-add-related-recipes-section
+related-recipes-section,Related recipes section excluded from print output,main,,,1,,2026-04-03-add-related-recipes-section
+selector-conditional,E2E coverage — SourceSelector conditionally reveals Personal Name input,main,,,3,,2026-07-05-personal-source-privacy-e2e
+selector-conditional,Reliability,main,,,1,,2026-07-05-personal-source-privacy-e2e
+single-select-dropdown,SingleSelectDropdown Behavior,main,,,4,,2026-06-15-category-dropdown-enhancement
+single-select-dropdown,Source Picker,main,,,1,,2026-06-15-category-dropdown-enhancement
+single-select-dropdown,Category Picker,main,,,1,,2026-06-15-category-dropdown-enhancement
+single-select-dropdown,Performance,main,,,1,,2026-06-15-category-dropdown-enhancement
+single-select-dropdown,Security,main,,,0,,2026-06-15-category-dropdown-enhancement
+single-select-dropdown,Reliability,main,,,1,,2026-06-15-category-dropdown-enhancement
+site-footer,Site-wide footer renders on every route,main,,,5,,2026-08-10-site-wide-footer
+site-footer,Footer is excluded from print output,main,,,1,,2026-08-10-site-wide-footer
+site-footer,Footer follows theme token conventions,main,,,1,,2026-08-10-site-wide-footer
+source-picker-dropdown,Filterable single-select dropdown for existing sources,main,,,8,,recipe-edit-enhancements-2026-03-21
+source-picker-dropdown,Clear selected source,main,,,2,,recipe-edit-enhancements-2026-03-21
+source-slug,Source slug field on schema,main,,,4,,2026-06-14-source-slug-backfill
+source-slug,Idempotent backfill of existing Source slugs,main,,,4,,2026-06-14-source-slug-backfill
+source-slug,Source seed wired into standard seed entrypoint,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Reliability,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Performance,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Security,main,,,0,,2026-06-14-source-slug-backfill
+source-switch-clears,E2E coverage — server normalization clears personalSourceName on source switch,main,,,1,,2026-07-05-personal-source-privacy-e2e
+source-switch-clears,Security,main,,,0,,2026-07-05-personal-source-privacy-e2e
+tailwind-dependency,Tailwind CSS packages at version 4.2.2,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
+tailwind-dependency,Existing styling is unaffected,main,,,3,,2026-04-06-upgrade-tailwind-css-4-2
+tailwind-dependency,No application code changes required,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
+taxonomy-multiselect-edit,Taxonomy fields use MultiSelectDropdown in recipe edit form,main,,,6,,recipe-edit-enhancements-2026-03-21
+terms-of-service-page,Terms of Service route resolves,main,,,2,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Content is organized into collapsible sections,main,,,1,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Terms content covers required topics,main,,,3,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Terms page follows the design system,main,,,1,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Security,main,,,1,,2026-08-09-publish-terms-of-service
+test-helper-refactor,Centralized Secure Suffix Generation,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Unique Resource Naming in Test Helpers,main,,,2,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Insecure Randomness in E2E Helpers,main,removed,,0,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Security,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Reliability,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+tier-doc-private-notes,Home Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Prep Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Doc distinguishes public recipe notes from private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Reliability,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-entitlements,EntitlementTier type,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,TIER_LIMITS constant,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,getRecipeLimit helper,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,getCookbookLimit helper,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,showUserAds helper,main,,,3,,2026-04-21-tier-entitlements
+tier-entitlements,canCreatePrivate helper,main,,,3,,2026-04-21-tier-entitlements
+tier-entitlements,canImport helper,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,canUsePrivateRecipeNotes helper,main,,,5,,
+tier-entitlements,ad-policy exports,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,inline tier check in ad-policy.ts,main,removed,,0,,2026-04-21-tier-entitlements
+tier-entitlements,Reliability,main,,,1,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Operability,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,Performance (canUsePrivateRecipeNotes),main,,,1,,
+tier-entitlements,Security (canUsePrivateRecipeNotes),main,,,0,,
+tier-entitlements,Reliability (canUsePrivateRecipeNotes),main,,,1,,
+tier-wall-component,TierWall component — inline display,main,,,3,,2026-04-29-tier-wall-ux
+tier-wall-component,TierWall component — modal display,main,,,3,,2026-04-29-tier-wall-ux
+tier-wall-component,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+tier-wall-component,Security,main,,,1,,2026-04-29-tier-wall-ux
+trpc-request-context,"Collaboration cookbook ID resolution is scoped, memoized, and fails loud",main,,,3,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Performance,main,,,1,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Security,main,,,0,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Reliability,main,,,1,,2026-09-26-scope-collab-cookbook-lookup
+ui-accordion,Shared Accordion component,main,,,2,,2026-07-19-privacy-policy-page
+ui-accordion,Accordion uses accessible disclosure semantics,main,,,1,,2026-07-19-privacy-policy-page
+ui-accordion,Accordion follows the design system,main,,,1,,2026-07-19-privacy-policy-page
+unsaved-changes-guard,Block in-app navigation when form is dirty,main,,,6,,2026-04-02-recipe-form-persistence
+unsaved-changes-guard,Block tab close / refresh when form is dirty,main,,,3,,2026-04-02-recipe-form-persistence
+unsaved-changes-guard,Dirty state correctly detects RHF field changes,main,,,2,,2026-03-27-unsaved-changes-guard-2026-03-26
+unsaved-changes-guard,Dirty state correctly detects external taxonomy and source changes,main,,,3,,2026-03-27-unsaved-changes-guard-2026-03-26
+unsaved-changes-guard,Cancel navigates back via history,main,,,2,,2026-03-27-unsaved-changes-guard-2026-03-26
+upload-api,POST /api/upload uploads recipe images to ImageKit,main,,,5,,
+upload-api,DELETE /api/upload/:fileId deletes owned pending uploads,main,,,4,,
+upload-api,Upload API keeps ImageKit private key server-side,main,,,1,,
+use-auth-hook,useAuth hook returns canonical auth state,main,,,3,,2026-04-05-use-auth-hook
+use-auth-hook,All production components use useAuth instead of useSession,main,,,2,,2026-04-05-use-auth-hook
+use-auth-hook,Test mocks target useAuth,main,,,2,,2026-04-05-use-auth-hook
+use-auth-hook,useAuth has unit tests,main,,,2,,2026-04-05-use-auth-hook
+use-tier-entitlements,useTierEntitlements hook,main,,,4,,2026-04-29-tier-wall-ux
+use-tier-entitlements,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+user-settings,Authenticated settings route at `/account/settings`,main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saving a preference calls Better-Auth's `updateUser` directly,main,replaced,,2,,2026-08-20-consolidate-account-page
+user-settings,Saved preferences reflect immediately without waiting on session cache expiry,main,replaced,,1,,2026-08-20-consolidate-account-page
+user-settings,Settings page is discoverable from the Account page,main,,,1,,2026-08-20-consolidate-account-page
+user-settings,"Preferences are edited within the consolidated `/account` page, not a separate route",main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saving a preference calls Better-Auth's `updateUser` directly,main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saved preferences reflect immediately without waiting on session cache expiry,main,,,1,,2026-08-20-consolidate-account-page
+user-settings,"An in-progress, unsaved edit is not overwritten by an async session refresh",main,,,1,,2026-08-20-consolidate-account-page
+user-settings,Authenticated settings route at `/account/settings`,main,removed,,0,,2026-08-20-consolidate-account-page
+user-settings,Settings page is discoverable from the Account page,main,removed,,0,,2026-08-20-consolidate-account-page
+user-settings,Security,main,,,0,,2026-07-17-user-settings-preferences
+user-settings,Reliability,main,,,1,,2026-07-17-user-settings-preferences
+users-router-data-access,`users.search` and `users.updateProfile` access the `user` collection via the shared singleton accessor,main,,,2,,2026-08-21-fix-users-router-db-singleton
+users-router-data-access,`users.search` query input is trimmed and length-bounded,main,,,5,,2026-08-21-fix-users-router-db-singleton
+users-router-data-access,Security,main,,,1,,2026-08-21-fix-users-router-db-singleton
+print-styles,Navigation and UI chrome are hidden when printing,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+print-styles,Recipe detail page prints readably on paper,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+print-styles,Recipe list page prints cleanly,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+print-styles,Print output is black-and-white friendly,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-export,Export button is visible on the recipe detail page,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-export,Clicking Export downloads the recipe as a JSON file,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-export,Export file is correctly formatted JSON,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-import,Import page is accessible via navigation,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-import,User can upload a JSON file via drag-and-drop or file picker,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-import,Uploaded file is parsed and validated,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-import,Import preview modal shows parsed data before committing,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+recipe-import,Confirming import creates a new recipe,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+recipe-import,Import handles schema version mismatches gracefully,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+serving-size-adjuster,Serving size adjuster is displayed on the recipe detail page,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+serving-size-adjuster,Ingredient quantities scale proportionally with serving adjustments,2026-03-11-m08-additional-features,,,4,,2026-03-11-m08-additional-features
+serving-size-adjuster,User can reset to original serving size,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+serving-size-adjuster,Serving adjustment is session-only and not persisted,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+mongodb-data-layer,Better-Auth uses MongoDB adapter,2026-03-15-mongodb-migration,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,"Legacy User, Session, Account model definitions",2026-03-20-remove-redundant-auth-collections,removed,,0,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,"Mongoose models named User, Session, Account",2026-03-20-remove-redundant-auth-collections,removed,,0,,2026-03-20-remove-redundant-auth-collections
+fly-deployment,GitHub Actions workflow deploys only on PR merge to main,2026-03-16-deploy-fly-io,,,4,,2026-03-16-deploy-fly-io
+fly-deployment,Performance,2026-07-20-fix-adsense-buildarg-plumbing,,,1,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Security,2026-07-20-fix-adsense-buildarg-plumbing,,,0,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Reliability,2026-07-20-fix-adsense-buildarg-plumbing,,,0,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Operability,2026-07-20-fix-adsense-buildarg-plumbing,,,1,,2026-07-20-fix-adsense-buildarg-plumbing
+recipe-filter-layer-ui,Display advanced filters in Row 2,2026-03-20-filter-ux-improvements,,,7,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,URL params for Row 2 filters use array form,2026-03-20-multi-select-filter-dropdowns,,,3,,2026-03-20-multi-select-filter-dropdowns
+recipe-filter-layer-ui,Active filter badges show one badge per selected category or source,2026-03-20-multi-select-filter-dropdowns,,,3,,2026-03-20-multi-select-filter-dropdowns
+recipe-filter-layer-ui,Filter layout is configurable,2026-03-20-filter-ux-improvements,,,4,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Display servings range inputs in Row 2,2026-03-20-filter-ux-improvements,,,3,,2026-03-20-filter-ux-improvements
+recipe-delete-cascade,R1 — Cascade on Delete,2026-03-24-soft-delete-recipes-2026-03-24,,,3,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Recipe delete sets deleted flag,2026-03-24-soft-delete-recipes-2026-03-24,,,4,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Soft-delete filter is automatic and schema-level,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Backward compatibility with existing documents,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Soft-deleted recipe cannot be edited,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+cookbook-print-view,Print route is accessible at a stable URL,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Unauthenticated users can access public cookbook print routes,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Each recipe renders as full content on its own page,2026-03-25-cookbook-print-view,,,4,,2026-03-25-cookbook-print-view
+cookbook-print-view,ServingSizeAdjuster is hidden on the print route,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Screen-only chrome is hidden when printing,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Cookbook detail Print button navigates to print route,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Data is fetched via a single tRPC call,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Reliability,2026-07-15-remove-print-parchment-wrapper,,,1,,2026-07-15-remove-print-parchment-wrapper
+e2e-coverage,E2E tests collect V8 browser coverage,2026-03-25-e2e-coverage-reporting,,,2,,2026-03-25-e2e-coverage-reporting
+e2e-coverage,E2E coverage output is in LCOV format,2026-03-25-e2e-coverage-reporting,,,1,,2026-03-25-e2e-coverage-reporting
+e2e-coverage,E2E coverage directory is gitignored,2026-03-25-e2e-coverage-reporting,,,1,,2026-03-25-e2e-coverage-reporting
+e2e-coverage,Spec file imports use coverage-wrapped test API,2026-03-25-e2e-coverage-reporting,,,2,,2026-03-25-e2e-coverage-reporting
+cookbook-chapters,Performance,2026-07-13-sort-cookbook-recipes-by-title,,,1,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Security,2026-07-13-sort-cookbook-recipes-by-title,,,0,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Reliability,2026-07-13-sort-cookbook-recipes-by-title,,,1,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-toc-print-layout,TOC recipe list renders in 2 columns when printed,2026-03-26-toc-print-2col-2026-03-26,,,3,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Recipe entries do not split across column breaks when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Chapter headings do not orphan when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Print container is wider than screen container,2026-03-26-toc-print-2col-2026-03-26,,,2,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Recipe titles wrap within their column when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,TOC entry displays estimated print page number,2026-04-05-cookbook-alpha-index,,,4,,2026-04-05-cookbook-alpha-index
+cookbook-toc-print-layout,Reliability,2026-07-11-fix-cookbook-print-toc-code-splitting,,,1,,2026-07-11-fix-cookbook-print-toc-code-splitting
+cookbook-toc-print-layout,Performance,2026-07-11-fix-cookbook-print-toc-code-splitting,,,1,,2026-07-11-fix-cookbook-print-toc-code-splitting
+recipe-marked-field,Recipe schema stores a marked boolean field,2026-03-27-remove-dead-marked-field,removed,,2,,2026-03-27-remove-dead-marked-field
+recipe-marked-status,Recipe detail page consumes marked from byId response,2026-03-31-recipe-marked-ui,,,3,,2026-03-31-recipe-marked-ui
+dependency-upgrade,Build passes after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
+dependency-upgrade,Unit and integration tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
+dependency-upgrade,E2E tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
+print-page-numbers,`pg N` label format,2026-04-06-cookbook-print-page-numbers,removed,,0,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Recipe position label in print view,2026-04-06-cookbook-print-page-numbers,,,3,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,TOC position reference format,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Alphabetical index position reference format,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Reliability,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-behavior,`hideServingAdjuster` prop suppresses print controls,2026-04-07-move-serving-adjuster-to-meta,removed,,0,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Serving controls suppressed in print via CSS,2026-04-07-move-serving-adjuster-to-meta,,,2,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Print route does not require `hideServingAdjuster` prop,2026-04-07-move-serving-adjuster-to-meta,,,2,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Operability — TypeScript build passes,2026-04-07-move-serving-adjuster-to-meta,,,1,,2026-04-07-move-serving-adjuster-to-meta
+serving-controls-location,ServingSizeAdjuster rendered in Ingredients section,2026-04-07-move-serving-adjuster-to-meta,removed,,0,,2026-04-07-move-serving-adjuster-to-meta
+serving-controls-location,`hideServingAdjuster` prop on `RecipeDetail`,2026-04-07-move-serving-adjuster-to-meta,removed,,0,,2026-04-07-move-serving-adjuster-to-meta
+serving-controls-location,Serving controls render in the meta grid Servings cell,2026-04-07-move-serving-adjuster-to-meta,,,5,,2026-04-07-move-serving-adjuster-to-meta
+serving-controls-location,Ingredient display uses scaled quantities,2026-04-07-move-serving-adjuster-to-meta,,,2,,2026-04-07-move-serving-adjuster-to-meta
+serving-controls-location,Reliability — reset on recipe navigation,2026-04-07-move-serving-adjuster-to-meta,,,1,,2026-04-07-move-serving-adjuster-to-meta
+e2e-ci-performance,Permanent `continue-on-error` on E2E step for PR builds,2026-05-02-fix-e2e-ci-performance-regression,removed,,0,,2026-05-02-fix-e2e-ci-performance-regression
+layout,Source precedes chiclet wrapper in DOM,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Inner wrapper has print flex-row classes,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Source text size remains text-sm,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+layout,Actions wrapper is hidden on print,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Operability — No custom CSS,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+layout,Reliability — Existing tests continue to pass,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+recipe-print-meta,FR3 — Compact line shows all non-null fields,2026-04-09-recipe-print-meta-compact,,,2,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,FR4 — Null fields are omitted from compact line,2026-04-09-recipe-print-meta-compact,,,2,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,Reliability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Performance,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Security,2026-10-24-customize-recipe-print-header-footer,,,0,,2026-10-24-customize-recipe-print-header-footer
+print-density,Ingredient 2-column layout in print,2026-04-09-recipe-print-density,,,2,,2026-04-09-recipe-print-density
+print-density,Tighter ingredient spacing in print,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Recipe title print size,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Section heading print size,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Section bottom margin in print,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,@page margin,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Screen layout is unchanged,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Operability — zero screen impact,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Reliability — graceful degradation for minimal content,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+header-search,Recipe page search input,2026-04-10-header-search-consolidation,removed,,0,,2026-04-10-header-search-consolidation
+header-search,Header search requires form submission,2026-04-10-header-search-consolidation,removed,,0,,2026-04-10-header-search-consolidation
+header-search,Auto-filter on keypress,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Mobile search overlay,2026-04-10-header-search-consolidation,,,3,,2026-04-10-header-search-consolidation
+header-search,Active search indicator (cyan dot),2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Header input syncs from URL,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Desktop header search always visible,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+header-search,Performance,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+header-search,Accessibility,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Reliability,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+print-layout,Paired dark/print color variants on print-surface components,2026-04-10-print-layout-refactor,removed,,0,,2026-04-10-print-layout-refactor
+print-layout,PrintLayout component enforces a fixed light context,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Cookbook print routes wrapped in PrintLayout,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Print-surface components use plain light-mode Tailwind classes,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,CookbookStandalonePage removes print color overrides,2026-04-10-print-layout-refactor,,,1,,2026-04-10-print-layout-refactor
+print-layout,Reliability — no regressions in print output,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Maintainability — CSS variable migration path documented,2026-04-10-print-layout-refactor,,,1,,2026-04-10-print-layout-refactor
+component-migration,"Hardcoded `bg-slate-900`, `bg-gray-800`, `text-white`, `dark:*` etc. on themed surfaces",theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
+component-migration,All themed surfaces use `--theme-*` CSS variables,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+component-migration,Classification badge colours are exempt from token migration,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-migration,`dark:` Tailwind variants are removed from themed components,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-migration,Security,2026-04-14-standardize-theme-tokens,,,0,,2026-04-14-standardize-theme-tokens
+component-migration,Operability,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-migration,Manual `dark:` variant classes on status and badge colors,2026-04-14-standardize-theme-tokens,removed,,0,,2026-04-14-standardize-theme-tokens
+component-migration,base.css imported before theme files,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,No hardcoded Tailwind color classes remain in migrated component files,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,Components render correctly in all three themes after migration,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,Performance,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+component-migration,Reliability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+print-isolation,`useLayoutEffect` ref-count DOM manipulation in `PrintLayout`,theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
+print-isolation,`PrintLayout` uses CSS variable scoped overrides (not DOM manipulation),theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+print-isolation,`PrintLayout` no longer manipulates `<html>` class,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+print-isolation,Reliability,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+print-isolation,Operability,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+print-isolation,Print output is unaffected by Light (warm) theme,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-extensibility,Theme system is config-driven and requires no component changes to add a theme,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+theme-extensibility,Active theme is visually indicated in the selector,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+theme-extensibility,Operability,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-extensibility,Reliability,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-persistence,DEFERRED REMOVAL — `@custom-variant dark` Tailwind variant,theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
+theme-persistence,Theme selection persists to localStorage,theme-system-2026-04-11,,,3,,theme-system-2026-04-11
+theme-persistence,No theme flash on SSR page load,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+theme-persistence,`<html>` class is no longer statically hardcoded,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-persistence,Performance,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-persistence,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+theme-persistence,dark-greens theme persists across page reloads,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+theme-persistence,Theme allowlist in init script includes dark-greens,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+color-system,Cyan accent in placeholder light theme,2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+color-system,Light (cool) full token set with shadow tokens,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+color-system,WCAG AA contrast compliance for all token-driven text in light-cool,2026-04-12-light-cool-theme,,,5,,2026-04-12-light-cool-theme
+color-system,`--theme-fg-subtle` value in light theme corrected for WCAG compliance,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+color-system,PageLayout gradient produces visual hierarchy in light-cool,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+color-system,Accessibility — WCAG AA contrast across all text roles,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+color-system,Reliability — dark theme token values unchanged,2026-04-12-light-cool-theme,,,2,,2026-04-12-light-cool-theme
+component-token-migration,Hardcoded dark colours in non-exempt component files,2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+component-token-migration,Filter chips use theme tokens in all themes,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+component-token-migration,Modals and overlays use theme tokens for all surfaces,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+component-token-migration,CookbookCard Private badge uses theme token,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,CookbookRecipeCard and CookbookFields use theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Auth form link colours use theme accent token,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,RecipeDetail and RecipeForm CTA elements use theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,ImportDropzone uses theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Header sign-in button uses accessible text,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Home page hero text uses theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Reliability — zero hardcoded dark colours in non-exempt files after migration,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Accessibility — all interactive elements meet contrast in light-cool,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Reliability — dark theme unaffected by component migration,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Inline `html.light` block in `src/styles.css`,2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+theme-file-architecture,Inline `html.dark` block in `src/styles.css`,2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+theme-file-architecture,Per-file theme CSS architecture,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+theme-file-architecture,Shadow tokens in the `--theme-*` contract,2026-04-12-light-cool-theme,,,2,,2026-04-12-light-cool-theme
+theme-file-architecture,`src/styles.css` delegates theme tokens to imported files,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Reliability — dark theme unaffected by architecture change,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Reliability — print isolation unaffected,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Performance — build succeeds with `@import` theme files,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,"Theme id `'light'` and label `""Light""`",2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Theme id for light theme changed to `light-cool`,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Inline script allowlist updated to include `light-cool`,2026-04-12-light-cool-theme,,,2,,2026-04-12-light-cool-theme
+theme-id-and-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Performance — no flash of wrong theme with light-cool stored,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Reliability — migration shim is idempotent,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Reliability — localStorage unavailable does not crash the shim,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+sidebar-close-behavior,Close sidebar on outside click (AC1),2026-04-13-fix-hamburger-menu-close,,,2,,2026-04-13-fix-hamburger-menu-close
+sidebar-close-behavior,Close sidebar on theme selection (AC2),2026-04-13-fix-hamburger-menu-close,,,2,,2026-04-13-fix-hamburger-menu-close
+sidebar-close-behavior,Sidebar close behaviors remain intact (AC3),2026-04-13-fix-hamburger-menu-close,,,2,,2026-04-13-fix-hamburger-menu-close
+sidebar-close-behavior,Accessibility (AC4),2026-04-13-fix-hamburger-menu-close,,,1,,2026-04-13-fix-hamburger-menu-close
+sidebar-close-behavior,Performance,2026-04-13-fix-hamburger-menu-close,,,1,,2026-04-13-fix-hamburger-menu-close
+theme-palette,Light (warm) palette applies correct token values,2026-04-13-light-warm-theme,,,3,,2026-04-13-light-warm-theme
+theme-palette,Warm accent meets WCAG AA contrast on white surface,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-palette,Accessibility,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-palette,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-registration,Light (warm) theme is selectable from the theme menu,2026-04-13-light-warm-theme,,,4,,2026-04-13-light-warm-theme
+theme-registration,Theme selector renders all registered themes,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-registration,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-registration,Reliability,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+accessibility,`aria-pressed` on theme buttons,2026-04-13-theme-dropdown-selector,removed,,0,,2026-04-13-theme-dropdown-selector
+accessibility,ARIA roles and attributes on dropdown,2026-04-13-theme-dropdown-selector,,,3,,2026-04-13-theme-dropdown-selector
+accessibility,Keyboard navigation within dropdown,2026-04-13-theme-dropdown-selector,,,4,,2026-04-13-theme-dropdown-selector
+accessibility,Outside-click closes dropdown and reverts preview,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+accessibility,Accessibility,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Button-group theme selector,2026-04-13-theme-dropdown-selector,removed,,0,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Live theme preview on option select,2026-04-13-theme-dropdown-selector,,,2,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,OK commits and closes sidebar,2026-04-13-theme-dropdown-selector,,,2,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Cancel reverts and closes sidebar,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Unmount cleanup reverts preview,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Theme selector in sidebar footer,2026-04-13-theme-dropdown-selector,,,2,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Performance,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+dropdown-behavior,Reliability,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,Color swatch per dropdown option,2026-04-13-theme-dropdown-selector,,,2,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,`data-theme` selector in each theme CSS file,2026-04-13-theme-dropdown-selector,,,3,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,Swatches are leaf elements,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,Reliability,2026-04-13-theme-dropdown-selector,,,1,,2026-04-13-theme-dropdown-selector
+owner-icon,Owner icon on recipe card,2026-04-14-owner-icon-listings-and-detail,,,3,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on cookbook card,2026-04-14-owner-icon-listings-and-detail,,,3,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on recipe detail page,2026-04-14-owner-icon-listings-and-detail,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on cookbook detail page,2026-04-14-owner-icon-listings-and-detail,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Print suppression of owner icon,2026-04-14-owner-icon-listings-and-detail,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`userId` field in `cookbooks.list` response,2026-04-14-owner-icon-listings-and-detail,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Explicit `userId` in `recipes.list` response,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`RecipeCard` props interface,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`CookbookCard` props interface,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Performance,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Security,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Accessibility,2026-04-14-owner-icon-listings-and-detail,,,1,,2026-04-14-owner-icon-listings-and-detail
+badge-tokens,Hardcoded badge color classes with manual dark: variants,2026-04-14-standardize-theme-tokens,removed,,0,,2026-04-14-standardize-theme-tokens
+badge-tokens,Per-category badge token sets defined in base CSS,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+badge-tokens,Dark theme badge overrides for base and text,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+badge-tokens,Badge components use token-based classes,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+badge-tokens,Reliability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+badge-tokens,Operability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+print-tokens,Hardcoded light-mode colors in CookbookStandaloneLayout,2026-04-14-standardize-theme-tokens,removed,,0,,2026-04-14-standardize-theme-tokens
+print-tokens,`--theme-print-*` namespace with hardcoded light defaults,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,`@media print` overrides for ink-saving,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+print-tokens,`[data-pdf-export]` override block for PDF export,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,CookbookStandaloneLayout uses print tokens throughout,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,Reliability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+print-tokens,Operability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,Hardcoded Tailwind color classes for status states,2026-04-14-standardize-theme-tokens,removed,,0,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,Semantic status tokens defined in base CSS,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,`color-mix()` derivation for status bg and border tokens,2026-04-14-standardize-theme-tokens,,,2,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,Status colors respond to theme switching,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,Reliability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+semantic-status-tokens,Operability,2026-04-14-standardize-theme-tokens,,,1,,2026-04-14-standardize-theme-tokens
+workflow-security,Secure context passing to shell,2026-04-14-fix-shell-injection-build-and-test,,,1,,2026-04-14-fix-shell-injection-build-and-test
+workflow-security,Lockfile update push,2026-04-14-fix-shell-injection-build-and-test,,,1,,2026-04-14-fix-shell-injection-build-and-test
+workflow-security,Security,2026-04-14-fix-shell-injection-build-and-test,,,1,,2026-04-14-fix-shell-injection-build-and-test
+auth-integration,tier and isAdmin fields in Better-Auth config,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+auth-integration,tier and isAdmin exposed in auth client,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+auth-integration,Better-Auth config in src/lib/auth.ts,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+auth-integration,Security,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+auth-integration,Reliability,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,migration script sets executive-chef for all existing users,2026-04-15-extend-user-tiers-and-admin-flag,,,3,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,migration script flags doug@dougis.com as admin,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,npm script db:migrate-tiers,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,Reliability,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,Operability,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+route-guards,"requireTier(tier) enforces ""at least this tier""",2026-04-15-extend-user-tiers-and-admin-flag,,,5,,2026-04-15-extend-user-tiers-and-admin-flag
+route-guards,requireAdmin() stub,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+route-guards,requireTier stub replaced with implementation,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+route-guards,Security,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+route-guards,Reliability,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,"tierProcedure(tier) enforces ""at least this tier"" server-side",2026-04-15-extend-user-tiers-and-admin-flag,,,4,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,adminProcedure stub,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,UserDocument interface in users.ts,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,Security,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,Reliability,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,UserTier string union type,2026-04-15-extend-user-tiers-and-admin-flag,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,TIER_RANK ordinal map,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,hasAtLeastTier helper,2026-04-15-extend-user-tiers-and-admin-flag,,,6,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,Reliability,2026-04-15-extend-user-tiers-and-admin-flag,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+admin-access-guard,Admin route access control,2026-04-15-admin-user-tier-management,,,3,,2026-04-15-admin-user-tier-management
+admin-access-guard,Admin tRPC procedure access control,2026-04-15-admin-user-tier-management,,,2,,2026-04-15-admin-user-tier-management
+admin-access-guard,Security,2026-04-15-admin-user-tier-management,,,2,,2026-04-15-admin-user-tier-management
+admin-nav-link,Admin nav link visible only to admins,2026-04-15-admin-user-tier-management,,,4,,2026-04-15-admin-user-tier-management
+admin-nav-link,Header navigation renders conditionally based on auth state,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-nav-link,Security,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-nav-link,Operability,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-set-tier,Admin can change any user's tier via confirmation modal,2026-04-15-admin-user-tier-management,,,3,,2026-04-15-admin-user-tier-management
+admin-set-tier,Self-tier-change blocked,2026-04-15-admin-user-tier-management,,,2,,2026-04-15-admin-user-tier-management
+admin-set-tier,Security,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-set-tier,Reliability,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-user-list,Display all users with tier in admin UI,2026-04-15-admin-user-tier-management,,,3,,2026-04-15-admin-user-tier-management
+admin-user-list,Per-user audit log placeholder link,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-user-list,Performance,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+admin-user-list,Operability,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+audit-log-write,Audit log entry written on every tier change,2026-04-15-admin-user-tier-management,,,2,,2026-04-15-admin-user-tier-management
+audit-log-write,Audit log write failure does not roll back tier change,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+audit-log-write,`adminAuditLog` Mongoose model,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+audit-log-write,Reliability,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+audit-log-write,Operability,2026-04-15-admin-user-tier-management,,,1,,2026-04-15-admin-user-tier-management
+path-resolution,vite-tsconfig-paths plugin dependency,2026-04-16-remove-vite-tsconfig-paths,removed,,0,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Deprecation warning,2026-04-16-remove-vite-tsconfig-paths,removed,,1,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Native tsconfig path resolution,2026-04-16-remove-vite-tsconfig-paths,,,3,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Plugin order test accuracy,2026-04-16-remove-vite-tsconfig-paths,,,2,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Operability — clean warning output,2026-04-16-remove-vite-tsconfig-paths,,,1,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Reliability — no regression in resolution,2026-04-16-remove-vite-tsconfig-paths,,,1,,2026-04-16-remove-vite-tsconfig-paths
+foundation,Transactional Email Service,2026-04-16-mailtrap-email-foundation,,,2,,2026-04-16-mailtrap-email-foundation
+foundation,BetterAuth Email Hooks,2026-04-16-mailtrap-email-foundation,,,2,,2026-04-16-mailtrap-email-foundation
+foundation,Security,2026-04-16-mailtrap-email-foundation,,,1,,2026-04-16-mailtrap-email-foundation
+foundation,Performance,2026-04-16-mailtrap-email-foundation,,,1,,2026-04-16-mailtrap-email-foundation
+foundation,Reliability,2026-04-16-mailtrap-email-foundation,,,1,,2026-04-16-mailtrap-email-foundation
+fouc-prevention,FR-4 — CSS stylesheet preloaded,2026-04-19-fix-themed-boot-loader-css-gate,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,`<head>` structure in `__root.tsx`,2026-04-18-fix-fouc-theme-flash,,,1,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,Head structure in `__root.tsx`,2026-04-19-fix-themed-boot-loader-css-gate,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,No flash of unstyled content on dark-greens load,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+fouc-prevention,criticalCss covers all four themes,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+image-upload-field,Image file selection and inline upload,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+image-upload-field,File size validation before upload,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Remove uploaded image,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+image-upload-field,Replace pending upload,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,RecipeForm accepts and submits imageUrl,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Performance,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Security,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,Pending upload deleted on navigation-away (blocker),2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+recipe-form-image,Pending upload deleted on revert (edit mode),2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,imageUrl included in recipe save payload,2026-04-19-recipe-image-upload,,,3,,2026-04-19-recipe-image-upload
+recipe-form-image,RecipeFormValues zod schema,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,Security,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+upload-api,POST /api/upload — upload file to ImageKit,2026-04-19-recipe-image-upload,,,5,,2026-04-19-recipe-image-upload
+upload-api,DELETE /api/upload/:fileId — delete file from ImageKit,2026-04-19-recipe-image-upload,,,4,,2026-04-19-recipe-image-upload
+upload-api,Security,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+upload-api,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+theme-selection,Dark (greens) theme option in picker,2026-04-19-dark-greens-theme,,,3,,2026-04-19-dark-greens-theme
+theme-selection,Dark (greens) badge colours,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+theme-selection,Dark theme label in picker,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+theme-selection,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+domain-redirect,Domain redirect middleware,2026-04-19-domain-redirect-and-trusted-origins,,,5,,2026-04-19-domain-redirect-and-trusted-origins
+domain-redirect,Performance,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+domain-redirect,Security,2026-04-19-domain-redirect-and-trusted-origins,,,2,,2026-04-19-domain-redirect-and-trusted-origins
+domain-redirect,Reliability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Env-driven trusted origins for Better Auth,2026-04-19-domain-redirect-and-trusted-origins,,,3,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Better Auth configuration,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Security,2026-04-19-domain-redirect-and-trusted-origins,,,2,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Operability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Reliability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+factory-options,`RouterMockOptions` interface exported from `src/test-helpers/mocks.ts`,2026-04-20-centralize-router-mock,,,2,,2026-04-20-centralize-router-mock
+factory-options,`createRouterMockForHooks` export,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+factory-options,`createRouterMock` return type includes all previously-inline mock fields,2026-04-20-centralize-router-mock,,,2,,2026-04-20-centralize-router-mock
+factory-options,Operability,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,Inline router mock duplication,2026-04-20-centralize-router-mock,removed,,0,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,No inline router mocks in test files,2026-04-20-centralize-router-mock,,,3,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,`createRouterMock` in `src/test-helpers/mocks.ts`,2026-04-20-centralize-router-mock,,,4,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,Reliability,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+domain-redirect-ip-passthrough,IP-addressed Host headers pass through without redirect,2026-04-21-fix-health-check-domain-redirect,,,4,,2026-04-21-fix-health-check-domain-redirect
+domain-redirect-ip-passthrough,Named non-primary hostname still triggers redirect,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
+domain-redirect-ip-passthrough,Security,2026-04-21-fix-health-check-domain-redirect,,,1,,2026-04-21-fix-health-check-domain-redirect
+fly-health-check,fly.toml health check sends explicit Host header,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
+fly-health-check,App is reachable on both domains after deploy,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
+fly-health-check,Reliability,2026-04-21-fix-health-check-domain-redirect,,,1,,2026-04-21-fix-health-check-domain-redirect
+email-verification,Verification banner for unverified authenticated users,2026-04-18-email-verification-ui,,,5,,2026-04-18-email-verification-ui
+email-verification,Resend verification email from banner,2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
+email-verification,Email verification landing page,2026-04-18-email-verification-ui,,,4,,2026-04-18-email-verification-ui
+email-verification,"Post-registration ""check your email"" feedback",2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
+email-verification,RegisterForm navigation on success,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
+email-verification,Performance,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
+email-verification,Security,2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
+email-verification,Reliability,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
+tier-entitlements,canUsePrivateRecipeNotes entitlement helper,2026-06-26-add-private-recipe-notes-entitlement,,,5,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Performance,2026-06-26-add-private-recipe-notes-entitlement,,,1,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Security,2026-06-26-add-private-recipe-notes-entitlement,,,0,,2026-06-26-add-private-recipe-notes-entitlement
+cookbooks,cookbook creation visibility enforcement,2026-04-21-enforce-public-only-creation,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks,cookbook update visibility enforcement,2026-04-21-enforce-public-only-creation,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks,Security,2026-04-21-enforce-public-only-creation,,,1,,2026-04-21-enforce-public-only-creation
+recipes,recipe creation visibility enforcement,2026-04-21-enforce-public-only-creation,,,2,,2026-04-21-enforce-public-only-creation
+recipes,recipe import visibility enforcement,2026-04-21-enforce-public-only-creation,,,1,,2026-04-21-enforce-public-only-creation
+recipes,recipe update visibility enforcement,2026-04-21-enforce-public-only-creation,,,2,,2026-04-21-enforce-public-only-creation
+recipes,Security,2026-04-21-enforce-public-only-creation,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks-create-limit,Cookbook creation limit enforced by tier,2026-04-22-enforce-tier-content-limits,,,5,,2026-04-22-enforce-tier-content-limits
+cookbooks-create-limit,`cookbooks.create` response shape,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+cookbooks-create-limit,Security,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+migration-hidden-by-tier,Migration script backfills hiddenByTier on existing documents,2026-04-22-enforce-tier-content-limits,,,3,,2026-04-22-enforce-tier-content-limits
+migration-hidden-by-tier,Operability,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,`hiddenByTier` field on Recipe and Cookbook models,2026-04-22-enforce-tier-content-limits,,,2,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,`hiddenByTier` included in list and get response payloads,2026-04-22-enforce-tier-content-limits,,,2,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,Reliability,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+recipes-create-limit,Recipe creation limit enforced by tier,2026-04-22-enforce-tier-content-limits,,,5,,2026-04-22-enforce-tier-content-limits
+recipes-create-limit,`recipes.create` response shape,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+recipes-create-limit,Security,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+recipes-create-limit,Reliability,2026-04-22-enforce-tier-content-limits,,,1,,2026-04-22-enforce-tier-content-limits
+cookbook-print-e2e-validation,lower-tier UI fixture may create private cookbook,2026-04-23-fix-public-only-creation-e2e-validation,removed,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,valid private cookbook print fixture,2026-04-23-fix-public-only-creation-e2e-validation,,,2,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,private cookbook print-route validation,2026-04-23-fix-public-only-creation-e2e-validation,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Performance,2026-04-23-fix-public-only-creation-e2e-validation,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Security,2026-04-23-fix-public-only-creation-e2e-validation,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Reliability,2026-04-23-fix-public-only-creation-e2e-validation,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Operability,2026-04-23-fix-public-only-creation-e2e-validation,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+import-tier-gate,Import nav link shown to all authenticated users,2026-05-04-restrict-import-to-executive-chef,removed,,0,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-3 — Inline upsell on import page for non-entitled users,2026-05-04-restrict-import-to-executive-chef,,,3,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-1 — Import nav link hidden for non-entitled users,2026-05-04-restrict-import-to-executive-chef,,,2,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-2 — Import nav link visible for Executive Chef,2026-05-04-restrict-import-to-executive-chef,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-4 — Full import UI for Executive Chef users,2026-05-04-restrict-import-to-executive-chef,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Performance,2026-05-04-restrict-import-to-executive-chef,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Security,2026-05-04-restrict-import-to-executive-chef,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Reliability,2026-05-04-restrict-import-to-executive-chef,,,1,,2026-05-04-restrict-import-to-executive-chef
+account-tier-section,Account page displays current tier with usage vs. limit,2026-04-24-build-tier-pricing-page,,,3,,2026-04-24-build-tier-pricing-page
+account-tier-section,Account page fetches usage counts via `usage.getOwned`,2026-04-24-build-tier-pricing-page,,,2,,2026-04-24-build-tier-pricing-page
+account-tier-section,"Account page no longer renders ""coming soon"" stub",2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+account-tier-section,Reliability,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+account-tier-section,Security,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page,Pricing page renders tier comparison table from entitlement module,2026-04-24-build-tier-pricing-page,,,2,,2026-04-24-build-tier-pricing-page
+pricing-page,Current tier highlighted for authenticated users,2026-04-24-build-tier-pricing-page,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Ad slots shown above and below tier cards for eligible visitors,2026-04-24-build-tier-pricing-page,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Per-tier CTAs linking to appropriate destinations,2026-04-24-build-tier-pricing-page,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Tier description copy displayed per tier,2026-04-24-build-tier-pricing-page,,,2,,2026-04-24-build-tier-pricing-page
+pricing-page,Performance,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page,Security,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page,Reliability,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+upgrade-stub,`/upgrade` route renders stub acknowledging upgrade intent,2026-04-24-build-tier-pricing-page,,,2,,2026-04-24-build-tier-pricing-page
+upgrade-stub,Reliability,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,`usage.getOwned` returns authenticated user's content counts,2026-04-24-build-tier-pricing-page,,,3,,2026-04-24-build-tier-pricing-page
+usage-router,Usage count predicate matches `enforceContentLimit` predicate,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,`usage` router registered in tRPC root,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,Security,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,Reliability,2026-04-24-build-tier-pricing-page,,,1,,2026-04-24-build-tier-pricing-page
+password-reset-validation,Performance,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Security,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Reliability,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+anonymous-card,Anonymous tier card rendered and highlighted for anonymous sessions,2026-04-28-fix-pricing-tier-cta,removed,,0,,2026-04-28-fix-pricing-tier-cta
+anonymous-card,Anonymous tier card is not rendered on the pricing page,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
+anonymous-card,Pricing page renders 4 tier cards (not 5),2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
+anonymous-card,Reliability,2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
+cta-logic,"All non-current, non-top tiers show ""Upgrade""",2026-04-28-fix-pricing-tier-cta,removed,,0,,2026-04-28-fix-pricing-tier-cta
+cta-logic,Downgrade CTA for lower tiers,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
+cta-logic,No CTA on current tier card,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
+cta-logic,Upgrade CTA only appears on higher tiers,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
+cta-logic,Reliability,2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
+route-rename,Route `/upgrade` exists,2026-04-28-fix-pricing-tier-cta,removed,,0,,2026-04-28-fix-pricing-tier-cta
+route-rename,Route `/change-tier` exists and serves the tier-change page,2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
+route-rename,All CTA links on pricing page point to `/change-tier`,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
+route-rename,Reliability,2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
+home-hero-pricing,Single CTA on anonymous home hero,2026-04-29-add-pricing-links,removed,,0,,2026-04-29-add-pricing-links
+home-hero-pricing,"Anonymous home hero shall include ""View Plans and Pricing"" secondary CTA",2026-04-29-add-pricing-links,,,5,,2026-04-29-add-pricing-links
+home-hero-pricing,Home page hero CTA section,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+home-hero-pricing,Accessibility,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+home-hero-pricing,Visual hierarchy,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+sidebar-pricing-link,Sidebar without Pricing link,2026-04-29-add-pricing-links,removed,,0,,2026-04-29-add-pricing-links
+sidebar-pricing-link,Sidebar shall include Pricing link for all users,2026-04-29-add-pricing-links,,,4,,2026-04-29-add-pricing-links
+sidebar-pricing-link,Sidebar nav item order,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+sidebar-pricing-link,Consistency,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+sidebar-pricing-link,Accessibility,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+reconcile-user-content,Tier content reconciliation on upgrade,2026-04-30-reconcile-user-content,,,2,,2026-04-30-reconcile-user-content
+reconcile-user-content,Tier content reconciliation on downgrade — private content coercion,2026-04-30-reconcile-user-content,,,3,,2026-04-30-reconcile-user-content
+reconcile-user-content,Tier content reconciliation on downgrade — count limit enforcement,2026-04-30-reconcile-user-content,,,3,,2026-04-30-reconcile-user-content
+reconcile-user-content,Combined downgrade: coercion + limit enforcement,2026-04-30-reconcile-user-content,,,1,,2026-04-30-reconcile-user-content
+reconcile-user-content,Transactional behavior with rollback on failure,2026-04-30-reconcile-user-content,,,2,,2026-04-30-reconcile-user-content
+reconcile-user-content,Function return type provides detailed operation counts,2026-04-30-reconcile-user-content,,,2,,2026-04-30-reconcile-user-content
+reconcile-user-content,Content visibility filter for authenticated users,2026-04-30-reconcile-user-content,,,3,,2026-04-30-reconcile-user-content
+reconcile-user-content,Performance,2026-04-30-reconcile-user-content,,,1,,2026-04-30-reconcile-user-content
+reconcile-user-content,Reliability,2026-04-30-reconcile-user-content,,,2,,2026-04-30-reconcile-user-content
+visibility-filter-hidden-by-tier-tests,visibilityFilter excludes hiddenByTier documents for all users including owners,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,5,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+visibility-filter-hidden-by-tier-tests,visibilityFilter behavior validated with real MongoDB documents,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,2,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+visibility-filter-hidden-by-tier-tests,Testability,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,2,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+dependency-upgrade-compat,^ range specifiers on @trpc/* packages,2026-05-01-fix-fly-deploy-npm-mismatch,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch
+dependency-upgrade-compat,TanStack package version alignment,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+dependency-upgrade-compat,tRPC exact version pinning,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+dependency-upgrade-compat,@tanstack/react-query version,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+dependency-upgrade-compat,Reliability,2026-05-01-fix-fly-deploy-npm-mismatch,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
+dependency-upgrade-compat,Security,2026-05-01-fix-fly-deploy-npm-mismatch,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,Node 22 in CI,2026-05-01-fix-fly-deploy-npm-mismatch,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,Docker npm ci lockfile compatibility,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,@tanstack/query-core top-level hoisting,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,CI lockfile auto-update uses Node 24,2026-05-01-fix-fly-deploy-npm-mismatch,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,Reliability,2026-05-01-fix-fly-deploy-npm-mismatch,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
+deploy-lockfile-compat,Operability,2026-05-01-fix-fly-deploy-npm-mismatch,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
+upgrade-compatibility,Pinned older TanStack versions,2026-05-01-upgrade-tanstack-packages,removed,,0,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Package version upgrade to latest coherent TanStack set,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Route tree regenerated after upgrade,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,E2E test failure root cause documented,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,All E2E tests pass,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Unit and integration tests pass,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Production build succeeds,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Reliability,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Operability,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Performance,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+ci-config,Undocumented 60-second webServer timeout,2026-05-02-fix-e2e-ci-performance-regression,removed,,0,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,h3 override matches npm latest,2026-05-02-fix-e2e-ci-performance-regression,,,2,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,`webServer.timeout` is justified and documented,2026-05-02-fix-e2e-ci-performance-regression,,,2,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,Operability,2026-05-02-fix-e2e-ci-performance-regression,,,1,,2026-05-02-fix-e2e-ci-performance-regression
+pricing-page-display,Per-Tier Upgrade/Downgrade Buttons,2026-05-02-add-tier-pricing-to-pricing-page,removed,,0,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Tier Pricing Display,2026-05-02-add-tier-pricing-to-pricing-page,,,3,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Ad Status Display,2026-05-02-add-tier-pricing-to-pricing-page,,,3,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Import Entitlement Boundary,2026-05-02-add-tier-pricing-to-pricing-page,,,4,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Per-Tier CTA Removal,2026-05-02-add-tier-pricing-to-pricing-page,,,4,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Performance,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Security,2026-05-02-add-tier-pricing-to-pricing-page,,,1,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Maintainability,2026-05-02-add-tier-pricing-to-pricing-page,,,1,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Static Side-by-Side Dual Prices,2026-05-31-pricing-page-v2,removed,,0,,2026-05-31-pricing-page-v2
+pricing-page-display,Single Global CTA Under Grid,2026-05-31-pricing-page-v2,removed,,0,,2026-05-31-pricing-page-v2
+pricing-page-display,Billing Frequency Toggle,2026-05-31-pricing-page-v2,,,2,,2026-05-31-pricing-page-v2
+pricing-page-display,Cheapest Paid Tier Visual Highlight,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Reassurance Trust Row,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,FAQ Accordion,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Context-aware Tier Card CTAs,2026-05-31-pricing-page-v2,,,2,,2026-05-31-pricing-page-v2
+pricing-page-display,Accessibility & Operability,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+ci-warmup,CI warmup step — blocks tests until server is ready,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,CI warmup step — SSR bundle primed before tests,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Playwright `reuseExistingServer` — always true,2026-05-03-operational-readiness-health-endpoint,,,3,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Performance,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Reliability,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Security,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Fly.io health check on `/`,2026-05-03-operational-readiness-health-endpoint,removed,,0,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint — healthy response,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint — degraded response,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint triggers SSR bundle load,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Fly.io health check path,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Performance,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Security,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Reliability,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+cached-lsheet,FR-LSHEET-1 — Boot-loader resolves via `l.sheet` fast-path on cached stylesheet load,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,2,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+cached-lsheet,Reliability,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,1,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+cached-lsheet,Performance,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,1,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+admin-downgrade-warning,Admin Tier Downgrade Warning,2026-05-04-admin-downgrade-warning,,,3,,2026-05-04-admin-downgrade-warning
+admin-downgrade-warning,Confirmation Buttons Remain Functional,2026-05-04-admin-downgrade-warning,,,2,,2026-05-04-admin-downgrade-warning
+admin-downgrade-warning,Performance,2026-05-04-admin-downgrade-warning,,,1,,2026-05-04-admin-downgrade-warning
+admin-downgrade-warning,Security,2026-05-04-admin-downgrade-warning,,,1,,2026-05-04-admin-downgrade-warning
+admin-downgrade-warning,Reliability,2026-05-04-admin-downgrade-warning,,,1,,2026-05-04-admin-downgrade-warning
+admin-bypass,Admin bypass applies to recipe update visibility mutations,2026-05-03-tier-enforcement-tests-and-docs,,,2,,2026-05-03-tier-enforcement-tests-and-docs
+admin-bypass,Security,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+admin-tier-integration,Full admin→setTier→reconcile→list path produces correct visible recipe count,2026-05-03-tier-enforcement-tests-and-docs,,,3,,2026-05-03-tier-enforcement-tests-and-docs
+admin-tier-integration,Reliability,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+documentation,docs/user-tier-feature-sets.md contains an Implementation section,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+documentation,src/lib/tier-entitlements.ts contains an enforcement contract comment,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+documentation,src/server/trpc/routers/_helpers.ts documents race tolerance,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+documentation,"docs/user-tier-feature-sets.md ""Implementation Planning Output"" section",2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+documentation,Operability,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+null-tier-edge-cases,Null-tier enforcement defaults to home-cook for recipes.create,2026-05-03-tier-enforcement-tests-and-docs,,,2,,2026-05-03-tier-enforcement-tests-and-docs
+null-tier-edge-cases,Null-tier enforcement defaults to home-cook for cookbooks.create,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+null-tier-edge-cases,Reliability,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+tierwall-link,TierWall renders a link to /pricing in inline display mode,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+tierwall-link,Accessibility,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+stripe-sdk-setup,Stripe SDK must be installed and accessible,2026-05-05-install-stripe-sdk,,,3,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Stripe SDK must not leak to client bundle,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Environment variables are documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Local sandbox setup is documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Stripe SDK is pinned to a stable API version,2026-05-05-install-stripe-sdk,,,1,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Security — Secret key must not leak to client,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Reliability — Missing configuration produces immediate feedback,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Operability — Local development is unblocked,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+auth-guard-verified,"`requireVerifiedAuth()` route guard (FR-1, FR-2, FR-3, NFR-2)",2026-05-06-email-verification-hard-gate,,,4,,2026-05-06-email-verification-hard-gate
+auth-guard-verified,guard applied to content-creation and tier-change routes,2026-05-06-email-verification-hard-gate,,,3,,2026-05-06-email-verification-hard-gate
+auth-guard-verified,existing `requireAuth()` routes replaced by `requireVerifiedAuth()`,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+auth-guard-verified,Reliability,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+verify-email-ux,"`from` search param on `/auth/verify-email` route (FR-4, FR-5, NFR-1)",2026-05-06-email-verification-hard-gate,,,4,,2026-05-06-email-verification-hard-gate
+verify-email-ux,`VerifyEmailPage` accepts and uses `from` prop,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+verify-email-ux,Security,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+ai-extractor,AIExtractor interface,2026-05-15-url-recipe-import,,,0,,2026-05-15-url-recipe-import
+ai-extractor,AnthropicExtractor class,2026-05-15-url-recipe-import,,,5,,2026-05-15-url-recipe-import
+ai-extractor,createAnthropicExtractor factory,2026-05-15-url-recipe-import,,,1,,2026-05-15-url-recipe-import
+rate-limiter,RateLimiter class,2026-05-15-url-recipe-import,,,5,,2026-05-15-url-recipe-import
+rate-limiter,urlImportRateLimiter singleton,2026-05-15-url-recipe-import,,,1,,2026-05-15-url-recipe-import
+url-import-pipeline,fetchAndNormalizeRecipe,2026-05-15-url-recipe-import,,,10,,2026-05-15-url-recipe-import
+url-import-pipeline,HTML body truncation,2026-05-15-url-recipe-import,,,1,,2026-05-15-url-recipe-import
+ad-slot,`AD_ENABLED_ROLES` coverage for authenticated pages,2026-05-15-render-sponsored-content-on-authed-pages,,,5,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,`right-rail` slot position,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,`PageLayout` CSS grid layout with right rail,2026-05-15-render-sponsored-content-on-authed-pages,,,3,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,`isPageAdEligible` coverage,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,Performance,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,Security,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+ad-slot,Operability,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,`SponsorSlot` component with `.up-*` class family,2026-05-15-render-sponsored-content-on-authed-pages,,,3,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,"""SPONSORED"" eyebrow via CSS `::before`",2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,upgrade CTA with dynamic pricing,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,responsive behavior,2026-05-15-render-sponsored-content-on-authed-pages,,,4,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,`.up-media` placeholder visual,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,Security,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,Performance,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+cookbook-collaboration,Collaborator model,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collabCookbookIds to Context,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,visibilityFilter accepts collabCookbookIds,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,reconcileCollaborationOnDowngrade,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.addCollaborator procedure,2026-05-18-collaborative-cookbooks,,,4,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.removeCollaborator procedure,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.myCollaborations procedure,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collaboratorCount to cookbooks.list,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collaborators array to cookbooks.byId,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,users.search procedure,2026-05-18-collaborative-cookbooks,,,4,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,"""Invited by"" display in collaborators panel",2026-05-18-collaborative-cookbooks,,,1,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.byId to include accessLevel derivation hint,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,Reliability,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,Operability,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+branding,"Generic ""CookBook"" Branding",2026-05-22-refactor-site-title-engagement,removed,,0,,2026-05-22-refactor-site-title-engagement
+branding,Application Branding,2026-05-22-refactor-site-title-engagement,,,3,,2026-05-22-refactor-site-title-engagement
+branding,Global Typography,2026-05-22-refactor-site-title-engagement,,,1,,2026-05-22-refactor-site-title-engagement
+branding,Performance (Font Loading),2026-05-22-refactor-site-title-engagement,,,1,,2026-05-22-refactor-site-title-engagement
+branding,Operability (Responsive Design),2026-05-22-refactor-site-title-engagement,,,1,,2026-05-22-refactor-site-title-engagement
+landing-page,Duplicate Browsing Feature Cards,2026-05-23-landing-page-rewrite,removed,,0,,2026-05-23-landing-page-rewrite
+landing-page,Product Value Feature Links,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Application Screenshot Slot,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Pricing Teaser Indicator,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Hero Copy and Brand Casing,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Landing Page CTA Target Paths,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Performance,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Security / Adblocker Suppression,2026-05-23-landing-page-rewrite,,,1,,2026-05-23-landing-page-rewrite
+paywall-nudges,Direct hard wall inline alert without comparison matrix,2026-05-24-progressive-paywall-nudges,removed,,0,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Progressive Warning Thresholds (Soft & Loud),2026-05-24-progressive-paywall-nudges,,,3,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,100% Hard Wall Block Enforcement,2026-05-24-progressive-paywall-nudges,,,1,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Performance,2026-05-24-progressive-paywall-nudges,,,1,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Security,2026-05-24-progressive-paywall-nudges,,,1,,2026-05-24-progressive-paywall-nudges
+dashboard-functionality,Static Links columns without data-query triggers,2026-05-24-authed-home-dashboard,removed,,0,,2026-05-24-authed-home-dashboard
+dashboard-functionality,Authed Home Dashboard Conversion,2026-05-24-authed-home-dashboard,,,4,,2026-05-24-authed-home-dashboard
+dashboard-functionality,Smart Contextual Upgrade Nudges,2026-05-24-authed-home-dashboard,,,4,,2026-05-24-authed-home-dashboard
+dashboard-functionality,/home Route View Layout,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
+dashboard-functionality,Performance,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
+dashboard-functionality,Security,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
+account-upgrade-cta,"""View pricing plans"" Underlined Text Link",2026-05-24-f07-account-cta,removed,,0,,2026-05-24-f07-account-cta
+account-upgrade-cta,Dynamic Upgrade CTA Button,2026-05-24-f07-account-cta,,,2,,2026-05-24-f07-account-cta
+account-upgrade-cta,Pricing Query Parameter Validation,2026-05-24-f07-account-cta,,,1,,2026-05-24-f07-account-cta
+account-upgrade-cta,/account Tier Layout Hierarchy,2026-05-24-f07-account-cta,,,1,,2026-05-24-f07-account-cta
+account-upgrade-cta,Security & Access Control,2026-05-24-f07-account-cta,,,1,,2026-05-24-f07-account-cta
+home-dashboard-navigation,Usage tiles are non-interactive summary containers,2026-05-24-issue-469-dashboard-usage-tiles-links,removed,,0,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Dashboard usage tiles support full-link navigation,2026-05-24-issue-469-dashboard-usage-tiles-links,,,2,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Dashboard keeps duplicate navigation affordances,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Performance,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Security,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Reliability,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+register-benefits-sidebar-spec,Register Benefits Sidebar,2026-05-24-register-benefits-sidebar,,,3,,2026-05-24-register-benefits-sidebar
+register-benefits-sidebar-spec,Legal Consent Microcopy,2026-05-24-register-benefits-sidebar,,,1,,2026-05-24-register-benefits-sidebar
+register-benefits-sidebar-spec,Customizable Auth Layout Wrapper Sizing,2026-05-24-register-benefits-sidebar,,,1,,2026-05-24-register-benefits-sidebar
+register-benefits-sidebar-spec,Performance,2026-05-24-register-benefits-sidebar,,,1,,2026-05-24-register-benefits-sidebar
+register-benefits-sidebar-spec,Security,2026-05-24-register-benefits-sidebar,,,1,,2026-05-24-register-benefits-sidebar
+recipe-verification-deferral,Unverified user access to recipe creation,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Pending recipe saved on unverified submit,2026-05-29-defer-email-verification,,,3,,2026-05-29-defer-email-verification
+recipe-verification-deferral,PostSubmitVerifyGate component,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,publishPendingRecipes service,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Email verification triggers automatic recipe publishing,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Recipe list query — exclude pending recipes from non-owner views,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Recipe byId — non-owners blocked from pending recipes,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Usage count — pending recipes excluded from tier limit,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Taxonomy counts — exclude pending recipes,2026-05-29-defer-email-verification,,,1,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Security,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+recipe-verification-deferral,Reliability,2026-05-29-defer-email-verification,,,2,,2026-05-29-defer-email-verification
+ci-parallelism,Sequential execution of E2E and integration suites in a single runner job,2026-05-31-parallel-ci-pipeline,removed,,0,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Separated CI test suite filters,2026-05-31-parallel-ci-pipeline,,,2,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,CI Workflow Execution Order,2026-05-31-parallel-ci-pipeline,,,2,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Performance (CI Throughput),2026-05-31-parallel-ci-pipeline,,,1,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Reliability (Codacy Coverage Sync),2026-05-31-parallel-ci-pipeline,,,1,,2026-05-31-parallel-ci-pipeline
+onboarding,Collaborator Onboarding State Tracking,2026-06-02-cookbook-collaborator-onboarding,,,2,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Welcome Onboarding Dialog,2026-06-02-cookbook-collaborator-onboarding,,,2,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Cookbook Fetching Query (`cookbooks.byId`),2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Performance,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Security,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Reliability,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+recipe-share,Recipe Details Page Actions Layout,2026-06-03-add-recipe-share-button,,,1,,2026-06-03-add-recipe-share-button
+email-templates,Primitive plain HTML verification/reset messages,2026-06-04-react-email-templates,removed,,0,,2026-06-04-react-email-templates
+email-templates,Reusable Email Layout & Styling System,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
+email-templates,Specialized Tier Notification Emails,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
+email-templates,Auth Verification and Password Reset Emails,2026-06-04-react-email-templates,,,2,,2026-06-04-react-email-templates
+email-templates,Reliability,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
+email-templates,Performance,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
+email-notifications,Static Tier Change Wording,2026-06-05-email-notifications-tier-changes,removed,,0,,2026-06-05-email-notifications-tier-changes
+email-notifications,Dynamic Tier Email Variants,2026-06-05-email-notifications-tier-changes,,,4,,2026-06-05-email-notifications-tier-changes
+email-notifications,Admin setTier Email Trigger,2026-06-05-email-notifications-tier-changes,,,1,,2026-06-05-email-notifications-tier-changes
+email-notifications,Performance,2026-06-05-email-notifications-tier-changes,,,1,,2026-06-05-email-notifications-tier-changes
+email-notifications,Security,2026-06-05-email-notifications-tier-changes,,,1,,2026-06-05-email-notifications-tier-changes
+email-notifications,Reliability,2026-06-05-email-notifications-tier-changes,,,1,,2026-06-05-email-notifications-tier-changes
+print_view_collaborator_footer,None,2026-06-06-print-collab-footer,removed,,0,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Cookbook Print Credits Footer,2026-06-06-print-collab-footer,,,2,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Recipe Print Metadata Line,2026-06-06-print-collab-footer,,,2,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Performance,2026-06-06-print-collab-footer,,,1,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Security,2026-06-06-print-collab-footer,,,1,,2026-06-06-print-collab-footer
+source-selector,Personal Source Name field rendering,2026-06-15-reveal-private-source-name-input,,,2,,2026-06-15-reveal-private-source-name-input
+source-selector,personalSourceName callbacks,2026-06-15-reveal-private-source-name-input,,,1,,2026-06-15-reveal-private-source-name-input
+source-selector,sourcesRouter output schema,2026-06-15-reveal-private-source-name-input,,,1,,2026-06-15-reveal-private-source-name-input
+source-selector,Performance,2026-06-18-recipe-form-personal-source-name,,,1,,2026-06-18-recipe-form-personal-source-name
+source-selector,Accessibility,2026-06-15-reveal-private-source-name-input,,,1,,2026-06-15-reveal-private-source-name-input
+source-selector,Client-side personalSourceName persistence,2026-06-18-recipe-form-personal-source-name,,,2,,2026-06-18-recipe-form-personal-source-name
+source-selector,Security,2026-07-09-recipe-form-source-picker,,,0,,2026-07-09-recipe-form-source-picker
+source-selector,Reliability,2026-06-18-recipe-form-personal-source-name,,,0,,2026-06-18-recipe-form-personal-source-name
+source-selector,Personal Source Name field rendering (SourceSelector),2026-07-09-recipe-form-source-picker,removed,,0,,2026-07-09-recipe-form-source-picker
+source-selector,personalSourceName callbacks (SourceSelector),2026-07-09-recipe-form-source-picker,removed,,0,,2026-07-09-recipe-form-source-picker
+source-selector,sourcesRouter output schema requirement ownership (SourceSelector),2026-07-09-recipe-form-source-picker,removed,,0,,2026-07-09-recipe-form-source-picker
+source-selector,Client-side personalSourceName persistence (SourceSelector),2026-07-09-recipe-form-source-picker,removed,,0,,2026-07-09-recipe-form-source-picker
+recipe-source-layout,Performance,2026-06-20-recipe-detail-personal-source,,,1,,2026-06-20-recipe-detail-personal-source
+audit-log-list,`admin.auditLog.list` tRPC procedure,2026-06-28-admin-audit-log-viewer,,,6,,2026-06-28-admin-audit-log-viewer
+audit-log-list,`/admin/audit` route,2026-06-28-admin-audit-log-viewer,,,6,,2026-06-28-admin-audit-log-viewer
+audit-log-list,"""View audit log"" links in `/admin/users`",2026-06-28-admin-audit-log-viewer,,,2,,2026-06-28-admin-audit-log-viewer
+audit-log-list,"""Audit Log"" nav link in `AdminLayout`",2026-06-28-admin-audit-log-viewer,,,2,,2026-06-28-admin-audit-log-viewer
+audit-log-list,Security,2026-06-28-admin-audit-log-viewer,,,0,,2026-06-28-admin-audit-log-viewer
+audit-log-list,Performance,2026-06-28-admin-audit-log-viewer,,,1,,2026-06-28-admin-audit-log-viewer
+audit-log-list,Reliability,2026-06-28-admin-audit-log-viewer,,,1,,2026-06-28-admin-audit-log-viewer
+print-instruction-numbering,Print output renders instruction step text flush left,2026-07-06-remove-print-instruction-numbering,,,1,,2026-07-06-remove-print-instruction-numbering
+recipe-source-picker,Performance,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Security,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Reliability,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+theme-system,Logged-in users' theme is reconciled against a server-persisted value after hydration,2026-07-17-user-settings-preferences,,,3,,2026-07-17-user-settings-preferences
+theme-system,Performance,2026-07-17-user-settings-preferences,,,1,,2026-07-17-user-settings-preferences
+private-notes-visual-integration,Performance,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Security,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Reliability,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+print-preferences,Security,2026-10-24-customize-recipe-print-header-footer,,,0,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Reliability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Operability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Performance,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+e2e-test-reliability,Security,2026-09-30-share-my-library-account-section,,,1,,2026-09-30-share-my-library-account-section
+library-sharing,Granting library access,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Recipient visibility,2026-09-30-share-my-library,,,5,,2026-09-30-share-my-library
+library-sharing,Read-only enforcement,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Adding shared recipes to own cookbooks,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Revoking a share,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Tier downgrade suspends shares,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Unavailable shared entries,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Hidden content stays hidden,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Managing shares,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Quota displays exclude shared content,2026-09-30-share-my-library,,,1,,2026-09-30-share-my-library
+library-sharing,Content visibility filtering,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Request context composition,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Performance,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
