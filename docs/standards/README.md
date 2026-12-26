@@ -22,7 +22,6 @@ Centralized guidelines for development, code quality, testing, analysis, and sec
 
 Tool-specific configurations and invocation details live in `.github/instructions/`:
 - `.github/instructions/codacy.instructions.md` — Codacy integration  
-- `.github/instructions/snyk_rules.instructions.md` — Snyk integration
 - `.github/instructions/markdown.instructions.md` — Markdown linting
 
 These files reference the standards here for behavioral guidelines.

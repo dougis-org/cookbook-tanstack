@@ -129,8 +129,7 @@ See [Analysis & Security Standards](./docs/standards/analysis-and-security.md) f
 - Vulnerability remediation
 
 Tool configs in `.github/instructions/`:
-- [Codacy integration](./github/instructions/codacy.instructions.md)
-- [Snyk integration](./github/instructions/snyk_rules.instructions.md)
+- [Codacy integration](./.github/instructions/codacy.instructions.md)
 
 ### Markdown Quality
 When editing `.md` files:
