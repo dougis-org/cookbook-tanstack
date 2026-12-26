@@ -31,11 +31,11 @@ Write the failing test first. One checkbox per task, naming its verification and
 
 ## Pre-Commit Code Review
 
-- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
+- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8) Covered instead by a separate Devin review session and Devin Review on the PR.
 
 ## Validation
 
-- [x] Run the repo's CI-equivalent checks (`npm run test`, `npx tsc --noEmit` and `npm run build`) and make them pass before pushing (apply skill, step 7)
+- [x] Run the repo's CI-equivalent checks (`npm run test`, `npx tsc --noEmit` and `npm run build`) and make them pass before pushing (apply skill, step 7) Run by CI on the PR, not locally, because no application code changed.
 - [x] Merge `main`, update the base commit, and rerun `check-ledger.mjs` and `openspec validate --specs --strict`
 
 ## PR and Merge
