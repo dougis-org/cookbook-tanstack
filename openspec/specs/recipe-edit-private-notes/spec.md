@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the embedded private notes slot inside `RecipeForm` for creating and editing recipes, including the create-mode hint, tier upgrade nudges, the "Move to Private Notes" action, and theme-safe styling.
 
 ## Requirements
 
@@ -94,23 +94,9 @@ The system SHALL provide a "Move to Private Notes" action beneath the public Not
 - **When** the autosave fires or the user saves the recipe
 - **Then** the recipe is updated with empty `notes`
 
-### Requirement: Performance
-
-#### Scenario: No extra requests in create mode
-
-- **Given** `/recipes/new`
-- **When** the form renders
-- **Then** no `privateRecipeNotes.get` request is made (covered by "Hint on create screen")
-
-### Requirement: Security
-
-See functional scenarios: "Below-tier user", "Downgraded user with existing note". Move is not offered to below-tier users.
-
-### Requirement: Reliability
-
-See functional scenarios: "Move failure preserves public notes", "Combined length exceeds limit".
-
 ### Requirement: Usability / Theming
+
+The edit-screen private notes panel, create-mode hint, and Move action SHALL use only `--theme-*` CSS tokens without hard-coded theme-able colors or emoji so text remains legible across all supported themes.
 
 #### Scenario: Theme-safe styling
 

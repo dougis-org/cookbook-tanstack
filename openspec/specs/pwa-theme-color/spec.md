@@ -82,13 +82,9 @@ The SSR `theme-color` meta fallback (`#0f172a`) and the init script SHALL NOT ca
 - **When** the page loads and hydrates
 - **Then** no hydration mismatch warning is logged and the meta matches the active theme
 
-### Requirement: Performance
-
-#### Scenario: No flash of wrong chrome color
-
-- See functional scenario: Stored theme color before first paint.
-
 ### Requirement: Security
+
+The inline theme-init script generator SHALL escape `<` as `\u003c` when serializing the theme color map into `<script>` content.
 
 #### Scenario: Serialized map is injection-safe
 

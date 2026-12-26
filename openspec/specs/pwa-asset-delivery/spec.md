@@ -4,8 +4,6 @@
 
 Define how the PWA files (service worker, manifest, offline page, icons) are delivered over HTTP by the production Nitro server so browsers install and update them reliably, without authentication or redirects.
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-12-12-pwa-headers/design.md) document, not a replacement.
-
 ## Requirements
 
 ### Requirement: Service worker header contract
@@ -107,16 +105,6 @@ The system SHALL define the PWA header rules in one importable module consumed b
 - **Given** the module `src/lib/pwa-headers.ts`
 - **When** a Vitest test imports it
 - **Then** it exposes rules for `/sw.js`, `/manifest.webmanifest`, `/offline.html`, `/icons/**` matching the values above, and `vite.config.ts` passes the same object to `nitro({ routeRules })`
-
-### Requirement: Old-host worker unregister path is documented
-
-The system SHALL document how users and support unregister a worker registered under the old host after the primary-domain migration.
-
-#### Scenario: Unregister path documented
-
-- **Given** the merged change
-- **When** a reader opens the PR description or the docs note
-- **Then** it lists the DevTools steps and the `getRegistrations().then(...unregister())` snippet
 
 ### Requirement: PWA assets are public and leak no session state
 

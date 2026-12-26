@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the visual integration of `PrivateRecipeNotes` with the `RecipeDetail` card on the recipe detail page so both render as a single continuous, theme-consistent surface while keeping the interactive notes widget hidden in print output.
 
 ## Requirements
 
@@ -80,4 +80,18 @@ themes (`dark`, `dark-greens`, `light-cool`, `light-warm`).
   is not visually broken (no hard mismatched-color line, no illegible
   contrast) in any of the four themes
 
-See [design.md](../../changes/archive/2026-08-08-stitch-private-notes-into-recipe-card/design.md) and [tasks.md](../../changes/archive/2026-08-08-stitch-private-notes-into-recipe-card/tasks.md) for the change that introduced this requirement.
+### Requirement: PrivateRecipeNotes hidden from print output
+
+The `PrivateRecipeNotes` wrapper SHALL carry `print:hidden` so the on-screen
+widget is omitted from printed output while saved notes print only via
+`RecipeDetail`'s "Personal Notes" section.
+
+#### Scenario: Print output is unaffected
+
+- **Given** a recipe with a saved private note, printed via the browser
+  print dialog
+- **When** the page is rendered for print
+- **Then** `PrivateRecipeNotes` remains absent from print output (`print:hidden`
+  unchanged) and the private note continues to reach print only via
+  `RecipeDetail`'s existing `personalNote` prop / "Personal Notes" print
+  section

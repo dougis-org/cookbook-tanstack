@@ -70,13 +70,9 @@ The worker SHALL NOT call `respondWith` for non-GET requests, cross-origin reque
 - **When** Cache Storage is inspected
 - **Then** it contains only `cookbook-shell-v1` with only offline assets
 
-### Requirement: Security
-
-#### Scenario: Access control
-
-- See functional scenario: No authenticated content in Cache Storage
-
 ### Requirement: Reliability
+
+The service worker update and cache-cleanup model SHALL support deploying a self-unregistering kill-switch `sw.js` that unregisters clients and deletes all `cookbook-*` caches on the next update check.
 
 #### Scenario: Recovery behavior
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how blank lines in recipe ingredients and instructions render as visual spacers on the recipe detail view without disrupting step numbering or serving-size quantity scaling.
 
 ## Requirements
 

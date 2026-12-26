@@ -82,6 +82,8 @@ The app SHALL return HTTP 200 for `/manifest.webmanifest` with a JSON body whose
 
 ### Requirement: Reliability
 
+The automated test suite SHALL detect drift between the `dark` theme `--theme-bg` token and the manifest's `theme_color` and `background_color` values.
+
 #### Scenario: Drift guard
 
 - **Given** a future change to the `dark` theme `--theme-bg`
