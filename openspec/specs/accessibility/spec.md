@@ -1,6 +1,5 @@
 # accessibility Specification
 
-## Purpose
 
 Defines ARIA semantics, keyboard navigation, and outside-click dismissal behavior for the sidebar theme selector dropdown so it is fully operable without a mouse.
 
