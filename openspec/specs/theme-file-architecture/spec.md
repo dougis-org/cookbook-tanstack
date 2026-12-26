@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the per-file theme CSS architecture under `src/styles/themes/`, the required `--theme-shadow-*` token contract, and `@import` delegation from `src/styles.css`.
 
 ## Requirements
 
@@ -54,26 +54,12 @@ The system SHALL import theme files rather than defining `html.dark` / `html.lig
 - **When** a developer reads the file
 - **Then** it contains `@import` statements for each theme file and base body/code styles, but no `html.<theme-name>` blocks
 
-### Requirement: Reliability — dark theme unaffected by architecture change
-
-#### Scenario: Existing dark theme E2E tests pass without modification
-
-- **Given** the dark theme CSS has been extracted to `src/styles/themes/dark.css`
-- **When** the full E2E test suite runs with dark theme active
-- **Then** all previously passing dark theme tests continue to pass
-
-### Requirement: Reliability — print isolation unaffected
-
-#### Scenario: PrintLayout override still works after architecture change
-
-- **Given** `PrintLayout` overrides `--theme-bg` to `white` via inline style
-- **When** a cookbook print route is visited with `light-cool` active
-- **Then** the print wrapper background resolves to white (existing E2E print isolation test passes)
-
 ### Requirement: Performance — build succeeds with `@import` theme files
+
+The production CSS build SHALL compile `@import`-ed theme files in `src/styles.css` without Tailwind parsing errors.
 
 #### Scenario: Production build completes without Tailwind parsing errors
 
 - **Given** `src/styles.css` uses `@import` to load theme files
 - **When** `npm run build` is executed
-- **Then** the build completes without CSS parsing errors and the bundled CSS contains the correct token definitions for both themes
+- **Then** the build completes without CSS parsing errors and the bundled CSS contains the token definitions for all imported themes
