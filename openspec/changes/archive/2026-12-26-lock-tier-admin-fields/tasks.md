@@ -27,7 +27,7 @@ Ownership: Implementer: assigned agent | Reviewer(s): separate Devin review sess
 ## PR and Merge
 
 - [x] Open the PR and link COOK-423
-- [ ] Drive it to merge with the `pr-reviewer` skill
+- [x] Drive it to merge with the `pr-reviewer` skill
 
 ## Traceability
 
@@ -35,4 +35,4 @@ Ownership: Implementer: assigned agent | Reviewer(s): separate Devin review sess
 
 ## Post-Merge
 
-- [ ] Run `/opsx:archive`
+- [x] Run `/opsx:archive`
