@@ -1456,3 +1456,7 @@ library-sharing,Content visibility filtering,2026-09-30-share-my-library,replace
 library-sharing,Request context composition,2026-09-30-share-my-library,replaced,,2,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
 library-sharing,Performance,2026-09-30-share-my-library,replaced,,2,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
 readme-update,README describes the current integrations and stack,main,reworded,README describes the current integrations and stack,0,1,"README.md; the original spec was plain lists with no requirement heading, now stated as one requirement"
+openspec-shared-tooling,Copied files match the pinned version,main,kept,Copied files match the pinned version,1,1,openspec/changes/archive/2026-12-26-update-openspec-shared
+openspec-shared-tooling,Copied skills have valid metadata,main,kept,Copied skills have valid metadata,1,1,openspec/changes/archive/2026-12-26-update-openspec-shared
+openspec-shared-tooling,Installs keep local files,main,kept,Installs keep local files,1,1,openspec/changes/archive/2026-12-26-update-openspec-shared
+openspec-shared-tooling,References to shared tooling resolve,main,kept,References to shared tooling resolve,1,1,openspec/changes/archive/2026-12-26-update-openspec-shared
