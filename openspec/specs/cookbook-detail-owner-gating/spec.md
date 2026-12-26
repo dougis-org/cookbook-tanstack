@@ -31,9 +31,9 @@ The cookbook detail page SHALL hide the **Edit** and **Delete** header buttons w
 - **THEN** the Edit button is visible
 - **AND** the Delete button is visible
 
-### Requirement: Owner-only Add Recipe control hidden from non-owners
+### Requirement: Add Recipe control hidden from users without edit access
 
-The cookbook detail page SHALL hide the **Add Recipe** button and the empty-state **Add your first recipe** CTA when the current user is not the cookbook owner.
+The cookbook detail page SHALL hide the **Add Recipe** button and the empty-state **Add your first recipe** CTA when the current user is neither the cookbook owner nor an editor collaborator.
 
 #### Scenario: Add Recipe button hidden when logged out
 
@@ -41,21 +41,21 @@ The cookbook detail page SHALL hide the **Add Recipe** button and the empty-stat
 - **WHEN** an unauthenticated user visits that cookbook's detail page
 - **THEN** the Add Recipe button is not visible
 
-#### Scenario: Add Recipe button hidden for non-owner
+#### Scenario: Add Recipe button hidden for user without edit access
 
-- **GIVEN** a public cookbook created by user A
+- **GIVEN** a public cookbook created by user A, on which user B is not an editor collaborator
 - **WHEN** user B visits that cookbook's detail page
 - **THEN** the Add Recipe button is not visible
 
-#### Scenario: Add Recipe button visible for owner
+#### Scenario: Add Recipe button visible for owner or editor
 
-- **GIVEN** a cookbook created by the current user
-- **WHEN** the owner visits their cookbook's detail page
+- **GIVEN** a cookbook that the current user owns or is an editor collaborator on
+- **WHEN** that user visits the cookbook's detail page
 - **THEN** the Add Recipe button is visible
 
-### Requirement: Recipe row owner controls hidden from non-owners
+### Requirement: Recipe row edit controls hidden from users without edit access
 
-The cookbook detail page SHALL render a static (non-draggable) recipe list for non-owners, with no drag handles or Remove buttons.
+The cookbook detail page SHALL render a static (non-draggable) recipe list for users who are neither the owner nor an editor collaborator, with no drag handles or Remove buttons.
 
 #### Scenario: Drag handle and Remove button hidden when logged out
 
@@ -64,16 +64,16 @@ The cookbook detail page SHALL render a static (non-draggable) recipe list for n
 - **THEN** no drag handle (aria-label "Drag to reorder") is visible
 - **AND** no Remove button (aria-label "Remove …") is visible
 
-#### Scenario: Drag handle and Remove button hidden for non-owner
+#### Scenario: Drag handle and Remove button hidden for user without edit access
 
-- **GIVEN** a public cookbook created by user A, containing at least one recipe
+- **GIVEN** a public cookbook created by user A, containing at least one recipe, on which user B is not an editor collaborator
 - **WHEN** user B visits that cookbook's detail page
 - **THEN** no drag handle is visible
 - **AND** no Remove button is visible
 
-#### Scenario: Drag handle and Remove button visible for owner
+#### Scenario: Drag handle and Remove button visible for owner or editor
 
-- **GIVEN** a cookbook created by the current user, containing at least one recipe
-- **WHEN** the owner visits their cookbook's detail page
+- **GIVEN** a cookbook that the current user owns or is an editor collaborator on, containing at least one recipe
+- **WHEN** that user visits the cookbook's detail page
 - **THEN** drag handles are visible
 - **AND** Remove buttons are visible

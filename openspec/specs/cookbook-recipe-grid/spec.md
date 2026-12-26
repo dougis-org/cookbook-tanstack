@@ -47,26 +47,26 @@ Each recipe card SHALL display the recipe's 1-based position within its chapter 
 - **WHEN** a cookbook with no chapters is viewed
 - **THEN** recipes are numbered sequentially from 1
 
-### Requirement: Owner drag handle on card
-Recipe cards rendered for the cookbook owner SHALL include an explicit drag handle button on the left of the card body (below the image). The handle SHALL use `GripVertical` icon, `cursor-grab` styling, and `aria-label="Drag to reorder"`.
+### Requirement: Drag handle on card for owners and editors
+Recipe cards rendered for the cookbook owner or an editor collaborator SHALL include an explicit drag handle button on the left of the card body (below the image). The handle SHALL use `GripVertical` icon, `cursor-grab` styling, and `aria-label="Drag to reorder"`.
 
-#### Scenario: Owner sees drag handle on each card
-- **WHEN** the authenticated owner views a cookbook detail page with at least one recipe
+#### Scenario: Owner or editor sees drag handle on each card
+- **WHEN** the owner or an editor collaborator views a cookbook detail page with at least one recipe
 - **THEN** each recipe card has a drag handle button with `aria-label="Drag to reorder"`
 
-#### Scenario: Non-owner sees no drag handle
-- **WHEN** a non-owner views a cookbook detail page
+#### Scenario: User without edit access sees no drag handle
+- **WHEN** a user who is neither the owner nor an editor collaborator views a cookbook detail page
 - **THEN** no drag handle is rendered on any card
 
-### Requirement: Owner remove button on card
-Recipe cards rendered for the cookbook owner SHALL include a remove button overlaid at the top-right corner of the card. The button SHALL be hidden by default and revealed on card hover. It SHALL carry `aria-label="Remove <recipe name>"`.
+### Requirement: Remove button on card for owners and editors
+Recipe cards rendered for the cookbook owner or an editor collaborator SHALL include a remove button overlaid at the top-right corner of the card. The button SHALL be hidden by default and revealed on card hover. It SHALL carry `aria-label="Remove <recipe name>"`.
 
-#### Scenario: Owner sees remove button on hover
-- **WHEN** the authenticated owner hovers over a recipe card
+#### Scenario: Owner or editor sees remove button on hover
+- **WHEN** the owner or an editor collaborator hovers over a recipe card
 - **THEN** a remove button appears at the top-right of the card with `aria-label="Remove <recipe name>"`
 
-#### Scenario: Non-owner sees no remove button
-- **WHEN** a non-owner views a cookbook detail page
+#### Scenario: User without edit access sees no remove button
+- **WHEN** a user who is neither the owner nor an editor collaborator views a cookbook detail page
 - **THEN** no remove button is rendered on any card
 
 ### Requirement: Drag-and-drop reordering works in grid layout

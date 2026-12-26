@@ -16,14 +16,7 @@ The system SHALL provide a `CookbookAlphaIndex` component that accepts a
 by name, groups them under first-letter section labels (A, B, C…), and renders
 each entry with a cookbook position reference sourced from `buildPageMap()`
 using the shared display-ordered recipe list. Recipes whose names do not begin
-with an ASCII letter SHALL be grouped under a `#` section. All letter labels
-and recipe rows SHALL be rendered as items within a single shared list, so that
-column flow is continuous across letter boundaries. Letter labels SHALL NOT be
-rendered as `<h3>` heading elements; they SHALL be styled `<li>` elements
-within the flat list. On screens at the `sm` breakpoint (≥ 640px) and above,
-the shared flat list SHALL render in two columns. On screens narrower than
-`sm`, it SHALL render in a single column. Printed output SHALL always render in
-two columns regardless of screen width.
+with an ASCII letter SHALL be grouped under a `#` section.
 
 #### Scenario: Recipes are sorted and grouped by first letter
 
@@ -47,6 +40,13 @@ two columns regardless of screen width.
 - **WHEN** `CookbookAlphaIndex` is rendered with an empty recipes array
 - **THEN** no index content is rendered
 
+### Requirement: Letter labels and recipe rows share one list
+
+All letter labels and recipe rows SHALL be rendered as items within a single
+shared list, so that column flow is continuous across letter boundaries. Letter
+labels SHALL NOT be rendered as `<h3>` heading elements; they SHALL be styled
+`<li>` elements within the flat list.
+
 #### Scenario: Letter labels and recipe rows share a single column flow when printed
 
 - **WHEN** the index is printed with multiple letter groups
@@ -57,6 +57,13 @@ two columns regardless of screen width.
 
 - **WHEN** the browser would place a letter label as the last item in a column with no recipe rows beneath it
 - **THEN** the letter label flows to the next column along with its first recipe row
+
+### Requirement: Alphabetical index column count
+
+On screens at the `sm` breakpoint (≥ 640px) and above, the shared flat list
+SHALL render in two columns. On screens narrower than `sm`, it SHALL render in a
+single column. Printed output SHALL always render in two columns regardless of
+screen width.
 
 #### Scenario: Alpha Index renders in 2 columns on screens at sm breakpoint and above
 
