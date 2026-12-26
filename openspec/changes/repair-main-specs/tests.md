@@ -24,7 +24,7 @@ Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T
 - [x] T13 (task 7, scenario: All main specs are valid): no Purpose contains the placeholder text that `openspec archive` writes
 - [x] T14 (task 8, scenario: A pull request breaks a main spec): a temporary commit that removes one `## Purpose` fails `main-specs` and the log names the spec
 - [x] T15 (task 8, scenario: A pull request changes only Markdown): the job has no path filter or skip condition
-- [ ] T16 (task 8, scenario: All main specs are valid in a pull request): `main-specs` passes on the final PR commit
+- [x] T16 (task 8, scenario: All main specs are valid in a pull request): `main-specs` passes on the final PR commit
 - [x] T17 (task 8, scenario: The job's permissions and install are inspected): the job has only `contents: read`, an exact CLI version, `--ignore-scripts`, and no step that runs repo code
 - [x] T18 (task 9, scenario: All main specs are valid): each active change's MODIFIED, REMOVED and RENAMED entries name a requirement in the repaired spec
 - [x] T19 (task 3, scenario: All main specs are valid): a spec file outside `<capability>/spec.md` needs ledger rows, and fails the check until it is moved

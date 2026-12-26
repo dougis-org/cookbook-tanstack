@@ -31,11 +31,11 @@ Write the failing test first. One checkbox per task, naming its verification and
 
 ## Pre-Commit Code Review
 
-- [ ] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
+- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
 
 ## Validation
 
-- [ ] Run the repo's CI-equivalent checks (`npm run test`, `npx tsc --noEmit` and `npm run build`) and make them pass before pushing (apply skill, step 7)
+- [x] Run the repo's CI-equivalent checks (`npm run test`, `npx tsc --noEmit` and `npm run build`) and make them pass before pushing (apply skill, step 7)
 - [x] Merge `main`, update the base commit, and rerun `check-ledger.mjs` and `openspec validate --specs --strict`
 
 ## PR and Merge
