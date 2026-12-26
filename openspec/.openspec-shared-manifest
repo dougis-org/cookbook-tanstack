@@ -6,6 +6,10 @@
 .agent/skills/openspec-propose
 .agent/skills/openspec-review-code
 .agent/skills/pr-reviewer
+.agent/workflows/opsx-apply.md
+.agent/workflows/opsx-archive.md
+.agent/workflows/opsx-explore.md
+.agent/workflows/opsx-propose.md
 .agents/skills/get-next-project-issue
 .agents/skills/issue-tracker
 .agents/skills/openspec-apply-change
@@ -14,10 +18,6 @@
 .agents/skills/openspec-propose
 .agents/skills/openspec-review-code
 .agents/skills/pr-reviewer
-.agent/workflows/opsx-apply.md
-.agent/workflows/opsx-archive.md
-.agent/workflows/opsx-explore.md
-.agent/workflows/opsx-propose.md
 .claude/commands/opsx/apply.md
 .claude/commands/opsx/archive.md
 .claude/commands/opsx/explore.md
