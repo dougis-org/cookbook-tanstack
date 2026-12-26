@@ -130,23 +130,22 @@ Files Changed: 12
 ---
 ACCEPTANCE CRITERIA COVERAGE:
 ✅ AC#1: Agent file exists at .github/agents/ticket-orchestrator.agent.md
-✅ AC#2: Prompt file exists at .github/prompts/orchestrate-ticket.prompt.md
-✅ AC#3: Ticket platform agnostic (GitHub/Jira support)
-✅ AC#4: Quality enforcement (refuses to advance on failures)
-✅ AC#5: Sequential workflow execution
-✅ AC#6: Sub-agent delegation via runSubagent
-✅ AC#7: Human checkpoint (Plan) with required info
-✅ AC#8: Human checkpoint (PR) with required info
-✅ AC#9: Approval flow advances workflow
-✅ AC#10: Rejection flow routes to sub-agent
-✅ AC#11: Sub-agent completion expectations documented
-✅ AC#12: State tracking (persistence & phases)
-✅ AC#13: State visibility command
-✅ AC#14: State resumption from saved phase
-✅ AC#15: Stage review of prior outputs
-✅ AC#16: Configurable retry count
+✅ AC#2: Ticket platform agnostic (GitHub/Jira support)
+✅ AC#3: Quality enforcement (refuses to advance on failures)
+✅ AC#4: Sequential workflow execution
+✅ AC#5: Sub-agent delegation via runSubagent
+✅ AC#6: Human checkpoint (Plan) with required info
+✅ AC#7: Human checkpoint (PR) with required info
+✅ AC#8: Approval flow advances workflow
+✅ AC#9: Rejection flow routes to sub-agent
+✅ AC#10: Sub-agent completion expectations documented
+✅ AC#11: State tracking (persistence & phases)
+✅ AC#12: State visibility command
+✅ AC#13: State resumption from saved phase
+✅ AC#14: Stage review of prior outputs
+✅ AC#15: Configurable retry count
 
-Coverage: 16/16 (100%)
+Coverage: 15/15 (100%)
 
 ---
 TEST RESULTS SUMMARY:
@@ -473,10 +472,7 @@ Workflow Phases:
 
 Deliverables:
 - ✅ Agent file: .github/agents/ticket-orchestrator.agent.md
-- ✅ Prompt file: .github/prompts/orchestrate-ticket.prompt.md
 - ✅ Include files: orchestrator-state-management.md, human-checkpoint-protocol.md
-- ✅ Test suite: .github/prompts/__tests__/orchestrate-ticket.test.md
-- ✅ Test data: .github/prompts/test-data/orchestrator-scenarios.json
 - ✅ Documentation updates: README, TICKET_FLOW
 
 Quality Gates:
