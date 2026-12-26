@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the custom inline SVG `LogoMark` brand mark component and its usage in the landing page hero and application header chrome with automatic theme-color inheritance.
 
 ## Requirements
 
@@ -36,7 +36,9 @@ The system SHALL render the custom brand mark instead of the Lucide ChefHat icon
 - **When** the header navigation mounts
 - **Then** both the desktop branding link and the mobile drawer sidebar render the custom Open Book + Steam brand mark.
 
-### Requirement: Performance
+### Requirement: Static inline SVG rendering of brand mark
+
+The system SHALL render the `LogoMark` brand mark as an inline SVG during initial render without asynchronous asset fetching.
 
 #### Scenario: Latency and bundle impact
 
@@ -45,6 +47,8 @@ The system SHALL render the custom brand mark instead of the Lucide ChefHat icon
 - **Then** the brand mark SVG is rendered statically in the initial HTML paint without any async JS network fetch.
 
 ### Requirement: Operability (Theming)
+
+The system SHALL style `LogoMark` strokes using `currentColor` so the brand mark inherits active theme colors automatically.
 
 #### Scenario: Theme responsiveness
 

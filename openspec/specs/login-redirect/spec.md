@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `/auth/login` route's `reason` and `from` search parameter validation, contextual redirect banner display, post-login navigation, and open-redirect prevention.
 
 ## Requirements
 
@@ -58,15 +58,17 @@ The system SHALL declare `validateSearch` on the login route to type-safely pars
 
 ### Requirement: Post-login navigation destination
 
-The system SHALL navigate to `from` (if valid relative path) instead of always navigating to `/` after login.
+The system SHALL navigate to `from` when it is a valid relative path, and otherwise navigate to `/` after successful login.
 
 #### Scenario: Default behavior preserved when no `from`
 
 - **Given** a user logs in without a `from` param
 - **When** login succeeds
-- **Then** they are taken to `/` (existing behavior preserved)
+- **Then** they are taken to `/`
 
 ### Requirement: Security — Open redirect prevention
+
+The system SHALL reject absolute URLs and protocol-relative URLs in the `from` parameter and fall back to `/` after login.
 
 #### Scenario: Absolute URL in `from` param is rejected
 
@@ -86,7 +88,9 @@ The system SHALL navigate to `from` (if valid relative path) instead of always n
 - **When** login succeeds
 - **Then** the user is navigated to `/recipes/new`
 
-### Requirement: Reliability
+### Requirement: Graceful handling of missing or malformed reason param
+
+The system SHALL render the login page without errors when the `reason` search parameter is missing or unrecognized.
 
 #### Scenario: Missing or malformed `reason` does not break login page
 
