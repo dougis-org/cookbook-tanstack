@@ -2,11 +2,7 @@
 
 ## Purpose
 
-A single, unified row of multi-select dropdown filters covering all five filter dimensions (Category, Source, Meal, Course, Preparation). Filters flow naturally based on screen width — no forced row count or collapsible "More Filters" panel. Order is controlled by a single configuration array.
-
-Supersedes: `recipe-filter-all-filters-panel` (eliminated), and partially replaces `recipe-filter-layer-ui` (Row 2 section).
-
----
+Defines the recipe list page's five multi-select dropdown filters (Category, Source, Meal, Course and Preparation): how they are laid out and ordered, how selections map to URL params and active filter badges, and how they are cleared.
 
 ## Requirements
 
@@ -104,6 +100,8 @@ The system SHALL display an active filter badge for each selected item across al
 
 ### Requirement: Clearing all filters resets all five dropdowns
 
+The system SHALL provide a "Clear all" action while any filter is active that removes every filter selection, including all five dropdown filters.
+
 #### Scenario: "Clear all" resets all filter dropdowns
-- **WHEN** a user clicks "Clear all filters"
+- **WHEN** a user clicks the "Clear all" button in the filter bar
 - **THEN** all five dropdowns return to their placeholder state, all associated URL params are cleared, and no active filter badges remain

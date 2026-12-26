@@ -1,3 +1,5 @@
+# recipe-form-image Specification
+
 ## Purpose
 
 Define how recipe forms collect, persist, clear, and clean up recipe image URLs and pending uploads.
@@ -104,3 +106,13 @@ The system SHALL NOT delete existing saved recipe images when no new pending upl
 - **WHEN** the user cancels or navigates away
 - **THEN** no DELETE request is made
 - **AND** the existing ImageKit image is unaffected
+
+### Requirement: Pending upload cleanup does not delay navigation
+
+The system SHALL send the delete request for a pending upload without waiting for its response when the user confirms leaving the form.
+
+#### Scenario: DELETE on confirmed leave is non-blocking
+
+- **GIVEN** the user has uploaded an image, has not saved, and the unsaved-changes dialog is open
+- **WHEN** the user confirms leaving and `DELETE /api/upload/:fileId` is sent
+- **THEN** navigation proceeds immediately without waiting for the delete request to finish

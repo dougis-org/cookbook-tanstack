@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the inline nudge shown in the recipe notes slot to users who cannot use private notes, with copy and a link for anonymous, below-tier and downgraded users.
 
 ## Requirements
 
@@ -50,14 +50,13 @@ The system SHALL render an inline upgrade nudge in the recipe notes slot when th
 - **Then** the CTA is rendered as an `<a>` element (via `<Link>` from `@tanstack/react-router`)
 - **And** the link has a descriptive accessible name ("Login" or "Upgrade")
 
-### Requirement: Security
+### Requirement: Security of the recipe notes upgrade nudge
 
-See functional scenarios: "Anonymous user sees login nudge", "Below-tier user sees upgrade nudge", "Downgraded user sees note-saved nudge" — each scenario asserts that no note body content is rendered. The `RecipeNotesUpgradeNudge` component accepts no `body` prop, providing a structural guarantee that note content cannot reach unentitled callers through this component.
+The `RecipeNotesUpgradeNudge` component SHALL NOT accept or render note body content, so stored notes cannot reach unentitled callers through this component.
 
-### Requirement: Performance
+#### Scenario: Component cannot receive note content
 
-No latency budget applies — component is purely static/presentational with no async operations.
-
-### Requirement: Reliability
-
-No recovery behavior applies — component has no async operations or external dependencies.
+- **Given** a caller renders `RecipeNotesUpgradeNudge` for an anonymous, below-tier or downgraded user
+- **When** the component's props are inspected
+- **Then** the only prop is `state`
+- **And** the rendered output contains only the fixed copy and link for that state

@@ -1,7 +1,7 @@
 # recipe-source-picker Specification
 
 ## Purpose
-The recipe edit/create form's Source field is a click-to-open, alphabetically-sorted dropdown (`RecipeSourcePicker`), consistent with the Category field's interaction pattern, backed by server-side pagination (`sources.listPage`) and search (`sources.search`) rather than a fully client-loaded list. It preserves the personal-source-name reveal behavior and provides a standalone "Add New Source" creation flow, replacing the retired `SourceSelector` component.
+The recipe edit/create form's Source field is a click-to-open, alphabetically-sorted dropdown (`RecipeSourcePicker`), backed by server-side pagination (`sources.listPage`) and search (`sources.search`) rather than a fully client-loaded list. It preserves the personal-source-name reveal behavior and provides a standalone "Add New Source" creation flow.
 
 ## Requirements
 
@@ -156,13 +156,3 @@ The Source dropdown's initial load SHALL be bounded to a single page (≤100 sou
 - **Given** a recipe has a `personalSourceName` set and the viewer is not authorized to see it
 - **When** the viewer's client requests the recipe's data over tRPC
 - **Then** the response does not include the `personalSourceName` value, verified at the network/response level and not merely hidden in the rendered DOM
-
-## Traceability
-
-- Component implementation: [RecipeSourcePicker.tsx](../../../src/components/recipes/RecipeSourcePicker.tsx), [PaginatedSingleSelectDropdown.tsx](../../../src/components/ui/PaginatedSingleSelectDropdown.tsx), [AddSourceModal.tsx](../../../src/components/recipes/AddSourceModal.tsx)
-- Server implementation: [sources.ts](../../../src/server/trpc/routers/sources.ts)
-- Unit and behavioral tests: [RecipeSourcePicker.test.tsx](../../../src/components/recipes/__tests__/RecipeSourcePicker.test.tsx), [PaginatedSingleSelectDropdown.test.tsx](../../../src/components/ui/__tests__/PaginatedSingleSelectDropdown.test.tsx), [AddSourceModal.test.tsx](../../../src/components/recipes/__tests__/AddSourceModal.test.tsx), [sources.test.ts](../../../src/server/trpc/routers/__tests__/sources.test.ts)
-- E2E coverage: [recipe-source-picker.spec.ts](../../../src/e2e/recipe-source-picker.spec.ts), [personal-source-privacy.spec.ts](../../../src/e2e/personal-source-privacy.spec.ts)
-- Originating change: [2026-07-09-recipe-form-source-picker](../../changes/archive/2026-07-09-recipe-form-source-picker/)
-- Design: [design.md](../../changes/archive/2026-07-09-recipe-form-source-picker/design.md)
-- Tasks: [tasks.md](../../changes/archive/2026-07-09-recipe-form-source-picker/tasks.md)

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines who can read a recipe's personal source name: it is returned only to the recipe's owner.
 
 ## Requirements
 
@@ -28,7 +28,9 @@ The system SHALL completely omit/strip `personalSourceName` from any tRPC respon
 - **When** the recipe is returned via tRPC (e.g. `byId`, `list`, or nested in a cookbook)
 - **Then** the `personalSourceName` key is completely absent from the returned object
 
-### Requirement: Performance
+### Requirement: Performance of personal source name stripping
+
+The system SHALL strip `personalSourceName` synchronously, in under 1ms per batch of recipes.
 
 #### Scenario: Latency budget
 
@@ -36,11 +38,9 @@ The system SHALL completely omit/strip `personalSourceName` from any tRPC respon
 - **When** running the shared `sanitizeRecipePersonalSource` helper on query results
 - **Then** the helper runs synchronously in under 1ms per batch
 
-### Requirement: Security
+### Requirement: Reliability of personal source name stripping
 
-See functional scenarios: "Owner viewing recipe", "Different authenticated user viewing recipe", "Anonymous visitor viewing recipe"
-
-### Requirement: Reliability
+The system SHALL strip `personalSourceName` without failing when a recipe has no usable owner.
 
 #### Scenario: Recovery behavior
 
