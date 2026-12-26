@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines Node 24 / npm 11 lockfile compatibility between CI and Docker builds so that `npm ci` succeeds deterministically during deployment.
 
 ## Requirements
 
@@ -28,15 +28,15 @@ The system SHALL include `@tanstack/query-core` as a top-level entry in `package
 
 #### Scenario: query-core is resolvable at top level
 
-- **Given** the regenerated `package-lock.json`
+- **Given** the committed `package-lock.json`
 - **When** `npm ls @tanstack/query-core` is run with Node 24 / npm 11
-- **Then** the output shows `@tanstack/query-core@5.100.6` at the top level of the dependency tree (not nested-only)
+- **Then** the output shows `@tanstack/query-core` at the top level of the dependency tree (not nested-only)
 
 #### Scenario: peer dep resolution is satisfied
 
-- **Given** `@tanstack/react-router-ssr-query` with `peerDependencies: {"@tanstack/query-core": ">=5.90.0"}`
+- **Given** `@tanstack/react-router-ssr-query` with its `@tanstack/query-core` peer dependency
 - **When** `npm ci` resolves the peer dep
-- **Then** it finds `@tanstack/query-core@5.100.6` at top level and does not attempt to install a conflicting version
+- **Then** it finds `@tanstack/query-core` at top level and does not attempt to install a conflicting version
 
 ### Requirement: CI lockfile auto-update uses Node 24
 
@@ -48,7 +48,9 @@ The system SHALL use Node 24 (npm 11) in the `build-and-test.yml` CI pipeline fo
 - **When** CI runs `npm install` on Node 24 and auto-commits the updated lockfile
 - **Then** the resulting `package-lock.json` passes `npm ci` in `node:24-alpine` Docker without error
 
-### Requirement: Reliability
+### Requirement: Reliability of lockfile-pinned deploys
+
+The system SHALL install identical dependency versions across sequential Docker builds and prevent lockfile drift from reaching production.
 
 #### Scenario: Consecutive deploys produce identical installs
 
@@ -62,7 +64,9 @@ The system SHALL use Node 24 (npm 11) in the `build-and-test.yml` CI pipeline fo
 - **When** CI (Node 24 / npm 11) runs `npm install` and detects the drift
 - **Then** CI auto-commits the npm-11-generated lockfile before the PR can merge, ensuring Docker `npm ci` will pass on deploy
 
-### Requirement: Operability
+### Requirement: Operability of lockfile drift detection in CI
+
+The system SHALL surface lockfile incompatibilities on pull requests rather than failing silently until deployment.
 
 #### Scenario: Build failure is visible before merge
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines Playwright E2E V8 browser coverage collection using `@bgotink/playwright-coverage`, LCOV output generation at `e2e-coverage/lcov.info`, and gitignore exclusion of generated coverage artifacts.
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines dynamic tier-change email notification variants, asynchronous dispatch from `admin.users.setTier`, transactional footer compliance, and non-blocking error resilience.
 
 ## Requirements
 
@@ -44,7 +44,9 @@ The system SHALL trigger the refined `TierNotificationEmail` asynchronously upon
 - **When** the `admin.users.setTier` mutation runs successfully
 - **Then** the `sendEmail` utility is called asynchronously with `changeType: 'upgrade'` and Bob's email.
 
-### Requirement: Performance
+### Requirement: Performance of tier notification email dispatch
+
+The `admin.users.setTier` mutation SHALL dispatch tier notification emails in a non-blocking background promise so mutation latency is unaffected by email delivery.
 
 #### Scenario: Mutation response latency
 
@@ -52,15 +54,19 @@ The system SHALL trigger the refined `TierNotificationEmail` asynchronously upon
 - **When** `admin.users.setTier` is invoked
 - **Then** the mutation completes in under 200ms because email delivery is triggered in a non-blocking background promise.
 
-### Requirement: Security
+### Requirement: Security of transactional email footer
+
+Every tier notification email footer MUST identify the message as a transactional account email and include a link to `/account` settings.
 
 #### Scenario: Unsubscription footer
 
 - **Given** any tier change email layout
 - **When** the template footer is rendered
-- **Then** it must include text explaining the transactional nature of the email and providing a link to `/account` settings.
+- **Then** it includes text explaining the transactional nature of the email and providing a link to `/account` settings.
 
-### Requirement: Reliability
+### Requirement: Reliability when email delivery fails
+
+The `admin.users.setTier` mutation SHALL persist the tier change and log a warning without throwing a tRPC error if email delivery fails.
 
 #### Scenario: SMTP server down
 

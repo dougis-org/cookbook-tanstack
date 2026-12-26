@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines version-pinning, alignment, determinism, and vulnerability constraints for core TanStack and tRPC dependencies in `package.json` and `package-lock.json`.
 
 ## Requirements
 
@@ -38,23 +38,9 @@ The system SHALL pin `@trpc/client`, `@trpc/server`, and `@trpc/tanstack-react-q
 - **When** `npm install` is run after a new tRPC release is published
 - **Then** the lockfile retains the pinned exact version; no auto-upgrade occurs
 
-### Requirement: @tanstack/react-query version
+### Requirement: Reliability of deterministic builds
 
-The system SHALL use `@tanstack/react-query@5.100.6` (upgraded from `5.96.2`), which brings `@tanstack/query-core@5.100.6` as its direct dependency.
-
-#### Scenario: Application renders without react-query errors
-
-- **Given** `@tanstack/react-query` upgraded to `5.100.6`
-- **When** the application is built and all Vitest unit/integration tests run
-- **Then** all tests pass with zero failures related to query hooks or query client APIs
-
-#### Scenario: E2E flows using data fetching continue to work
-
-- **Given** `@tanstack/react-query` upgraded to `5.100.6`
-- **When** Playwright E2E tests run against the full application
-- **Then** all E2E tests pass with no regressions in recipe loading, authentication, or data-fetching flows
-
-### Requirement: Reliability
+The system SHALL produce deterministic production build outputs across repeated builds with the aligned dependency versions.
 
 #### Scenario: Build output is deterministic after upgrade
 
@@ -62,7 +48,9 @@ The system SHALL use `@tanstack/react-query@5.100.6` (upgraded from `5.96.2`), w
 - **When** `npm run build` is run twice in sequence
 - **Then** both builds succeed and produce identical `.output/` artifacts (no non-determinism introduced by the version changes)
 
-### Requirement: Security
+### Requirement: Security of dependency upgrades
+
+The system SHALL NOT introduce new high or critical severity vulnerabilities when upgrading dependencies.
 
 #### Scenario: No new high/critical vulnerabilities introduced
 
