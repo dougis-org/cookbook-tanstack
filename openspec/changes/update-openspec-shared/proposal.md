@@ -17,6 +17,7 @@
 
 - Update the `openspec-shared` submodule and its copied files.
 - Pick up the `pr-reviewer` description fix from `openspec-shared`.
+- Restore the `openspec` and `openspec-sync-specs` skills that earlier installs deleted.
 - Remove the old ticket prompts.
 - Remove references to the deleted ticket prompts from `.github/agents/`.
 

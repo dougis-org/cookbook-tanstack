@@ -145,7 +145,7 @@ ACCEPTANCE CRITERIA COVERAGE:
 ✅ AC#14: Stage review of prior outputs
 ✅ AC#15: Configurable retry count
 
-Coverage: 16/16 (100%)
+Coverage: 15/15 (100%)
 
 ---
 TEST RESULTS SUMMARY:

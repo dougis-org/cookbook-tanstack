@@ -22,15 +22,15 @@ PR #803 already contains an earlier refresh. These tasks bring it up to date.
 
 ## Pre-Commit Code Review
 
-- [ ] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
+- [x] Run `openspec-review-code` before every commit and apply the clearly-correct findings (apply skill, step 8)
 
 ## Validation
 
-- [ ] Run `openspec validate update-openspec-shared --strict` and the repo's CI-equivalent checks, and make them pass before pushing (apply skill, step 7)
+- [x] Run `openspec validate update-openspec-shared --strict` and the repo's CI-equivalent checks, and make them pass before pushing (apply skill, step 7)
 
 ## PR and Merge
 
-- [ ] Update the description of PR #803: reference TOOLS-17 and name this change
+- [x] Update the description of PR #803: reference TOOLS-17 and name this change
 - [ ] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
 
 ## Traceability
