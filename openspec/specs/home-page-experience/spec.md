@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define how `/` serves anonymous visitors as a public landing page and how `/home` serves authenticated users as their workspace, including redirects, public browsing, and usage tile navigation.
 
 ## Requirements
 
@@ -87,22 +87,39 @@ The system SHALL keep Discovery links while also exposing direct full-tile link 
 - **Then** the app navigates to `/recipes`
 - **And** when the user activates the Cookbooks usage tile the app navigates to `/cookbooks`
 
-#### Scenario: Discovery links remain after tile-link enhancement
+#### Scenario: Discovery links remain alongside usage tile links
 
 - **Given** an authenticated user is on `/home`
 - **When** usage tiles are rendered as full-tile links
 - **Then** Discovery links to `/recipes` and `/cookbooks` remain available and usable
 
+#### Scenario: Tile destinations are fixed internal routes
+
+- **Given** an authenticated user is on `/home`
+- **When** the usage tiles are rendered
+- **Then** their link targets are the fixed routes `/recipes` and `/cookbooks`, with no user-supplied destination values
+
+#### Scenario: Usage tiles are loading
+
+- **Given** an authenticated user is on `/home` and usage data is still loading
+- **When** the loading skeleton is rendered
+- **Then** it renders without navigation errors
+- **And** the tile links replace it once the data loads
+
 ### Requirement: Performance
+
+The `/home` route SHALL render its core navigation shortcuts without depending on heavyweight recommendation or analytics queries.
 
 #### Scenario: Home route avoids unnecessary heavy data requirements
 
 - **Given** an authenticated user navigates to `/home`
 - **When** the page renders its initial view
-- **Then** the route can render core navigation shortcuts without requiring new heavyweight recommendation or
+- **Then** the route can render core navigation shortcuts without requiring heavyweight recommendation or
   analytics queries
 
 ### Requirement: Security
+
+The system SHALL guard create, import, edit, and authenticated home routes against anonymous access.
 
 #### Scenario: Protected workflows remain guarded
 
@@ -111,6 +128,8 @@ The system SHALL keep Discovery links while also exposing direct full-tile link 
 - **Then** the visitor is redirected or denied by existing auth guard behavior
 
 ### Requirement: Reliability
+
+The system SHALL keep the route contracts of `/` and `/home` when their sections or visual design change.
 
 #### Scenario: Page redesign preserves route contracts
 

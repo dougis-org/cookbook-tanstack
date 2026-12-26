@@ -148,7 +148,7 @@ The system SHALL accept an optional `from` search parameter on the `/auth/verify
 
 ### Requirement: `VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate)
 
-`VerifyEmailPage` accepts a `from?: string` prop and uses it as the navigation target when the email-verified state is shown.
+`VerifyEmailPage` SHALL accept a `from?: string` prop and SHALL use it as the navigation target when the email-verified state is shown.
 
 #### Scenario: `from` prop flows from route to component
 

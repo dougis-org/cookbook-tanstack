@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define how the app avoids a flash of unstyled or wrongly themed content while a page loads: inline critical theme CSS, the themed boot loader, stylesheet loading, and the documentation that keeps theme values in sync.
 
 ## Requirements
 
@@ -156,6 +156,22 @@ The system SHALL style the boot loader using the same active theme selected by t
 - **When** the page renders before app CSS loads
 - **Then** the boot loader falls back to dark theme styling
 
+#### Scenario: Dark-greens boot loader
+
+- **Given** localStorage has `cookbook-theme = "dark-greens"`
+- **When** the page renders before app CSS loads
+- **Then** the boot loader uses the dark-greens theme background `#103c48`, foreground `#adbcbc`, and accent `#75b938`
+
+### Requirement: criticalCss covers all four themes
+
+The system SHALL include inline background and foreground values for all four registered themes.
+
+#### Scenario: All four theme backgrounds present in criticalCss
+
+- **Given** the rendered HTML `<head>` section
+- **When** the `<style data-id="critical-startup">` tag is read
+- **Then** it contains rules for `html` (dark default), `html.light-cool`, `html.light-warm`, and `html.dark-greens`
+
 ### Requirement: FR-9 — Delayed stylesheet feedback and retry
 
 The system SHALL keep the boot loader visible during stylesheet lag or failure and provide delayed feedback with a retry affordance.
@@ -215,14 +231,6 @@ The system SHALL call `markLoaded()` immediately (without attaching a `load` eve
 - **And** no `'load'` event listener was attached to the stylesheet `<link>` element (confirming the `l.sheet` branch fired, not the `addEventListener` branch)
 - **And** `link.sheet` is non-null after the page loads (confirming cache priming worked)
 
-#### Scenario: `l.sheet` guard removed — boot-loader spins on cached load
-
-- **Given** the `if (l.sheet) { markLoaded() }` check has been removed from the boot-loader script
-- **When** the user navigates to `'/'` a second time (CSS from cache, `link.sheet` non-null before `init()`)
-- **Then** a `'load'` event listener IS attached to the stylesheet `<link>` (spy flag is `true`)
-- **And** the `fastPathTaken` assertion (`!__cssLoadListenerAttached`) fails
-- **And** the test does NOT pass
-
 ### Requirement: `<head>` and body structure in `__root.tsx`
 
 The system SHALL include an inline theme initialization script, inline boot loader critical CSS, a boot loader script, boot loader markup, an app shell wrapper, and root head output that prioritizes the main app stylesheet.
@@ -237,6 +245,8 @@ The system SHALL include an inline theme initialization script, inline boot load
 - **And** `<HeadContent />` output includes app CSS preload and stylesheet links
 
 ### Requirement: Performance
+
+The system SHALL keep the inline boot CSS and boot script to the rules and logic startup needs, and SHALL NOT preload the print stylesheet.
 
 #### Scenario: Boot CSS payload remains constrained
 
@@ -253,6 +263,8 @@ The system SHALL include an inline theme initialization script, inline boot load
 
 ### Requirement: Security
 
+The inline boot CSS SHALL contain only hardcoded values and SHALL NOT interpolate request-derived or user-supplied data.
+
 #### Scenario: No request or user data in inline critical CSS
 
 - **Given** the inline boot CSS in `src/routes/__root.tsx`
@@ -261,6 +273,8 @@ The system SHALL include an inline theme initialization script, inline boot load
 - **And** it does not interpolate request-derived or user-supplied values
 
 ### Requirement: Reliability
+
+The system SHALL keep the themed boot loader and its retry affordance visible when the main application stylesheet fails to load, and SHALL NOT flash unstyled content when the stylesheet is served from cache.
 
 #### Scenario: CSS failure keeps deliberate fallback visible
 
@@ -276,6 +290,8 @@ The system SHALL include an inline theme initialization script, inline boot load
 - **Then** the inline critical CSS applies immediately (as on first load) and the cached CSS file loads instantly — no flash occurs and no regression from the preload hint
 
 ### Requirement: Operability
+
+The FOUC prevention E2E tests SHALL fail when app shell content becomes visible before the app CSS loads.
 
 #### Scenario: Regression test catches unstyled content exposure
 

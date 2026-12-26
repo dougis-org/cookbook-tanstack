@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the shared transactional email utility and how Better Auth uses it to send password reset and email verification messages.
 
 ## Requirements
 
@@ -44,6 +44,8 @@ The system SHALL trigger the configured `sendEmail` utility during password rese
 
 ### Requirement: Security
 
+The system SHALL read email credentials from environment variables and SHALL NOT hardcode them.
+
 #### Scenario: Credentials are not hardcoded
 
 - **Given** the source code is reviewed.
@@ -53,6 +55,8 @@ The system SHALL trigger the configured `sendEmail` utility during password rese
 
 ### Requirement: Performance
 
+The system SHALL NOT wait for email delivery before it responds to an authentication request.
+
 #### Scenario: Auth response time remains low
 
 - **Given** a user is registering an account.
@@ -60,6 +64,8 @@ The system SHALL trigger the configured `sendEmail` utility during password rese
 - **Then** the HTTP response from the registration API is returned within 500ms (on local/staging), regardless of SMTP latency.
 
 ### Requirement: Reliability
+
+The system SHALL log a clear warning or error at startup when email configuration is missing.
 
 #### Scenario: Environment variable validation
 
