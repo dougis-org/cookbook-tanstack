@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Render a theme-token-styled, print-hidden site-wide `Footer` component on every route displaying the dynamic copyright year and links to Terms and Privacy Policy separated by `·`.
 
 ## Requirements
 

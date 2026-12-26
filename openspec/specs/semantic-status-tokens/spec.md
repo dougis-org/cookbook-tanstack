@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define semantic status CSS custom properties (`--theme-error-*`, `--theme-success-*`, `--theme-warning-*`) in `src/styles/base.css` using `color-mix()` derivation so status colors respond automatically to theme switching and future themes inherit sensible defaults.
 
 ## Requirements
 
@@ -50,6 +50,8 @@ Previously, status colors (error text, backgrounds, borders) were hardcoded Tail
 
 ### Requirement: Reliability
 
+The system SHALL preserve dark-theme status color appearance without visual regressions when semantic status tokens are used.
+
 #### Scenario: No visual regression in dark theme
 
 - **Given** the dark theme is active before and after this change
@@ -57,6 +59,8 @@ Previously, status colors (error text, backgrounds, borders) were hardcoded Tail
 - **Then** the screenshot matches the pre-change baseline within an acceptable pixel diff threshold
 
 ### Requirement: Operability
+
+The system SHALL ensure future themes inherit valid status token defaults from `:root` in `src/styles/base.css` without requiring component changes.
 
 #### Scenario: Future theme inherits status defaults
 

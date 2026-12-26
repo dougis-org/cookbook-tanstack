@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define validation, normalization, and form-wiring rules for recipe write mutations (`recipes.create` and `recipes.update`), covering `personalSourceName` trimming and source-scoped persistence as well as nullable non-negative `prepTime` and `cookTime` values.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ The system SHALL trim leading and trailing whitespace from the `personalSourceNa
 
 ### Requirement: Wire personalSourceName to RecipeForm
 
-The system SHALL accept and display the `personalSourceName` field inside `RecipeForm`, passing it into `SourceSelector`, and including it in create/edit submit and autosave payloads.
+The system SHALL accept and display the `personalSourceName` field inside `RecipeForm`, passing it into `RecipeSourcePicker`, and including it in create/edit submit and autosave payloads.
 
 #### Scenario: Create recipe with Personal source and personalSourceName
 
@@ -30,7 +30,7 @@ The system SHALL accept and display the `personalSourceName` field inside `Recip
 
 - **Given** a recipe has `"personal"` source and `personalSourceName` `"Aunt Mary"`
 - **When** the user opens the "Edit Recipe" page
-- **Then** the `"Personal Name"` field inside `SourceSelector` is pre-filled with `"Aunt Mary"`.
+- **Then** the `"Personal Name"` field inside `RecipeSourcePicker` is pre-filled with `"Aunt Mary"`.
 
 #### Scenario: Revert recipe edits including personalSourceName
 
@@ -111,6 +111,8 @@ The system SHALL validate `prepTime` and `cookTime` as `nullable`, non-negative 
 
 ### Requirement: Performance
 
+The system SHALL keep `personalSourceName` source lookup and nullable `prepTime`/`cookTime` validation within low-latency bounds during `recipes.create` and `recipes.update`.
+
 #### Scenario: Latency budget
 
 - **Given** normal load
@@ -125,9 +127,18 @@ The system SHALL validate `prepTime` and `cookTime` as `nullable`, non-negative 
 
 ### Requirement: Security
 
-See functional scenario "Negative prepTime or cookTime is still rejected" above — the nullable `prepTime`/`cookTime` change introduces no new access-control surface; existing ownership/tier checks in `recipes.update`/`recipes.create` are unmodified. The `personalSourceName` normalization behavior in this capability is a data-integrity concern, not access control.
+The system SHALL preserve existing authentication, ownership, and input-validation checks on `recipes.create` and `recipes.update` for `personalSourceName`, `prepTime`, and `cookTime`.
+
+#### Scenario: Non-owner cannot modify recipe time or personal source fields
+
+- **Given** an existing recipe owned by User A
+- **When** User B calls `recipes.update` with `{ id, prepTime: null, personalSourceName: "Other" }`
+- **Then** the mutation throws a `FORBIDDEN` error
+- **And** the recipe document is unchanged
 
 ### Requirement: Reliability
+
+The system SHALL handle missing Personal source records gracefully during writes and preserve legacy zero-valued `prepTime`/`cookTime` fields without error on read.
 
 #### Scenario: Recovery behavior
 
