@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines CSS `data-theme` attribute scoping for theme CSS files and leaf swatch `<span>` elements in the theme dropdown selector.
 
 ## Requirements
 
@@ -54,7 +54,9 @@ The system SHALL render swatch `<span>` elements with no children, to prevent un
 - **When** each option's swatch element is inspected
 - **Then** `span[data-theme].childNodes.length === 0`
 
-### Requirement: Reliability
+### Requirement: Reliability — future theme swatch compatibility
+
+The swatch scoping mechanism SHALL automatically render the correct background color for any new theme registered in `THEMES` whose CSS file includes a `[data-theme="<id>"]` selector.
 
 #### Scenario: Future themes automatically work with swatches
 

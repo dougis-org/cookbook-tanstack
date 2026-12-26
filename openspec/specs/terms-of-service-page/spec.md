@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the public `/terms` Terms of Service route, its collapsible accordion sections, required legal topics, design-system theme compliance, and unauthenticated access.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ The Terms of Service SHALL describe: account eligibility/responsibility, ownersh
 - **When** they read the content
 - **Then** the content states that connecting a client (e.g. Alexa) uses a read-only, revocable, consent-based OAuth connection
 - **And** the content links to `/privacy-policy` for the specific data-sharing scope and limits, rather than restating them
-- **And** the content does not name a governing law, jurisdiction, or arbitration process (explicitly out of scope per this change's proposal)
+- **And** the content does not name a governing law, jurisdiction, or arbitration process
 
 ### Requirement: Terms page follows the design system
 

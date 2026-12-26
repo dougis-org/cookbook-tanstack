@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the unique, indexed `slug` field on the `Source` model and the idempotent `backfillSourceSlugs()` seed utility wired into `npm run db:seed`.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ The system SHALL include a `slug` field on every `Source` document — a unique,
 
 ### Requirement: Idempotent backfill of existing Source slugs
 
-The system SHALL provide a `backfillSourceSlugs()` function that derives a slug from each Source's `name` using the established `slugify()` function, and skips documents that already have a slug.
+The system SHALL provide a `backfillSourceSlugs()` function that derives a slug from each Source's `name` using the established `slugify()` function, skips documents that already have a slug, and logs a warning instead of silently no-oping when zero documents require updating.
 
 #### Scenario: Backfill derives correct slug from name
 
@@ -72,20 +72,12 @@ The system SHALL call `backfillSourceSlugs()` from `src/db/seeds/index.ts` so it
 - **When** the command runs against a database with un-slugged Source documents
 - **Then** all Source documents receive their slug and the command exits successfully
 
-### Requirement: Reliability
+### Requirement: Backfill performance
 
-#### Scenario: Backfill does not fail silently on zero documents
-
-See functional scenario: "Backfill logs zero-document warning" — this scenario fully specifies the reliability property.
-
-### Requirement: Performance
+The `backfillSourceSlugs()` function SHALL complete within 5 seconds for collections of up to 500 `Source` documents.
 
 #### Scenario: Backfill completes within acceptable time
 
 - **Given** a `sources` collection of up to 500 documents
 - **When** `backfillSourceSlugs()` is executed
-- **Then** the function completes in under 5 seconds (sequential at this scale; no batching required)
-
-### Requirement: Security
-
-See functional scenarios above — no access-control or secret-handling concerns exist for a seed/backfill script that runs in a trusted server context.
+- **Then** the function completes in under 5 seconds

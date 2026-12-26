@@ -1,95 +1,95 @@
 capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
-source-slug,Source slug field on schema,main,,,4,,2026-06-14-source-slug-backfill
-source-slug,Idempotent backfill of existing Source slugs,main,,,4,,2026-06-14-source-slug-backfill
-source-slug,Source seed wired into standard seed entrypoint,main,,,1,,2026-06-14-source-slug-backfill
-source-slug,Reliability,main,,,1,,2026-06-14-source-slug-backfill
-source-slug,Performance,main,,,1,,2026-06-14-source-slug-backfill
-source-slug,Security,main,,,0,,2026-06-14-source-slug-backfill
-source-switch-clears,E2E coverage — server normalization clears personalSourceName on source switch,main,,,1,,2026-07-05-personal-source-privacy-e2e
-source-switch-clears,Security,main,,,0,,2026-07-05-personal-source-privacy-e2e
-sponsor-slot,`SponsorSlot` component with `.up-*` class family,2026-05-15-render-sponsored-content-on-authed-pages,,,3,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,"""SPONSORED"" eyebrow via CSS `::before`",2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,upgrade CTA with dynamic pricing,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,responsive behavior,2026-05-15-render-sponsored-content-on-authed-pages,,,4,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,`.up-media` placeholder visual,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,Security,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
-sponsor-slot,Performance,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
-stripe-sdk-setup,Stripe SDK must be installed and accessible,2026-05-05-install-stripe-sdk,,,3,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Stripe SDK must not leak to client bundle,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Environment variables are documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Local sandbox setup is documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Stripe SDK is pinned to a stable API version,2026-05-05-install-stripe-sdk,,,1,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Security — Secret key must not leak to client,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Reliability — Missing configuration produces immediate feedback,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-stripe-sdk-setup,Operability — Local development is unblocked,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
-swatch-css-scoping,Color swatch per dropdown option,main,,,2,,2026-04-13-theme-dropdown-selector
-swatch-css-scoping,`data-theme` selector in each theme CSS file,main,,,3,,2026-04-13-theme-dropdown-selector
-swatch-css-scoping,Swatches are leaf elements,main,,,1,,2026-04-13-theme-dropdown-selector
-swatch-css-scoping,Reliability,main,,,1,,2026-04-13-theme-dropdown-selector
-tailwind-dependency,Tailwind CSS packages at version 4.2.2,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
-tailwind-dependency,Existing styling is unaffected,main,,,3,,2026-04-06-upgrade-tailwind-css-4-2
-tailwind-dependency,No application code changes required,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
-terms-of-service-page,Terms of Service route resolves,main,,,2,,2026-08-09-publish-terms-of-service
-terms-of-service-page,Content is organized into collapsible sections,main,,,1,,2026-08-09-publish-terms-of-service
-terms-of-service-page,Terms content covers required topics,main,,,3,,2026-08-09-publish-terms-of-service
-terms-of-service-page,Terms page follows the design system,main,,,1,,2026-08-09-publish-terms-of-service
-terms-of-service-page,Security,main,,,1,,2026-08-09-publish-terms-of-service
-test-helper-refactor,Centralized Secure Suffix Generation,main,,,1,,2026-04-15-refactor-secure-test-helper-random
-test-helper-refactor,Unique Resource Naming in Test Helpers,main,,,2,,2026-04-15-refactor-secure-test-helper-random
-test-helper-refactor,Insecure Randomness in E2E Helpers,main,removed,,0,,2026-04-15-refactor-secure-test-helper-random
-test-helper-refactor,Security,main,,,1,,2026-04-15-refactor-secure-test-helper-random
-test-helper-refactor,Reliability,main,,,1,,2026-04-15-refactor-secure-test-helper-random
-theme-extensibility,Theme system is config-driven and requires no component changes to add a theme,main,,,2,,theme-system-2026-04-11
-theme-extensibility,Active theme is visually indicated in the selector,main,,,2,,theme-system-2026-04-11
-theme-extensibility,Operability,main,,,1,,theme-system-2026-04-11
-theme-extensibility,Reliability,main,,,1,,theme-system-2026-04-11
-theme-file-architecture,Per-file theme CSS architecture,main,,,3,,2026-04-12-light-cool-theme
-theme-file-architecture,Shadow tokens in the `--theme-*` contract,main,,,2,,2026-04-12-light-cool-theme
-theme-file-architecture,`src/styles.css` delegates theme tokens to imported files,main,,,1,,2026-04-12-light-cool-theme
-theme-file-architecture,Inline `html.light` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme
-theme-file-architecture,Inline `html.dark` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme
-theme-file-architecture,Reliability — dark theme unaffected by architecture change,main,,,1,,2026-04-12-light-cool-theme
-theme-file-architecture,Reliability — print isolation unaffected,main,,,1,,2026-04-12-light-cool-theme
-theme-file-architecture,Performance — build succeeds with `@import` theme files,main,,,1,,2026-04-12-light-cool-theme
-theme-id-and-persistence,"Theme id `'light'` and label `""Light""`",2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
-theme-id-and-persistence,Theme id for light theme changed to `light-cool`,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
-theme-id-and-persistence,Inline script allowlist updated to include `light-cool`,2026-04-12-light-cool-theme,,,2,,2026-04-12-light-cool-theme
-theme-id-and-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
-theme-id-and-persistence,Performance — no flash of wrong theme with light-cool stored,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
-theme-id-and-persistence,Reliability — migration shim is idempotent,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
-theme-id-and-persistence,Reliability — localStorage unavailable does not crash the shim,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
-theme-palette,Light (warm) palette applies correct token values,2026-04-13-light-warm-theme,,,3,,2026-04-13-light-warm-theme
-theme-palette,Warm accent meets WCAG AA contrast on white surface,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-palette,Accessibility,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-palette,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-persistence,Theme id for light theme changed to `light-cool`,main,,,3,,
-theme-persistence,Inline script allowlist updated to include `light-cool`,main,,,2,,
-theme-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,main,,,1,,
-theme-persistence,Logged-in users' theme is reconciled against a server-persisted value after hydration,main,,,3,,
-theme-persistence,"Theme id `'light'` and label `""Light""`",main,removed,,0,,
-theme-persistence,Performance — no flash of wrong theme with light-cool stored,main,,,1,,
-theme-persistence,Reliability — migration shim is idempotent,main,,,1,,
-theme-persistence,Reliability — localStorage unavailable does not crash the shim,main,,,1,,
-theme-persistence,Performance — reconciliation does not block first paint,main,,,1,,
-theme-persistence,DEFERRED REMOVAL — `@custom-variant dark` Tailwind variant,theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
-theme-persistence,Theme selection persists to localStorage,theme-system-2026-04-11,,,3,,theme-system-2026-04-11
-theme-persistence,No theme flash on SSR page load,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
-theme-persistence,`<html>` class is no longer statically hardcoded,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
-theme-persistence,Performance,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
-theme-persistence,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
-theme-persistence,dark-greens theme persists across page reloads,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
-theme-persistence,Theme allowlist in init script includes dark-greens,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
-theme-registration,Light (warm) theme is selectable from the theme menu,2026-04-13-light-warm-theme,,,4,,2026-04-13-light-warm-theme
-theme-registration,Theme selector renders all registered themes,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-registration,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-registration,Reliability,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
-theme-selection,Dark (greens) theme option in picker,2026-04-19-dark-greens-theme,,,3,,2026-04-19-dark-greens-theme
-theme-selection,Dark (greens) badge colours,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
-theme-selection,Dark theme label in picker,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
-theme-selection,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
-theme-system,Logged-in users' theme is reconciled against a server-persisted value after hydration,2026-07-17-user-settings-preferences,,,3,,2026-07-17-user-settings-preferences
-theme-system,Performance,2026-07-17-user-settings-preferences,,,1,,2026-07-17-user-settings-preferences
-tier-doc-private-notes,Home Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
-tier-doc-private-notes,Prep Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
-tier-doc-private-notes,Doc distinguishes public recipe notes from private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
-tier-doc-private-notes,Reliability,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+source-slug,Source slug field on schema,main,kept,Source slug field on schema,4,4,src/db/models/source.ts src/db/models/source.test.ts; slug schema unique sparse required index verified
+source-slug,Idempotent backfill of existing Source slugs,main,kept,Idempotent backfill of existing Source slugs,4,4,src/db/seeds/sources.ts src/db/models/source.test.ts; backfillSourceSlugs idempotent and logs zero-doc warning
+source-slug,Source seed wired into standard seed entrypoint,main,kept,Source seed wired into standard seed entrypoint,1,1,src/db/seeds/index.ts; calls backfillSourceSlugs in seed entrypoint
+source-slug,Reliability,main,merged,Idempotent backfill of existing Source slugs,1,4,src/db/seeds/sources.ts; cross-reference to zero-document warning merged into functional requirement
+source-slug,Performance,main,reworded,Backfill performance,1,1,src/db/seeds/sources.ts; added SHALL statement and specific requirement name
+source-slug,Security,main,not-current,,0,,2026-06-14-source-slug-backfill; N/A template note stating no security concerns apply
+source-switch-clears,E2E coverage — server normalization clears personalSourceName on source switch,main,kept,E2E coverage — server normalization clears personalSourceName on source switch,1,1,src/e2e/personal-source-privacy.spec.ts; test verifies server clears personalSourceName on source switch
+source-switch-clears,Security,main,merged,E2E coverage — server normalization clears personalSourceName on source switch,0,1,src/e2e/personal-source-privacy.spec.ts; cross-reference to server enforcement merged into functional requirement
+sponsor-slot,`SponsorSlot` component with `.up-*` class family,2026-05-15-render-sponsored-content-on-authed-pages,restored,`SponsorSlot` component with `.up-*` class family,3,3,src/components/ads/SponsorSlot.tsx src/components/layout/__tests__/PageLayout.test.tsx; restored current SponsorSlot spec
+sponsor-slot,"""SPONSORED"" eyebrow via CSS `::before`",2026-05-15-render-sponsored-content-on-authed-pages,restored,"""SPONSORED"" eyebrow via CSS `::before`",1,1,src/components/ads/SponsorSlot.tsx; before:content-['Sponsored'] eyebrow implemented
+sponsor-slot,upgrade CTA with dynamic pricing,2026-05-15-render-sponsored-content-on-authed-pages,restored,upgrade CTA with dynamic pricing,2,2,src/components/ads/SponsorSlot.tsx src/components/layout/__tests__/PageLayout.test.tsx; CTA links to /pricing with TIER_PRICING
+sponsor-slot,responsive behavior,2026-05-15-render-sponsored-content-on-authed-pages,restored,responsive behavior,4,4,src/components/ads/SponsorSlot.tsx; uses --theme-* tokens across all four themes
+sponsor-slot,`.up-media` placeholder visual,2026-05-15-render-sponsored-content-on-authed-pages,restored,`.up-media` placeholder visual,1,1,src/components/ads/SponsorSlot.tsx; warm amber gradient placeholder implemented
+sponsor-slot,Security,2026-05-15-render-sponsored-content-on-authed-pages,restored,Security — adblock-safe class naming,2,2,src/components/ads/SponsorSlot.tsx src/components/layout/__tests__/PageLayout.test.tsx; uses .up-* prefix only and added SHALL
+sponsor-slot,Performance,2026-05-15-render-sponsored-content-on-authed-pages,restored,Performance — non-blocking hydration,1,1,src/components/ads/SponsorSlot.tsx; static component with no network requests and added SHALL
+stripe-sdk-setup,Stripe SDK must be installed and accessible,2026-05-05-install-stripe-sdk,restored,Stripe SDK must be installed and accessible,3,3,src/lib/stripe.ts src/lib/__tests__/stripe.test.ts; lazy getStripe singleton implemented and unit-tested
+stripe-sdk-setup,Stripe SDK must not leak to client bundle,2026-05-05-install-stripe-sdk,mismatch,,2,,src/lib/stripe.ts 2026-05-05-install-stripe-sdk; spec requires TypeScript compile error on client import but src/lib/stripe.ts has no server-only guard
+stripe-sdk-setup,Environment variables are documented,2026-05-05-install-stripe-sdk,restored,Environment variables are documented,2,2,.env.example; all 9 Stripe env vars documented with explanatory comments
+stripe-sdk-setup,Local sandbox setup is documented,2026-05-05-install-stripe-sdk,mismatch,,2,,README.md 2026-05-05-install-stripe-sdk; spec expects stripe listen --forward-to localhost:3000/api/webhooks/stripe and one-time issue #422 edit while README documents stripe listen --print-secret
+stripe-sdk-setup,Stripe SDK is pinned to a stable API version,2026-05-05-install-stripe-sdk,mismatch,,1,,src/lib/stripe.ts 2026-05-05-install-stripe-sdk; spec pins 2026-04-22.dahlia while src/lib/stripe.ts pins 2026-11-18.endive after dep upgrade #722 without archived change
+stripe-sdk-setup,Security — Secret key must not leak to client,2026-05-05-install-stripe-sdk,mismatch,,2,,src/lib/stripe.ts 2026-05-05-install-stripe-sdk; spec claims TypeScript strict mode blocks client import of src/lib/stripe.ts which is not enforced
+stripe-sdk-setup,Reliability — Missing configuration produces immediate feedback,2026-05-05-install-stripe-sdk,restored,Reliability — Missing configuration produces immediate feedback,2,2,src/lib/stripe.ts src/lib/__tests__/stripe.test.ts; throws immediately naming STRIPE_SECRET_KEY and added SHALL
+stripe-sdk-setup,Operability — Local development is unblocked,2026-05-05-install-stripe-sdk,mismatch,,2,,src/lib/stripe.ts README.md 2026-05-05-install-stripe-sdk; spec expects 2026-04-22.dahlia documented while code pins 2026-11-18.endive and README omits API version
+swatch-css-scoping,Color swatch per dropdown option,main,kept,Color swatch per dropdown option,2,2,src/components/Header.tsx src/components/__tests__/Header.test.tsx; swatch span with data-theme renders per option
+swatch-css-scoping,`data-theme` selector in each theme CSS file,main,kept,`data-theme` selector in each theme CSS file,3,3,src/styles/themes/dark.css src/styles/themes/light-cool.css src/styles/themes/light-warm.css src/styles/themes/dark-greens.css; all theme files expose [data-theme]
+swatch-css-scoping,Swatches are leaf elements,main,kept,Swatches are leaf elements,1,1,src/components/Header.tsx; self-closing span[data-theme] with no children
+swatch-css-scoping,Reliability,main,reworded,Reliability — future theme swatch compatibility,1,1,src/components/Header.tsx src/styles/themes/dark-greens.css; added SHALL statement and specific name
+tailwind-dependency,Tailwind CSS packages at version 4.2.2,main,not-current,,1,,package.json 2026-04-06-upgrade-tailwind-css-4-2; one-time upgrade to 4.2.2 superseded by ^4.3.5
+tailwind-dependency,Existing styling is unaffected,main,not-current,,3,,src/styles.css 2026-04-06-upgrade-tailwind-css-4-2; one-time post-upgrade regression check for Tailwind 4.2.2
+tailwind-dependency,No application code changes required,main,not-current,,1,,2026-04-06-upgrade-tailwind-css-4-2; one-time PR diff constraint for Tailwind 4.2.2 upgrade
+terms-of-service-page,Terms of Service route resolves,main,kept,Terms of Service route resolves,2,2,src/routes/terms.tsx src/components/auth/RegisterForm.tsx src/e2e/footer.spec.ts; /terms route and RegisterForm Link verified
+terms-of-service-page,Content is organized into collapsible sections,main,kept,Content is organized into collapsible sections,1,1,src/routes/terms.tsx; 8 collapsible sections via shared Accordion
+terms-of-service-page,Terms content covers required topics,main,kept,Terms content covers required topics,3,3,src/routes/terms.tsx; all 8 required legal sections and /privacy-policy cross-reference present
+terms-of-service-page,Terms page follows the design system,main,kept,Terms page follows the design system,1,1,src/routes/terms.tsx; uses --theme-* tokens only with no hardcoded hex colors
+terms-of-service-page,Security,main,kept,Security,1,1,src/routes/terms.tsx; public-marketing route with no session state
+test-helper-refactor,Centralized Secure Suffix Generation,main,kept,Centralized Secure Suffix Generation,1,1,src/e2e/helpers/utils.ts; getUniqueSuffix uses Date.now() and crypto.randomUUID().slice(0, 8)
+test-helper-refactor,Unique Resource Naming in Test Helpers,main,kept,Unique Resource Naming in Test Helpers,2,2,src/e2e/helpers/auth.ts src/e2e/helpers/cookbooks.ts src/e2e/helpers/recipes.ts; all helpers use getUniqueSuffix
+test-helper-refactor,Insecure Randomness in E2E Helpers,main,removed,,0,,2026-04-15-refactor-secure-test-helper-random src/e2e/helpers/utils.ts; removed in archive and zero Math.random() calls remain
+test-helper-refactor,Security,main,reworded,Security — no insecure randomness in E2E helpers,1,1,src/e2e/helpers/utils.ts; added SHALL NOT statement and specific name
+test-helper-refactor,Reliability,main,reworded,Reliability — parallel test execution uniqueness,1,1,src/e2e/helpers/utils.ts; added SHALL statement and specific name
+theme-extensibility,Theme system is config-driven and requires no component changes to add a theme,main,replaced,,2,,2026-04-12-light-cool-theme 2026-04-13-theme-dropdown-selector 2026-04-18-fix-fouc-theme-flash 2026-12-11-pwa-themecolor src/routes/__root.tsx; replaced by per-file themes, dropdown selector, criticalCss, and THEME_COLORS
+theme-extensibility,Active theme is visually indicated in the selector,main,replaced,,2,,2026-04-13-theme-dropdown-selector openspec/specs/dropdown-behavior/spec.md; replaced by dropdown-behavior Theme selector in sidebar footer
+theme-extensibility,Operability,main,replaced,,1,,2026-04-12-light-cool-theme 2026-04-18-fix-fouc-theme-flash 2026-12-11-pwa-themecolor src/routes/__root.tsx; adding a theme now updates 5 locations per __root.tsx checklist
+theme-extensibility,Reliability,main,replaced,,1,,2026-04-12-light-cool-theme 2026-04-19-dark-greens-theme src/lib/theme-colors.ts; inline init script allowlist now falls back to dark before first paint
+theme-file-architecture,Per-file theme CSS architecture,main,kept,Per-file theme CSS architecture,3,3,src/styles.css src/styles/themes/dark.css src/styles/themes/light-cool.css; each theme defined in its own file under src/styles/themes/
+theme-file-architecture,Shadow tokens in the `--theme-*` contract,main,kept,Shadow tokens in the `--theme-*` contract,2,2,src/styles/themes/light-cool.css src/styles/themes/dark.css; --theme-shadow-sm and --theme-shadow-md defined in all theme files
+theme-file-architecture,`src/styles.css` delegates theme tokens to imported files,main,kept,`src/styles.css` delegates theme tokens to imported files,1,1,src/styles.css; imports theme files with no inline html.<theme> blocks
+theme-file-architecture,Inline `html.light` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme src/styles.css; removed in archive
+theme-file-architecture,Inline `html.dark` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme src/styles.css; removed in archive
+theme-file-architecture,Reliability — dark theme unaffected by architecture change,main,not-current,,1,,2026-04-12-light-cool-theme src/styles/themes/dark.css; one-time migration regression check
+theme-file-architecture,Reliability — print isolation unaffected,main,not-current,,1,,2026-04-12-light-cool-theme openspec/specs/print-isolation/spec.md; one-time migration regression check, ongoing behavior in print-isolation
+theme-file-architecture,Performance — build succeeds with `@import` theme files,main,reworded,Performance — build succeeds with `@import` theme files,1,1,src/styles.css; added SHALL statement
+theme-id-and-persistence,"Theme id `'light'` and label `""Light""`",2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme src/contexts/ThemeContext.tsx; removed in archive
+theme-id-and-persistence,Theme id for light theme changed to `light-cool`,2026-04-12-light-cool-theme,merged,theme-persistence#Theme id for light theme changed to `light-cool`,3,3,openspec/specs/theme-persistence/spec.md src/contexts/ThemeContext.tsx; already merged into theme-persistence
+theme-id-and-persistence,Inline script allowlist updated to include `light-cool`,2026-04-12-light-cool-theme,merged,theme-persistence#Inline script allowlist updated to include `light-cool`,2,2,openspec/specs/theme-persistence/spec.md src/lib/theme-colors.ts; already merged into theme-persistence
+theme-id-and-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,2026-04-12-light-cool-theme,merged,theme-persistence#localStorage migration shim upgrades `'light'` to `'light-cool'`,1,1,openspec/specs/theme-persistence/spec.md src/lib/theme-colors.ts; already merged into theme-persistence
+theme-id-and-persistence,Performance — no flash of wrong theme with light-cool stored,2026-04-12-light-cool-theme,merged,theme-persistence#Performance — no flash of wrong theme with light-cool stored,1,1,openspec/specs/theme-persistence/spec.md src/lib/theme-colors.ts; already merged into theme-persistence
+theme-id-and-persistence,Reliability — migration shim is idempotent,2026-04-12-light-cool-theme,merged,theme-persistence#Reliability — migration shim is idempotent,1,1,openspec/specs/theme-persistence/spec.md src/lib/theme-colors.ts; already merged into theme-persistence
+theme-id-and-persistence,Reliability — localStorage unavailable does not crash the shim,2026-04-12-light-cool-theme,merged,theme-persistence#Reliability — localStorage unavailable does not crash the shim,1,1,openspec/specs/theme-persistence/spec.md src/lib/theme-colors.ts; already merged into theme-persistence
+theme-palette,Light (warm) palette applies correct token values,2026-04-13-light-warm-theme,restored,Light (warm) palette applies correct token values,3,3,src/styles/themes/light-warm.css; all 15 warm-toned CSS tokens verified
+theme-palette,Warm accent meets WCAG AA contrast on white surface,2026-04-13-light-warm-theme,restored,Warm accent meets WCAG AA contrast on white surface,1,1,src/styles/themes/light-warm.css; --theme-accent uses amber.700 on white surface
+theme-palette,Accessibility,2026-04-13-light-warm-theme,restored,Accessibility — Light (warm) text contrast,1,1,src/styles/themes/light-warm.css; stone.900/stone.600/amber.700 contrast verified and added SHALL
+theme-palette,Performance,2026-04-13-light-warm-theme,restored,Performance — zero-JS token resolution,1,1,src/styles/themes/light-warm.css; pure CSS custom properties and added SHALL
+theme-persistence,Theme id for light theme changed to `light-cool`,main,kept,Theme id for light theme changed to `light-cool`,3,3,src/contexts/ThemeContext.tsx src/e2e/theme.spec.ts; light-cool registered and persisted
+theme-persistence,Inline script allowlist updated to include `light-cool`,main,kept,Inline script allowlist updated to include `light-cool`,2,2,src/lib/theme-colors.ts src/routes/__root.tsx src/lib/__tests__/theme-colors.test.ts; allowlist built from THEMES includes light-cool
+theme-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,main,kept,localStorage migration shim upgrades `'light'` to `'light-cool'`,1,1,src/lib/theme-colors.ts src/lib/__tests__/theme-colors.test.ts; shim migrates light to light-cool
+theme-persistence,Logged-in users' theme is reconciled against a server-persisted value after hydration,main,kept,Logged-in users' theme is reconciled against a server-persisted value after hydration,3,3,src/contexts/ThemeContext.tsx; post-hydration session theme reconciliation implemented
+theme-persistence,"Theme id `'light'` and label `""Light""`",main,removed,,0,,2026-04-12-light-cool-theme src/contexts/ThemeContext.tsx; removed in archive
+theme-persistence,Performance — no flash of wrong theme with light-cool stored,main,reworded,Performance — no flash of wrong theme with light-cool stored,1,1,src/lib/theme-colors.ts src/e2e/theme.spec.ts; added SHALL statement
+theme-persistence,Reliability — migration shim is idempotent,main,reworded,Reliability — migration shim is idempotent,1,1,src/lib/theme-colors.ts; added SHALL statement
+theme-persistence,Reliability — localStorage unavailable does not crash the shim,main,reworded,Reliability — localStorage unavailable does not crash the shim,1,1,src/lib/theme-colors.ts src/contexts/ThemeContext.tsx; added SHALL statement
+theme-persistence,Performance — reconciliation does not block first paint,main,reworded,Performance — reconciliation does not block first paint,1,1,src/contexts/ThemeContext.tsx; added SHALL statement
+theme-persistence,DEFERRED REMOVAL — `@custom-variant dark` Tailwind variant,theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11; deferred removal note under REMOVED Requirements
+theme-persistence,Theme selection persists to localStorage,theme-system-2026-04-11,restored,Theme selection persists to localStorage,3,3,src/contexts/ThemeContext.tsx src/lib/theme-colors.ts; restored core localStorage persistence requirement
+theme-persistence,No theme flash on SSR page load,theme-system-2026-04-11,restored,No theme flash on SSR page load,2,2,src/routes/__root.tsx src/lib/theme-colors.ts; restored pre-hydration inline head script requirement
+theme-persistence,`<html>` class is no longer statically hardcoded,theme-system-2026-04-11,restored,`<html>` class is no longer statically hardcoded,1,1,src/routes/__root.tsx; restored SSR default dark class overridden before paint
+theme-persistence,Performance,theme-system-2026-04-11,merged,No theme flash on SSR page load,1,2,src/routes/__root.tsx src/lib/theme-colors.ts; merged into No theme flash on SSR page load
+theme-persistence,Reliability,2026-04-19-dark-greens-theme,merged,Reliability — localStorage unavailable does not crash the shim,1,1,src/lib/theme-colors.ts src/contexts/ThemeContext.tsx; merged into localStorage unavailable fallback
+theme-persistence,dark-greens theme persists across page reloads,2026-04-19-dark-greens-theme,restored,dark-greens theme persists across page reloads,2,2,src/contexts/ThemeContext.tsx src/e2e/theme.spec.ts; restored dark-greens reload persistence
+theme-persistence,Theme allowlist in init script includes dark-greens,2026-04-19-dark-greens-theme,restored,Theme allowlist in init script includes dark-greens,2,2,src/routes/__root.tsx src/lib/__tests__/theme-colors.test.ts; restored dark-greens allowlist check
+theme-registration,Light (warm) theme is selectable from the theme menu,2026-04-13-light-warm-theme,restored,Light (warm) theme is selectable from the theme menu,4,4,src/contexts/ThemeContext.tsx src/components/Header.tsx src/e2e/theme.spec.ts; restored light-warm selection and persistence
+theme-registration,Theme selector renders all registered themes,2026-04-13-light-warm-theme,replaced,,1,,2026-04-13-theme-dropdown-selector 2026-04-19-dark-greens-theme; replaced by dropdown selector and 4-theme picker
+theme-registration,Performance,2026-04-13-light-warm-theme,replaced,,1,,2026-04-13-theme-dropdown-selector openspec/specs/dropdown-behavior/spec.md; replaced by dropdown-behavior Performance
+theme-registration,Reliability,2026-04-13-light-warm-theme,merged,theme-persistence#Inline script allowlist updated to include `light-cool`,1,2,openspec/specs/theme-persistence/spec.md src/contexts/ThemeContext.tsx; merged into theme-persistence unknown-id fallback
+theme-selection,Dark (greens) theme option in picker,2026-04-19-dark-greens-theme,restored,Dark (greens) theme option in picker,3,3,src/contexts/ThemeContext.tsx src/styles/themes/dark-greens.css src/components/Header.tsx; 4 themes and Selenized colors verified
+theme-selection,Dark (greens) badge colours,2026-04-19-dark-greens-theme,restored,Dark (greens) badge colours,1,1,src/styles/themes/dark-greens.css; meal/course/prep/classification badge hex tokens verified
+theme-selection,Dark theme label in picker,2026-04-19-dark-greens-theme,restored,Dark theme label in picker,2,2,src/contexts/ThemeContext.tsx; dark theme labelled Dark (blues)
+theme-selection,Reliability,2026-04-19-dark-greens-theme,restored,Reliability — mobile viewport theme picker,1,1,src/components/Header.tsx; dropdown renders all four options on mobile and added SHALL
+theme-system,Logged-in users' theme is reconciled against a server-persisted value after hydration,2026-07-17-user-settings-preferences,merged,theme-persistence#Logged-in users' theme is reconciled against a server-persisted value after hydration,3,3,openspec/specs/theme-persistence/spec.md src/contexts/ThemeContext.tsx; already merged into theme-persistence
+theme-system,Performance,2026-07-17-user-settings-preferences,merged,theme-persistence#Performance — reconciliation does not block first paint,1,1,openspec/specs/theme-persistence/spec.md src/contexts/ThemeContext.tsx; already merged into theme-persistence
+tier-doc-private-notes,Home Cook tier section explicitly excludes private recipe notes,main,kept,Home Cook tier section explicitly excludes private recipe notes,1,1,docs/user-tier-feature-sets.md; Home Cook section excludes private recipe notes
+tier-doc-private-notes,Prep Cook tier section explicitly excludes private recipe notes,main,kept,Prep Cook tier section explicitly excludes private recipe notes,1,1,docs/user-tier-feature-sets.md; Prep Cook section excludes private recipe notes
+tier-doc-private-notes,Doc distinguishes public recipe notes from private recipe notes,main,kept,Doc distinguishes public recipe notes from private recipe notes,1,1,docs/user-tier-feature-sets.md; distinguishes private notes from public notes field
+tier-doc-private-notes,Reliability,main,reworded,Documentation Markdown validity,1,1,docs/user-tier-feature-sets.md; added SHALL statement and specific name

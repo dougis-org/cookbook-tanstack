@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the documentation requirements in `docs/user-tier-feature-sets.md` that explicitly exclude private recipe notes from the Home Cook and Prep Cook tiers while distinguishing them from public recipe notes.
 
 ## Requirements
 
@@ -36,9 +36,9 @@ The `docs/user-tier-feature-sets.md` exclusion language SHALL make clear that pu
 - **When** they read the private notes exclusion sentence
 - **Then** the sentence distinguishes "private recipe notes" from the existing public note field, confirming public notes remain available
 
-### Requirement: Reliability
+### Requirement: Documentation Markdown validity
 
-No runtime behavior is involved. This spec covers documentation content only.
+The `docs/user-tier-feature-sets.md` file SHALL remain valid Markdown with all existing headings, tables, and links intact.
 
 #### Scenario: Doc remains valid Markdown
 
