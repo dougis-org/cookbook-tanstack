@@ -31,7 +31,7 @@ PR #803 already contains an earlier refresh. These tasks bring it up to date.
 ## PR and Merge
 
 - [x] Update the description of PR #803: reference TOOLS-17 and name this change
-- [ ] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
+- [x] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
 
 ## Traceability
 
@@ -42,4 +42,4 @@ PR #803 already contains an earlier refresh. These tasks bring it up to date.
 
 ## Post-Merge
 
-- [ ] Run `/opsx:archive`
+- [x] Run `/opsx:archive`
