@@ -90,6 +90,8 @@ The system SHALL keep FOUC prevention and the `data-hydrated` marker working.
 
 ### Requirement: Reliability
 
+The system SHALL prevent duplicate `theme-color`, viewport, or icon tags from accumulating in `<head>` across client-side route navigations.
+
 #### Scenario: Dedupe stability
 
 - **Given** navigation between routes

@@ -40,6 +40,8 @@ The page SHALL default to the dark theme and SHALL apply the theme stored in `lo
 
 ### Requirement: Performance
 
+The precached `/offline.html` page SHALL render offline with zero network requests.
+
 #### Scenario: Latency budget
 
 - **Given** the page is precached

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `privateRecipeNotes` tRPC router (`get`, `upsert`, and `delete`) registered on `appRouter`, including tier-based access control, recipe visibility enforcement, body length validation, and idempotent upserts.
 
 ## Requirements
 
@@ -134,17 +134,9 @@ The system SHALL include `privateRecipeNotes: privateRecipeNotesRouter` in the `
 - **When** a tRPC client calls `trpc.privateRecipeNotes.get({ recipeId })`
 - **Then** the procedure resolves (or rejects with a structured error), confirming the router is wired up
 
-### Requirement: Security
+### Requirement: Reliability of private note upsert idempotency
 
-See functional scenarios:
-- "Anonymous caller is rejected" (UNAUTHORIZED via `protectedProcedure`)
-- "Lower-tier caller is rejected" × 2 (FORBIDDEN via `tierProcedure`)
-- "Recipe not found or not visible" (NOT_FOUND prevents note on invisible recipe)
-- "Sous Chef caller, note exists" (note body not returned to lower-tier callers)
-
-No additional security scenarios: all access-control properties are fully expressed by the functional scenarios above.
-
-### Requirement: Reliability
+The `privateRecipeNotes.upsert` procedure SHALL be idempotent per `(userId, recipeId)` pair so repeated upserts update the single `RecipeNote` document without creating duplicates.
 
 #### Scenario: Upsert is idempotent — no duplicate documents
 

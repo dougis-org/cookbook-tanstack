@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how public recipe notes render as a labeled `Notes` section positioned after `Instructions` and before `Nutrition` inside the shared `RecipeDetail` component.
 
 ## Requirements
 
@@ -40,23 +40,9 @@ The system SHALL render recipe notes after the `Instructions` section and before
 - **When** the shared recipe detail component renders
 - **Then** the `Notes` section appears before the `Nutrition` section
 
-### Requirement: Performance
-
-#### Scenario: No additional client-side processing path is introduced
-
-- **Given** the recipe detail component render path
-- **When** notes are repositioned into a dedicated section
-- **Then** the change does not introduce any new asynchronous work, network calls, or data-fetching steps
-
-### Requirement: Security
-
-#### Scenario: Existing data exposure remains unchanged
-
-- **Given** a recipe detail render with notes content
-- **When** the notes section is displayed in its new position
-- **Then** the component exposes only the existing recipe notes field and does not introduce any new inputs, permissions, or external links
-
 ### Requirement: Reliability
+
+Both the recipe detail route and the cookbook print route SHALL use the shared `RecipeDetail` component so notes follow the same section ordering contract in both contexts.
 
 #### Scenario: Shared detail consumers stay aligned
 

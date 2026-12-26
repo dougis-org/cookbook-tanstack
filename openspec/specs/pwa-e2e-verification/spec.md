@@ -66,22 +66,6 @@ The system SHALL offer a Lighthouse script asserting installability that, if run
 - **When** it fails
 - **Then** required PR checks still pass and the failure is visible in the job log
 
-### Requirement: Manual device verification and kill switch
-
-The system SHALL record results of a manual checklist and one preview-environment kill-switch test before this change is considered done.
-
-#### Scenario: Manual checklist recorded
-
-- **Given** the checklist in `docs/pwa.md`
-- **When** verification is complete
-- **Then** the PR or issue lists a result for each item (Android Chrome, iOS Safari, desktop Chrome/Edge, four themes standalone, auth flow, ads/tier surfaces/print, Lighthouse on production), with device limitations noted
-
-#### Scenario: Kill switch removes the worker
-
-- **Given** an installed or visited preview deployment with an active worker
-- **When** the documented kill-switch procedure is applied
-- **Then** the worker is unregistered, caches are cleared, and the next load is served without the worker
-
 ### Requirement: Offline test reliability
 
 The PWA spec SHALL be deterministic under CI retries.

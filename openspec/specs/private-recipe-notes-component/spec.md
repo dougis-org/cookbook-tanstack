@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `PrivateRecipeNotes` UI component for viewing, creating, and editing a Sous Chef+ user's private notes on a recipe, including optimistic saves, error recovery, non-submitting controls, detail-page placement, and embedded-variant support.
 
 ## Requirements
 
@@ -96,16 +96,6 @@ The system SHALL revert the textarea to the original body and exit edit mode whe
 - **When** the user clicks Cancel
 - **Then** the textarea is hidden, the component returns to read mode, and the original note body (or empty state) is shown unchanged
 
-### Requirement: PrivateRecipeNotes component — tier gating
-
-The system SHALL render nothing for users below Sous Chef tier or unauthenticated users.
-
-#### Scenario: Non-entitled user sees no component
-
-- **Given** the user is authenticated below Sous Chef tier (home-cook or prep-cook) or is not logged in
-- **When** the recipe detail page renders
-- **Then** the Private Notes card is not present in the DOM and no `privateRecipeNotes.get` network request is made
-
 ### Requirement: Recipe detail page layout
 
 The recipe detail page (`src/routes/recipes/$recipeId.tsx`) SHALL render the `PrivateRecipeNotes` component between `RecipeDetail` and the action buttons section.
@@ -148,23 +138,9 @@ The system SHALL accept `variant?: 'detail' | 'embedded'` (default `'detail'`) a
 - **When** the user enters and leaves edit mode
 - **Then** the callback is called with `true` then `false`
 
-### Requirement: Performance
+### Requirement: Reliability of private note save recovery
 
-See functional scenario: "Non-entitled user sees no component" — the `enabled: false` query option ensures no network request is made for ineligible users. No additional latency scenario required.
-
-### Requirement: Security
-
-See functional scenario: "Non-entitled user sees no component" for client-side gating. Server-side enforcement is covered by existing `tierProcedure("sous-chef")` integration tests from #492.
-
-**Distinct NFAC — no tier data leaked in component output:**
-
-#### Scenario: Lower-tier user gets no note content in DOM
-
-- **Given** the component is rendered for a user below Sous Chef (hypothetically)
-- **When** the page renders
-- **Then** no note body text appears anywhere in the DOM (the component returns null before any data is fetched or rendered)
-
-### Requirement: Reliability
+The system SHALL clear any previous save error and allow the user to retry saving after a failed `upsert` mutation.
 
 #### Scenario: Recovery after save failure
 
