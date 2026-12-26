@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines named `@page cookbook-page` print margins for cookbook print and TOC sections, and temporary `document.title` swapping during cookbook print dialog invocation.
 
 ## Requirements
 
@@ -66,22 +66,22 @@ The system SHALL temporarily set `document.title` to the cookbook name before tr
 - **When** the component mounts
 - **Then** `document.title` is NOT changed (title swap is gated behind `!displayOnly`)
 
-### Requirement: Performance
+### Requirement: Print margin CSS performance
+
+The system SHALL apply cookbook print margins purely through static `@media print` CSS with no measurable rendering overhead.
 
 #### Scenario: No rendering overhead from CSS change
 
 - **Given** a cookbook print page with 20+ recipes
 - **When** the browser renders the print layout
-- **Then** the named `@page` rule adds no measurable rendering delay compared to the baseline, because the change is limited to static print CSS
+- **Then** the named `@page` rule adds no measurable rendering delay because it is static print CSS
 
-### Requirement: Reliability
+### Requirement: Title restoration on print error or unmount
+
+The system SHALL restore `document.title` to its original value even if `window.print()` throws or the component unmounts.
 
 #### Scenario: Title is always restored even if print errors
 
 - **Given** the `window.print()` call throws or the component unmounts before `window.print()` is called
 - **When** the `useEffect` cleanup function runs
 - **Then** `document.title` is restored to its original value regardless of whether `window.print()` completed successfully
-
-### Requirement: Security
-
-No security surface changes. `document.title` is set to a value sourced from the authenticated user's cookbook name (server-fetched tRPC data); no user-controlled input is reflected unsanitised.

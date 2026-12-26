@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines print-only rendering of a user's saved private recipe note as a "Personal Notes" section in `RecipeDetail`, gated by authentication and tier entitlement while reusing the single shared `privateRecipeNotes.get` query.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ The system SHALL render the current user's saved private recipe note as a "Perso
 
 - **Given** the same entitled user and saved note as above
 - **When** the recipe detail page renders on screen (not printed)
-- **Then** the "Personal Notes" section added by this change is not visible on screen
+- **Then** the print-only "Personal Notes" section is not visible on screen
 
 ### Requirement: Personal Notes section omitted when not applicable
 
@@ -83,28 +83,12 @@ The system SHALL fetch the current user's private recipe note at most once per r
 - **When** the page renders both the print-only "Personal Notes" section (via the route) and the on-screen `PrivateRecipeNotes` widget
 - **Then** exactly one network request is made for `trpc.privateRecipeNotes.get` for that page load
 
-### Requirement: Performance
+### Requirement: Personal note print data source scoping
 
-#### Scenario: No additional network request beyond the existing query
-
-See functional scenario: "Single query key shared across consumers" — this fully covers the performance requirement (at most one `privateRecipeNotes.get` request per page load); no separate latency budget applies since this is a client-side rendering change against an already-existing query.
-
-### Requirement: Security
-
-See functional scenarios: "Anonymous user sees no Personal Notes section" and "Below-tier user sees no Personal Notes section" — these cover access-control behavior for this change.
-
-**Distinct NFAC — no new authorization surface introduced:**
+The system SHALL populate the print-only "Personal Notes" section exclusively from the current session's own `privateRecipeNotes.get` query result, without exposing any endpoint or data path that can return another user's note.
 
 #### Scenario: Personal note data source is scoped to the caller's own session
 
 - **Given** the print-only "Personal Notes" section in `RecipeDetail` receives its content exclusively via a prop computed from the current session's own `privateRecipeNotes.get` query result
 - **When** the component renders for any recipe
-- **Then** no new server endpoint, query parameter, or data path is introduced that could return another user's note content
-
-### Requirement: Reliability
-
-#### Scenario: Existing RecipeDetail and PrivateRecipeNotes behavior is unaffected
-
-- **Given** the existing `RecipeDetail` section rendering (Instructions, Notes, Nutrition, etc.) and the existing `PrivateRecipeNotes` on-screen widget behavior (loading, tier nudges, edit/save/cancel)
-- **When** this change is applied
-- **Then** all pre-existing `RecipeDetail` and `PrivateRecipeNotes` test suites continue to pass unmodified
+- **Then** no server endpoint, query parameter, or data path can return another user's note content
