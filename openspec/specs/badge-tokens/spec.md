@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines CSS custom property token sets for taxonomy and classification badges across light and dark themes, eliminating hardcoded badge color utilities and manual `dark:` variants.
 
 ## Requirements
 
@@ -46,7 +46,7 @@ The system SHALL override `--theme-badge-*-base` and `--theme-badge-*-text` in `
 
 ### Requirement: Badge components use token-based classes
 
-Previously, `TaxonomyBadge` and `ClassificationBadge` used hardcoded Tailwind classes with manual `dark:` variants. The system SHALL replace all hardcoded badge color classes with `var(--theme-badge-*)` token utilities.
+The system SHALL render `TaxonomyBadge` and `ClassificationBadge` using `var(--theme-badge-*)` token utilities rather than hardcoded Tailwind color classes with manual `dark:` variants.
 
 #### Scenario: Badge renders correctly after removing dark: variants
 
@@ -56,6 +56,8 @@ Previously, `TaxonomyBadge` and `ClassificationBadge` used hardcoded Tailwind cl
 
 ### Requirement: Reliability
 
+The system SHALL preserve dark-theme badge visual appearance while adapting light-theme badges to light surfaces without visual regression.
+
 #### Scenario: No visual regression in badge rendering
 
 - **Given** dark and light themes are compared before and after the change
@@ -63,6 +65,8 @@ Previously, `TaxonomyBadge` and `ClassificationBadge` used hardcoded Tailwind cl
 - **Then** badge colors in dark theme are visually identical to pre-change; light-theme badges now correctly adapt to the light surface
 
 ### Requirement: Operability
+
+The system SHALL allow adding a new badge category via CSS token definitions without modifying existing badge logic.
 
 #### Scenario: New badge category can be added via CSS only
 

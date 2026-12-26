@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how the `notify-status` job in `.github/workflows/build-and-test.yml` creates, updates, caps, paginates, and deletes a single marker-tagged build-status comment on pull requests.
 
 ## Requirements
 
@@ -54,6 +54,8 @@ The system SHALL retain at most the 5 most recent failure entries in a marker-ta
 
 ### Requirement: Reliability
 
+The system SHALL isolate comment-management errors in `notify-status` using `continue-on-error: true` so PR required check outcomes depend solely on `build-and-unit`, `integration`, and `e2e`.
+
 #### Scenario: Comment-management step failure does not affect required check status
 
 - **Given** the `notify-status` job's comment-management step encounters an unexpected error (e.g., a malformed API response)
@@ -61,6 +63,8 @@ The system SHALL retain at most the 5 most recent failure entries in a marker-ta
 - **Then** the step is marked `continue-on-error: true` so the `notify-status` job does not report failure, and the pull request's required build/test check status is determined solely by `build-and-unit`, `integration`, and `e2e`, unaffected by the comment-management error
 
 ### Requirement: Operability
+
+The system SHALL paginate through pull request comments when searching for the marker comment so existing comments are not missed or duplicated on high-volume PRs.
 
 #### Scenario: Comment lookup finds the marker comment regardless of PR comment volume
 
