@@ -2,13 +2,13 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how the `/account` Status section displays the authenticated user's current tier, recipe and cookbook usage against tier limits, next-tier preview, and graceful error handling when usage fetching fails.
 
 ## Requirements
 
 ### Requirement: Account page displays current tier with usage vs. limit
 
-The system SHALL render a tier section on `/account` for all authenticated users showing: current tier name and description, recipe count vs. limit, cookbook count vs. limit, next-tier preview, and a link to `/pricing`.
+The system SHALL render a tier section on `/account` for all authenticated users showing the current tier name and description, recipe count vs. limit, cookbook count vs. limit, and (for non-top tiers) a next-tier preview and pricing links.
 
 #### Scenario: Usage section visible for Home Cook user
 
@@ -25,7 +25,7 @@ The system SHALL render a tier section on `/account` for all authenticated users
 
 - **Given** an authenticated Executive Chef user with 500 recipes and 10 cookbooks
 - **When** they visit `/account`
-- **Then** the page shows recipe progress (500 of 2500) and cookbook progress (10 of 200); no "next tier" section (already at max); link to `/pricing` still present
+- **Then** the page shows recipe progress (500 of 2500) and cookbook progress (10 of 200), no "next tier" section (already at max), and the top-plan banner
 
 #### Scenario: Usage section shows correct limits per tier
 
@@ -49,28 +49,12 @@ The system SHALL call `trpc.usage.getOwned` to populate recipe and cookbook coun
 - **When** the component re-renders
 - **Then** progress bars display 3 and 1 respectively
 
-### Requirement: Account page no longer renders "coming soon" stub
+### Requirement: Graceful degradation on usage fetch failure
 
-The system SHALL replace the "Account management is coming soon" stub with the full tier section.
-
-#### Scenario: No stub text visible after change
-
-- **Given** an authenticated user visits `/account`
-- **When** the page renders
-- **Then** "coming soon" text is not present; tier section is rendered instead
-
-### Requirement: Reliability
+The system SHALL degrade gracefully and render an error message without crashing when `usage.getOwned` fails on the account page.
 
 #### Scenario: Account page renders if `usage.getOwned` fails
 
 - **Given** `usage.getOwned` returns an error (network failure, server error)
 - **When** the account page renders
 - **Then** the tier section degrades gracefully (e.g., shows "--" for counts or an error message); page does not crash
-
-### Requirement: Security
-
-#### Scenario: Account page requires authentication
-
-- **Given** no active session
-- **When** a user navigates to `/account`
-- **Then** they are redirected to `/auth/sign-in` (existing auth-guard behavior; not changed by this PR)

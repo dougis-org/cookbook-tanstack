@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines route-level and tRPC-level access control ensuring only authenticated admin users can access `/admin/*` routes and `admin.*` API procedures.
 
 ## Requirements
 
@@ -44,7 +44,9 @@ The system SHALL reject calls to any `admin.*` tRPC procedure from callers who a
 - **When** they call any `admin.*` tRPC procedure
 - **Then** the procedure throws `TRPCError` with code `UNAUTHORIZED`
 
-### Requirement: Security
+### Requirement: Direct URL and API admin guard enforcement
+
+The system SHALL enforce admin authorization in both route `beforeLoad` guards and `adminProcedure` tRPC middleware so direct URL navigation and crafted API calls cannot bypass access control.
 
 #### Scenario: Route guard cannot be bypassed by direct URL
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the consolidated `/account` route layout, its authentication guard, and the absence of links to a separate settings route.
 
 ## Requirements
 

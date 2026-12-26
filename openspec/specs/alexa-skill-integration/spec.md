@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change alexa-echo-recipe-skill. Update Purpose after archive.
+Defines the Alexa voice skill integration, including public recipe search, OAuth2 account linking, tier entitlement parity, persisted step-by-step recipe navigation, cookbook browsing, and the read-only adapter boundary.
 
 ## Requirements
 

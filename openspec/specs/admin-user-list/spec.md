@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `/admin/users` user table display, default tier fallback, load-time target, and single-query user list retrieval.
 
 ## Requirements
 
@@ -28,17 +28,9 @@ The system SHALL display a table of all registered users including email, displa
 - **When** the admin views `/admin/users`
 - **Then** the table renders with at least one row (the admin themselves)
 
-### Requirement: Per-user audit log placeholder link
+### Requirement: Admin user list load performance
 
-The system SHALL render a "View audit log" link per user row that links to `/admin/audit?userId=<id>` (disabled/noted as coming soon until #338 is implemented).
-
-#### Scenario: Audit log link present per row
-
-- **Given** an admin viewing the user list
-- **When** the table renders
-- **Then** each row contains a link or button labeled "View audit log" referencing the user's ID
-
-### Requirement: Performance
+The system SHALL render the `/admin/users` table within 2 seconds under normal network conditions for databases up to 1,000 users.
 
 #### Scenario: User list load time
 
@@ -46,7 +38,9 @@ The system SHALL render a "View audit log" link per user row that links to `/adm
 - **When** the admin loads `/admin/users`
 - **Then** the page renders within 2 seconds under normal network conditions
 
-### Requirement: Operability
+### Requirement: Single-query user list retrieval
+
+The system SHALL return all registered users from `admin.users.list` in a single MongoDB query without pagination.
 
 #### Scenario: No pagination required at this scale
 

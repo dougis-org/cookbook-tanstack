@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines Better-Auth server and client integration for user `tier` and `isAdmin` additional fields, preservation of core auth configuration, signup field protection, and resilient session retrieval.
 
 ## Requirements
 
@@ -48,7 +48,9 @@ The system SHALL preserve all existing configuration (emailAndPassword, session,
 - **When** a user signs in with email and password
 - **Then** authentication succeeds and the existing session fields (email, name, username, etc.) remain unchanged
 
-### Requirement: Security
+### Requirement: Prevent client-supplied tier and isAdmin during signup
+
+The system SHALL ignore client-supplied `tier` and `isAdmin` fields during signup and create new users with the default values (`home-cook` and `false`).
 
 #### Scenario: Tier field cannot be set during signup by the client
 
@@ -56,7 +58,9 @@ The system SHALL preserve all existing configuration (emailAndPassword, session,
 - **When** a client submits a registration request with a custom `tier` or `isAdmin` field in the body
 - **Then** the field is ignored and the user is created with the default values (`home-cook`, `false`)
 
-### Requirement: Reliability
+### Requirement: Graceful session retrieval when tier or isAdmin fields are absent
+
+The system SHALL return the session without crashing when a MongoDB user document has no `tier` or `isAdmin` field.
 
 #### Scenario: Missing additionalFields do not crash session retrieval
 

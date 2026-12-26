@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines ARIA semantics, keyboard navigation, and outside-click dismissal behavior for the sidebar theme selector dropdown so it is fully operable without a mouse.
 
 ## Requirements
 
@@ -70,7 +70,9 @@ The system SHALL close the dropdown and revert any pending preview when the user
 - **When** the user clicks outside the dropdown container
 - **Then** the dropdown closes, `document.documentElement.className` reverts to `dark`
 
-### Requirement: Accessibility
+### Requirement: Keyboard-only theme dropdown operation
+
+The system SHALL allow users to open the theme dropdown, select a theme, confirm with OK, and close the sidebar using only keyboard navigation.
 
 #### Scenario: Dropdown is operable by keyboard without a mouse
 

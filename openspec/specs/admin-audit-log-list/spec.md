@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the admin audit log viewer (`admin.auditLog.list` tRPC procedure, `/admin/audit` route, navigation links, and indexed query behavior) for inspecting tier-change history.
 
 ## Requirements
 
@@ -88,7 +88,7 @@ The system SHALL render a paginated, filterable audit log table at `/admin/audit
 
 ### Requirement: "View audit log" links in `/admin/users`
 
-The system SHALL replace the disabled stub anchors in the users table with real navigable `<Link>` elements pointing to `/admin/audit?userId=<id>`.
+The system SHALL render navigable `<Link>` elements in the `/admin/users` table pointing to `/admin/audit?userId=<id>` for each user row.
 
 #### Scenario: Link navigates to filtered audit view
 
@@ -118,13 +118,9 @@ The system SHALL display an "Audit Log" nav link in the admin nav bar, parallel 
 - **When** the nav renders
 - **Then** the "Audit Log" link has the active style (accent color, font-medium) and "Users" does not
 
-### Requirement: Security
+### Requirement: Indexed audit log filtering by target user and timestamp
 
-See functional scenario: "Non-admin caller is rejected" (ADDED `admin.auditLog.list` section).
-
-No additional NFAC security scenarios — `adminProcedure` middleware enforces the access control at the tRPC layer, and the `/admin` layout enforces it at the route level. Both are already covered by existing test suites and the functional scenario above.
-
-### Requirement: Performance
+The system SHALL maintain a compound index on `{ targetUserId: 1, createdAt: -1 }` on the `adminAuditLog` collection to serve user-filtered audit queries efficiently.
 
 #### Scenario: Filtered query uses index
 
@@ -132,7 +128,9 @@ No additional NFAC security scenarios — `adminProcedure` middleware enforces t
 - **When** `admin.auditLog.list` is called with a `userId` filter
 - **Then** MongoDB query planner uses the compound index (verifiable via `collection.indexes()` returning the expected index)
 
-### Requirement: Reliability
+### Requirement: Empty audit log collection returns empty result
+
+The system SHALL return `{ entries: [], total: 0 }` without throwing when `admin.auditLog.list` is called on an empty `adminAuditLog` collection.
 
 #### Scenario: Empty collection returns valid response
 

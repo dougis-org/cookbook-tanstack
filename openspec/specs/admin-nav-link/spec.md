@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines conditional rendering of the Header's `/admin/users` navigation link for authenticated admin users using cached session data without replacing route-level access control.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ The system SHALL render a navigation link to `/admin/users` in the Header only w
 
 ### Requirement: Header navigation renders conditionally based on auth state
 
-The Header already conditionally renders auth-dependent links. This change extends that conditional logic to include the admin link.
+The system SHALL render the admin navigation link inside the Header's authenticated-session conditional navigation block when `isAdmin` is true.
 
 #### Scenario: Admin link added to existing conditional render block
 
@@ -44,7 +44,9 @@ The Header already conditionally renders auth-dependent links. This change exten
 - **When** `isAdmin` is true and session is authenticated
 - **Then** the admin link appears alongside other authenticated-user nav items
 
-### Requirement: Security
+### Requirement: Route-level enforcement independent of admin nav link visibility
+
+The system SHALL enforce admin route authorization via `requireAdmin()` in `beforeLoad` independently of whether the admin nav link is shown in the Header.
 
 #### Scenario: Link absence is not the only protection
 
@@ -52,7 +54,9 @@ The Header already conditionally renders auth-dependent links. This change exten
 - **When** a non-admin constructs the URL manually
 - **Then** `requireAdmin()` in the route `beforeLoad` redirects them (link absence is UX only, not a security boundary)
 
-### Requirement: Operability
+### Requirement: Cached session lookup for admin nav link
+
+The system SHALL read `isAdmin` from the cached session object in the Header without issuing an additional network request.
 
 #### Scenario: No additional network request to determine admin status
 

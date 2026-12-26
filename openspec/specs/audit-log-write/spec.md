@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines audit log persistence to the `adminAuditLog` collection on admin tier changes, the Mongoose model contract, non-blocking error handling, and document schema consistency.
 
 ## Requirements
 
@@ -50,15 +50,9 @@ The system SHALL have a Mongoose model for the `adminAuditLog` collection with t
 - **When** `getMongoClient().db().collection("adminAuditLog")` is called inside a mutation
 - **Then** the collection is accessible and inserts succeed with the documented schema
 
-### Requirement: Reliability
+### Requirement: Consistent audit log document schema
 
-#### Scenario: Tier change succeeds even when audit write fails
-
-- **Given** the user update succeeds but `insertOne` on `adminAuditLog` throws
-- **When** the mutation completes
-- **Then** the caller receives a success response and the tier is persisted; server logs contain the audit write error
-
-### Requirement: Operability
+The system SHALL persist every `adminAuditLog` document with a consistent schema containing `adminId`, `adminEmail`, `targetUserId`, `targetEmail`, `action`, `before`, `after`, and `createdAt`.
 
 #### Scenario: Audit log collection schema is consistent
 

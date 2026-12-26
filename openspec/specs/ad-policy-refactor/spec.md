@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `isPageAdEligible` export contract in `src/lib/ad-policy.ts` and its delegation of tier-based ad gating to `showUserAds(tier)`.
 
 ## Requirements
 
@@ -43,11 +43,3 @@ The system SHALL implement the tier gate in `isPageAdEligible` by calling `showU
 - **Given** `isPageAdEligible` is called with `('public-content', { user: { tier: 'prep-cook' } })`
 - **When** called
 - **Then** returns `false`
-
-### Requirement: Reliability
-
-#### Scenario: TypeScript compile confirms no missed callers
-
-- **Given** the rename is applied
-- **When** `tsc --noEmit` runs
-- **Then** exits with code 0, no type errors

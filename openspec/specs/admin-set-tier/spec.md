@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the admin tier-change workflow via the confirmation modal and `admin.users.setTier` mutation, including input validation and self-tier-change prevention.
 
 ## Requirements
 
@@ -45,7 +45,9 @@ The system SHALL prevent an admin from changing their own tier, rejecting the at
 - **When** the table renders
 - **Then** the tier selector for that row is disabled, preventing selection before the server is even called
 
-### Requirement: Security
+### Requirement: Server-side self-tier-change rejection
+
+The system SHALL reject `admin.users.setTier` with `FORBIDDEN` before any database write whenever the caller's user ID matches the target user ID.
 
 #### Scenario: Self-change blocked at API level regardless of UI
 
@@ -53,7 +55,9 @@ The system SHALL prevent an admin from changing their own tier, rejecting the at
 - **When** the `admin.users.setTier` mutation executes
 - **Then** it throws `FORBIDDEN` before any database write occurs
 
-### Requirement: Reliability
+### Requirement: Input validation for tier change mutation
+
+The system SHALL validate `admin.users.setTier` inputs with Zod before executing the resolver and reject invalid tier values with `BAD_REQUEST`.
 
 #### Scenario: Mutation input validated before execution
 
