@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define pre-emptive UI tier affordances that disable creation buttons at tier limits, hide the private toggle and import entry points for ineligible tiers, degrade safely during session hydration, and remain backed by authoritative server-side enforcement.
 
 ## Requirements
 
@@ -60,7 +60,9 @@ The system SHALL hide or disable the recipe import entry point for Home Cook and
 - **When** the component renders
 - **Then** the import entry point is present and interactive
 
-### Requirement: Reliability
+### Requirement: Reliability of pre-emptive affordances during session hydration
+
+Pre-emptive tier affordances SHALL default to `home-cook` restrictions while session state is pending so no unrestricted controls flash before hydration completes.
 
 #### Scenario: Affordances degrade gracefully during session hydration
 
@@ -68,7 +70,9 @@ The system SHALL hide or disable the recipe import entry point for Home Cook and
 - **When** the recipes or cookbooks page renders
 - **Then** buttons default to the home-cook restriction (disabled if at home-cook limit) until the session resolves — no flash of unrestricted state
 
-### Requirement: Security
+### Requirement: Security of pre-emptive tier affordances
+
+Server-side tRPC mutations SHALL enforce tier limits authoritatively with `PAYMENT_REQUIRED` even if a caller bypasses disabled UI controls.
 
 #### Scenario: Pre-emptive UI is not the enforcement boundary
 

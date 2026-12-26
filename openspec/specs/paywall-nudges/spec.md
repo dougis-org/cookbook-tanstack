@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define progressive recipe-limit warning nudges (soft at 70%-89% capacity and non-dismissable loud at 90%-99%), 100% hard-wall enforcement with the comparison modal on `/recipes/new`, and server-side bypass prevention.
 
 ## Requirements
 
@@ -46,7 +46,9 @@ The system SHALL prevent recipe creation once the recipe count reaches 100% capa
 - **And** the modal SHALL render a "Today vs Prep Cook" comparison row comparing recipes (10 vs 100), cookbooks (1 vs 10), and price (Free vs $2.99/mo).
 - **And** clicking "Not now" in the modal SHALL redirect the user back to `/recipes`.
 
-### Requirement: Performance
+### Requirement: Performance of paywall nudge rendering
+
+The recipes page SHALL resolve paywall nudge visibility promptly once entitlements and counts are available to avoid layout thrashing.
 
 #### Scenario: Inline notification load latency
 
@@ -54,7 +56,9 @@ The system SHALL prevent recipe creation once the recipe count reaches 100% capa
 - **When** entitlements and counts are resolved from cache
 - **Then** the page layout SHALL shift layout smoothly, resolving the presence/absence of nudges within `50ms` of core data fetch completion to prevent layout thrashing.
 
-### Requirement: Security
+### Requirement: Security of paywall hard-wall enforcement
+
+The server SHALL reject recipe creation requests at or above the user's tier limit even if the client-side `<TierWall>` modal is bypassed, and the client SHALL re-display the modal on that error.
 
 #### Scenario: Client-side wall bypass prevention
 

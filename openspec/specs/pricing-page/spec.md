@@ -2,19 +2,19 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the `/pricing` route's tier comparison cards sourced from `src/lib/tier-entitlements.ts`, current-tier highlighting, page-level ad eligibility, tier descriptions, static rendering without tRPC queries, and public unauthenticated access.
 
 ## Requirements
 
 ### Requirement: Pricing page renders tier comparison table from entitlement module
 
-The system SHALL render a tier comparison table at `/pricing` whose values are derived from `TIER_LIMITS`, `canCreatePrivate`, `canImport`, and `showUserAds` in `src/lib/tier-entitlements.ts`.
+The system SHALL render tier comparison cards at `/pricing` for the four non-anonymous tiers whose values are derived from `TIER_LIMITS`, `can()`, and `showUserAds` in `src/lib/tier-entitlements.ts`.
 
 #### Scenario: All tiers visible with correct limits
 
 - **Given** a visitor navigates to `/pricing`
 - **When** the page renders
-- **Then** five tier columns are visible (Anonymous, Home Cook, Prep Cook, Sous Chef, Executive Chef) each showing the correct recipe limit, cookbook limit, private content eligibility, import eligibility, and ad status sourced from `TIER_LIMITS` and capability helpers
+- **Then** four tier cards are visible (Home Cook, Prep Cook, Sous Chef, Executive Chef; `anonymous` is excluded) each showing the correct recipe limit, cookbook limit, private content eligibility, import eligibility, private notes eligibility, and ad status sourced from `TIER_LIMITS` and capability helpers
 
 #### Scenario: No hardcoded limit values in component
 
@@ -66,28 +66,6 @@ The system SHALL render `AdSlot` components above and below the tier card group 
 - **When** `/pricing` renders
 - **Then** neither `AdSlot` component is rendered
 
-### Requirement: Per-tier CTAs linking to appropriate destinations
-
-The system SHALL render a CTA button on each tier card with a destination appropriate to the visitor's status.
-
-#### Scenario: Anonymous visitor sees sign-up CTA
-
-- **Given** no active session
-- **When** `/pricing` renders
-- **Then** each non-anonymous tier card shows a "Get started free" or equivalent CTA linking to `/auth/sign-up`
-
-#### Scenario: Paid tier card shows upgrade CTA to `/upgrade`
-
-- **Given** any session (or no session)
-- **When** `/pricing` renders
-- **Then** Home Cook, Prep Cook, Sous Chef tier cards each show an upgrade CTA linking to `/upgrade`
-
-#### Scenario: Executive Chef card shows top-tier message
-
-- **Given** any session
-- **When** `/pricing` renders
-- **Then** the Executive Chef card shows no upgrade CTA; instead renders a message indicating it is the highest tier (e.g., "You're at the top tier" or "Maximum plan")
-
 ### Requirement: Tier description copy displayed per tier
 
 The system SHALL display a 1–2 sentence description for each tier sourced from `TIER_DESCRIPTIONS` in `src/lib/tier-entitlements.ts`.
@@ -104,7 +82,9 @@ The system SHALL display a 1–2 sentence description for each tier sourced from
 - **When** iterated over all `EntitlementTier` values
 - **Then** every tier key has a non-empty string value
 
-### Requirement: Performance
+### Requirement: Performance of pricing page data loading
+
+The `/pricing` page SHALL render tier comparison content from static entitlement constants without issuing a server tRPC query.
 
 #### Scenario: Pricing page loads without server tRPC call for table data
 
@@ -112,7 +92,9 @@ The system SHALL display a 1–2 sentence description for each tier sourced from
 - **When** the page renders
 - **Then** no tRPC query is fired for tier table content; only the session (already hydrated) is consumed
 
-### Requirement: Security
+### Requirement: Public access to pricing page
+
+The `/pricing` route SHALL be publicly accessible without requiring authentication or redirecting to login.
 
 #### Scenario: Pricing page accessible without authentication
 
@@ -120,7 +102,9 @@ The system SHALL display a 1–2 sentence description for each tier sourced from
 - **When** a GET request is made to `/pricing`
 - **Then** the page renders successfully (HTTP 200); no redirect to login
 
-### Requirement: Reliability
+### Requirement: Reliability of pricing page with missing session tier
+
+The `/pricing` page SHALL render without throwing an error when an authenticated user's `session.user.tier` is `null` or `undefined`.
 
 #### Scenario: Render without crashing when session tier is null
 
