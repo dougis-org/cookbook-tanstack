@@ -42,7 +42,7 @@ Write the failing test first. One checkbox per task, naming its verification and
 
 - [x] Open the PR with `TOOLS-16` in the title. List counts per outcome, every dropped requirement with its reason, and every `mismatch` row
 - [x] Get the owner's decision on each `mismatch` row
-- [ ] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
+- [x] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
 
 ## Traceability
 

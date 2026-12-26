@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines Better-Auth server and client integration for user `tier` and `isAdmin` additional fields, email sign-up, sign-in and sign-out, session caching, preservation of core auth configuration, signup field protection, and resilient session retrieval.
+Defines Better-Auth server and client integration for the server-only `tier` and `isAdmin` fields, email sign-up, sign-in and sign-out, session caching, preservation of core auth configuration, and resilient session retrieval.
 
 ## Requirements
 
@@ -47,16 +47,6 @@ The system SHALL preserve all existing configuration (emailAndPassword, session,
 - **Given** the modified auth config
 - **When** a user signs in with email and password
 - **Then** authentication succeeds and the existing session fields (email, name, username, etc.) remain unchanged
-
-### Requirement: Prevent client-supplied tier and isAdmin during signup
-
-The system SHALL ignore client-supplied `tier` and `isAdmin` fields during signup and create new users with the default values (`home-cook` and `false`).
-
-#### Scenario: Tier field cannot be set during signup by the client
-
-- **Given** the Better-Auth signup endpoint
-- **When** a client submits a registration request with a custom `tier` or `isAdmin` field in the body
-- **Then** the field is ignored and the user is created with the default values (`home-cook`, `false`)
 
 ### Requirement: Graceful session retrieval when tier or isAdmin fields are absent
 
@@ -131,3 +121,31 @@ The system SHALL cache session data in a cookie for up to 5 minutes and SHALL re
 - **Given** a signed-in user whose browser has the session token cookie but not the cache cookie
 - **When** they open a protected route
 - **Then** they are still signed in
+
+### Requirement: Users cannot set their own tier or isAdmin
+
+The system SHALL NOT accept `tier` or `isAdmin` from a client on any Better Auth endpoint. Only server-side code SHALL set them.
+
+#### Scenario: Sign-up includes privileged fields
+
+- **Given** a visitor without an account
+- **When** they sign up with `isAdmin: true` or a `tier` in the request
+- **Then** the account is created with `tier: 'home-cook'` and `isAdmin: false`
+
+#### Scenario: Profile update includes privileged fields
+
+- **Given** a signed-in user
+- **When** they call update-user with `isAdmin: true` or a named `tier`
+- **Then** the response is 400 and none of the submitted fields are saved
+
+#### Scenario: Profile update includes empty privileged values
+
+- **Given** a signed-in user
+- **When** they call update-user with `isAdmin: false` or an empty `tier`
+- **Then** their stored `tier` and `isAdmin` do not change
+
+#### Scenario: Profile update has only preferences
+
+- **Given** a signed-in user
+- **When** they call update-user with a theme
+- **Then** the theme is saved
