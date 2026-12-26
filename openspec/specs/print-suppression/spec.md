@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines print-only suppression of taxonomy/classification chiclets and outer recipe card chrome (background fill, rounded corners, and drop shadow) in `RecipeDetail`, while keeping screen display unchanged.
 
 ## Requirements
 
@@ -31,9 +31,7 @@ The system SHALL hide all taxonomy and classification chiclets when `RecipeDetai
 
 ### Requirement: Recipe card chrome hidden in print media
 
-The system SHALL suppress `RecipeDetail`'s card background fill, rounded
-corners, and drop shadow when rendered in a print media context, in both
-the standalone recipe print path and the cookbook print path.
+The system SHALL suppress `RecipeDetail`'s card background fill, rounded corners, and drop shadow when rendered in a print media context, in both the standalone recipe print path and the cookbook print path.
 
 #### Scenario: Card chrome suppressed on standalone recipe print
 
@@ -51,13 +49,6 @@ the standalone recipe print path and the cookbook print path.
 - **Then** each recipe's card wrapper renders with no background fill, no
   border-radius, and no box-shadow
 
-#### Scenario: Recipe header image still renders correctly with chrome suppressed
-
-- **Given** a recipe detail page for a recipe with an image
-- **When** the page is rendered in print media
-- **Then** the header image renders within its container with no visible
-  overflow past the container's edges
-
 ### Requirement: Screen display of chiclets is unchanged
 
 The system SHALL continue to display chiclets normally in all non-print (screen) contexts.
@@ -70,33 +61,10 @@ The system SHALL continue to display chiclets normally in all non-print (screen)
 
 ### Requirement: Screen display of the recipe card is unchanged
 
-The system SHALL continue to display `RecipeDetail`'s card background fill,
-rounded corners, and drop shadow normally in all non-print (screen)
-contexts.
+The system SHALL continue to display `RecipeDetail`'s card background fill, rounded corners, and drop shadow normally in all non-print (screen) contexts.
 
 #### Scenario: Card chrome visible on screen
 
 - **Given** a recipe detail page
 - **When** viewed in a browser (screen media, not print)
-- **Then** the card wrapper's background fill, rounded corners, and drop
-  shadow are visible and styled as before
-
-### Requirement: Performance
-
-No performance impact — this is a CSS utility class addition. No metrics needed.
-
-### Requirement: Reliability
-
-#### Scenario: No layout regression in screen view
-
-- **Given** the existing `RecipeDetail` unit tests
-- **When** the `print:hidden` class is added to the wrapper div
-- **Then** all existing screen-mode tests continue to pass without modification
-
-#### Scenario: No layout regression in screen view (card chrome)
-
-- **Given** the existing `RecipeDetail` unit and e2e tests
-- **When** print-scoped chrome-suppression classes are added to the
-  wrapper div
-- **Then** all existing screen-mode tests continue to pass without
-  modification
+- **Then** the card wrapper's background fill, rounded corners, and drop shadow are visible and styled as before

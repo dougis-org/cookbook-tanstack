@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Ensures cookbook print and TOC routes render in a fixed light palette via subtree-scoped CSS variable overrides in `PrintLayout`, without mutating `document.documentElement` or affecting the active site theme.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ The system SHALL render print surfaces using a `<div>` that locally overrides `-
 
 ### Requirement: `PrintLayout` no longer manipulates `<html>` class
 
-The system SHALL NOT add or remove classes from `document.documentElement` during print rendering. The previous `useLayoutEffect`-based approach is removed entirely.
+The system SHALL NOT add or remove classes from `document.documentElement` during print rendering.
 
 #### Scenario: Active theme class on `<html>` is unchanged by PrintLayout
 
@@ -38,15 +38,46 @@ The system SHALL NOT add or remove classes from `document.documentElement` durin
 - **When** the component unmounts
 - **Then** no `useLayoutEffect` cleanup runs, no class is toggled, and no dataset attributes are set on `document.documentElement`
 
-### Requirement: Reliability
+### Requirement: Cookbook print routes wrapped in PrintLayout
+
+The system SHALL wrap the content of `cookbooks.$cookbookId_.toc.tsx` and `cookbooks.$cookbookId_.print.tsx` in `<PrintLayout>`.
+
+#### Scenario: TOC route uses PrintLayout
+
+- **Given** the TOC route component renders
+- **When** the component tree is inspected
+- **Then** `CookbookStandalonePage` and all its descendants are children of `PrintLayout`
+
+#### Scenario: Print route uses PrintLayout
+
+- **Given** the print route component renders
+- **When** the component tree is inspected
+- **Then** `CookbookStandalonePage`, `CookbookTocList`, `RecipeDetail` sections, and `CookbookAlphaIndex` are all descendants of `PrintLayout`
+
+### Requirement: Print output is unaffected by Light (warm) theme
+
+The system SHALL override warm background tokens to white within the `PrintLayout` wrapper, ensuring print output is identical regardless of the active theme.
+
+#### Scenario: PrintLayout renders white background under Light (warm)
+
+- **Given** the user has Light (warm) set as their active theme
+- **When** the user navigates to a cookbook print route (e.g. `/cookbooks/:id/print`)
+- **Then** the `PrintLayout` wrapper's inline `--theme-bg` style value is `white`
+- **And** the visible print area background is white, not amber
+
+### Requirement: Print isolation reliability across themes
+
+The system SHALL produce consistent white-background, near-black-text print output regardless of which site theme is active.
 
 #### Scenario: Print output consistent across all themes
 
-- **Given** any active theme (dark, light, or any future theme)
+- **Given** any active theme (dark, light, warm, or any future theme)
 - **When** a cookbook is printed or the print preview is opened
-- **Then** the printed output shows white background (`#ffffff`) and near-black text (`#111827`) regardless of the active theme
+- **Then** the printed output shows white background (`white`) and near-black text (`#111827`) regardless of the active theme
 
-### Requirement: Operability
+### Requirement: PrintLayout subtree isolation
+
+The system SHALL confine `PrintLayout` styling overrides to its own DOM subtree with no side effects on surrounding components.
 
 #### Scenario: PrintLayout has no side effects on surrounding components
 

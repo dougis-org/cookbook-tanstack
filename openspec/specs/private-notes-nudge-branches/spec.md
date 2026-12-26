@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the rendering branches, query gating, loading state, and error handling for `PrivateRecipeNotes` across anonymous, below-tier, downgraded, and entitled users.
 
 ## Requirements
 
@@ -95,7 +95,9 @@ The system SHALL render nothing (not the skeleton) while the `hasNote` check is 
 - **When** `PrivateRecipeNotes` renders
 - **Then** no skeleton element (`data-testid="private-notes-skeleton"`) is present and no nudge is rendered yet
 
-### Requirement: Performance
+### Requirement: Private notes nudge query efficiency
+
+The system SHALL make at most one `privateRecipeNotes.get` network call per recipe view for an authenticated below-tier user, with no polling or duplicate calls.
 
 #### Scenario: Below-tier path adds at most one network call per recipe view
 
@@ -103,11 +105,9 @@ The system SHALL render nothing (not the skeleton) while the `hasNote` check is 
 - **When** `PrivateRecipeNotes` mounts
 - **Then** exactly one call to `privateRecipeNotes.get` is made (no polling, no duplicate calls)
 
-### Requirement: Security
+### Requirement: Private notes nudge error resilience
 
-See functional scenarios: "Note body is not displayed for below-tier caller with hasNote: true" and "Downgraded user with a saved note views recipe detail page". Those scenarios fully cover the access-control requirement (server withholds body; client renders nudge only).
-
-### Requirement: Reliability
+The system SHALL render nothing (`null`) without breaking the recipe detail page when the `privateRecipeNotes.get` query fails.
 
 #### Scenario: Network error on hasNote check does not break the page
 

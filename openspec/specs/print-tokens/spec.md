@@ -2,28 +2,19 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the theme-independent `--theme-print-*` CSS custom property namespace, `@media print` ink-saving overrides, `[data-pdf-export]` accent override, and their usage across `CookbookStandaloneLayout`.
 
 ## Requirements
 
 ### Requirement: `--theme-print-*` namespace with hardcoded light defaults
 
-The system SHALL define the following tokens in `src/styles/base.css` `:root` with explicit light values independent of any active theme class:
-- `--theme-print-bg` — always white
-- `--theme-print-surface` — always white
-- `--theme-print-fg` — always dark (e.g. `gray-900`)
-- `--theme-print-fg-muted` — medium gray (e.g. `gray-600`)
-- `--theme-print-fg-subtle` — light gray (e.g. `gray-500`)
-- `--theme-print-border` — pale border (e.g. `gray-200`)
-- `--theme-print-accent` — dark heading color (e.g. `gray-900`) used for section titles
-
-These tokens SHALL NOT inherit from structural `--theme-*` tokens so that dark-theme values never bleed into print output.
+The system SHALL define explicit light `--theme-print-*` tokens (`bg`, `surface`, `fg`, `fg-muted`, `fg-subtle`, `border`, `accent`) in `src/styles/base.css` `:root` that do not inherit from structural `--theme-*` tokens so dark-theme values never bleed into print output.
 
 #### Scenario: Print tokens resolve to light values in dark theme
 
 - **Given** `html.dark` is active
-- **When** `--theme-print-fg` is inspected via `getComputedStyle`
-- **Then** it resolves to the `:root` default (`gray-900`), not the dark theme's `--theme-fg` (`white`)
+- **When** the `--theme-print-*` tokens are inspected via `getComputedStyle`
+- **Then** `--theme-print-bg` and `--theme-print-surface` resolve to white, `--theme-print-fg` and `--theme-print-accent` to `gray-900`, `--theme-print-fg-muted` to `gray-600`, `--theme-print-fg-subtle` to `gray-500`, and `--theme-print-border` to `gray-200` (not the dark theme's `--theme-*` values)
 
 #### Scenario: Print tokens are consumed by CookbookStandaloneLayout
 
@@ -33,17 +24,17 @@ These tokens SHALL NOT inherit from structural `--theme-*` tokens so that dark-t
 
 ### Requirement: `@media print` overrides for ink-saving
 
-The system SHALL add a `@media print` block to `src/styles/print.css` that overrides specific `--theme-print-*` tokens for ink-saving rendering: slightly darker `--theme-print-fg-muted` and `--theme-print-border` for better contrast when ink is limited.
+The system SHALL define a `@media print` block in `src/styles/print.css` that overrides `--theme-print-fg-muted` and `--theme-print-border` to slightly darker values for contrast when printing.
 
 #### Scenario: Print media query adjusts border weight
 
 - **Given** the browser print dialog is invoked
 - **When** `--theme-print-border` is inspected inside `@media print`
-- **Then** it resolves to a slightly darker value than the screen default (e.g. `gray-300` vs `gray-200`)
+- **Then** it resolves to a slightly darker value than the screen default (`#d1d5db` vs `gray-200`)
 
 ### Requirement: `[data-pdf-export]` override block for PDF export
 
-The system SHALL define a `[data-pdf-export]` block in `src/styles/base.css` that overrides `--theme-print-accent` with a branded color (e.g. `cyan-700`) for use when a PDF renderer applies `data-pdf-export` to `<html>`.
+The system SHALL define a `html[data-pdf-export]` block in `src/styles/base.css` that overrides `--theme-print-accent` with a branded color (`cyan-700`) without affecting structural `--theme-*` UI tokens.
 
 #### Scenario: PDF export accent color differs from default print
 
@@ -59,7 +50,7 @@ The system SHALL define a `[data-pdf-export]` block in `src/styles/base.css` tha
 
 ### Requirement: CookbookStandaloneLayout uses print tokens throughout
 
-Previously, `CookbookStandaloneLayout` used hardcoded `text-gray-900`, `border-gray-200`, etc. The system SHALL migrate all color classes in `src/components/cookbooks/CookbookStandaloneLayout.tsx` to `--theme-print-*` token utilities.
+The system SHALL use `--theme-print-*` token utilities for color classes in `src/components/cookbooks/CookbookStandaloneLayout.tsx` so print surfaces stay theme-independent.
 
 #### Scenario: Dark theme does not bleed into cookbook print view
 
@@ -73,18 +64,22 @@ Previously, `CookbookStandaloneLayout` used hardcoded `text-gray-900`, `border-g
 - **When** `@media print` stylesheet is applied (or browser print dialog opened)
 - **Then** the printed output is identical regardless of which UI theme was active
 
-### Requirement: Reliability
+### Requirement: Print token theme consistency
+
+The system SHALL render `CookbookStandaloneLayout` identically in the light print palette across all active site themes.
 
 #### Scenario: Print view renders correctly regardless of active theme
 
-- **Given** each of the three themes is active in sequence
-- **When** Playwright renders `CookbookStandaloneLayout` and takes a screenshot
-- **Then** all three screenshots are visually identical (light layout throughout)
+- **Given** each supported site theme is active in sequence
+- **When** `CookbookStandaloneLayout` is rendered and compared
+- **Then** the rendered print surface is visually identical (light layout throughout) across all themes
 
-### Requirement: Operability
+### Requirement: PDF export accent override operability
+
+The system SHALL allow a PDF renderer to switch print accent color by setting `data-pdf-export` on `<html>` without component or additional CSS changes.
 
 #### Scenario: PDF renderer can override accent with one attribute
 
-- **Given** a future PDF export feature applies `data-pdf-export` to `<html>` before screenshot
+- **Given** a PDF export workflow applies `data-pdf-export` to `<html>` before rendering
 - **When** the PDF is generated
-- **Then** section headings render in the branded accent color with no additional CSS or component changes required
+- **Then** elements styled with `--theme-print-accent` render in the branded accent color with no additional CSS or component changes required
