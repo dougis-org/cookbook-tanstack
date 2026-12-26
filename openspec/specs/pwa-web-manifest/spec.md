@@ -80,17 +80,9 @@ The app SHALL return HTTP 200 for `/manifest.webmanifest` with a JSON body whose
 - **When** `GET /manifest.webmanifest` is requested
 - **Then** the content type is `application/manifest+json`
 
-## Traceability
-
-- Proposal (replace template, delete json) -> Manifest identity and display -> tasks 2, 3
-- Proposal (origin-agnostic) / Decision 2, 3 -> Origin-relative URLs -> tasks 2, 5
-- Proposal (hard-coded hex documented) / Decision 4 -> Theme colors -> tasks 2, 4
-- Proposal (icons resolve) -> Icon entries -> tasks 2, 6
-- Decision 5 -> Manifest is served -> task 6
-
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Reliability
+
+The automated test suite SHALL detect drift between the `dark` theme `--theme-bg` token and the manifest's `theme_color` and `background_color` values.
 
 #### Scenario: Drift guard
 

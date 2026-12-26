@@ -1,4 +1,10 @@
-## ADDED Requirements
+# domain-redirect Specification
+
+## Purpose
+
+Defines the HTTP domain redirect middleware and `getDomainRedirectUrl` helper that canonicalizes non-primary named hostnames to `APP_PRIMARY_URL` while passing through IP-addressed Host headers and malformed/unset configurations safely.
+
+## Requirements
 
 ### Requirement: Named non-primary hostname triggers redirect to primary domain
 
@@ -21,8 +27,6 @@ The system SHALL redirect requests whose `Host` header contains a named hostname
 - **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
 - **When** `getDomainRedirectUrl` is called with a request for `/recipes/123?ref=email` on a non-primary host
 - **Then** the returned URL is `https://recipe.dougis.com/recipes/123?ref=email`
-
----
 
 ### Requirement: IP-addressed Host headers pass through without redirect
 
@@ -52,19 +56,82 @@ The system SHALL return `null` from `getDomainRedirectUrl` when the request `Hos
 - **When** `getDomainRedirectUrl` is called with a request whose `Host` header is `127.0.0.1:3000`
 - **Then** the function returns `null`
 
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Security — IP passthrough does not expose redirect bypass
+
+The system SHALL pass IP-addressed Host headers through without bypassing authentication or authorization checks.
 
 #### Scenario: IP passthrough does not expose redirect bypass for crafted browser requests
 
 - **Given** an external client sends a request with `Host: 1.2.3.4` (spoofed IP host)
 - **When** the request reaches the domain redirect middleware
-- **Then** the request passes through (not redirected) and the app serves normally — no sensitive behavior is exposed; no authorization is bypassed
+- **Then** the request passes through (not redirected) and the app serves normally — no sensitive behavior is exposed and no authorization is bypassed
 
-## Implementation Notes
+### Requirement: Domain redirect middleware
 
-- Guard lives in `src/lib/domain-redirect.ts` (`getDomainRedirectUrl`)
-- IPv4 detection: `/^((25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/`
-- IPv6 detection: `requestHostname.startsWith("[")` — WHATWG URL `.hostname` includes brackets for IPv6
-- Guards run after `new URL()` hostname extraction, before named-host comparison
+The system SHALL redirect HTTP requests whose named `Host` header differs from `APP_PRIMARY_URL` with status `301` for `GET`/`HEAD` and `308` for all other methods, preserving path and query string, and SHALL pass through requests when `Host` or `APP_PRIMARY_URL` is absent.
+
+#### Scenario: Request to old domain redirects with path preserved
+
+- **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
+- **When** a request arrives with `Host: cookbook-tanstack.fly.dev` and path `/recipes/123?q=foo`
+- **Then** the response has status `301` (GET) or `308` (non-GET/HEAD) and `Location: https://recipe.dougis.com/recipes/123?q=foo`
+
+#### Scenario: Request to primary domain passes through unchanged
+
+- **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
+- **When** a request arrives with `Host: recipe.dougis.com` and path `/recipes/123`
+- **Then** the middleware calls `next()` and the response is the normal application response (not a redirect)
+
+#### Scenario: Request with no Host header passes through
+
+- **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
+- **When** a request arrives with no `Host` header
+- **Then** the middleware calls `next()` — no redirect is issued
+
+#### Scenario: `APP_PRIMARY_URL` not set — middleware skips redirect
+
+- **Given** `APP_PRIMARY_URL` is undefined or empty
+- **When** any request arrives
+- **Then** the middleware calls `next()` — no redirect is issued and no runtime error is thrown
+
+#### Scenario: Query string is preserved on redirect
+
+- **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
+- **When** a request arrives with `Host: cookbook-tanstack.fly.dev` and path `/search?q=pasta&page=2`
+- **Then** `Location` header is `https://recipe.dougis.com/search?q=pasta&page=2`
+
+### Requirement: Performance of domain redirect check
+
+The domain redirect middleware SHALL compare request and primary hostnames synchronously in memory without performing I/O.
+
+#### Scenario: Redirect adds negligible overhead for primary domain requests
+
+- **Given** the app is serving traffic on the primary domain
+- **When** middleware runs the host comparison
+- **Then** no measurable latency is added (single string comparison, no I/O)
+
+### Requirement: Security of domain redirect target
+
+The domain redirect middleware SHALL construct redirect `Location` headers exclusively from the server-configured `APP_PRIMARY_URL` with an explicit scheme, never from untrusted request headers.
+
+#### Scenario: Redirect uses absolute URL with explicit scheme
+
+- **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
+- **When** a redirect is issued
+- **Then** the `Location` header is an absolute HTTPS URL — not a relative path or protocol-relative URL
+
+#### Scenario: Redirect target is controlled by server env var, not request input
+
+- **Given** any request with any `Host` header value
+- **When** the redirect fires
+- **Then** the redirect target hostname is always derived from `APP_PRIMARY_URL` (server-side env), never from the request itself — preventing open redirect attacks
+
+### Requirement: Reliability of malformed APP_PRIMARY_URL handling
+
+The domain redirect middleware SHALL catch URL parsing errors when `APP_PRIMARY_URL` is malformed and pass the request through to `next()` without crashing.
+
+#### Scenario: Middleware error does not crash the request
+
+- **Given** `APP_PRIMARY_URL` is malformed (e.g., not a valid URL)
+- **When** the middleware attempts to parse it
+- **Then** the error is caught and `next()` is called — request is not dropped and no error is thrown

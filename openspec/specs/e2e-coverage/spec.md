@@ -1,3 +1,9 @@
+# e2e-coverage Specification
+
+## Purpose
+
+Defines Playwright E2E V8 browser coverage collection using `@bgotink/playwright-coverage`, LCOV output generation at `e2e-coverage/lcov.info`, and gitignore exclusion of generated coverage artifacts.
+
 ## Requirements
 
 ### Requirement: Playwright E2E tests collect V8 browser coverage

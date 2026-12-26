@@ -1,8 +1,12 @@
-## ADDED Requirements
+# ci-build-status-comment Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-16-fix-build-status-comment-dedup/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED PR build-status comment is deleted when all required jobs succeed
+Defines how the `notify-status` job in `.github/workflows/build-and-test.yml` creates, updates, caps, paginates, and deletes a single marker-tagged build-status comment on pull requests.
+
+## Requirements
+
+### Requirement: PR build-status comment is deleted when all required jobs succeed
 
 The system SHALL delete any existing bot-authored build-status comment on a pull request once `build-and-unit`, `integration`, and `e2e` have all reported `result == 'success'` for the current run.
 
@@ -18,7 +22,7 @@ The system SHALL delete any existing bot-authored build-status comment on a pull
 - **When** a new workflow run completes with all three required jobs reporting `success`
 - **Then** the `notify-status` job takes no comment-deletion or comment-creation action (no-op)
 
-### Requirement: ADDED PR build-status comment is created on first failure
+### Requirement: PR build-status comment is created on first failure
 
 The system SHALL create a new marker-tagged comment on the pull request when at least one of `build-and-unit`, `integration`, or `e2e` does not report `result == 'success'` and no marker comment currently exists.
 
@@ -28,7 +32,7 @@ The system SHALL create a new marker-tagged comment on the pull request when at 
 - **When** a workflow run completes where `build-and-unit.result`, `integration.result`, or `e2e.result` is not `success`
 - **Then** the `notify-status` job creates a new comment beginning with the marker, containing exactly one `<!-- entry:{run_id} -->` block with a timestamp and a link to the current run
 
-### Requirement: ADDED PR build-status comment is updated in place on repeat failure
+### Requirement: PR build-status comment is updated in place on repeat failure
 
 The system SHALL update an existing marker-tagged comment in place — rather than posting a new comment — when a run fails and a marker comment already exists, prepending the new failure entry so the most recent failure is always first.
 
@@ -38,7 +42,7 @@ The system SHALL update an existing marker-tagged comment in place — rather th
 - **When** a new workflow run completes where at least one required job does not report `success`
 - **Then** the `notify-status` job updates the existing comment via the Issues API (not creating a second comment), and the comment now contains two entries with the newest entry appearing first
 
-### Requirement: ADDED PR build-status comment failure history is capped at 5 entries
+### Requirement: PR build-status comment failure history is capped at 5 entries
 
 The system SHALL retain at most the 5 most recent failure entries in a marker-tagged comment, dropping the oldest entries beyond that when a new entry is prepended.
 
@@ -48,18 +52,9 @@ The system SHALL retain at most the 5 most recent failure entries in a marker-ta
 - **When** a new workflow run completes where at least one required job does not report `success`
 - **Then** the updated comment contains exactly 5 entries: the new entry first, followed by the 4 most recent of the prior 5, with the oldest prior entry no longer present
 
-## Traceability
-
-- Proposal element: Replace `notify-failure` job with logic covering both success and failure -> Requirement: "PR build-status comment is deleted when all required jobs succeed" + "PR build-status comment is created on first failure" + "PR build-status comment is updated in place on repeat failure"
-- Proposal element: Success = all three jobs succeeded -> Requirement: "PR build-status comment is deleted when all required jobs succeed" (scenario conditions reference `result == 'success'` on all three jobs explicitly, not implicit workflow success)
-- Proposal element: Cap history at 5 entries, newest first -> Requirement: "PR build-status comment failure history is capped at 5 entries"
-- Design decision: Decision 3 (marker-based identification) -> Requirement: all four requirements above key off the `<!-- build-and-test-status -->` marker for lookup
-- Design decision: Decision 6 (`continue-on-error: true`) -> Requirement: see Non-Functional Acceptance Criteria, Reliability section
-- Requirement -> Task(s): see [`tasks.md`](../../changes/archive/2026-07-16-fix-build-status-comment-dedup/tasks.md) for the implementation breakdown of the `notify-status` job
-
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Reliability
+
+The system SHALL isolate comment-management errors in `notify-status` using `continue-on-error: true` so PR required check outcomes depend solely on `build-and-unit`, `integration`, and `e2e`.
 
 #### Scenario: Comment-management step failure does not affect required check status
 
@@ -68,6 +63,8 @@ The system SHALL retain at most the 5 most recent failure entries in a marker-ta
 - **Then** the step is marked `continue-on-error: true` so the `notify-status` job does not report failure, and the pull request's required build/test check status is determined solely by `build-and-unit`, `integration`, and `e2e`, unaffected by the comment-management error
 
 ### Requirement: Operability
+
+The system SHALL paginate through pull request comments when searching for the marker comment so existing comments are not missed or duplicated on high-volume PRs.
 
 #### Scenario: Comment lookup finds the marker comment regardless of PR comment volume
 

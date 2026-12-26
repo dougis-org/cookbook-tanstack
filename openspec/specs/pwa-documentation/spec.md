@@ -1,8 +1,10 @@
+# pwa-documentation Specification
+
 ## Purpose
 
 Defines the documentation required so contributors can understand, operate, roll back and extend the PWA implementation.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: PWA documentation content
 
@@ -39,9 +41,3 @@ New and edited markdown SHALL pass the repo markdown lint.
 - **Given** the new and edited `.md` files
 - **When** the repo's markdown lint runs
 - **Then** it reports no errors
-
-## Traceability
-
-- Proposal element (docs/pwa.md) -> PWA documentation content; Decision 5
-- Proposal element (links) -> Documentation links
-- Requirement -> Task(s): content -> task 5; links -> task 6

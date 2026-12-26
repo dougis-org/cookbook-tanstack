@@ -1,6 +1,10 @@
-## Requirements
+# library-sharing-router Specification
 
-This document is additive to the [`design.md`](../../changes/archive/2026-09-30-share-my-library-sharing-router/design.md) document, not a replacement.
+## Purpose
+
+Defines the `sharing` tRPC router procedures (`shareLibrary`, `revokeLibraryShare`, `myLibraryShares`, `mySharedLibraries`), including Executive Chef authorization, live tier filtering, and response field redaction.
+
+## Requirements
 
 ### Requirement: Granting library access
 
@@ -128,9 +132,7 @@ Executive Chef.
 - **Then** both responses include the grant again
 - **And** no new `LibraryShare` document was created to make this happen
 
-## Non-Functional Acceptance Criteria
-
-### Requirement: Security
+### Requirement: Sharing payload field redaction
 
 The system SHALL NOT expose the other party's email address or subscription tier in
 any `sharing.*` response payload.
@@ -142,7 +144,3 @@ any `sharing.*` response payload.
   `sharing.mySharedLibraries`
 - **Then** no entry in either response contains an `email` field
 - **And** no entry in either response contains a `tier` field
-
-For access-control rejection behavior, see functional scenarios: "Non-Executive-Chef
-caller is rejected", "Unauthenticated caller is rejected", "Non-owner cannot revoke a
-grant", "The recipient cannot revoke their own received grant".

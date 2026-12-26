@@ -1,8 +1,12 @@
-## ADDED Requirements
+# personal-source-seed Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-20-seed-personal-source/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Seeding Personal Source
+Define idempotent database seeding for the default "Personal" recipe source (`slug: "personal"`), ensuring exactly one document exists across repeated or concurrent seed runs.
+
+## Requirements
+
+### Requirement: Seeding Personal Source
 
 The system SHALL idempotently seed a default "Personal" source with slug "personal" and name "Personal" upon database seeding.
 
@@ -18,34 +22,9 @@ The system SHALL idempotently seed a default "Personal" source with slug "person
 - **When** `npm run db:seed` is executed
 - **Then** no duplicate source document is created and no error is thrown, leaving exactly one source with slug "personal" in the database
 
-## MODIFIED Requirements
+### Requirement: Reliability of personal source seeding
 
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element -> Requirement: Seed "Personal" source with slug "personal" -> ADDED Seeding Personal Source
-- Design decision -> Requirement: Decision 1 (seedSources() function) -> ADDED Seeding Personal Source
-- Design decision -> Requirement: Decision 2 (seed execution order) -> ADDED Seeding Personal Source
-- Requirement -> Task(s): ADDED Seeding Personal Source -> (See [tasks.md](../../changes/archive/2026-06-20-seed-personal-source/tasks.md))
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED). If a functional scenario already covers a given behavior, cross-reference it here instead of repeating it.
-
-### Requirement: Performance
-
-See functional scenarios. No latency budget or throughput limits affected.
-
-### Requirement: Security
-
-See functional scenarios. No new access control properties introduced.
-
-### Requirement: Reliability
+Database seeding SHALL enforce uniqueness on slug `"personal"` so repeated or concurrent runs leave exactly one Personal source document without crashing.
 
 #### Scenario: Idempotency under concurrent runs
 

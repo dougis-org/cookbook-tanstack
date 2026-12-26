@@ -1,4 +1,10 @@
-## ADDED Requirements
+# related-recipes-section Specification
+
+## Purpose
+
+Display up to 6 clickable related recipe cards sharing the current recipe's classification at the bottom of the recipe detail page, excluding the current recipe and hiding the section in print output.
+
+## Requirements
 
 ### Requirement: Related recipes section appears on recipe detail page
 The system SHALL render a "Related Recipes" section at the bottom of the recipe detail page when the current recipe has a `classificationId` set and at least one other recipe shares that classification (subject to visibility rules).

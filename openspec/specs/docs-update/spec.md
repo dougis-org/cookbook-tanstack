@@ -1,8 +1,12 @@
-## ADDED Requirements
+# docs-update Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-26-add-private-recipe-notes-entitlement/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
+Defines documentation requirements for tier feature-set coverage of Private Recipe Notes and the production secrets and environment variables inventory in `docs/standards/ci-cd.md` and `.env.example`.
+
+## Requirements
+
+### Requirement: Private Recipe Notes listed in tier feature-set docs
 
 The system SHALL document "Private Recipe Notes" as a feature available to Sous Chef and Executive Chef tiers in `docs/user-tier-feature-sets.md`, with an explicit note distinguishing it from the existing public `note` field on Recipe documents.
 
@@ -42,7 +46,7 @@ The system SHALL document, in a `## Production Secrets & Environment Variables` 
 
 ### Requirement: High-risk vars have documented failure modes
 
-The system SHALL include a `### What Breaks If Wrong` subsection describing the concrete failure mode for production secrets whose failure is silent, ambiguous, or high-blast-radius: `APP_PRIMARY_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`, `BETTER_AUTH_SECRET`, `MONGODB_URI`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_*`, `VITE_STRIPE_PUBLISHABLE_KEY`, `MAILTRAP_API_TOKEN`/`MAIL_FROM`, `IMAGE_KIT_API_KEY`, `FLY_API_TOKEN`, and `CODACY_API_TOKEN`.
+The system SHALL include a `### What Breaks If Wrong` subsection in `docs/standards/ci-cd.md` describing the concrete failure mode for production secrets whose failure is silent, ambiguous, or high-blast-radius.
 
 #### Scenario: Silent-failure vars are called out explicitly
 
@@ -64,11 +68,11 @@ The system SHALL include a `### What Breaks If Wrong` subsection describing the 
 
 ### Requirement: Non-APP_PRIMARY_URL-driven domain strings are flagged
 
-The system SHALL document, in the new section, that `mycookbooks.app` (hardcoded in `src/emails/Layout.tsx`) and `mycookbooks.com` (hardcoded in `src/routes/privacy-policy.tsx`) are not derived from `APP_PRIMARY_URL` and will not update automatically on a domain rotation.
+The system SHALL document, in `docs/standards/ci-cd.md`, that `mycookbooks.app` (hardcoded in `src/emails/Layout.tsx`) and `mycookbooks.com` (hardcoded in `src/routes/privacy-policy.tsx`) are not derived from `APP_PRIMARY_URL` and will not update automatically on a domain rotation.
 
 #### Scenario: Domain rotation reader is warned about hardcoded strings
 
-- **Given** the new section
+- **Given** the production secrets section in `docs/standards/ci-cd.md`
 - **When** a reader is planning a future `APP_PRIMARY_URL` rotation
 - **Then** they can find an explicit note that `mycookbooks.app` and `mycookbooks.com` are separate hardcoded values requiring their own code changes
 
@@ -84,7 +88,7 @@ The system SHALL document `VITE_STRIPE_PUBLISHABLE_KEY`'s intended storage locat
 
 ### Requirement: .env.example production domain comment is current
 
-The system SHALL update the `APP_PRIMARY_URL` comment in `.env.example` to reflect the canonical production domain as of the most recently merged domain migration, replacing any stale prior domain reference.
+The system SHALL keep the `APP_PRIMARY_URL` comment in `.env.example` aligned with the canonical production domain documented in `docs/standards/ci-cd.md`, without referencing a superseded domain.
 
 #### Scenario: .env.example matches the documented canonical domain
 
@@ -92,43 +96,15 @@ The system SHALL update the `APP_PRIMARY_URL` comment in `.env.example` to refle
 - **When** the `APP_PRIMARY_URL` comment is read
 - **Then** it references the same canonical domain value as the "Production Secrets & Environment Variables" section in `docs/standards/ci-cd.md`, with no reference to a superseded domain
 
-## MODIFIED Requirements
+### Requirement: Reliability of tier feature-set documentation
 
-None. Existing tier entries are not removed or changed, only augmented.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "docs/user-tier-feature-sets.md lists Private Recipe Notes under Sous Chef and Executive Chef" -> Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
-- Design decision 4 (update docs/user-tier-feature-sets.md) -> Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
-- Requirement -> Task: "Update docs/user-tier-feature-sets.md for Private Recipe Notes"
-- Proposal "In Scope: new section in docs/standards/ci-cd.md" -> Requirement: Production secrets and env vars documented in ci-cd.md
-- Proposal "In Scope: What Breaks If Wrong subsection" -> Requirement: High-risk vars have documented failure modes
-- Proposal "In Scope: flag mycookbooks.app/mycookbooks.com" -> Requirement: Non-APP_PRIMARY_URL-driven domain strings are flagged
-- Proposal "In Scope: correct .env.example stale comment" -> Requirement: .env.example production domain comment is current
-- Design decision "Selective risk-detail coverage" -> Requirement: High-risk vars have documented failure modes (selective-coverage scenario)
-- Requirements -> Tasks: doc section write-up, .env.example correction
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
-
-Not applicable — this is a documentation-only change with no runtime impact.
-
-### Requirement: Security
-
-Not applicable — documentation does not enforce access control.
-
-### Requirement: Reliability
+The tier feature-set documentation in `docs/user-tier-feature-sets.md` SHALL be kept accurate whenever the tier threshold for Private Recipe Notes changes.
 
 #### Scenario: Docs remain accurate after future tier changes
 
 - **Given** the docs entry exists
 - **When** the tier threshold for Private Recipe Notes changes in a future change
-- **Then** the implementer of that change is responsible for updating this entry as part of their change (the spec traceability makes this discoverable)
+- **Then** the implementer of that change updates this entry as part of their change
 
 ### Requirement: Security — production secrets documentation must not leak values
 
@@ -147,11 +123,11 @@ The system SHALL document production secret values (`APP_PRIMARY_URL`, `BETTER_A
 #### Scenario: Doc reflects merged state for settled values
 
 - **Given** #632 (domain migration) has merged via PR #638
-- **When** this change's tasks reach the doc-writing step
-- **Then** `APP_PRIMARY_URL`, `BETTER_AUTH_URL`, and `BETTER_AUTH_TRUSTED_ORIGINS` rows reflect #638's merged values, not any prior in-progress value
+- **When** the production secrets documentation is read
+- **Then** `APP_PRIMARY_URL`, `BETTER_AUTH_URL`, and `BETTER_AUTH_TRUSTED_ORIGINS` rows reflect the merged values, not any prior in-progress value
 
 #### Scenario: Doc does not wait on unresolved implementation gaps
 
-- **Given** #635 (`VITE_STRIPE_PUBLISHABLE_KEY` build-arg gap) is still open and expected to remain open for some time
-- **When** this change's tasks reach the doc-writing step
-- **Then** the doc-writing step proceeds without waiting for #635 to close, documenting the intended value and the open gap per the "VITE_STRIPE_PUBLISHABLE_KEY documents intended location" requirement above
+- **Given** #635 (`VITE_STRIPE_PUBLISHABLE_KEY` build-arg gap) is still open
+- **When** the production secrets documentation is read
+- **Then** the documentation records the intended storage location and references #635 rather than omitting the variable

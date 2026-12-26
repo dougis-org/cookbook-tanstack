@@ -1,8 +1,12 @@
-## ADDED Requirements
+# admin-audit-log-list Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-28-admin-audit-log-viewer/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED `admin.auditLog.list` tRPC procedure
+Defines the admin audit log viewer (`admin.auditLog.list` tRPC procedure, `/admin/audit` route, navigation links, and indexed query behavior) for inspecting tier-change history.
+
+## Requirements
+
+### Requirement: `admin.auditLog.list` tRPC procedure
 
 The system SHALL expose a paginated, filterable read procedure for `adminAuditLog` entries, accessible only to admins.
 
@@ -42,9 +46,7 @@ The system SHALL expose a paginated, filterable read procedure for `adminAuditLo
 - **When** `admin.auditLog.list` is called
 - **Then** a `UNAUTHORIZED` or `FORBIDDEN` TRPCError is thrown and no entries are returned
 
----
-
-### Requirement: ADDED `/admin/audit` route
+### Requirement: `/admin/audit` route
 
 The system SHALL render a paginated, filterable audit log table at `/admin/audit`, protected by the existing admin layout guard.
 
@@ -84,11 +86,9 @@ The system SHALL render a paginated, filterable audit log table at `/admin/audit
 - **When** the entry renders in the table
 - **Then** the Before column shows "Home Cook" and the After column shows "Sous Chef"
 
----
+### Requirement: "View audit log" links in `/admin/users`
 
-### Requirement: MODIFIED "View audit log" links in `/admin/users`
-
-The system SHALL replace the disabled stub anchors in the users table with real navigable `<Link>` elements pointing to `/admin/audit?userId=<id>`.
+The system SHALL render navigable `<Link>` elements in the `/admin/users` table pointing to `/admin/audit?userId=<id>` for each user row.
 
 #### Scenario: Link navigates to filtered audit view
 
@@ -102,9 +102,7 @@ The system SHALL replace the disabled stub anchors in the users table with real 
 - **When** the DOM is inspected
 - **Then** the "View audit log" element is an enabled `<Link>` with `href="/admin/audit?userId=<id>"` (not a disabled anchor)
 
----
-
-### Requirement: ADDED "Audit Log" nav link in `AdminLayout`
+### Requirement: "Audit Log" nav link in `AdminLayout`
 
 The system SHALL display an "Audit Log" nav link in the admin nav bar, parallel to "Users".
 
@@ -120,39 +118,9 @@ The system SHALL display an "Audit Log" nav link in the admin nav bar, parallel 
 - **When** the nav renders
 - **Then** the "Audit Log" link has the active style (accent color, font-medium) and "Users" does not
 
-## MODIFIED Requirements
+### Requirement: Indexed audit log filtering by target user and timestamp
 
-None — no existing requirements are changed. The "View audit log" stub links in `/admin/users` are an in-progress stub (not a shipped requirement), so replacing them is captured above as ADDED.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: `admin.auditLog.list` tRPC procedure → Requirement: ADDED `admin.auditLog.list`
-- Proposal: New route `/admin/audit` → Requirement: ADDED `/admin/audit` route
-- Proposal: Replace stub links → Requirement: MODIFIED "View audit log" links
-- Proposal: Nav link in `AdminLayout` → Requirement: ADDED "Audit Log" nav link
-- Design Decision 1 (sub-router) → Requirement: ADDED `admin.auditLog.list`
-- Design Decision 2 (offset pagination) → Scenarios: Paginate results, Page out of range
-- Design Decision 3 (URL search params) → Scenarios: Pre-filtered by userId, Page resets on filter change
-- Design Decision 4 (page reset) → Scenario: Page resets on filter change
-- Design Decision 6 (tier display names) → Scenario: Tier displayed as human-readable label
-- Requirement: ADDED `admin.auditLog.list` → Tasks: tRPC procedure, unit tests
-- Requirement: ADDED `/admin/audit` route → Tasks: route file, E2E test
-- Requirement: MODIFIED "View audit log" links → Tasks: update users.tsx
-- Requirement: ADDED "Audit Log" nav link → Tasks: update admin.tsx
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Security
-
-See functional scenario: "Non-admin caller is rejected" (ADDED `admin.auditLog.list` section).
-
-No additional NFAC security scenarios — `adminProcedure` middleware enforces the access control at the tRPC layer, and the `/admin` layout enforces it at the route level. Both are already covered by existing test suites and the functional scenario above.
-
-### Requirement: Performance
+The system SHALL maintain a compound index on `{ targetUserId: 1, createdAt: -1 }` on the `adminAuditLog` collection to serve user-filtered audit queries efficiently.
 
 #### Scenario: Filtered query uses index
 
@@ -160,7 +128,9 @@ No additional NFAC security scenarios — `adminProcedure` middleware enforces t
 - **When** `admin.auditLog.list` is called with a `userId` filter
 - **Then** MongoDB query planner uses the compound index (verifiable via `collection.indexes()` returning the expected index)
 
-### Requirement: Reliability
+### Requirement: Empty audit log collection returns empty result
+
+The system SHALL return `{ entries: [], total: 0 }` without throwing when `admin.auditLog.list` is called on an empty `adminAuditLog` collection.
 
 #### Scenario: Empty collection returns valid response
 

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# private-recipe-notes-router Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-27-private-recipe-notes-router/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED `privateRecipeNotes.get` procedure
+Defines the `privateRecipeNotes` tRPC router (`get`, `upsert`, and `delete`) registered on `appRouter`, including tier-based access control, recipe visibility enforcement, body length validation, and idempotent upserts.
+
+## Requirements
+
+### Requirement: `privateRecipeNotes.get` procedure
 
 The system SHALL expose a `privateRecipeNotes.get({ recipeId })` tRPC procedure that returns `{ hasNote: boolean, note: { body: string, updatedAt: Date } | null }`, where `note` is populated only for Sous Chef+ callers.
 
@@ -47,9 +51,7 @@ The system SHALL expose a `privateRecipeNotes.get({ recipeId })` tRPC procedure 
 - **When** `privateRecipeNotes.get({ recipeId })` is called
 - **Then** the response includes `note: { body, updatedAt }` (same as sous-chef)
 
----
-
-### Requirement: ADDED `privateRecipeNotes.upsert` procedure
+### Requirement: `privateRecipeNotes.upsert` procedure
 
 The system SHALL expose a `privateRecipeNotes.upsert({ recipeId, body })` tRPC mutation that creates or replaces the caller's note on a recipe, restricted to Sous Chef+ users, with `body` validated to at most 10,000 characters, and requiring the recipe to be visible to the caller.
 
@@ -99,9 +101,7 @@ The system SHALL expose a `privateRecipeNotes.upsert({ recipeId, body })` tRPC m
 - **When** `privateRecipeNotes.upsert({ recipeId, body: <10000-char string> })` is called
 - **Then** the note is created or updated successfully
 
----
-
-### Requirement: ADDED `privateRecipeNotes.delete` procedure
+### Requirement: `privateRecipeNotes.delete` procedure
 
 The system SHALL expose a `privateRecipeNotes.delete({ recipeId })` tRPC mutation that removes the caller's note on a recipe, restricted to Sous Chef+ users.
 
@@ -124,9 +124,7 @@ The system SHALL expose a `privateRecipeNotes.delete({ recipeId })` tRPC mutatio
 - **When** `privateRecipeNotes.delete({ recipeId })` is called
 - **Then** a `TRPCClientError` with code `NOT_FOUND` is thrown
 
----
-
-### Requirement: ADDED `privateRecipeNotes` registered on `appRouter`
+### Requirement: `privateRecipeNotes` registered on `appRouter`
 
 The system SHALL include `privateRecipeNotes: privateRecipeNotesRouter` in the `appRouter` export from `src/server/trpc/router.ts`, making all three procedures available to tRPC clients via the `trpc.privateRecipeNotes.*` namespace.
 
@@ -136,38 +134,9 @@ The system SHALL include `privateRecipeNotes: privateRecipeNotesRouter` in the `
 - **When** a tRPC client calls `trpc.privateRecipeNotes.get({ recipeId })`
 - **Then** the procedure resolves (or rejects with a structured error), confirming the router is wired up
 
-## MODIFIED Requirements
+### Requirement: Reliability of private note upsert idempotency
 
-None. No existing capabilities are modified.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: "get returns `{ hasNote, note }` with tier-conditional content" → Requirement: `privateRecipeNotes.get`
-- Proposal: "upsert/delete require Sous Chef+" → Requirement: `privateRecipeNotes.upsert` + `delete`
-- Proposal: "Recipe visibility = public OR owned by caller" → Scenario: Recipe not found or not visible; Scenario: Create note on caller's own private recipe
-- Design Decision 1 (protectedProcedure for get) → Scenario: Anonymous caller is rejected; Scenario: Lower-tier get returns hasNote
-- Design Decision 2 (tierProcedure for upsert/delete) → Scenario: Lower-tier caller is rejected (upsert/delete)
-- Design Decision 3 (recipe visibility query) → Scenario: Recipe not found or not visible
-- Design Decision 4 (NOT_FOUND on delete of non-existent) → Scenario: Delete non-existent note
-- Requirements → Tasks: All scenarios map to integration tests in `tasks.md` Task 3
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Security
-
-See functional scenarios:
-- "Anonymous caller is rejected" (UNAUTHORIZED via `protectedProcedure`)
-- "Lower-tier caller is rejected" × 2 (FORBIDDEN via `tierProcedure`)
-- "Recipe not found or not visible" (NOT_FOUND prevents note on invisible recipe)
-- "Sous Chef caller, note exists" (note body not returned to lower-tier callers)
-
-No additional security scenarios: all access-control properties are fully expressed by the functional scenarios above.
-
-### Requirement: Reliability
+The `privateRecipeNotes.upsert` procedure SHALL be idempotent per `(userId, recipeId)` pair so repeated upserts update the single `RecipeNote` document without creating duplicates.
 
 #### Scenario: Upsert is idempotent — no duplicate documents
 

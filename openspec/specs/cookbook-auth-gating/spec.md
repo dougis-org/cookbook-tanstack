@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-auth-gating Specification
+
+## Purpose
+
+Defines authentication and ownership gating for cookbook creation controls on the cookbooks list page and chapter mutation procedures.
+
+## Requirements
 
 ### Requirement: New Cookbook button hidden from unauthenticated users
 The cookbooks list page SHALL hide the "New Cookbook" button in the page header when the user is not authenticated.
@@ -29,17 +35,17 @@ The inline `CreateCookbookForm` SHALL not be triggerable by unauthenticated user
 - **WHEN** an unauthenticated user visits `/cookbooks`
 - **THEN** no interaction can open the create cookbook form
 
-### Requirement: Chapter mutations are owner-only
-The `createChapter`, `renameChapter`, `deleteChapter`, and `reorderChapters` tRPC procedures SHALL be protected by `protectedProcedure` and SHALL verify cookbook ownership before executing, consistent with existing recipe mutation gating.
+### Requirement: Chapter mutations are limited to owners and editors
+The `createChapter`, `renameChapter`, `deleteChapter`, and `reorderChapters` tRPC procedures SHALL be protected by `verifiedProcedure` and SHALL verify that the caller owns the cookbook or is an editor collaborator on it before executing, consistent with existing recipe mutation gating.
 
 #### Scenario: Unauthenticated user cannot call chapter mutations
 - **WHEN** an unauthenticated request is made to any chapter mutation procedure
 - **THEN** the server returns an UNAUTHORIZED error
 
-#### Scenario: Authenticated non-owner cannot call chapter mutations
-- **WHEN** an authenticated user who does not own the cookbook calls any chapter mutation
+#### Scenario: Authenticated user without edit access cannot call chapter mutations
+- **WHEN** a verified user who is neither the owner nor an editor collaborator calls any chapter mutation
 - **THEN** the server returns a FORBIDDEN error
 
-#### Scenario: Owner can call all chapter mutations
-- **WHEN** the authenticated owner calls `createChapter`, `renameChapter`, `deleteChapter`, or `reorderChapters`
+#### Scenario: Owner or editor can call all chapter mutations
+- **WHEN** the verified owner or an editor collaborator calls `createChapter`, `renameChapter`, `deleteChapter`, or `reorderChapters`
 - **THEN** the mutation executes successfully

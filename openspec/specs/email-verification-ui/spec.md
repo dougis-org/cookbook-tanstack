@@ -1,3 +1,5 @@
+# email-verification-ui Specification
+
 ## Purpose
 
 Define the email verification UI behavior for registration feedback, unverified-user reminders,
@@ -40,8 +42,6 @@ hide it when the user is unauthenticated, verified, or on any `/auth/*` route.
 - **When** `session.user.emailVerified` becomes `true` (reactive session update)
 - **Then** the banner is no longer rendered without a page reload
 
----
-
 ### Requirement: Resend verification email from banner
 
 The system SHALL allow an unverified user to request a new verification email from the banner, with loading,
@@ -59,8 +59,6 @@ success, and error feedback.
 - **When** the user clicks "Resend" and BetterAuth returns an error
 - **Then** an error message is displayed (surfacing BetterAuth's error message)
 
----
-
 ### Requirement: Email verification landing page
 
 The system SHALL provide a `/auth/verify-email` route that handles the post-verification redirect from BetterAuth
@@ -74,9 +72,10 @@ with success and error states.
 
 #### Scenario: Landing page error state (error param present)
 
-- **Given** BetterAuth redirected to `/auth/verify-email?error=INVALID_TOKEN` (or any non-empty `error` param)
+- **Given** BetterAuth redirected to `/auth/verify-email` with a non-empty `error` param
 - **When** the page loads
-- **Then** the page displays an error message ("Verification link is invalid or has expired") and a resend option
+- **Then** the page displays "The verification link has expired." when `error` is `expired`, and "Verification failed. The link may be invalid or already used." for any other value
+- **And** the page shows a resend option
 
 #### Scenario: Landing page default state (no params, emailVerified = false)
 
@@ -89,8 +88,6 @@ with success and error states.
 - **Given** the error state is visible on `/auth/verify-email`
 - **When** the user clicks "Resend verification email"
 - **Then** loading → success/error feedback behaves identically to banner resend
-
----
 
 ### Requirement: Post-registration "check your email" feedback
 
@@ -120,7 +117,7 @@ state in place.
 - **When** `onSuccess` fires
 - **Then** `navigate({ to: "/" })` is NOT called; `isSubmitted` state is set to `true`
 
-### Requirement: ADDED `from` search param on `/auth/verify-email` route (email-verification-hard-gate)
+### Requirement: `from` search param on `/auth/verify-email` route (email-verification-hard-gate)
 
 The system SHALL accept an optional `from` search parameter on the `/auth/verify-email` route. After a user's email is verified, the "Continue" navigation SHALL direct the user to the `from` path if present and a valid relative path, or to `/` otherwise.
 
@@ -150,17 +147,15 @@ The system SHALL accept an optional `from` search parameter on the `/auth/verify
 - **When** `validateSearch` processes the route search params
 - **Then** `from` is stripped (returns `undefined`)
 
-### Requirement: MODIFIED `VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate)
+### Requirement: `VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate)
 
-`VerifyEmailPage` accepts a `from?: string` prop and uses it as the navigation target when the email-verified state is shown.
+`VerifyEmailPage` SHALL accept a `from?: string` prop and SHALL use it as the navigation target when the email-verified state is shown.
 
 #### Scenario: `from` prop flows from route to component
 
 - **Given** the route resolves `from: '/cookbooks/'` from `validateSearch`
 - **When** `VerifyEmailRoute` renders `VerifyEmailPage`
 - **Then** the "Continue" element navigates to `/cookbooks/`
-
----
 
 ### Requirement: Performance
 
@@ -176,13 +171,14 @@ fetch.
 
 ### Requirement: Security
 
-The system SHALL derive resend eligibility and email address from trusted session state only.
+The system SHALL derive resend eligibility and email address only from the signed-in user's server profile or session.
 
-#### Scenario: Resend email sourced from session only
+#### Scenario: Resend email sourced from the signed-in user only
 
 - **Given** an authenticated user sees the resend option
 - **When** resend is triggered
-- **Then** the email address used is `session.user.email` — not a user-supplied input field — preventing email enumeration
+- **Then** the banner uses `session.user.email`, and the landing page uses the email from `users.me` or, if that is not loaded, `session.user.email`
+- **And** the address never comes from a user-supplied input field, preventing email enumeration
 
 #### Scenario: Banner not rendered for unauthenticated requests
 

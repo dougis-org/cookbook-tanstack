@@ -1,4 +1,10 @@
-## ADDED Requirements
+# site-footer Specification
+
+## Purpose
+
+Render a theme-token-styled, print-hidden site-wide `Footer` component on every route displaying the dynamic copyright year and links to Terms and Privacy Policy separated by `·`.
+
+## Requirements
 
 ### Requirement: Site-wide footer renders on every route
 The system SHALL render a `Footer` component on every route, in normal document flow after the

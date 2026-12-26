@@ -1,4 +1,10 @@
-## ADDED Requirements
+# recipe-detail-blank-line-sections Specification
+
+## Purpose
+
+Defines how blank lines in recipe ingredients and instructions render as visual spacers on the recipe detail view without disrupting step numbering or serving-size quantity scaling.
+
+## Requirements
 
 ### Requirement: Blank lines in ingredient text render as visual spacers
 The system SHALL render a blank-line spacer between ingredient groups when the stored ingredients text contains one or more consecutive blank lines between content lines.
@@ -23,8 +29,6 @@ The system SHALL render a blank-line spacer between ingredient groups when the s
 - **WHEN** the recipe detail page renders
 - **THEN** the ingredient list renders identically to its previous behaviour (flat list, no spacers)
 
----
-
 ### Requirement: Blank lines in instructions text render as visual spacers with no step number
 The system SHALL render a blank-line spacer (with no step number) between instruction groups when the stored instructions text contains blank lines between content lines.
 
@@ -47,8 +51,6 @@ The system SHALL render a blank-line spacer (with no step number) between instru
 - **GIVEN** a recipe whose instructions text begins or ends with blank lines
 - **WHEN** the recipe detail page renders
 - **THEN** no spacer element appears at the top or bottom of the instruction list
-
----
 
 ### Requirement: Serving size scaling is unaffected by blank-line entries
 The system SHALL scale ingredient quantities correctly when the ingredient list contains blank-line spacer entries.
