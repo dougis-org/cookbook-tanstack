@@ -8,6 +8,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ARCHIVE = 'openspec/changes/archive';
+const LEGACY_ARCHIVE = 'openspec/archive';
 const SPECS = 'openspec/specs';
 const COLUMNS = ['capability', 'requirement', 'source', 'outcome', 'target', 'scenarios_before', 'scenarios_after', 'evidence'];
 const PRESENT = new Set(['kept', 'reworded', 'split', 'merged', 'restored']);
@@ -63,10 +64,10 @@ export function parseRenames(text) {
 }
 
 export function archiveOrder(root, base) {
-  const log = git(root, 'log', '--first-parent', '-m', '--reverse', '--no-renames', '--diff-filter=A', '--name-only', '--format=%x00%H', base, '--', ARCHIVE);
+  const log = git(root, 'log', '--first-parent', '-m', '--reverse', '--no-renames', '--diff-filter=A', '--name-only', '--format=%x00%H', base, '--', ARCHIVE, LEGACY_ARCHIVE);
   const seen = new Set();
   for (const block of log.split('\0').slice(1)) {
-    const names = block.split('\n').slice(1).map((p) => p.match(/^openspec\/changes\/archive\/([^/]+)\/./)?.[1]).filter(Boolean);
+    const names = block.split('\n').slice(1).map((p) => p.match(/^openspec\/(?:changes\/)?archive\/([^/]+)\/./)?.[1]).filter(Boolean);
     for (const name of [...new Set(names)].sort()) seen.add(name);
   }
   return [...seen];
@@ -91,10 +92,10 @@ const capabilityOf = (path) => (basename(path) === 'spec.md' ? basename(dirname(
 
 // Latest archived state of each requirement: capability -> key -> { name, state, change, scenarios, body }
 export function replay(root, base) {
-  const files = blobs(root, base, ARCHIVE);
+  const files = [...blobs(root, base, LEGACY_ARCHIVE), ...blobs(root, base, ARCHIVE)];
   const byChange = new Map();
   for (const [path, text] of files) {
-    const match = path.match(/^openspec\/changes\/archive\/([^/]+)\/specs\/(.+)$/);
+    const match = path.match(/^openspec\/(?:changes\/)?archive\/([^/]+)\/specs\/(.+)$/);
     if (!match) continue;
     if (!byChange.has(match[1])) byChange.set(match[1], []);
     byChange.get(match[1]).push([capabilityOf(path), text]);
@@ -195,7 +196,7 @@ const rowKey = (capability, name, source) => `${capability}\u0000${nameKey(name)
 
 function evidenceExists(root, evidence) {
   const paths = evidence.split(/[;\s]+/).map((p) => p.replace(/[(),`]/g, '').replace(/:\d+(-\d+)?$/, '')).filter(Boolean);
-  return paths.some((p) => existsSync(join(root, p)) || existsSync(join(root, ARCHIVE, p)));
+  return paths.some((p) => existsSync(join(root, p)) || existsSync(join(root, ARCHIVE, p)) || existsSync(join(root, LEGACY_ARCHIVE, p)));
 }
 
 export function check(root, base, rows, exempt = new Set(['main-spec-validation'])) {
@@ -206,12 +207,15 @@ export function check(root, base, rows, exempt = new Set(['main-spec-validation'
   const pool = new Map();
   for (const row of rows) {
     const key = rowKey(row.capability, row.requirement, row.source);
-    pool.set(key, (pool.get(key) ?? 0) + 1);
+    pool.set(key, [...(pool.get(key) ?? []), Number(row.scenarios_before)]);
   }
   for (const { capability, source, req } of expectedRows(root, base)) {
     const key = rowKey(capability, req.name, source);
-    if (pool.get(key) > 0) pool.set(key, pool.get(key) - 1);
-    else errors.push(`no row: ${capability} / ${req.name} (${source})`);
+    const counts = pool.get(key) ?? [];
+    if (!counts.length) { errors.push(`no row: ${capability} / ${req.name} (${source})`); continue; }
+    const at = counts.indexOf(req.scenarios.length);
+    if (at < 0) errors.push(`scenarios_before is ${counts[0]}, base has ${req.scenarios.length}: ${capability} / ${req.name} (${source})`);
+    counts.splice(Math.max(at, 0), 1);
   }
 
   const targeted = new Set();
@@ -353,6 +357,14 @@ function selfTest() {
     rmSync(join(root, 'openspec/specs/cap.md'));
     write(main, spec(req('A')));
     return clean(check(root, base, [row()]));
+  });
+  run('T21 a requirement in the legacy archive needs a row', ({ root, write, commit }) => {
+    write('src.ts', ''); write(main, spec(req('A'))); write('openspec/archive/x/specs/cap/spec.md', delta('ADDED', req('Lost')));
+    return expect(check(root, commit(), [row({})]), /no row: cap \/ Lost \(x\)/);
+  });
+  run('T22 a row that understates its original scenarios fails', ({ root, write, commit }) => {
+    write('src.ts', ''); write(main, spec(req('A', ['S1', 'S2']))); const base = commit(); write(main, spec(req('A')));
+    return expect(check(root, base, [row({})]), /scenarios_before is 1, base has 2: cap \/ A/);
   });
   run('T20 a batch reports its own problems and no others', ({ root, write, commit }) => {
     write(main, spec(req('A'), req('B'))); write('openspec/specs/other/spec.md', spec(req('C')));

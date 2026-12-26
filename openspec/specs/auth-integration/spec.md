@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines Better-Auth server and client integration for user `tier` and `isAdmin` additional fields, preservation of core auth configuration, signup field protection, and resilient session retrieval.
+Defines Better-Auth server and client integration for user `tier` and `isAdmin` additional fields, email sign-up, sign-in and sign-out, session caching, preservation of core auth configuration, signup field protection, and resilient session retrieval.
 
 ## Requirements
 
@@ -67,3 +67,67 @@ The system SHALL return the session without crashing when a MongoDB user documen
 - **Given** a user document in MongoDB that has no `tier` or `isAdmin` field (pre-migration)
 - **When** `auth.api.getSession()` is called for that user
 - **Then** the session is returned successfully; `tier` may be `undefined` or the default value depending on Better-Auth behaviour (no crash)
+
+### Requirement: Users can sign up with email, password and username
+
+The system SHALL let a visitor register with an email, a password and a username, and SHALL reject an email that is already registered.
+
+#### Scenario: Successful sign-up
+
+- **Given** no account uses the submitted email
+- **When** a visitor submits the sign-up form with a valid email, password and username
+- **Then** the account is created and the page asks them to check their email for a verification link
+
+#### Scenario: Duplicate email rejected
+
+- **Given** an account already uses the submitted email
+- **When** a visitor submits the sign-up form with that email
+- **Then** the form shows an error and no second account is created
+
+### Requirement: Users can sign in with email and password
+
+The system SHALL let a registered user sign in with their email and password.
+
+#### Scenario: Successful sign-in
+
+- **Given** a registered user
+- **When** they submit the sign-in form with correct credentials
+- **Then** a session is created and they leave the sign-in page (see `login-redirect` for the destination)
+
+#### Scenario: Wrong password rejected
+
+- **Given** a registered user
+- **When** they submit the sign-in form with an incorrect password
+- **Then** the form shows an error and no session is created
+
+### Requirement: Users can sign out
+
+The system SHALL let a signed-in user end their session.
+
+#### Scenario: Successful sign-out
+
+- **Given** a signed-in user
+- **When** they choose Logout
+- **Then** they are signed out and redirected to `/auth/login`
+
+#### Scenario: Protected route after sign-out
+
+- **Given** a user who has just signed out
+- **When** they open a protected route in the same browser
+- **Then** they are redirected to `/auth/login`
+
+### Requirement: Session data is cached in a cookie for 5 minutes
+
+The system SHALL cache session data in a cookie for up to 5 minutes and SHALL read the session from the database when that cookie is missing or expired.
+
+#### Scenario: Session persists across a page reload
+
+- **Given** a signed-in user
+- **When** they reload the page
+- **Then** they are still signed in
+
+#### Scenario: Cache cookie is missing
+
+- **Given** a signed-in user whose browser has the session token cookie but not the cache cookie
+- **When** they open a protected route
+- **Then** they are still signed in
