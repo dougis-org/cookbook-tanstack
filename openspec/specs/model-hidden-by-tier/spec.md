@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `hiddenByTier` boolean field on Recipe and Cookbook Mongoose models, its inclusion in recipe and cookbook tRPC read responses, and `$ne: true` handling for legacy documents lacking the field.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ The system SHALL persist a `hiddenByTier` boolean field (default `false`) on eve
 
 ### Requirement: `hiddenByTier` included in list and get response payloads
 
-The system SHALL include `hiddenByTier` in all `recipes.list`, `recipes.get`, `cookbooks.list`, and `cookbooks.get` responses so the UI can render greyed-out state.
+The system SHALL include `hiddenByTier` as a boolean in `recipes.list`, `recipes.byId`, `cookbooks.list`, and `cookbooks.byId` responses, defaulting to `false` when unset on the document.
 
 #### Scenario: hiddenByTier in recipes.list response
 
@@ -38,7 +38,9 @@ The system SHALL include `hiddenByTier` in all `recipes.list`, `recipes.get`, `c
 - **When** `cookbooks.list` is called
 - **Then** each cookbook item in the response includes `hiddenByTier: false`
 
-### Requirement: Reliability
+### Requirement: Legacy documents without hiddenByTier treated as not hidden
+
+The system SHALL query non-hidden documents using `hiddenByTier: { $ne: true }` so legacy documents lacking the field are included in visibility and content counts.
 
 #### Scenario: Existing documents without the field behave correctly in count
 

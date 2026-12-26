@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `LibraryShare` data model, single-round-trip live owner-eligibility resolution in request context, fail-closed lookup handling, and the shared-owner clause in `visibilityFilter`.
 
 ## Requirements
 
@@ -38,9 +38,6 @@ The system SHALL resolve, for each authenticated request, the set of owners curr
 sharing their library with the caller — filtered to owners whose tier is Executive
 Chef at the moment of the request — using exactly one additional database round trip
 beyond what the request already performs, whether or not the caller holds any grants.
-There is no separate existence-guard query: the single aggregation's initial `$match`
-on the indexed `recipientId` field returns empty in that same round trip when the
-caller holds no grants, so the `$lookup` into owner tier data never executes.
 
 #### Scenario: Eligible owner appears in the resolved set
 
@@ -103,10 +100,9 @@ to the same hidden-content exclusion applied to every other visibility clause.
 
 #### Scenario: Omitting the new parameter preserves prior behavior exactly
 
-- **Given** a call to `visibilityFilter` with only the first two parameters (as every
-  call site does today)
+- **Given** a call to `visibilityFilter` with only the first two parameters
 - **When** the filter is produced
-- **Then** it is structurally identical to the filter produced before this change
+- **Then** it is structurally identical to the two-parameter filter without a shared-owner clause
 
 #### Scenario: Invalid ids are discarded before reaching the query
 
@@ -151,38 +147,13 @@ unintended access.
 - **When** the resulting context is used to build a visibility filter
 - **Then** the filter contains no shared-owner clause for that request
 
-### Requirement: Performance
+### Requirement: Visibility filter query-count preservation
+
+The system SHALL NOT introduce additional database queries for `visibilityFilter` call sites that do not supply shared-owner IDs.
 
 #### Scenario: No query-count regression for existing call sites
 
-- **Given** a call site of `visibilityFilter` that does not pass the new shared-owner
+- **Given** a call site of `visibilityFilter` that does not pass the shared-owner
   parameter
 - **When** that call site executes
-- **Then** it issues the same number of queries as before this change
-
-### Requirement: Security
-
-#### Scenario: Access control
-
-- See functional scenarios: "Downgraded owner is excluded without deleting the grant"
-  and "Recipient with no grants performs no owner lookup" under ADDED Live
-  owner-eligibility resolution in one query; "Invalid ids are discarded before reaching
-  the query" and "Anonymous callers are unaffected" under ADDED Visibility filter
-  shared-owner clause.
-
-### Requirement: Reliability
-
-#### Scenario: Recovery behavior
-
-- See functional scenarios under ADDED Owner-eligibility lookup fails closed.
-
-### Requirement: Operability
-
-#### Scenario: Relocating a shared helper does not regress its existing caller
-
-- **Given** `userLookupStages` is moved from `cookbooks.ts` to `_helpers.ts` and
-  exported
-- **When** `cookbooks.ts`'s existing collaborator-name aggregation
-  (`fetchCollaboratorsWithUsers`) runs against its pre-existing test suite
-- **Then** every test in that suite continues to pass with no changes to its
-  assertions
+- **Then** it issues the same number of queries as without library sharing

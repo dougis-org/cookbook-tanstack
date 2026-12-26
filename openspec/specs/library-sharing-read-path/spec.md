@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines read-path integration for library sharing across recipes and cookbooks, including recipient visibility with batched `sharedBy` attribution, read-only enforcement, cross-owner cookbook entries, unavailable entry handling, and hidden-content exclusions.
 
 ## Requirements
 
@@ -222,7 +222,6 @@ status rather than from any persisted flag.
   that cookbook
 - **Then** the cross-owner entry is excluded from the rendered output entirely
 - **And** it is not rendered as an `unavailable` placeholder or by any other means
-- **And** this exclusion remains in place until #669 defines print-view attribution
 
 ### Requirement: Hidden content stays hidden in shared reads
 
@@ -243,7 +242,9 @@ grantees at any of the four touched endpoints, regardless of an active share.
 - **When** Recipient calls `recipes.list`
 - **Then** the response excludes that recipe
 
-### Requirement: Performance
+### Requirement: Batched sharedBy owner name resolution
+
+The system SHALL resolve `sharedBy` owner display names in `recipes.list` and `cookbooks.list` using a single batched database query rather than one query per item.
 
 #### Scenario: `sharedBy` resolution is batched, not per-row
 
@@ -253,31 +254,21 @@ grantees at any of the four touched endpoints, regardless of an active share.
 - **Then** owner display names for `sharedBy` are resolved via exactly one
   additional batched database query, not N queries
 
-### Requirement: Security
+### Requirement: Revoked shared content is not recoverable by ID
 
-#### Scenario: Access control
-
-- See functional scenarios: all scenarios under ADDED Read-only enforcement;
-  "Non-grantee sees nothing" under ADDED Recipient visibility; "Recipient cannot add
-  a recipe they cannot see" under ADDED Adding shared recipes to own cookbooks; and
-  both scenarios under ADDED Hidden content stays hidden in shared reads.
-
-#### Scenario: Owner identity is the only owner data exposed
-
-- See functional scenario: "Owner attribution exposes no other owner data" under
-  ADDED Recipient visibility.
+The system SHALL return `null` from `recipes.byId` and `cookbooks.byId` when a previously shared document is re-requested after the grant is revoked.
 
 #### Scenario: Revoked access is not recoverable from client state
 
 - **Given** a grantee whose client holds a previously fetched payload of shared
   content
 - **When** the grant is revoked and the client re-requests that content by id
-- **Then** `recipes.byId`/`cookbooks.byId` resolve to `null` for each shared document
-  (their existing, pre-change contract for anything the caller can't see — they are
-  public queries and don't throw `NOT_FOUND`)
+- **Then** `recipes.byId` and `cookbooks.byId` resolve to `null` for each shared document
 - **And** no shared content is returned from any endpoint
 
-### Requirement: Reliability
+### Requirement: Orphaned grants are inert on read endpoints
+
+The system SHALL ignore `LibraryShare` records whose `recipientId` references a non-existent user without granting access or raising an error.
 
 #### Scenario: Orphaned grants are inert
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines optimistic UI behavior for inviting and revoking library shares in "Libraries You Share", including the reusable `optimisticListMutation` helper, rapid concurrent invites, inverse-operation rollback, and accessible pending and error states.
 
 ## Requirements
 
@@ -106,9 +106,9 @@ The system SHALL provide a reusable helper that produces `onMutate`/`onError`/`o
 - **When** `onMutate` runs
 - **Then** the refetch is cancelled before the optimistic change is applied
 
-### Requirement: List-driven pending state (replaces disabled-while-pending controls)
+### Requirement: List-driven pending state
 
-The system SHALL reflect invite and revoke state through the list contents (pending/removed rows) rather than by disabling the search input, result buttons, or per-row Revoke button for the duration of the request.
+The system SHALL reflect invite and revoke state through the list contents (pending and removed rows) rather than by disabling the search input, result buttons, or per-row Revoke button for the duration of the request.
 
 #### Scenario: Invite no longer locks the input
 
@@ -122,9 +122,9 @@ The system SHALL reflect invite and revoke state through the list contents (pend
 - **When** the list is inspected
 - **Then** the revoked row is absent and no "Revoking…" label is rendered
 
-> The capability is new, so the behavior change from the #675 pending-state UI (disabled input/buttons, "Revoking…") is expressed as ADDED requirements; nothing in `openspec/specs/` is modified or removed.
+### Requirement: Immediate optimistic UI feedback
 
-### Requirement: Performance
+The system SHALL reflect invite and revoke mutations in the share list synchronously within the same React flush without waiting for the network response.
 
 #### Scenario: Immediate feedback
 
@@ -132,11 +132,9 @@ The system SHALL reflect invite and revoke state through the list contents (pend
 - **When** the user triggers invite or revoke
 - **Then** the list reflects the change in the same React `act` flush, with no dependency on the network promise
 
-### Requirement: Security
+### Requirement: Server-state convergence after optimistic mutations
 
-See functional scenario: "Pending row has no Revoke" (temp id never sent to the server). Authorization is unchanged and remains covered by the existing router tests in `src/server/trpc/routers/__tests__/sharing.test.ts`.
-
-### Requirement: Reliability
+The system SHALL invalidate `myLibraryShares` once all in-flight share mutations settle so the displayed list converges to server state.
 
 #### Scenario: Convergence with server state
 
@@ -144,7 +142,9 @@ See functional scenario: "Pending row has no Revoke" (temp id never sent to the 
 - **When** all mutations have settled
 - **Then** `myLibraryShares` is invalidated and the displayed list equals the refetched server list
 
-### Requirement: Operability
+### Requirement: Accessible pending and error announcements
+
+The system SHALL expose pending invite rows with `aria-busy="true"` and mutation failure messages with `role="alert"`.
 
 #### Scenario: Accessible pending and error state
 

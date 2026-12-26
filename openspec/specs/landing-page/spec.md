@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the public marketing homepage `/` layout, including hero branding, primary and secondary CTAs, pricing teaser, application preview slot, verb-led feature cards, and adblock-safe markup.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ The system SHALL render the brand name as "My CookBooks" using correct case-sens
 
 ### Requirement: Landing Page CTA Target Paths
 
-The system SHALL update the landing page primary and secondary call-to-actions (CTAs) to direct to registration and recipe browsing with Title Case styling.
+The system SHALL render primary and secondary call-to-action links in Title Case directing visitors to registration and public recipe browsing.
 
 #### Scenario: Verify CTA text and redirection links
 
@@ -63,18 +63,22 @@ The system SHALL update the landing page primary and secondary call-to-actions (
 - **When** they return to `/` and click the secondary CTA "Browse Public Recipes"
 - **Then** they SHALL be navigated to `/recipes`
 
-### Requirement: Performance
+### Requirement: Landing page initial render performance
+
+The system SHALL render above-the-fold content on the public landing page `/` without blocking on heavy client-side JavaScript computation.
 
 #### Scenario: Latency budget on page load
 
 - **Given** standard client network speed (3G/4G network throttling)
 - **When** loading the public landing page `/`
-- **Then** the page SHALL compile and render above-the-fold content within 300ms without blocking on heavy JavaScript computation.
+- **Then** the page SHALL compile and render above-the-fold content within 300ms without blocking on heavy JavaScript computation
 
 ### Requirement: Security / Adblocker Suppression
+
+The system SHALL avoid adblock-targeted class names, IDs, and custom attributes on the landing page screenshot slot, CTA blocks, and feature cards so promotional sections remain visible under standard adblockers.
 
 #### Scenario: No classnames matching adblock lists
 
 - **Given** a visitor with an active adblocker (e.g. uBlock Origin) loaded with standard filter rules
 - **When** the page renders the screenshot slot or CTAs
-- **Then** no element in the screenshot slot, CTA blocks, or features row SHALL have the class, ID, or custom attribute matching `.ad-*`, `.promo-*`, or `.sponsor-*` so that these promotional areas render completely without hidden regions.
+- **Then** no element in the screenshot slot, CTA blocks, or features row SHALL have a class, ID, or custom attribute matching `.ad-*`, `.promo-*`, or `.sponsor-*` so that these areas render completely without hidden regions

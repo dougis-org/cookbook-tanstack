@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Restricts recipe import navigation and UI access to Executive Chef users, presenting an inline upgrade prompt to lower-tier users while enforcing the entitlement on the backend.
 
 ## Requirements
 
@@ -21,20 +21,17 @@ The system SHALL display an inline tier-wall upsell in place of the import dropz
 
 - **Given** an unauthenticated user
 - **When** they navigate to `/import/`
-- **Then** `requireAuth()` redirects them before the page renders (no change from current behavior)
+- **Then** `requireVerifiedAuth()` redirects them before the page renders
 
 #### Scenario: Home Cook / Prep Cook user visits /import/
 
 - **Given** an authenticated user with tier `home-cook` or `prep-cook`
 - **When** they navigate to `/import/`
-- **Then** the same inline upsell is shown (same as Sous Chef — all tiers below executive-chef are blocked)
+- **Then** the same inline upsell is shown (all tiers below `executive-chef` are blocked)
 
 ### Requirement: AC-1 — Import nav link hidden for non-entitled users
 
-The system SHALL hide the "Import Recipe" nav link from users where `canImport` is false (all tiers below `executive-chef`, plus unauthenticated).
-
-Previously: link was hidden only for unauthenticated users.
-Now: link is hidden for unauthenticated users AND for authenticated users with tier below `executive-chef`.
+The system SHALL hide the "Import Recipe" nav link from users where `canImport` is false (all tiers below `executive-chef`, plus unauthenticated users).
 
 #### Scenario: Sous Chef user opens the sidebar
 
@@ -52,9 +49,6 @@ Now: link is hidden for unauthenticated users AND for authenticated users with t
 
 The system SHALL show the "Import Recipe" nav link only when the user has `canImport: true` (`executive-chef` tier).
 
-Previously: link was shown to all authenticated users regardless of tier.
-Now: link is shown only to executive-chef subscribers.
-
 #### Scenario: Executive Chef user opens the sidebar
 
 - **Given** an authenticated user with tier `executive-chef`
@@ -63,37 +57,41 @@ Now: link is shown only to executive-chef subscribers.
 
 ### Requirement: AC-4 — Full import UI for Executive Chef users
 
-The system SHALL render the full import page (dropzone, preview modal) for users with `canImport: true`.
-
-No behavioral change — this is explicitly preserved after the new gate is added.
+The system SHALL render the full import page (URL input, dropzone, and preview modal) for users with `canImport: true`.
 
 #### Scenario: Executive Chef user visits /import/
 
 - **Given** an authenticated user with tier `executive-chef`
 - **When** they navigate to `/import/`
-- **Then** the `ImportDropzone` is rendered (no tier wall inline)
-- **And** file upload and import confirm flow works as before
+- **Then** the `ImportDropzone` is rendered without an inline tier wall
+- **And** file upload and import confirm flow works as expected
 
-### Requirement: Performance
+### Requirement: Synchronous import nav visibility resolution
+
+The system SHALL resolve "Import Recipe" navigation link visibility synchronously from the current session entitlements without additional network requests.
 
 #### Scenario: Nav render latency
 
 - **Given** any authenticated user
 - **When** the Header component mounts
-- **Then** the import link visibility resolves synchronously (no async calls, no additional network requests)
+- **Then** the import link visibility resolves synchronously with no async calls or additional network requests
 
-### Requirement: Security
+### Requirement: Backend enforcement of import tier gate
+
+The system SHALL reject recipe import mutations on the server with a tier-wall error when the caller is not an admin and lacks the `canImport` entitlement.
 
 #### Scenario: Sous Chef direct URL access
 
 - **Given** an authenticated user with tier `sous-chef`
-- **When** they navigate directly to `/import/` by URL
-- **Then** the backend tRPC mutation still rejects any import attempt with a tier-wall error (defense-in-depth; no change required)
+- **When** they invoke `recipes.import` or `recipes.importFromUrl`
+- **Then** the backend tRPC mutation rejects the import attempt with a tier-wall error
 
-### Requirement: Reliability
+### Requirement: Default tier fallback for import entitlement
+
+The system SHALL default a missing session `tier` field to `home-cook` in `useTierEntitlements` so `canImport` evaluates to `false` and the inline upsell is displayed.
 
 #### Scenario: Session tier field missing
 
 - **Given** an authenticated user whose session object has no `tier` field
 - **When** any component reads `useTierEntitlements`
-- **Then** `resolveEntitlementTier` defaults to `home-cook`, `canImport` is false, and the upsell is shown (graceful degradation)
+- **Then** `resolveEntitlementTier` defaults to `home-cook`, `canImport` is false, and the upsell is shown

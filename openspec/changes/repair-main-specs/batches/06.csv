@@ -1,103 +1,103 @@
 capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
-import-tier-gate,AC-3 — Inline upsell on import page for non-entitled users,main,,,3,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,AC-1 — Import nav link hidden for non-entitled users,main,,,2,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,AC-2 — Import nav link visible for Executive Chef,main,,,1,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,AC-4 — Full import UI for Executive Chef users,main,,,1,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,Import nav link shown to all authenticated users,main,removed,,0,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,Performance,main,,,1,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,Security,main,,,1,,2026-05-04-restrict-import-to-executive-chef
-import-tier-gate,Reliability,main,,,1,,2026-05-04-restrict-import-to-executive-chef
-importdropzone-drag-feedback,Drop zone uses semantically correct element,main,,,3,,2026-04-03-importdropzone-drag-fix
-importdropzone-drag-feedback,Drop zone activates file picker via keyboard,main,,,3,,2026-04-03-importdropzone-drag-fix
-importdropzone-drag-feedback,Drop zone shows visual feedback when a file is dragged over it,main,,,3,,2026-04-03-importdropzone-drag-fix
-importdropzone-drag-feedback,Drag-over feedback does not flicker when crossing child elements,main,,,1,,2026-04-03-importdropzone-drag-fix
-landing-page,Product Value Feature Links,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Application Screenshot Slot,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Pricing Teaser Indicator,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Hero Copy and Brand Casing,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Landing Page CTA Target Paths,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Duplicate Browsing Feature Cards,main,removed,,0,,2026-05-23-landing-page-rewrite
-landing-page,Performance,main,,,1,,2026-05-23-landing-page-rewrite
-landing-page,Security / Adblocker Suppression,main,,,1,,2026-05-23-landing-page-rewrite
-layout,Source precedes chiclet wrapper in DOM,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
-layout,Inner wrapper has print flex-row classes,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
-layout,Source text size remains text-sm,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
-layout,Actions wrapper is hidden on print,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
-layout,Operability — No custom CSS,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
-layout,Reliability — Existing tests continue to pass,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
-legacy-data-migration,Validated legacy extraction artifacts,main,,,2,,2026-03-16-laravel-data-migration
-legacy-data-migration,Deterministic relational-to-document transformation,main,,,2,,2026-03-16-laravel-data-migration
-legacy-data-migration,Default admin ownership with preserved legacy lineage,main,,,2,,2026-03-16-laravel-data-migration
-legacy-data-migration,Idempotent MongoDB import with failure reporting,main,,,2,,2026-03-16-laravel-data-migration
-legacy-data-migration,Explicit verification of no legacy image migration,main,,,2,,2026-03-16-laravel-data-migration
-legacy-data-migration,Executable post-migration verification,main,,,2,,2026-03-16-laravel-data-migration
-library-sharing,Managing-shares gating by tier and received-share state,main,,,3,,2026-09-30-share-my-library-account-section
-library-sharing,"Invite flow uses single-field search, no role selection",main,,,4,,2026-09-30-share-my-library-account-section
-library-sharing,Revoke flow updates the owner's list immediately on success,main,,,2,,2026-09-30-share-my-library-account-section
-library-sharing,Reliability,main,,,1,,2026-09-30-share-my-library
-library-sharing,Security,main,,,1,,2026-09-30-share-my-library
-library-sharing,Accessibility / design-system compliance,main,,,1,,2026-09-30-share-my-library-account-section
-library-sharing,Granting library access,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
-library-sharing,Recipient visibility,2026-09-30-share-my-library,,,5,,2026-09-30-share-my-library
-library-sharing,Read-only enforcement,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
-library-sharing,Adding shared recipes to own cookbooks,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
-library-sharing,Revoking a share,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
-library-sharing,Tier downgrade suspends shares,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
-library-sharing,Unavailable shared entries,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
-library-sharing,Hidden content stays hidden,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
-library-sharing,Managing shares,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
-library-sharing,Quota displays exclude shared content,2026-09-30-share-my-library,,,1,,2026-09-30-share-my-library
-library-sharing,Content visibility filtering,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
-library-sharing,Request context composition,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
-library-sharing,Performance,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
-library-sharing-foundation,LibraryShare grant storage,main,,,3,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Live owner-eligibility resolution in one query,main,,,5,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Visibility filter shared-owner clause,main,,,5,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Owner-eligibility lookup fails closed,main,,,2,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Performance,main,,,1,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Security,main,,,1,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Reliability,main,,,1,,2026-09-25-share-my-library-foundation
-library-sharing-foundation,Operability,main,,,1,,2026-09-25-share-my-library-foundation
-library-sharing-optimistic-ui,Optimistic invite with pending row,main,,,5,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Rapid invites,main,,,2,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Optimistic revoke,main,,,3,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Shared optimistic list helper,main,,,4,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,List-driven pending state (replaces disabled-while-pending controls),main,,,2,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Performance,main,,,1,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Security,main,,,0,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Reliability,main,,,1,,2026-10-02-optimistic-sharing-ui
-library-sharing-optimistic-ui,Operability,main,,,1,,2026-10-02-optimistic-sharing-ui
-library-sharing-read-path,Recipient visibility,main,,,8,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Read-only enforcement,main,,,6,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Adding shared recipes to own cookbooks,main,,,4,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Unavailable shared entries,main,,,5,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Hidden content stays hidden in shared reads,main,,,2,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Performance,main,,,1,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Security,main,,,3,,2026-09-28-share-my-library-read-path-integration
-library-sharing-read-path,Reliability,main,,,1,,2026-09-28-share-my-library-read-path-integration
-library-sharing-router,Granting library access,main,,,6,,2026-09-30-share-my-library-sharing-router
-library-sharing-router,Revoking a share,main,,,4,,2026-09-30-share-my-library-sharing-router
-library-sharing-router,Managing shares (server half),main,,,4,,2026-09-30-share-my-library-sharing-router
-library-sharing-router,Security,main,,,1,,2026-09-30-share-my-library-sharing-router
-login-redirect,Login page displays contextual redirect banner,main,,,3,,2026-04-12-auth-route-protection
-login-redirect,Login redirects to `from` path after successful sign-in,main,,,2,,2026-04-12-auth-route-protection
-login-redirect,Login route validates `reason` and `from` search params,main,,,1,,2026-04-12-auth-route-protection
-login-redirect,Post-login navigation destination,main,,,1,,2026-04-12-auth-route-protection
-login-redirect,Security — Open redirect prevention,main,,,3,,2026-04-12-auth-route-protection
-login-redirect,Reliability,main,,,1,,2026-04-12-auth-route-protection
-logo-rebrand,Brand Mark Component (LogoMark),main,,,1,,2026-05-22-brand-logo-refactor
-logo-rebrand,Landing Page Hero Branding,main,,,1,,2026-05-22-brand-logo-refactor
-logo-rebrand,Chrome Header Branding,main,,,1,,2026-05-22-brand-logo-refactor
-logo-rebrand,ChefHat Brand Identity,main,removed,,0,,2026-05-22-brand-logo-refactor
-logo-rebrand,Performance,main,,,1,,2026-05-22-brand-logo-refactor
-logo-rebrand,Operability (Theming),main,,,1,,2026-05-22-brand-logo-refactor
-migration,migration script sets executive-chef for all existing users,main,,,3,,2026-04-15-extend-user-tiers-and-admin-flag
-migration,migration script flags doug@dougis.com as admin,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
-migration,npm script db:migrate-tiers,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
-migration,Reliability,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
-migration,Operability,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
-migration-hidden-by-tier,Migration script backfills hiddenByTier on existing documents,main,,,3,,2026-04-22-enforce-tier-content-limits
-migration-hidden-by-tier,Operability,main,,,1,,2026-04-22-enforce-tier-content-limits
-model-hidden-by-tier,`hiddenByTier` field on Recipe and Cookbook models,main,,,2,,2026-04-22-enforce-tier-content-limits
-model-hidden-by-tier,`hiddenByTier` included in list and get response payloads,main,,,2,,2026-04-22-enforce-tier-content-limits
-model-hidden-by-tier,Reliability,main,,,1,,2026-04-22-enforce-tier-content-limits
+import-tier-gate,AC-3 — Inline upsell on import page for non-entitled users,main,reworded,AC-3 — Inline upsell on import page for non-entitled users,3,3,src/routes/import/index.tsx; src/components/ui/TierWall.tsx; updated requireAuth to requireVerifiedAuth
+import-tier-gate,AC-1 — Import nav link hidden for non-entitled users,main,reworded,AC-1 — Import nav link hidden for non-entitled users,2,2,src/components/Header.tsx; removed change-delta Previously/Now prose
+import-tier-gate,AC-2 — Import nav link visible for Executive Chef,main,reworded,AC-2 — Import nav link visible for Executive Chef,1,1,src/components/Header.tsx; removed change-delta Previously/Now prose
+import-tier-gate,AC-4 — Full import UI for Executive Chef users,main,reworded,AC-4 — Full import UI for Executive Chef users,1,1,src/routes/import/index.tsx; removed change-delta prose and noted URL input
+import-tier-gate,Import nav link shown to all authenticated users,main,removed,,0,,2026-05-04-restrict-import-to-executive-chef; src/components/Header.tsx; removed in favor of canImport gate
+import-tier-gate,Performance,main,reworded,Synchronous import nav visibility resolution,1,1,src/components/Header.tsx; src/hooks/useTierEntitlements.ts; added SHALL and descriptive name
+import-tier-gate,Security,main,reworded,Backend enforcement of import tier gate,1,1,src/server/trpc/routers/recipes.ts; added SHALL and descriptive name
+import-tier-gate,Reliability,main,reworded,Default tier fallback for import entitlement,1,1,src/hooks/useTierEntitlements.ts; added SHALL and descriptive name
+importdropzone-drag-feedback,Drop zone uses semantically correct element,main,kept,Drop zone uses semantically correct element,3,3,src/components/recipes/ImportDropzone.tsx; src/components/recipes/__tests__/ImportDropzone.test.tsx
+importdropzone-drag-feedback,Drop zone activates file picker via keyboard,main,kept,Drop zone activates file picker via keyboard,3,3,src/components/recipes/ImportDropzone.tsx; src/components/recipes/__tests__/ImportDropzone.test.tsx
+importdropzone-drag-feedback,Drop zone shows visual feedback when a file is dragged over it,main,reworded,Drop zone shows visual feedback when a file is dragged over it,3,3,theme-system-2026-04-11; src/components/recipes/ImportDropzone.tsx; updated border classes to theme tokens
+importdropzone-drag-feedback,Drag-over feedback does not flicker when crossing child elements,main,reworded,Drag-over feedback does not flicker when crossing child elements,1,1,theme-system-2026-04-11; src/components/recipes/ImportDropzone.tsx; updated border classes to theme tokens
+landing-page,Product Value Feature Links,main,kept,Product Value Feature Links,1,1,src/routes/index.tsx; src/e2e/home-page-revamp.spec.ts
+landing-page,Application Screenshot Slot,main,kept,Application Screenshot Slot,1,1,src/routes/index.tsx; src/e2e/home-page-revamp.spec.ts
+landing-page,Pricing Teaser Indicator,main,kept,Pricing Teaser Indicator,1,1,src/routes/index.tsx; src/lib/tier-entitlements.ts
+landing-page,Hero Copy and Brand Casing,main,kept,Hero Copy and Brand Casing,1,1,src/routes/index.tsx; src/e2e/home-page-revamp.spec.ts
+landing-page,Landing Page CTA Target Paths,main,reworded,Landing Page CTA Target Paths,1,1,src/routes/index.tsx; reworded delta verb update to render
+landing-page,Duplicate Browsing Feature Cards,main,removed,,0,,2026-05-23-landing-page-rewrite; src/routes/index.tsx; duplicate cards removed
+landing-page,Performance,main,reworded,Landing page initial render performance,1,1,src/routes/index.tsx; added SHALL and descriptive name
+landing-page,Security / Adblocker Suppression,main,reworded,Security / Adblocker Suppression,1,1,src/routes/index.tsx; added SHALL requirement statement
+layout,Source precedes chiclet wrapper in DOM,2026-04-08-recipe-source-layout,replaced,,2,,openspec/specs/recipe-source-layout/spec.md; already in recipe-source-layout spec
+layout,Inner wrapper has print flex-row classes,2026-04-08-recipe-source-layout,replaced,,2,,openspec/specs/recipe-source-layout/spec.md; already in recipe-source-layout spec
+layout,Source text size remains text-sm,2026-04-08-recipe-source-layout,replaced,,1,,openspec/specs/recipe-source-layout/spec.md; already in recipe-source-layout spec
+layout,Actions wrapper is hidden on print,2026-04-08-recipe-source-layout,replaced,,2,,openspec/specs/recipe-source-layout/spec.md; already in recipe-source-layout spec
+layout,Operability — No custom CSS,2026-04-08-recipe-source-layout,replaced,,1,,openspec/specs/recipe-source-layout/spec.md; already in recipe-source-layout spec
+layout,Reliability — Existing tests continue to pass,2026-04-08-recipe-source-layout,not-current,,1,,2026-04-08-recipe-source-layout; one-time change-verification check
+legacy-data-migration,Validated legacy extraction artifacts,main,reworded,Validated legacy extraction artifacts,2,2,scripts/migration/extract-laravel-sql.ts; scripts/migration/validate-extraction.ts; stripped Traceability line
+legacy-data-migration,Deterministic relational-to-document transformation,main,reworded,Deterministic relational-to-document transformation,2,2,scripts/migration/transform-laravel-data.ts; scripts/migration/lib/__tests__/transformHelpers.test.ts; stripped Traceability line
+legacy-data-migration,Default admin ownership with preserved legacy lineage,main,reworded,Default admin ownership with preserved legacy lineage,2,2,scripts/migration/import-laravel-data.ts; scripts/migration/lib/__tests__/defaultAdmin.test.ts; stripped Traceability line
+legacy-data-migration,Idempotent MongoDB import with failure reporting,main,reworded,Idempotent MongoDB import with failure reporting,2,2,scripts/migration/import-laravel-data.ts; scripts/migration/lib/__tests__/importHelpers.test.ts; stripped Traceability line
+legacy-data-migration,Explicit verification of no legacy image migration,main,reworded,Explicit verification of no legacy image migration,2,2,scripts/migration/lib/__tests__/imageAudit.test.ts; stripped Traceability line
+legacy-data-migration,Executable post-migration verification,main,reworded,Executable post-migration verification,2,2,scripts/migration/verify-import.ts; scripts/migration/lib/__tests__/pipeline.integration.test.ts; stripped Traceability line
+library-sharing,Managing-shares gating by tier and received-share state,main,kept,Managing-shares gating by tier and received-share state,3,3,src/components/account/SharingSection.tsx; src/components/account/__tests__/SharingSection.test.tsx
+library-sharing,"Invite flow uses single-field search, no role selection",main,reworded,"Invite flow uses single-field search, no role selection",4,4,2026-10-02-optimistic-sharing-ui; src/components/account/SharesIGiveList.tsx; updated failure scenario for optimistic rollback
+library-sharing,Revoke flow updates the owner's list immediately on success,main,reworded,Revoke flow updates the owner's list immediately on success,2,2,2026-10-02-optimistic-sharing-ui; src/components/account/SharesIGiveList.tsx; updated failure scenario for optimistic restore
+library-sharing,Reliability,main,replaced,,1,,2026-10-02-optimistic-sharing-ui; openspec/specs/library-sharing-optimistic-ui/spec.md; replaced non-optimistic pending UI with optimistic UI
+library-sharing,Security,main,replaced,,1,,openspec/specs/library-sharing-router/spec.md; openspec/specs/library-sharing-read-path/spec.md; cross-reference stub covered by router and read-path specs
+library-sharing,Accessibility / design-system compliance,main,reworded,Accessibility / design-system compliance,1,1,src/components/account/SharingSection.tsx; src/components/account/SharesIGiveList.tsx; added SHALL statement
+library-sharing,Granting library access,2026-09-30-share-my-library,replaced,,4,,2026-09-30-share-my-library-sharing-router; openspec/specs/library-sharing-router/spec.md
+library-sharing,Recipient visibility,2026-09-30-share-my-library,replaced,,5,,2026-09-28-share-my-library-read-path-integration; openspec/specs/library-sharing-read-path/spec.md
+library-sharing,Read-only enforcement,2026-09-30-share-my-library,replaced,,4,,2026-09-28-share-my-library-read-path-integration; openspec/specs/library-sharing-read-path/spec.md
+library-sharing,Adding shared recipes to own cookbooks,2026-09-30-share-my-library,replaced,,3,,2026-09-28-share-my-library-read-path-integration; openspec/specs/library-sharing-read-path/spec.md
+library-sharing,Revoking a share,2026-09-30-share-my-library,replaced,,2,,2026-09-30-share-my-library-sharing-router; openspec/specs/library-sharing-router/spec.md
+library-sharing,Tier downgrade suspends shares,2026-09-30-share-my-library,replaced,,2,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
+library-sharing,Unavailable shared entries,2026-09-30-share-my-library,replaced,,3,,2026-09-28-share-my-library-read-path-integration; openspec/specs/library-sharing-read-path/spec.md
+library-sharing,Hidden content stays hidden,2026-09-30-share-my-library,replaced,,2,,2026-09-28-share-my-library-read-path-integration; openspec/specs/library-sharing-read-path/spec.md
+library-sharing,Managing shares,2026-09-30-share-my-library,replaced,,4,,2026-09-30-share-my-library-account-section; 2026-09-30-share-my-library-sharing-router; split into account UI and router specs
+library-sharing,Quota displays exclude shared content,2026-09-30-share-my-library,restored,Quota displays exclude shared content,1,1,src/server/trpc/routers/_helpers.ts; src/server/trpc/routers/__tests__/usage.test.ts; restored unreplaced current requirement
+library-sharing,Content visibility filtering,2026-09-30-share-my-library,replaced,,3,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
+library-sharing,Request context composition,2026-09-30-share-my-library,replaced,,2,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
+library-sharing,Performance,2026-09-30-share-my-library,replaced,,2,,2026-09-25-share-my-library-foundation; openspec/specs/library-sharing-foundation/spec.md
+library-sharing-foundation,LibraryShare grant storage,main,kept,LibraryShare grant storage,3,3,src/db/models/library-share.ts; src/db/models/__tests__/library-share.test.ts
+library-sharing-foundation,Live owner-eligibility resolution in one query,main,reworded,Live owner-eligibility resolution in one query,5,5,src/server/trpc/context.ts; src/server/trpc/routers/_helpers.ts; tightened requirement body length
+library-sharing-foundation,Visibility filter shared-owner clause,main,reworded,Visibility filter shared-owner clause,5,5,src/server/trpc/routers/_helpers.ts; removed before-this-change delta phrasing
+library-sharing-foundation,Owner-eligibility lookup fails closed,main,kept,Owner-eligibility lookup fails closed,2,2,src/server/trpc/context.ts; src/server/trpc/__tests__/context.test.ts
+library-sharing-foundation,Performance,main,reworded,Visibility filter query-count preservation,1,1,src/server/trpc/routers/_helpers.ts; added SHALL and descriptive name
+library-sharing-foundation,Security,main,replaced,,1,,openspec/specs/library-sharing-foundation/spec.md; cross-reference stub covered by functional requirements
+library-sharing-foundation,Reliability,main,replaced,,1,,openspec/specs/library-sharing-foundation/spec.md; cross-reference stub covered by Owner-eligibility lookup fails closed
+library-sharing-foundation,Operability,main,not-current,,1,,2026-09-25-share-my-library-foundation; one-time refactor regression check for moving userLookupStages
+library-sharing-optimistic-ui,Optimistic invite with pending row,main,kept,Optimistic invite with pending row,5,5,src/components/account/SharesIGiveList.tsx; src/components/account/__tests__/SharingSection.optimistic.test.tsx
+library-sharing-optimistic-ui,Rapid invites,main,kept,Rapid invites,2,2,src/components/account/SharesIGiveList.tsx; src/components/account/__tests__/SharingSection.optimistic.test.tsx
+library-sharing-optimistic-ui,Optimistic revoke,main,kept,Optimistic revoke,3,3,src/components/account/SharesIGiveList.tsx; src/components/account/__tests__/SharingSection.optimistic.test.tsx
+library-sharing-optimistic-ui,Shared optimistic list helper,main,kept,Shared optimistic list helper,4,4,src/lib/optimisticListMutation.ts
+library-sharing-optimistic-ui,List-driven pending state (replaces disabled-while-pending controls),main,reworded,List-driven pending state,2,2,src/components/account/SharesIGiveList.tsx; removed change-delta note and parenthetical
+library-sharing-optimistic-ui,Performance,main,reworded,Immediate optimistic UI feedback,1,1,src/components/account/SharesIGiveList.tsx; added SHALL and descriptive name
+library-sharing-optimistic-ui,Security,main,replaced,,0,,openspec/specs/library-sharing-optimistic-ui/spec.md; src/server/trpc/routers/__tests__/sharing.test.ts; cross-reference stub only
+library-sharing-optimistic-ui,Reliability,main,reworded,Server-state convergence after optimistic mutations,1,1,src/lib/optimisticListMutation.ts; src/components/account/SharesIGiveList.tsx; added SHALL and descriptive name
+library-sharing-optimistic-ui,Operability,main,reworded,Accessible pending and error announcements,1,1,src/components/account/SharesIGiveList.tsx; added SHALL and descriptive name
+library-sharing-read-path,Recipient visibility,main,kept,Recipient visibility,8,8,src/server/trpc/routers/recipes.ts; src/server/trpc/routers/cookbooks.ts; src/server/trpc/routers/__tests__/sharing-read-path.integration.test.ts
+library-sharing-read-path,Read-only enforcement,main,kept,Read-only enforcement,6,6,src/server/trpc/routers/__tests__/sharing-read-only-enforcement.integration.test.ts
+library-sharing-read-path,Adding shared recipes to own cookbooks,main,kept,Adding shared recipes to own cookbooks,4,4,src/server/trpc/routers/cookbooks.ts; src/server/trpc/routers/__tests__/sharing-cookbook-entries.integration.test.ts
+library-sharing-read-path,Unavailable shared entries,main,reworded,Unavailable shared entries,5,5,src/server/trpc/routers/cookbooks.ts; src/routes/cookbooks.$cookbookId_.print.tsx; removed issue-tracking deferral line
+library-sharing-read-path,Hidden content stays hidden in shared reads,main,kept,Hidden content stays hidden in shared reads,2,2,src/server/trpc/routers/_helpers.ts; src/server/trpc/routers/__tests__/sharing-read-path.integration.test.ts
+library-sharing-read-path,Performance,main,reworded,Batched sharedBy owner name resolution,1,1,src/server/trpc/routers/_helpers.ts; added SHALL and descriptive name
+library-sharing-read-path,Security,main,reworded,Revoked shared content is not recoverable by ID,3,1,src/server/trpc/routers/recipes.ts; src/server/trpc/routers/cookbooks.ts; scenarios: dropped 2 cross-reference-only stubs already covered by Recipient visibility and Read-only enforcement
+library-sharing-read-path,Reliability,main,reworded,Orphaned grants are inert on read endpoints,1,1,src/server/trpc/context.ts; src/server/trpc/routers/sharing.ts; added SHALL and descriptive name
+library-sharing-router,Granting library access,main,kept,Granting library access,6,6,src/server/trpc/routers/sharing.ts; src/server/trpc/routers/__tests__/sharing.test.ts
+library-sharing-router,Revoking a share,main,kept,Revoking a share,4,4,src/server/trpc/routers/sharing.ts; src/server/trpc/routers/__tests__/sharing.test.ts
+library-sharing-router,Managing shares (server half),main,kept,Managing shares (server half),4,4,src/server/trpc/routers/sharing.ts; src/server/trpc/routers/__tests__/sharing.test.ts
+library-sharing-router,Security,main,reworded,Sharing payload field redaction,1,1,src/server/trpc/routers/sharing.ts; renamed descriptively and dropped trailing cross-reference note
+login-redirect,Login page displays contextual redirect banner,main,kept,Login page displays contextual redirect banner,3,3,src/components/auth/LoginForm.tsx
+login-redirect,Login redirects to `from` path after successful sign-in,main,kept,Login redirects to `from` path after successful sign-in,2,2,src/components/auth/LoginForm.tsx
+login-redirect,Login route validates `reason` and `from` search params,main,kept,Login route validates `reason` and `from` search params,1,1,src/routes/auth/login.tsx
+login-redirect,Post-login navigation destination,main,reworded,Post-login navigation destination,1,1,src/components/auth/LoginForm.tsx; removed change-delta phrasing
+login-redirect,Security — Open redirect prevention,main,reworded,Security — Open redirect prevention,3,3,src/components/auth/LoginForm.tsx; added SHALL statement
+login-redirect,Reliability,main,reworded,Graceful handling of missing or malformed reason param,1,1,src/routes/auth/login.tsx; src/components/auth/LoginForm.tsx; added SHALL and descriptive name
+logo-rebrand,Brand Mark Component (LogoMark),main,kept,Brand Mark Component (LogoMark),1,1,src/components/ui/LogoMark.tsx
+logo-rebrand,Landing Page Hero Branding,main,kept,Landing Page Hero Branding,1,1,src/routes/index.tsx
+logo-rebrand,Chrome Header Branding,main,kept,Chrome Header Branding,1,1,src/components/Header.tsx
+logo-rebrand,ChefHat Brand Identity,main,removed,,0,,2026-05-22-brand-logo-refactor; src/components/Header.tsx; src/routes/index.tsx; ChefHat replaced by LogoMark
+logo-rebrand,Performance,main,reworded,Static inline SVG rendering of brand mark,1,1,src/components/ui/LogoMark.tsx; added SHALL and descriptive name
+logo-rebrand,Operability (Theming),main,reworded,Operability (Theming),1,1,src/components/ui/LogoMark.tsx; added SHALL statement
+migration,migration script sets executive-chef for all existing users,main,not-current,,3,,scripts/migrate-user-tiers.ts; 2026-04-15-extend-user-tiers-and-admin-flag; one-time backfill migration script
+migration,migration script flags doug@dougis.com as admin,main,not-current,,2,,scripts/migrate-user-tiers.ts; 2026-04-15-extend-user-tiers-and-admin-flag; one-time backfill migration script
+migration,npm script db:migrate-tiers,main,not-current,,1,,scripts/migrate-user-tiers.ts; package.json; one-time backfill migration script
+migration,Reliability,main,not-current,,2,,scripts/migrate-user-tiers.ts; one-time backfill migration script
+migration,Operability,main,not-current,,1,,scripts/migrate-user-tiers.ts; one-time backfill migration script
+migration-hidden-by-tier,Migration script backfills hiddenByTier on existing documents,main,not-current,,3,,scripts/migrate-hidden-by-tier.ts; 2026-04-22-enforce-tier-content-limits; one-time backfill migration script
+migration-hidden-by-tier,Operability,main,not-current,,1,,scripts/migrate-hidden-by-tier.ts; one-time backfill migration script
+model-hidden-by-tier,`hiddenByTier` field on Recipe and Cookbook models,main,kept,`hiddenByTier` field on Recipe and Cookbook models,2,2,src/db/models/recipe.ts; src/db/models/cookbook.ts
+model-hidden-by-tier,`hiddenByTier` included in list and get response payloads,main,reworded,`hiddenByTier` included in list and get response payloads,2,2,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests; src/server/trpc/routers/recipes.ts; src/server/trpc/routers/cookbooks.ts; updated procedure names to byId
+model-hidden-by-tier,Reliability,main,reworded,Legacy documents without hiddenByTier treated as not hidden,1,1,src/server/trpc/routers/_helpers.ts; added SHALL and descriptive name
