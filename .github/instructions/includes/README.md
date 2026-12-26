@@ -20,7 +20,6 @@ All repository-wide standards are now in **`docs/standards/`**:
 
 Tool-specific configurations reference these standards:
 - `.github/instructions/codacy.instructions.md`
-- `.github/instructions/snyk_rules.instructions.md`
 - `.github/instructions/markdown.instructions.md`
 
 ## Why This Change

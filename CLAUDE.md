@@ -153,7 +153,7 @@ Use a unique `TEST_SHARED_DB_NAME` per run/agent when several runs hit the same 
 - Playwright for E2E and UI interaction tests
 - Test coverage requirements and best practices
 
-**Security:** GitHub instructions (`.github/instructions/`) configure Codacy and Snyk MCP integrations. Run security scans on new code when tools available.
+**Security:** GitHub instructions (`.github/instructions/`) configure the Codacy MCP integration. Run security scans on new code when tools available.
 
 **Markdown:** When editing `.md` files, use `fix_markdown` then `lint_markdown` tools if available.
 
