@@ -1,4 +1,10 @@
-## ADDED Requirements
+# header Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Header user link navigates to the consolidated account page
 
@@ -22,13 +28,3 @@ none currently exists for this link.
 - **When** they tap the icon
 - **Then** they navigate to `/account`, identical to the desktop-width
   behavior
-
-## Traceability
-
-- Proposal "Repoint the existing Header user link ... to the consolidated
-  account page" → Requirement: Header user link navigates to the
-  consolidated account page
-- Proposal assumption (single link element covers desktop + mobile widths,
-  no separate drawer entry) → Requirement: Link behavior is consistent at
-  narrow viewport widths
-- Requirements → Tasks: `Header.tsx` link-target update task

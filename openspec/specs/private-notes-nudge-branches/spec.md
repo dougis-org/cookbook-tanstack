@@ -1,8 +1,12 @@
-## ADDED Requirements
+# private-notes-nudge-branches Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-04-wire-private-notes-nudges/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Branch — Anonymous visitor sees upgrade nudge
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Branch — Anonymous visitor sees upgrade nudge
 
 The system SHALL render `RecipeNotesUpgradeNudge` with `state="anonymous"` and make no tRPC API call when the viewer is not authenticated.
 
@@ -18,9 +22,7 @@ The system SHALL render `RecipeNotesUpgradeNudge` with `state="anonymous"` and m
 - **When** the component is visible
 - **Then** a link with label "Login" pointing to `/auth/login` is present in the DOM
 
----
-
-### Requirement: ADDED Branch — Below-tier authenticated user with no existing note sees below-tier nudge
+### Requirement: Branch — Below-tier authenticated user with no existing note sees below-tier nudge
 
 The system SHALL render `RecipeNotesUpgradeNudge` with `state="below-tier"` when the caller is authenticated, below Sous Chef tier, and has no existing note for the recipe.
 
@@ -31,9 +33,7 @@ The system SHALL render `RecipeNotesUpgradeNudge` with `state="below-tier"` when
 - **When** the `PrivateRecipeNotes` component finishes loading
 - **Then** `RecipeNotesUpgradeNudge` renders with `state="below-tier"` and no editor (no `<textarea>`) is present
 
----
-
-### Requirement: ADDED Branch — Below-tier authenticated user with an existing note (downgrade path) sees hidden-by-downgrade nudge
+### Requirement: Branch — Below-tier authenticated user with an existing note (downgrade path) sees hidden-by-downgrade nudge
 
 The system SHALL render `RecipeNotesUpgradeNudge` with `state="hidden-by-downgrade"` when the caller is authenticated, below Sous Chef tier, and a note exists for the recipe (note body is withheld by server).
 
@@ -50,9 +50,7 @@ The system SHALL render `RecipeNotesUpgradeNudge` with `state="hidden-by-downgra
 - **When** the component renders
 - **Then** no `<textarea>` is present and no note body content is rendered (only the nudge copy and upgrade CTA)
 
----
-
-### Requirement: ADDED Branch — Entitled user sees inline editor
+### Requirement: Branch — Entitled user sees inline editor
 
 The system SHALL render the full `PrivateRecipeNotes` inline editor (with textarea) when the caller is authenticated and entitled to `privateRecipeNotes`.
 
@@ -70,11 +68,7 @@ The system SHALL render the full `PrivateRecipeNotes` inline editor (with textar
 - **When** the component finishes loading
 - **Then** the note body text "My note" is visible in the DOM and no `RecipeNotesUpgradeNudge` is rendered
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Query enabled guard
+### Requirement: Query enabled guard
 
 The system SHALL enable the `privateRecipeNotes.get` query for all authenticated users (not only entitled users) so that below-tier callers can determine whether a note exists.
 
@@ -90,9 +84,7 @@ The system SHALL enable the `privateRecipeNotes.get` query for all authenticated
 - **When** `PrivateRecipeNotes` mounts
 - **Then** the `privateRecipeNotes.get` query is not called
 
----
-
-### Requirement: MODIFIED Loading state for below-tier users
+### Requirement: Loading state for below-tier users
 
 The system SHALL render nothing (not the skeleton) while the `hasNote` check is in flight for below-tier authenticated users.
 
@@ -102,29 +94,6 @@ The system SHALL render nothing (not the skeleton) while the `hasNote` check is 
 - **And** the `privateRecipeNotes.get` query is still loading
 - **When** `PrivateRecipeNotes` renders
 - **Then** no skeleton element (`data-testid="private-notes-skeleton"`) is present and no nudge is rendered yet
-
----
-
-## REMOVED Requirements
-
-No requirements are removed by this change.
-
----
-
-## Traceability
-
-- Proposal element "Four render branches" → Requirements: Anonymous branch, Below-tier-no-note branch, Below-tier-has-note branch, Entitled branch
-- Proposal element "Widen query enabled guard" → Requirement: MODIFIED Query enabled guard
-- Proposal element "Skip skeleton for below-tier" → Requirement: MODIFIED Loading state for below-tier users
-- Design Decision 1 (branching inside component) → All four branch requirements
-- Design Decision 2 (widen query guard) → MODIFIED Query enabled guard requirement
-- Design Decision 3 (render null while loading) → MODIFIED Loading state requirement
-- Design Decision 4 (isError returns null) → Reliability NFAC
-- Requirements → Tasks: All requirements implemented in `src/components/recipes/PrivateRecipeNotes.tsx`; all branch scenarios covered by tests in `src/components/recipes/PrivateRecipeNotes.test.tsx`
-
----
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

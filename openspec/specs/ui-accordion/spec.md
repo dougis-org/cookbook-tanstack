@@ -1,4 +1,10 @@
-## ADDED Requirements
+# ui-accordion Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Shared Accordion component
 The system SHALL provide a reusable `Accordion` component at `src/components/ui/Accordion.tsx` that renders a list of independently-collapsible sections from a generic `items` prop, suitable for reuse outside the privacy policy page (e.g. a future pricing FAQ).

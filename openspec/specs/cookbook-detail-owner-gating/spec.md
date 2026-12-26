@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-detail-owner-gating Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Owner-only header controls hidden from non-owners
 
@@ -25,8 +31,6 @@ The cookbook detail page SHALL hide the **Edit** and **Delete** header buttons w
 - **THEN** the Edit button is visible
 - **AND** the Delete button is visible
 
----
-
 ### Requirement: Owner-only Add Recipe control hidden from non-owners
 
 The cookbook detail page SHALL hide the **Add Recipe** button and the empty-state **Add your first recipe** CTA when the current user is not the cookbook owner.
@@ -48,8 +52,6 @@ The cookbook detail page SHALL hide the **Add Recipe** button and the empty-stat
 - **GIVEN** a cookbook created by the current user
 - **WHEN** the owner visits their cookbook's detail page
 - **THEN** the Add Recipe button is visible
-
----
 
 ### Requirement: Recipe row owner controls hidden from non-owners
 

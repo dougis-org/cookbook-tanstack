@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-edit-private-notes Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-10-25-add-private-notes-to-recipe-edit/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Edit screen private notes panel
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Edit screen private notes panel
 
 The system SHALL render the private notes panel (same display/edit behavior as the recipe detail page) inside `RecipeForm` when editing an existing recipe.
 
@@ -24,9 +28,7 @@ The system SHALL render the private notes panel (same display/edit behavior as t
 - **When** the user clicks the panel's Cancel button
 - **Then** edit mode closes and the recipe form is not submitted
 
----
-
-### Requirement: ADDED Create-mode hint
+### Requirement: Create-mode hint
 
 The system SHALL show a hint instead of the panel when creating a new recipe.
 
@@ -36,9 +38,7 @@ The system SHALL show a hint instead of the panel when creating a new recipe.
 - **When** the form renders
 - **Then** the text "Save this recipe first to add private notes." is shown in the private-notes slot and no `privateRecipeNotes` query is issued
 
----
-
-### Requirement: ADDED Tier nudges on edit screen
+### Requirement: Tier nudges on edit screen
 
 The system SHALL show the existing `RecipeNotesUpgradeNudge` states in the edit-screen private-notes slot.
 
@@ -54,9 +54,7 @@ The system SHALL show the existing `RecipeNotesUpgradeNudge` states in the edit-
 - **When** the edit screen loads
 - **Then** the "hidden-by-downgrade" nudge is shown and no note body is rendered
 
----
-
-### Requirement: ADDED Move to Private Notes
+### Requirement: Move to Private Notes
 
 The system SHALL provide a "Move to Private Notes" action beneath the public Notes field that appends the public notes to the user's private note and then clears the public field.
 
@@ -95,16 +93,6 @@ The system SHALL provide a "Move to Private Notes" action beneath the public Not
 - **Given** a successful Move
 - **When** the autosave fires or the user saves the recipe
 - **Then** the recipe is updated with empty `notes`
-
-## Traceability
-
-- Proposal element (Embed panel) -> Requirements: Edit screen private notes panel, Tier nudges on edit screen
-- Proposal element (Create-mode hint) -> Requirement: Create-mode hint
-- Proposal element (Move) -> Requirement: Move to Private Notes
-- Design Decisions 1, 3 -> Edit screen panel; Decision 4 -> hint; Decision 5 -> Move
-- Requirements -> Tasks: Tasks 1-5 in tasks.md (Execution section)
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

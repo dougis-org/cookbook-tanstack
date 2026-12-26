@@ -1,8 +1,10 @@
+# pwa-service-worker Specification
+
 ## Purpose
 
 Defines the minimal, safe service worker (`public/sw.js`) that supports installability and a branded offline fallback without caching application content.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Install precaches only the offline shell
 
@@ -67,14 +69,6 @@ The worker SHALL NOT call `respondWith` for non-GET requests, cross-origin reque
 - **Given** a logged-in user browses pages and triggers tRPC calls with the worker active
 - **When** Cache Storage is inspected
 - **Then** it contains only `cookbook-shell-v1` with only offline assets
-
-## Traceability
-
-- Proposal element (SW lifecycle/fetch/exclusions) -> the requirements above
-- [Design](../../changes/archive/2026-12-11-pwa-sw/design.md) Decisions 1, 2, 3, 6 -> all requirements
-- Requirement -> Task(s): see [tasks.md](../../changes/archive/2026-12-11-pwa-sw/tasks.md) tasks 1-4
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

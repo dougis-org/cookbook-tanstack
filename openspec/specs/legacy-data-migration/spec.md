@@ -1,4 +1,10 @@
-## ADDED Requirements
+# legacy-data-migration Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Validated legacy extraction artifacts
 The system SHALL extract the preserved Laravel SQL dump into reviewable intermediate artifacts for all migration-critical tables and SHALL validate that extracted row counts and legacy relationships match the source dump before transformation proceeds.

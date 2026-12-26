@@ -1,4 +1,10 @@
-> **Superseded by [`conditional-image-display`](../conditional-image-display/spec.md)** — requirements below are now covered by the broader spec.
+# conditional-recipe-image Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: RecipeCard image container hidden when no image
 The `RecipeCard` component SHALL NOT render the image container when `recipe.imageUrl` is absent (null, undefined, or empty string). No placeholder text or empty space SHALL be shown in place of the image.
@@ -13,8 +19,6 @@ The `RecipeCard` component SHALL NOT render the image container when `recipe.ima
 - **WHEN** `RecipeCard` renders with a truthy `recipe.imageUrl`
 - **THEN** an `<img>` element is rendered inside the fixed-height container
 - **THEN** the image fills the container with `object-cover`
-
----
 
 ### Requirement: RecipeDetail image section hidden when no image
 The `RecipeDetail` component SHALL NOT render the header image section when `recipe.imageUrl` is absent. No placeholder text or empty vertical space SHALL appear at the top of the detail view.

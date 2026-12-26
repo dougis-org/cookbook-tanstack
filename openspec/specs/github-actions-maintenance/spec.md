@@ -1,4 +1,10 @@
-## ADDED Requirements
+# github-actions-maintenance Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: All GitHub Actions pins use Node-22+ compatible versions
 All action version pins in `.github/workflows/` SHALL reference releases that run on Node.js 22 or later. No workflow file SHALL reference a `@v4` (or earlier) pin for `actions/checkout`, `actions/setup-node`, or `actions/upload-artifact`.

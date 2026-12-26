@@ -1,3 +1,9 @@
+# fly-deployment Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: fly.toml exists and configures the app for Fly.io
@@ -19,8 +25,6 @@ The project SHALL contain a `fly.toml` at the repository root that configures th
 - **WHEN** the Fly.io health check executes
 - **THEN** it sends `Host: recipe.dougis.com` so the request exercises the real domain path and does not trigger domain-redirect logic based on an IP-addressed host
 
----
-
 ### Requirement: Dockerfile produces a deployable production image
 The project SHALL contain a `Dockerfile` at the repository root using a multi-stage build. The builder stage MUST use `node:24-alpine`, install all dependencies and run `npm run build`. The runtime stage MUST copy the build output (`.output/`), production dependencies (`node_modules/`), and application source (`src/`) needed by the Fly.io `release_command` for database seeding. It MUST expose port 3000 and start the server with `node .output/server/index.mjs`.
 
@@ -36,8 +40,6 @@ The project SHALL contain a `Dockerfile` at the repository root using a multi-st
 - **WHEN** the final image layer is inspected
 - **THEN** Vite, Playwright, Vitest, and other devDependency binaries are NOT present in `node_modules`
 
----
-
 ### Requirement: Dockerfile accepts client-exposed build-time variables via ARG
 The `Dockerfile` builder stage SHALL declare `ARG` entries for `VITE_ADSENSE_ENABLED`, `VITE_GOOGLE_ADSENSE_TOP_SLOT_ID`, `VITE_GOOGLE_ADSENSE_BOTTOM_SLOT_ID`, `VITE_GOOGLE_ADSENSE_RIGHT_RAIL_SLOT_ID`, and `VITE_GOOGLE_ANALYTICS_ID`, and MUST re-export each as an `ENV` of the same name before `RUN npm run build`, so Vite inlines their values into the compiled client bundle.
 
@@ -51,8 +53,6 @@ The `Dockerfile` builder stage SHALL declare `ARG` entries for `VITE_ADSENSE_ENA
 - **WHEN** `docker build .` is run with no `--build-arg` flags for these variables
 - **THEN** the build still succeeds, and the resulting bundle behaves exactly as it does today (`AdSlot` renders `SponsorSlot`/no ads, no GA tag)
 
----
-
 ### Requirement: Deploy workflow forwards client-exposed configuration as build args
 `.github/workflows/deploy.yml` SHALL pass `VITE_ADSENSE_ENABLED`, `VITE_GOOGLE_ADSENSE_TOP_SLOT_ID`, `VITE_GOOGLE_ADSENSE_BOTTOM_SLOT_ID`, `VITE_GOOGLE_ADSENSE_RIGHT_RAIL_SLOT_ID`, and `VITE_GOOGLE_ANALYTICS_ID` to `flyctl deploy` as `--build-arg` flags, with values sourced from GitHub Actions repository Variables (`vars.*`), not Secrets.
 
@@ -65,8 +65,6 @@ The `Dockerfile` builder stage SHALL declare `ARG` entries for `VITE_ADSENSE_ENA
 - **GIVEN** `deploy.yml` is inspected
 - **WHEN** the `--build-arg` flags for these 5 variables are read
 - **THEN** none of them reference `secrets.*` — only `vars.*` — because their values are inlined into public client JavaScript and are not confidential
-
----
 
 ### Requirement: Deploy job validates required build-time variables before deploying
 The `deploy` job in `.github/workflows/deploy.yml` SHALL include a step, running before the `flyctl deploy` step, that checks all 5 required Variables (`VITE_ADSENSE_ENABLED`, `VITE_GOOGLE_ADSENSE_TOP_SLOT_ID`, `VITE_GOOGLE_ADSENSE_BOTTOM_SLOT_ID`, `VITE_GOOGLE_ADSENSE_RIGHT_RAIL_SLOT_ID`, `VITE_GOOGLE_ANALYTICS_ID`) are non-empty, and MUST fail the job with a message naming the missing variable(s) if any is unset or empty. This step MUST exist only in `deploy.yml` and MUST NOT be added to any PR-triggered or non-production workflow.
@@ -85,8 +83,6 @@ The `deploy` job in `.github/workflows/deploy.yml` SHALL include a step, running
 - **GIVEN** the repository's PR-triggered CI workflows (unit tests, typecheck, lint, e2e)
 - **WHEN** those workflows run on a pull request
 - **THEN** none of them execute the build-time-variable validation step — it exists solely inside `deploy.yml`'s `deploy` job
-
----
 
 ### Requirement: GitHub Actions workflow deploys on PR merge to main or manual dispatch
 The project SHALL contain `.github/workflows/deploy.yml` that triggers on either of two events: `pull_request` closed events targeting `main` (gated by a job-level condition `if: github.event.pull_request.merged == true`), or a manual `workflow_dispatch` trigger. It MUST use the official `superfly/flyctl-actions` action, authenticate via a `FLY_API_TOKEN` GitHub secret, validate that the 5 required client-exposed build-time Variables are present (failing loudly if not), and then run `flyctl deploy --remote-only` with `--build-arg` flags for those same 5 variables sourced from repository Variables.

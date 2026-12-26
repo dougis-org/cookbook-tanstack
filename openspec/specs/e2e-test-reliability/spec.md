@@ -1,8 +1,12 @@
-## ADDED Requirements
+# e2e-test-reliability Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-08-16-fix-e2e-hydration-wait/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Deterministic navigation-readiness signal
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Deterministic navigation-readiness signal
 
 The system SHALL expose a boolean DOM marker (`data-hydrated` on `<html>`) that is present if and only if the current route's React tree has committed and TanStack Router's status is `idle` (no pending navigation, lazy route-chunk load, or loader in flight). `waitForHydration(page)` SHALL wait on this marker instead of a `networkidle` heuristic and a fixed sleep.
 
@@ -24,7 +28,7 @@ The system SHALL expose a boolean DOM marker (`data-hydrated` on `<html>`) that 
 - **When** `waitForHydration(page)` is called
 - **Then** it resolves once `data-hydrated="true"` is present, without waiting on or being affected by outstanding network activity, and without any unconditional sleep
 
-### Requirement: ADDED Post-interaction settle assertions use native retrying expectations, not the hydration marker
+### Requirement: Post-interaction settle assertions use native retrying expectations, not the hydration marker
 
 The system SHALL verify same-page state changes that occur after initial hydration (e.g. a theme selection commit) using Playwright's auto-retrying assertions (`toHaveClass`, `toHaveCSS`, etc.) scoped to the specific state being changed, rather than a fixed sleep or the navigation-readiness marker.
 
@@ -34,7 +38,7 @@ The system SHALL verify same-page state changes that occur after initial hydrati
 - **When** the test needs to read `getComputedStyle` on the header background to assert a color change
 - **Then** the test first awaits `expect(page.locator('html')).toHaveClass(/light-cool/)`, which retries until the class mutation lands, before reading computed style — no `waitForTimeout` call is used
 
-### Requirement: ADDED Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`
+### Requirement: Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`
 
 The system SHALL NOT use `page.waitForLoadState("networkidle")` in
 `src/e2e/cookbooks-collaboration.spec.ts`. Its `inviteCollaborator()` helper
@@ -50,7 +54,7 @@ awaited) instead.
 - **And** the existing collaboration test scenarios (TC-COL-1, TC-COL-2, and any
   others in the file) continue to pass with no behavior change
 
-### Requirement: ADDED Cross-context readiness wait for concurrent multi-user tests
+### Requirement: Cross-context readiness wait for concurrent multi-user tests
 
 The system SHALL provide a reusable Playwright helper in
 `src/e2e/helpers/app.ts` that waits for a second, concurrently open browser
@@ -75,31 +79,6 @@ after a revoke), using a retrying Playwright expectation rather than
   state within a short grace period does it fall back to re-requesting the
   current route, since headless multi-context browser pages don't reliably
   deliver a real OS-level focus signal
-
-## Traceability
-
-- Proposal element: "Replace networkidle/fixed-sleep guess chain with a real signal" -> Requirement: ADDED Deterministic navigation-readiness signal
-- Proposal element: "Fix parallel anti-pattern instance at theme.spec.ts:417" -> Requirement: ADDED Post-interaction settle assertions use native retrying expectations, not the hydration marker
-- Design decision: Decision 1 (marker) + Decision 2 (`waitForHydration` rewrite) -> Requirement: ADDED Deterministic navigation-readiness signal
-- Design decision: Decision 3 (`theme.spec.ts` fix) -> Requirement: ADDED Post-interaction settle assertions use native retrying expectations, not the hydration marker
-- Requirement: ADDED Deterministic navigation-readiness signal -> Task(s): implement `RootDocument` effect; rewrite `waitForHydration`; add regression test against #589 repro route; full e2e suite validation run
-- Requirement: ADDED Post-interaction settle assertions use native retrying expectations, not the hydration marker -> Task(s): fix `theme.spec.ts:417`
-- Proposal element (`share-my-library-account-section`): Fixing the existing
-  `networkidle` gap in `cookbooks-collaboration.spec.ts` -> Requirement: ADDED
-  Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`
-- Proposal element (`share-my-library-account-section`): Two-browser-context
-  E2E round trip -> Requirement: ADDED Cross-context readiness wait for
-  concurrent multi-user tests
-- Requirement: ADDED Fix `networkidle` instance in
-  `cookbooks-collaboration.spec.ts` -> Task(s): replace the two
-  `waitForLoadState("networkidle")` call sites in `inviteCollaborator()`;
-  re-run the file's existing suite
-- Requirement: ADDED Cross-context readiness wait for concurrent multi-user
-  tests -> Task(s): add `waitForContextToReflect` to `src/e2e/helpers/app.ts`;
-  `library-sharing-account.spec.ts` consumes it for both the grant/revoke
-  round trip and the tier-downgrade scenario
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

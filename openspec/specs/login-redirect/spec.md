@@ -1,8 +1,12 @@
-## ADDED Requirements
+# login-redirect Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Login page displays contextual redirect banner
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Login page displays contextual redirect banner
 
 The system SHALL display a human-readable message on the login page when the user arrives via an auth guard redirect, keyed on the `reason` search param.
 
@@ -25,7 +29,7 @@ The system SHALL display a human-readable message on the login page when the use
 - **When** the login page renders
 - **Then** no banner is shown (unknown reason falls back to no message display)
 
-### Requirement: ADDED Login redirects to `from` path after successful sign-in
+### Requirement: Login redirects to `from` path after successful sign-in
 
 The system SHALL redirect the user to the `from` search param path after a successful login, when `from` is a valid relative path.
 
@@ -42,7 +46,7 @@ The system SHALL redirect the user to the `from` search param path after a succe
 - **When** the user submits valid credentials and sign-in succeeds
 - **Then** the user is navigated to the default destination `/`
 
-### Requirement: ADDED Login route validates `reason` and `from` search params
+### Requirement: Login route validates `reason` and `from` search params
 
 The system SHALL declare `validateSearch` on the login route to type-safely parse `reason` and `from` query parameters.
 
@@ -52,9 +56,7 @@ The system SHALL declare `validateSearch` on the login route to type-safely pars
 - **When** the component reads search params via `Route.useSearch()`
 - **Then** `reason` is typed as `RedirectReason | undefined` and `from` as `string | undefined`
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Post-login navigation destination
+### Requirement: Post-login navigation destination
 
 The system SHALL navigate to `from` (if valid relative path) instead of always navigating to `/` after login.
 
@@ -63,21 +65,6 @@ The system SHALL navigate to `from` (if valid relative path) instead of always n
 - **Given** a user logs in without a `from` param
 - **When** login succeeds
 - **Then** they are taken to `/` (existing behavior preserved)
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: "login page displays contextual message explaining the redirect" → Requirement: ADDED login banner
-- Proposal: "redirect to `from` after login" → Requirement: ADDED redirect to from path
-- Proposal: "reason and destination controlled by centralized auth mechanism" → Requirement: ADDED validateSearch + REDIRECT_REASON_MESSAGES
-- Design Decision 4 (reason + from params) → All ADDED requirements in this spec
-- Design Decision 5 (REDIRECT_REASON_MESSAGES map) → Requirement: ADDED login banner
-- Requirements → Tasks: Task: add validateSearch to login route; Task: update LoginForm to read reason + from; Task: add REDIRECT_REASON_MESSAGES to auth-guard.ts
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security — Open redirect prevention
 

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# ad-policy-refactor Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED isPageAdEligible as the exported name
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: isPageAdEligible as the exported name
 
 The system SHALL export `isPageAdEligible` from `src/lib/ad-policy.ts` instead of `isAdEligible`.
 
@@ -24,11 +28,7 @@ The system SHALL export `isPageAdEligible` from `src/lib/ad-policy.ts` instead o
 - **When** the test runs
 - **Then** the assertion checks for `'isPageAdEligible(role, session)'`, not `'isAdEligible(role, session)'`
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED tier gate inside isPageAdEligible
+### Requirement: tier gate inside isPageAdEligible
 
 The system SHALL implement the tier gate in `isPageAdEligible` by calling `showUserAds(tier)` from `tier-entitlements.ts` rather than an inline `hasAtLeastTier` check.
 
@@ -43,26 +43,6 @@ The system SHALL implement the tier gate in `isPageAdEligible` by calling `showU
 - **Given** `isPageAdEligible` is called with `('public-content', { user: { tier: 'prep-cook' } })`
 - **When** called
 - **Then** returns `false`
-
----
-
-## REMOVED Requirements
-
-### Requirement: REMOVED isAdEligible export name
-
-Reason for removal: Renamed to `isPageAdEligible` for clarity. No external consumers — all callers are internal TypeScript files caught by `tsc`.
-
----
-
-## Traceability
-
-- Proposal: "Rename `isAdEligible` → `isPageAdEligible`" → ADDED isPageAdEligible export name
-- Proposal: "Refactor `isPageAdEligible` to call `showUserAds`" → MODIFIED tier gate requirement
-- Design Decision 3 → ADDED + REMOVED export name requirements
-- Design Decision 2 → MODIFIED tier gate requirement
-- All requirements → Task: refactor `src/lib/ad-policy.ts` and update callers
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-source-layout Specification
 
-This document details _changes_ to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-20-recipe-detail-personal-source/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Source precedes chiclet wrapper in DOM
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Source precedes chiclet wrapper in DOM
 
 The system SHALL render the source attribution element before the chiclet wrapper in the DOM when a recipe has a source.
 
@@ -18,7 +22,7 @@ The system SHALL render the source attribution element before the chiclet wrappe
 - **When** `RecipeDetail` renders
 - **Then** the source element is present and no chiclet wrapper is rendered; source appears directly below the title
 
-### Requirement: ADDED Inner wrapper has print flex-row classes
+### Requirement: Inner wrapper has print flex-row classes
 
 The system SHALL wrap the recipe title `<h1>` and source attribution in a shared div that switches to `flex-row` on print.
 
@@ -34,9 +38,7 @@ The system SHALL wrap the recipe title `<h1>` and source attribution in a shared
 - **When** `RecipeDetail` renders
 - **Then** the inner wrapper contains only the `<h1>` and no source element; the print flex-row layout degrades gracefully (title fills the full width)
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Source text size remains text-sm
+### Requirement: Source text size remains text-sm
 
 The system SHALL continue rendering source attribution text at `text-sm` regardless of its new DOM position.
 
@@ -46,7 +48,7 @@ The system SHALL continue rendering source attribution text at `text-sm` regardl
 - **When** `RecipeDetail` renders
 - **Then** the source `<p>` element retains the `text-sm` class (verified by class assertion in test)
 
-### Requirement: MODIFIED Actions wrapper is hidden on print
+### Requirement: Actions wrapper is hidden on print
 
 The system SHALL apply `print:hidden` to the actions wrapper div so action buttons do not appear on printed output.
 
@@ -62,7 +64,7 @@ The system SHALL apply `print:hidden` to the actions wrapper div so action butto
 - **When** the component renders
 - **Then** no actions wrapper div is rendered (conditional rendering unchanged)
 
-### Requirement: MODIFIED Source attribution display includes personalSourceName
+### Requirement: Source attribution display includes personalSourceName
 
 The system SHALL append the custom personal source name, preceded by a middle-dot separator `·` (U+00B7), to the source attribution line if `personalSourceName` is present and has a non-empty, non-whitespace value.
 
@@ -83,31 +85,6 @@ The system SHALL append the custom personal source name, preceded by a middle-do
 - **Given** a personal recipe is viewed by a non-owner or unauthenticated user (where `personalSourceName` is absent/stripped by the backend)
 - **When** the `RecipeDetail` component renders
 - **Then** the source attribution paragraph displays `"Source: Personal"` and no middle-dot separator is rendered
-
-## REMOVED Requirements
-
-No requirements are removed by this change. Source attribution continues to be conditionally rendered when `sourceName` is present.
-
-## Traceability
-
-- Proposal element "source directly below title on screen" → Requirement: Source precedes chiclet wrapper in DOM
-- Proposal element "source to right of title on print" → Requirement: Inner wrapper has print flex-row classes
-- Proposal element "same text size" → Requirement: Source text size remains text-sm
-- Proposal element "action buttons hidden on print" → Requirement: Actions wrapper is hidden on print
-- Design Decision 1 (DOM move) → Requirement: Source precedes chiclet wrapper
-- Design Decision 2 (inner wrapper flex) → Requirement: Inner wrapper has print flex-row classes
-- Design Decision 3 (print:hidden on actions) → Requirement: Actions wrapper is hidden on print
-- Design Decision 4 (source element unchanged) → Requirement: Source text size remains text-sm
-- All header requirements → Task: Update RecipeDetail.tsx header section
-- DOM order requirement → Task: Update RecipeDetail.test.tsx assertions
-
-- Proposal element: Update RecipeDetail UI logic → Requirement: MODIFIED Source attribution display includes personalSourceName
-- Proposal element: Render only if non-empty → Requirement: MODIFIED Source attribution display includes personalSourceName
-- Design Decision: Decision 1 (Render personalSourceName dynamically inside Source line) → Requirement: MODIFIED Source attribution display includes personalSourceName
-- Design Decision: Decision 2 (Testing approach) → Requirement: MODIFIED Source attribution display includes personalSourceName
-- Requirement → Task(s): Task 1 (Modify RecipeDetail.tsx) and Task 2 (Extend RecipeDetail.test.tsx) (defined in [`tasks.md`](../../changes/archive/2026-06-20-recipe-detail-personal-source/tasks.md))
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Operability — No custom CSS
 

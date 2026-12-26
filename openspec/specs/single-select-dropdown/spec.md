@@ -1,8 +1,12 @@
-## ADDED Requirements
+# single-select-dropdown Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-15-category-dropdown-enhancement/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED SingleSelectDropdown Behavior
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: SingleSelectDropdown Behavior
 
 The system SHALL provide a generic dropdown that supports local filtering, sorts alphabetically, and pins the selected item to the top.
 
@@ -30,9 +34,7 @@ The system SHALL provide a generic dropdown that supports local filtering, sorts
 - **When** the user types a query that matches no options
 - **Then** the dropdown displays a "No items found" message
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Source Picker
+### Requirement: Source Picker
 
 The system SHALL render the source picker using the new `SingleSelectDropdown`.
 
@@ -42,7 +44,7 @@ The system SHALL render the source picker using the new `SingleSelectDropdown`.
 - **When** the user interacts with it
 - **Then** it behaves exactly as the `SingleSelectDropdown` and accurately selects a source ID.
 
-### Requirement: MODIFIED Category Picker
+### Requirement: Category Picker
 
 The system SHALL render the category picker using the new `SingleSelectDropdown`.
 
@@ -51,21 +53,6 @@ The system SHALL render the category picker using the new `SingleSelectDropdown`
 - **Given** the user is on the Recipe form
 - **When** they click the Category dropdown
 - **Then** it opens the generic single select dropdown populated with the classifications list, correctly sorted and searchable.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element -> Create generic component
-- Design decision -> Decision 1: Create SingleSelectDropdown
-- Requirement -> ADDED SingleSelectDropdown Behavior
-- Task(s) -> Implement SingleSelectDropdown, update SourcePickerDropdown, update Category in RecipeForm
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED).
 
 ### Requirement: Performance
 

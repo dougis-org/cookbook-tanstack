@@ -1,12 +1,12 @@
-# Spec: Cookbook Print Margin Optimization
+# print-margins Specification
 
-Capability specifications for the cookbook print margin and browser title changes defined in `design.md`.
+## Purpose
 
----
+To be written (TOOLS-16 task 7).
 
-## ADDED Requirements
+## Requirements
 
-### Requirement: ADDED Named `@page` rule for cookbook print sections
+### Requirement: Named `@page` rule for cookbook print sections
 
 The system SHALL apply reduced top/bottom (0.5 cm) and defined left/right (1 cm) margins to every cookbook recipe section and TOC page when printing, using a named `@page cookbook-page` rule.
 
@@ -34,9 +34,7 @@ The system SHALL apply reduced top/bottom (0.5 cm) and defined left/right (1 cm)
 - **When** the browser renders the cookbook print layout
 - **Then** the browser silently ignores `page: cookbook-page` and falls back to the global `@page { margin: 1 cm }` rule — no layout breakage occurs
 
----
-
-### Requirement: ADDED `cookbook-toc-page` class on TOC section wrapper
+### Requirement: `cookbook-toc-page` class on TOC section wrapper
 
 The system SHALL apply a `cookbook-toc-page` CSS class to the TOC section wrapper in the cookbook print route component.
 
@@ -46,11 +44,7 @@ The system SHALL apply a `cookbook-toc-page` CSS class to the TOC section wrappe
 - **When** the route component renders
 - **Then** the TOC section wrapper element has the CSS class `cookbook-toc-page`
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Browser tab title during cookbook print
+### Requirement: Browser tab title during cookbook print
 
 The system SHALL temporarily set `document.title` to the cookbook name before triggering `window.print()`, and SHALL restore the original title after the print dialog closes (or on component unmount).
 
@@ -71,30 +65,6 @@ The system SHALL temporarily set `document.title` to the cookbook name before tr
 - **Given** the print URL is opened with `?displayonly=1`
 - **When** the component mounts
 - **Then** `document.title` is NOT changed (title swap is gated behind `!displayOnly`)
-
----
-
-## REMOVED Requirements
-
-No requirements are removed by this change.
-
----
-
-## Traceability
-
-- Proposal element "reduce browser chrome / gain print real estate" → MODIFIED requirement: browser tab title
-- Proposal element "tighter page margins for cookbook print" → ADDED requirement: named `@page` rule
-- Proposal element "TOC also gets tighter margins" → ADDED requirement: `cookbook-toc-page` class
-- Design decision D1 (named `@page cookbook-page`) → ADDED: named `@page` rule + TOC class
-- Design decision D2 (`document.title` swap) → MODIFIED: browser tab title during print
-- Design decision D3 (CSS literal values, no variables) → ADDED: named `@page` rule (no variable usage)
-- ADDED: named `@page` rule → Task: add rule to `src/styles/print.css`; add `page: cookbook-page` to `.cookbook-recipe-section`
-- ADDED: `cookbook-toc-page` class → Task: add class to TOC wrapper in `cookbooks.$cookbookId_.print.tsx`; add `page: cookbook-page` for `.cookbook-toc-page` in `print.css`
-- MODIFIED: browser tab title → Task: update `useEffect` in `cookbooks.$cookbookId_.print.tsx`
-
----
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

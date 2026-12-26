@@ -1,0 +1,95 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+source-slug,Source slug field on schema,main,,,4,,2026-06-14-source-slug-backfill
+source-slug,Idempotent backfill of existing Source slugs,main,,,4,,2026-06-14-source-slug-backfill
+source-slug,Source seed wired into standard seed entrypoint,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Reliability,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Performance,main,,,1,,2026-06-14-source-slug-backfill
+source-slug,Security,main,,,0,,2026-06-14-source-slug-backfill
+source-switch-clears,E2E coverage — server normalization clears personalSourceName on source switch,main,,,1,,2026-07-05-personal-source-privacy-e2e
+source-switch-clears,Security,main,,,0,,2026-07-05-personal-source-privacy-e2e
+sponsor-slot,`SponsorSlot` component with `.up-*` class family,2026-05-15-render-sponsored-content-on-authed-pages,,,3,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,"""SPONSORED"" eyebrow via CSS `::before`",2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,upgrade CTA with dynamic pricing,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,responsive behavior,2026-05-15-render-sponsored-content-on-authed-pages,,,4,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,`.up-media` placeholder visual,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,Security,2026-05-15-render-sponsored-content-on-authed-pages,,,2,,2026-05-15-render-sponsored-content-on-authed-pages
+sponsor-slot,Performance,2026-05-15-render-sponsored-content-on-authed-pages,,,1,,2026-05-15-render-sponsored-content-on-authed-pages
+stripe-sdk-setup,Stripe SDK must be installed and accessible,2026-05-05-install-stripe-sdk,,,3,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Stripe SDK must not leak to client bundle,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Environment variables are documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Local sandbox setup is documented,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Stripe SDK is pinned to a stable API version,2026-05-05-install-stripe-sdk,,,1,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Security — Secret key must not leak to client,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Reliability — Missing configuration produces immediate feedback,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+stripe-sdk-setup,Operability — Local development is unblocked,2026-05-05-install-stripe-sdk,,,2,,2026-05-05-install-stripe-sdk
+swatch-css-scoping,Color swatch per dropdown option,main,,,2,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,`data-theme` selector in each theme CSS file,main,,,3,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,Swatches are leaf elements,main,,,1,,2026-04-13-theme-dropdown-selector
+swatch-css-scoping,Reliability,main,,,1,,2026-04-13-theme-dropdown-selector
+tailwind-dependency,Tailwind CSS packages at version 4.2.2,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
+tailwind-dependency,Existing styling is unaffected,main,,,3,,2026-04-06-upgrade-tailwind-css-4-2
+tailwind-dependency,No application code changes required,main,,,1,,2026-04-06-upgrade-tailwind-css-4-2
+terms-of-service-page,Terms of Service route resolves,main,,,2,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Content is organized into collapsible sections,main,,,1,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Terms content covers required topics,main,,,3,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Terms page follows the design system,main,,,1,,2026-08-09-publish-terms-of-service
+terms-of-service-page,Security,main,,,1,,2026-08-09-publish-terms-of-service
+test-helper-refactor,Centralized Secure Suffix Generation,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Unique Resource Naming in Test Helpers,main,,,2,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Insecure Randomness in E2E Helpers,main,removed,,0,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Security,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+test-helper-refactor,Reliability,main,,,1,,2026-04-15-refactor-secure-test-helper-random
+theme-extensibility,Theme system is config-driven and requires no component changes to add a theme,main,,,2,,theme-system-2026-04-11
+theme-extensibility,Active theme is visually indicated in the selector,main,,,2,,theme-system-2026-04-11
+theme-extensibility,Operability,main,,,1,,theme-system-2026-04-11
+theme-extensibility,Reliability,main,,,1,,theme-system-2026-04-11
+theme-file-architecture,Per-file theme CSS architecture,main,,,3,,2026-04-12-light-cool-theme
+theme-file-architecture,Shadow tokens in the `--theme-*` contract,main,,,2,,2026-04-12-light-cool-theme
+theme-file-architecture,`src/styles.css` delegates theme tokens to imported files,main,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Inline `html.light` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme
+theme-file-architecture,Inline `html.dark` block in `src/styles.css`,main,removed,,0,,2026-04-12-light-cool-theme
+theme-file-architecture,Reliability — dark theme unaffected by architecture change,main,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Reliability — print isolation unaffected,main,,,1,,2026-04-12-light-cool-theme
+theme-file-architecture,Performance — build succeeds with `@import` theme files,main,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,"Theme id `'light'` and label `""Light""`",2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Theme id for light theme changed to `light-cool`,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Inline script allowlist updated to include `light-cool`,2026-04-12-light-cool-theme,,,2,,2026-04-12-light-cool-theme
+theme-id-and-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Performance — no flash of wrong theme with light-cool stored,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Reliability — migration shim is idempotent,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-id-and-persistence,Reliability — localStorage unavailable does not crash the shim,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+theme-palette,Light (warm) palette applies correct token values,2026-04-13-light-warm-theme,,,3,,2026-04-13-light-warm-theme
+theme-palette,Warm accent meets WCAG AA contrast on white surface,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-palette,Accessibility,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-palette,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-persistence,Theme id for light theme changed to `light-cool`,main,,,3,,
+theme-persistence,Inline script allowlist updated to include `light-cool`,main,,,2,,
+theme-persistence,localStorage migration shim upgrades `'light'` to `'light-cool'`,main,,,1,,
+theme-persistence,Logged-in users' theme is reconciled against a server-persisted value after hydration,main,,,3,,
+theme-persistence,"Theme id `'light'` and label `""Light""`",main,removed,,0,,
+theme-persistence,Performance — no flash of wrong theme with light-cool stored,main,,,1,,
+theme-persistence,Reliability — migration shim is idempotent,main,,,1,,
+theme-persistence,Reliability — localStorage unavailable does not crash the shim,main,,,1,,
+theme-persistence,Performance — reconciliation does not block first paint,main,,,1,,
+theme-persistence,DEFERRED REMOVAL — `@custom-variant dark` Tailwind variant,theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
+theme-persistence,Theme selection persists to localStorage,theme-system-2026-04-11,,,3,,theme-system-2026-04-11
+theme-persistence,No theme flash on SSR page load,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+theme-persistence,`<html>` class is no longer statically hardcoded,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-persistence,Performance,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+theme-persistence,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+theme-persistence,dark-greens theme persists across page reloads,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+theme-persistence,Theme allowlist in init script includes dark-greens,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+theme-registration,Light (warm) theme is selectable from the theme menu,2026-04-13-light-warm-theme,,,4,,2026-04-13-light-warm-theme
+theme-registration,Theme selector renders all registered themes,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-registration,Performance,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-registration,Reliability,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+theme-selection,Dark (greens) theme option in picker,2026-04-19-dark-greens-theme,,,3,,2026-04-19-dark-greens-theme
+theme-selection,Dark (greens) badge colours,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+theme-selection,Dark theme label in picker,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+theme-selection,Reliability,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+theme-system,Logged-in users' theme is reconciled against a server-persisted value after hydration,2026-07-17-user-settings-preferences,,,3,,2026-07-17-user-settings-preferences
+theme-system,Performance,2026-07-17-user-settings-preferences,,,1,,2026-07-17-user-settings-preferences
+tier-doc-private-notes,Home Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Prep Cook tier section explicitly excludes private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Doc distinguishes public recipe notes from private recipe notes,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+tier-doc-private-notes,Reliability,main,,,1,,2026-07-05-private-recipe-notes-tier-docs

@@ -1,3 +1,11 @@
+# cookbook-chapters Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
 ### Requirement: Chapter data model
 The Cookbook document SHALL embed a `chapters` array of `{ _id, name, orderIndex }` entries and each recipe stub SHALL carry an optional `chapterId` field that references a chapter in that array.
 
@@ -8,8 +16,6 @@ The Cookbook document SHALL embed a `chapters` array of `{ _id, name, orderIndex
 #### Scenario: Recipe stubs include chapterId when chapters exist
 - **WHEN** a cookbook has one or more chapters
 - **THEN** every recipe stub in `recipes[]` has a `chapterId` that matches an entry in `chapters[]`
-
----
 
 ### Requirement: Create chapter
 The system SHALL allow the cookbook owner to create a new chapter via `cookbooks.createChapter`. The new chapter SHALL be named `"Chapter N"` where N is `chapters.length + 1` at creation time.
@@ -26,8 +32,6 @@ The system SHALL allow the cookbook owner to create a new chapter via `cookbooks
 - **WHEN** a user who does not own the cookbook calls `createChapter`
 - **THEN** the server returns a FORBIDDEN error
 
----
-
 ### Requirement: Rename chapter
 The system SHALL allow the cookbook owner to rename a chapter via `cookbooks.renameChapter`. The new name SHALL be stored immediately.
 
@@ -38,8 +42,6 @@ The system SHALL allow the cookbook owner to rename a chapter via `cookbooks.ren
 #### Scenario: Non-owner cannot rename
 - **WHEN** a non-owner calls `renameChapter`
 - **THEN** the server returns a FORBIDDEN error
-
----
 
 ### Requirement: Delete chapter
 The system SHALL allow the cookbook owner to delete a chapter via `cookbooks.deleteChapter`.
@@ -56,8 +58,6 @@ The system SHALL allow the cookbook owner to delete a chapter via `cookbooks.del
 - **WHEN** a non-owner calls `deleteChapter`
 - **THEN** the server returns a FORBIDDEN error
 
----
-
 ### Requirement: Reorder chapters
 The system SHALL allow the cookbook owner to reorder chapters via `cookbooks.reorderChapters`, accepting an ordered array of all chapter IDs.
 
@@ -68,8 +68,6 @@ The system SHALL allow the cookbook owner to reorder chapters via `cookbooks.reo
 #### Scenario: Non-owner cannot reorder chapters
 - **WHEN** a non-owner calls `reorderChapters`
 - **THEN** the server returns a FORBIDDEN error
-
----
 
 ### Requirement: Add recipe with chapter assignment
 When chapters exist, `cookbooks.addRecipe` SHALL require a `chapterId`. When no chapters exist, `chapterId` SHALL be ignored.
@@ -85,8 +83,6 @@ When chapters exist, `cookbooks.addRecipe` SHALL require a `chapterId`. When no 
 #### Scenario: Adding recipe to chapter-free cookbook unchanged
 - **WHEN** `addRecipe` is called on a cookbook with no chapters
 - **THEN** the recipe is added without a `chapterId` (existing behavior)
-
----
 
 ### Requirement: Reorder recipes across chapters
 `cookbooks.reorderRecipes` SHALL accept `{ cookbookId, chapters: [{ chapterId, recipeIds }] }` and replace the full recipe ordering in a single update.
@@ -107,8 +103,6 @@ When chapters exist, `cookbooks.addRecipe` SHALL require a `chapterId`. When no 
 - **WHEN** `reorderRecipes` is called
 - **THEN** the entire `recipes` array is replaced in a single `$set` operation
 
----
-
 ### Requirement: Cookbook list shows chapter count
 The `cookbooks.list` query SHALL include `chapterCount` for each cookbook. The CookbookCard component SHALL display chapter count alongside recipe count when `chapterCount > 0`.
 
@@ -120,8 +114,6 @@ The `cookbooks.list` query SHALL include `chapterCount` for each cookbook. The C
 - **WHEN** a cookbook has one or more chapters
 - **THEN** CookbookCard shows both counts (e.g. "12 recipes · 3 chapters")
 
----
-
 ### Requirement: Cookbook detail header shows chapter count and management buttons
 The cookbook detail page SHALL show the chapter count (when chapters exist) and SHALL show "+ New Chapter" and "+ Add Recipe" buttons to the owner.
 
@@ -132,8 +124,6 @@ The cookbook detail page SHALL show the chapter count (when chapters exist) and 
 #### Scenario: Non-owner sees neither action button
 - **WHEN** a non-owner views a cookbook detail page
 - **THEN** neither "+ New Chapter" nor "+ Add Recipe" is rendered
-
----
 
 ### Requirement: Expanded recipe list with chapter headers
 When chapters exist, the cookbook detail recipe list SHALL render chapter headers between chapter groups. Chapter headers SHALL show an inline pencil icon for renaming (owner only). The list SHALL include a collapse toggle button.
@@ -154,8 +144,6 @@ When chapters exist, the cookbook detail recipe list SHALL render chapter header
 - **WHEN** a cookbook has no chapters
 - **THEN** the recipe list renders as a flat list with no chapter headers and no collapse toggle
 
----
-
 ### Requirement: Collapsed (chapter-sort) mode
 The cookbook detail recipe list SHALL support a collapsed mode toggled by a chevron icon at the top of the recipe section. In collapsed mode each chapter renders as a single draggable row.
 
@@ -171,8 +159,6 @@ The cookbook detail recipe list SHALL support a collapsed mode toggled by a chev
 - **WHEN** the owner clicks the expand toggle in collapsed mode
 - **THEN** the full recipe list is restored
 
----
-
 ### Requirement: Add Recipe modal chapter picker
 When chapters exist, the Add Recipe modal SHALL display a required chapter picker. When no chapters exist the modal SHALL behave as before.
 
@@ -183,8 +169,6 @@ When chapters exist, the Add Recipe modal SHALL display a required chapter picke
 #### Scenario: Chapter dropdown not shown when no chapters
 - **WHEN** the owner opens the Add Recipe modal on a cookbook with no chapters
 - **THEN** no chapter picker is displayed
-
----
 
 ### Requirement: TOC renders chapter sections
 The TOC page SHALL render chapter names as section headers when chapters exist. Recipe numbering SHALL be global (continuing across chapters).
@@ -200,8 +184,6 @@ The TOC page SHALL render chapter names as section headers when chapters exist. 
 #### Scenario: Flat TOC when no chapters
 - **WHEN** a cookbook with no chapters is viewed on the TOC page
 - **THEN** the TOC renders as a flat numbered list (existing behavior)
-
----
 
 ### Requirement: Build chapters by category
 
@@ -258,8 +240,6 @@ The system SHALL allow the cookbook owner or an `editor` collaborator to bulk-cr
 - **WHEN** `buildChaptersByCategory` is called with `dryRun: true`
 - **THEN** the same grouping/merge computation runs and is returned in the summary, but no chapters are created and no recipe stubs are modified
 
----
-
 ### Requirement: Cookbook detail header "Build Chapters by Category" action
 
 The cookbook detail page SHALL show a "Build Chapters by Category" button to the owner and to `editor` collaborators, alongside "+ New Chapter" and "+ Add Recipe". Clicking it SHALL open a preview modal (populated via a dry-run call) summarizing the chapters to be created and the chapters recipes will merge into, with a confirm action that commits the operation.
@@ -296,8 +276,6 @@ The cookbook detail page SHALL show a "Build Chapters by Category" button to the
 - **WHEN** the owner closes or cancels the preview modal instead of confirming
 - **THEN** no mutation is called and the cookbook's chapters/recipes are unchanged
 
----
-
 ### Requirement: Title sort normalization
 
 The system SHALL provide a shared, pure title-normalization function used
@@ -333,8 +311,6 @@ display.
 
 - **WHEN** a recipe is titled "The  Best Chili" (two spaces after "The")
 - **THEN** its sort key is computed from "Best Chili" with the leading article and all following whitespace stripped
-
----
 
 ### Requirement: Sort entire cookbook by recipe title
 
@@ -376,8 +352,6 @@ before executing.
 
 - **WHEN** a user without edit access (e.g. a viewer-role collaborator, or a non-collaborator visitor) views the cookbook detail page
 - **THEN** the "Sort Chapters by Recipe Title" action is not rendered
-
----
 
 ### Requirement: Sort single chapter by recipe title
 

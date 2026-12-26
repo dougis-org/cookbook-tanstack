@@ -1,4 +1,10 @@
-## ADDED Requirements
+# conditional-image-display Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: CardImage component renders only when src is truthy
 The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothing when `src` is absent (null, undefined, or empty string). When `src` is truthy it SHALL render a container `<div>` (styled via the `className` prop) containing an `<img>` with `object-cover` sizing.
@@ -12,8 +18,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 - **THEN** a container `<div>` is rendered with the provided `className`
 - **THEN** an `<img>` element with `object-cover` is rendered inside the container
 
----
-
 ### Requirement: RecipeCard uses CardImage for conditional image display
 `RecipeCard` SHALL use `CardImage` for its image area. No image container SHALL render when `recipe.imageUrl` is absent.
 
@@ -26,8 +30,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 - **WHEN** `RecipeCard` renders with a truthy `recipe.imageUrl`
 - **THEN** `CardImage` renders the `h-48` container and `<img>`
 
----
-
 ### Requirement: RecipeDetail uses CardImage for conditional image display
 `RecipeDetail` SHALL use `CardImage` for its header image area. No image section SHALL render when `recipe.imageUrl` is absent.
 
@@ -39,8 +41,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 #### Scenario: Detail view with imageUrl renders image via CardImage
 - **WHEN** `RecipeDetail` renders with a truthy `recipe.imageUrl`
 - **THEN** `CardImage` renders the `h-96` container and `<img>`
-
----
 
 ### Requirement: CookbookCard image header hidden when no image; BookOpen icon inline with title
 `CookbookCard` SHALL use `CardImage` for its `h-40` header. When `imageUrl` is absent, the header SHALL not render and the `BookOpen` icon SHALL appear inline to the left of the cookbook title in the card body. The Private badge SHALL always render in the card body regardless of image state.
@@ -60,8 +60,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 - **WHEN** `CookbookCard` renders with `isPublic` false
 - **THEN** a "Private" badge is visible in the card body regardless of whether `imageUrl` is set
 
----
-
 ### Requirement: CategoryCard renders no image area
 `CategoryCard` SHALL NOT render any image container or placeholder. The `Classification` type has no `imageUrl` field; no image is ever possible. The card SHALL render only the title, optional description, and recipe count.
 
@@ -69,8 +67,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 - **WHEN** `CategoryCard` renders with any `ClassificationWithCount` value
 - **THEN** no image container or "No Image" text is present in the DOM
 - **THEN** the category name heading is the first visible element inside the card
-
----
 
 ### Requirement: Cookbook recipe row thumbnail hidden when no image
 In the cookbook detail recipe list, the `h-12 w-12` thumbnail SHALL NOT render when `recipe.imageUrl` is absent.
@@ -82,8 +78,6 @@ In the cookbook detail recipe list, the `h-12 w-12` thumbnail SHALL NOT render w
 #### Scenario: Recipe row with imageUrl — thumbnail rendered
 - **WHEN** a recipe row renders with a truthy `imageUrl`
 - **THEN** `CardImage` renders the `h-12 w-12` thumbnail with the recipe image
-
----
 
 ### Requirement: Cookbook recipe picker thumbnail hidden when no image
 In the cookbook detail add-recipe picker, the `h-10 w-10` thumbnail SHALL NOT render when `recipe.imageUrl` is absent.

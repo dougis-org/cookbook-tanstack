@@ -1,4 +1,10 @@
-## ADDED Requirements
+# recipe-print-button Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: PrintButton component triggers browser print
 

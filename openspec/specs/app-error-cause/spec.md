@@ -1,3 +1,9 @@
+# app-error-cause Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: AppErrorCause type and tRPC errorFormatter
@@ -37,8 +43,6 @@ The system SHALL throw `PAYMENT_REQUIRED` (not `FORBIDDEN`) for all tier-limit v
 - **Given** a `prep-cook` user attempts to set a cookbook to private
 - **When** the `update` mutation checks `canCreatePrivate`
 - **Then** a `PAYMENT_REQUIRED` error is thrown with `cause: { type: 'tier-wall', reason: 'private-content' }`
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

@@ -1,8 +1,10 @@
-<!-- markdownlint-disable MD013 -->
+# fouc-prevention Specification
 
-## ADDED Requirements
+## Purpose
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: FR-1 — Dark theme background visible on first paint
 
@@ -20,8 +22,6 @@ The system SHALL render `<html>` with a dark background (`#0f172a`) before the e
 - **When** the page is loaded
 - **Then** the existing `themeInitScript` catch block defaults to class `dark`, and the inline `<style>` base `html` rule applies `background-color: #0f172a`
 
----
-
 ### Requirement: FR-2 — Light-cool theme background visible on first paint
 
 The system SHALL render `<html>` with a light-cool background (`#f1f5f9`) before the external stylesheet finishes loading when the active theme is `light-cool`.
@@ -37,8 +37,6 @@ The system SHALL render `<html>` with a light-cool background (`#f1f5f9`) before
 - **Given** a user has `localStorage["cookbook-theme"] = "light"` (legacy value)
 - **When** the page loads
 - **Then** the existing `themeInitScript` migrates to `"light-cool"`, and the inline `<style>` `html.light-cool` rule applies the correct background
-
----
 
 ### Requirement: FR-3 — Light-warm theme background visible on first paint
 
@@ -56,8 +54,6 @@ The system SHALL render `<html>` with a light-warm background (`#fffbeb`) before
 - **When** the page loads
 - **Then** the `themeInitScript` defaults to class `dark`, and the inline `<style>` base `html` rule applies dark background
 
----
-
 ### Requirement: FR-4 — CSS stylesheet preloaded (main app only)
 
 The system SHALL emit a preload hint for the main application stylesheet only; non-critical print CSS SHALL NOT be preloaded during initial app navigation.
@@ -74,8 +70,6 @@ The system SHALL emit a preload hint for the main application stylesheet only; n
 - **When** the server renders the HTML response
 - **Then** there is no `<link rel="preload" as="style" href="[printCss fingerprinted URL]">`
 
----
-
 ### Requirement: FR-5 — Theme maintenance checklist documented
 
 The system SHALL have a documented checklist (in `src/routes/__root.tsx` and `docs/theming.md`) that specifies every file requiring update when a new theme is added or an existing theme's background color changes.
@@ -91,8 +85,6 @@ The system SHALL have a documented checklist (in `src/routes/__root.tsx` and `do
 - **Given** a developer opens `docs/theming.md`
 - **When** they search for "Theme Maintenance Checklist"
 - **Then** the section exists and lists the same files as the code comment, with step-by-step instructions for adding a new theme
-
----
 
 ### Requirement: FR-6 — Themed boot loader before app stylesheet readiness
 
@@ -114,8 +106,6 @@ The system SHALL show a minimal inline-styled boot loader before the main applic
 - **Then** the boot loader is hidden by the application stylesheet
 - **And** the application shell becomes visible
 
----
-
 ### Requirement: FR-7 — App shell cloaked until app stylesheet loads
 
 The system SHALL keep real application content hidden until the main application stylesheet has loaded.
@@ -133,8 +123,6 @@ The system SHALL keep real application content hidden until the main application
 - **When** the stylesheet applies
 - **Then** the root application shell is visible
 - **And** normal app layout, spacing, and theme styles apply
-
----
 
 ### Requirement: FR-8 — Boot loader follows active theme resolution
 
@@ -168,8 +156,6 @@ The system SHALL style the boot loader using the same active theme selected by t
 - **When** the page renders before app CSS loads
 - **Then** the boot loader falls back to dark theme styling
 
----
-
 ### Requirement: FR-9 — Delayed stylesheet feedback and retry
 
 The system SHALL keep the boot loader visible during stylesheet lag or failure and provide delayed feedback with a retry affordance.
@@ -188,8 +174,6 @@ The system SHALL keep the boot loader visible during stylesheet lag or failure a
 - **Then** the boot loader offers a retry affordance that works without React hydration or external CSS
 - **And** activating retry reloads the page
 
----
-
 ### Requirement: FR-10 — Print stylesheet preload removed
 
 The system SHALL NOT emit a `rel="preload"` link for the print stylesheet during normal root head rendering.
@@ -207,8 +191,6 @@ The system SHALL NOT emit a `rel="preload"` link for the print stylesheet during
 - **When** print styles are needed
 - **Then** the print stylesheet remains linked and available for print rendering
 
----
-
 ### Requirement: FR-11 — Theme and boot CSS maintenance documented
 
 The system SHALL document every file that must be updated when boot loader theme values or app themes change.
@@ -219,8 +201,6 @@ The system SHALL document every file that must be updated when boot loader theme
 - **When** they read the theme maintenance checklist
 - **Then** it names `src/routes/__root.tsx`, `src/styles.css`, `src/styles/themes/*.css`, and `src/contexts/ThemeContext.tsx` as relevant sync points
 - **And** it states that boot loader theme colors must match the active app theme
-
----
 
 ### Requirement: FR-LSHEET-1 — Boot-loader resolves via `l.sheet` fast-path on cached stylesheet load
 
@@ -243,9 +223,7 @@ The system SHALL call `markLoaded()` immediately (without attaching a `load` eve
 - **And** the `fastPathTaken` assertion (`!__cssLoadListenerAttached`) fails
 - **And** the test does NOT pass
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED — `<head>` and body structure in `__root.tsx`
+### Requirement: `<head>` and body structure in `__root.tsx`
 
 The system SHALL include an inline theme initialization script, inline boot loader critical CSS, a boot loader script, boot loader markup, an app shell wrapper, and root head output that prioritizes the main app stylesheet.
 
@@ -257,51 +235,6 @@ The system SHALL include an inline theme initialization script, inline boot load
 - **And** the inline critical boot CSS appears before body content can paint
 - **And** the body contains the boot loader before the app shell wrapper
 - **And** `<HeadContent />` output includes app CSS preload and stylesheet links
-
-## REMOVED Requirements
-
-### Requirement: REMOVED — Print stylesheet preload
-
-Reason for removal: Print CSS does not improve first visible app paint and can compete with the main application stylesheet during initial navigation.
-
-#### Scenario: Normal navigation does not preload print CSS
-
-- **Given** a user opens any normal app route
-- **When** the browser parses the document head
-- **Then** no preload request is initiated for the print stylesheet
-- **And** print styling remains available through the normal print stylesheet link
-
-## Traceability
-
-- Proposal: "Inline critical CSS block in `__root.tsx`" → FR-1, FR-2, FR-3
-- Proposal: "`rel=preload` hint for `appCss`" → FR-4
-- Proposal: "Maintenance documentation" → FR-5
-- Proposal: "Themed boot loader" → FR-6, FR-8, FR-9
-- Proposal: "Hide app until stylesheet loads" → FR-7
-- Proposal: "Remove print preload" → FR-10, MODIFIED FR-4, REMOVED Print stylesheet preload
-- Proposal: "Document theme continuity" → FR-11
-- Design Decision 1 → FR-1, FR-2, FR-3
-- Design Decision 2 → FR-4
-- Design Decision 3 → FR-5
-- Design Decision 4 → FR-1, FR-2, FR-3 (html element targeting)
-- Boot Gate Decision 1 → FR-6, FR-7
-- Boot Gate Decision 2 → FR-8, FR-11
-- Boot Gate Decision 3 → FR-6, FR-9
-- Boot Gate Decision 4 → FR-10, MODIFIED FR-4, REMOVED Print stylesheet preload
-- Boot Gate Decision 5 → FR-10 print availability scenario
-- FR-1 → Task: Add inline critical CSS block
-- FR-2 → Task: Add inline critical CSS block
-- FR-3 → Task: Add inline critical CSS block
-- FR-4 → Task: Add preload links to head(); remove print preload
-- FR-5 → Task: Add maintenance comment in __root.tsx; Task: Create/update docs/theming.md
-- FR-6 → Boot gate tasks 1, 3, 4
-- FR-7 → Boot gate tasks 1, 2, 3, 4
-- FR-8 → Boot gate tasks 1, 3, 4
-- FR-9 → Boot gate tasks 1, 3, 4
-- FR-10 → Boot gate tasks 2, 4, 5
-- FR-11 → Boot gate task 6
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

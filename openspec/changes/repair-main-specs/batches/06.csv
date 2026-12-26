@@ -1,0 +1,103 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+import-tier-gate,AC-3 — Inline upsell on import page for non-entitled users,main,,,3,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-1 — Import nav link hidden for non-entitled users,main,,,2,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-2 — Import nav link visible for Executive Chef,main,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,AC-4 — Full import UI for Executive Chef users,main,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Import nav link shown to all authenticated users,main,removed,,0,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Performance,main,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Security,main,,,1,,2026-05-04-restrict-import-to-executive-chef
+import-tier-gate,Reliability,main,,,1,,2026-05-04-restrict-import-to-executive-chef
+importdropzone-drag-feedback,Drop zone uses semantically correct element,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drop zone activates file picker via keyboard,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drop zone shows visual feedback when a file is dragged over it,main,,,3,,2026-04-03-importdropzone-drag-fix
+importdropzone-drag-feedback,Drag-over feedback does not flicker when crossing child elements,main,,,1,,2026-04-03-importdropzone-drag-fix
+landing-page,Product Value Feature Links,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Application Screenshot Slot,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Pricing Teaser Indicator,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Hero Copy and Brand Casing,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Landing Page CTA Target Paths,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Duplicate Browsing Feature Cards,main,removed,,0,,2026-05-23-landing-page-rewrite
+landing-page,Performance,main,,,1,,2026-05-23-landing-page-rewrite
+landing-page,Security / Adblocker Suppression,main,,,1,,2026-05-23-landing-page-rewrite
+layout,Source precedes chiclet wrapper in DOM,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Inner wrapper has print flex-row classes,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Source text size remains text-sm,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+layout,Actions wrapper is hidden on print,2026-04-08-recipe-source-layout,,,2,,2026-04-08-recipe-source-layout
+layout,Operability — No custom CSS,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+layout,Reliability — Existing tests continue to pass,2026-04-08-recipe-source-layout,,,1,,2026-04-08-recipe-source-layout
+legacy-data-migration,Validated legacy extraction artifacts,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Deterministic relational-to-document transformation,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Default admin ownership with preserved legacy lineage,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Idempotent MongoDB import with failure reporting,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Explicit verification of no legacy image migration,main,,,2,,2026-03-16-laravel-data-migration
+legacy-data-migration,Executable post-migration verification,main,,,2,,2026-03-16-laravel-data-migration
+library-sharing,Managing-shares gating by tier and received-share state,main,,,3,,2026-09-30-share-my-library-account-section
+library-sharing,"Invite flow uses single-field search, no role selection",main,,,4,,2026-09-30-share-my-library-account-section
+library-sharing,Revoke flow updates the owner's list immediately on success,main,,,2,,2026-09-30-share-my-library-account-section
+library-sharing,Reliability,main,,,1,,2026-09-30-share-my-library
+library-sharing,Security,main,,,1,,2026-09-30-share-my-library
+library-sharing,Accessibility / design-system compliance,main,,,1,,2026-09-30-share-my-library-account-section
+library-sharing,Granting library access,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Recipient visibility,2026-09-30-share-my-library,,,5,,2026-09-30-share-my-library
+library-sharing,Read-only enforcement,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Adding shared recipes to own cookbooks,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Revoking a share,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Tier downgrade suspends shares,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Unavailable shared entries,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Hidden content stays hidden,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Managing shares,2026-09-30-share-my-library,,,4,,2026-09-30-share-my-library
+library-sharing,Quota displays exclude shared content,2026-09-30-share-my-library,,,1,,2026-09-30-share-my-library
+library-sharing,Content visibility filtering,2026-09-30-share-my-library,,,3,,2026-09-30-share-my-library
+library-sharing,Request context composition,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing,Performance,2026-09-30-share-my-library,,,2,,2026-09-30-share-my-library
+library-sharing-foundation,LibraryShare grant storage,main,,,3,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Live owner-eligibility resolution in one query,main,,,5,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Visibility filter shared-owner clause,main,,,5,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Owner-eligibility lookup fails closed,main,,,2,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Performance,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Security,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Reliability,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-foundation,Operability,main,,,1,,2026-09-25-share-my-library-foundation
+library-sharing-optimistic-ui,Optimistic invite with pending row,main,,,5,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Rapid invites,main,,,2,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Optimistic revoke,main,,,3,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Shared optimistic list helper,main,,,4,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,List-driven pending state (replaces disabled-while-pending controls),main,,,2,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Performance,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Security,main,,,0,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Reliability,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-optimistic-ui,Operability,main,,,1,,2026-10-02-optimistic-sharing-ui
+library-sharing-read-path,Recipient visibility,main,,,8,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Read-only enforcement,main,,,6,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Adding shared recipes to own cookbooks,main,,,4,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Unavailable shared entries,main,,,5,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Hidden content stays hidden in shared reads,main,,,2,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Performance,main,,,1,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Security,main,,,3,,2026-09-28-share-my-library-read-path-integration
+library-sharing-read-path,Reliability,main,,,1,,2026-09-28-share-my-library-read-path-integration
+library-sharing-router,Granting library access,main,,,6,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Revoking a share,main,,,4,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Managing shares (server half),main,,,4,,2026-09-30-share-my-library-sharing-router
+library-sharing-router,Security,main,,,1,,2026-09-30-share-my-library-sharing-router
+login-redirect,Login page displays contextual redirect banner,main,,,3,,2026-04-12-auth-route-protection
+login-redirect,Login redirects to `from` path after successful sign-in,main,,,2,,2026-04-12-auth-route-protection
+login-redirect,Login route validates `reason` and `from` search params,main,,,1,,2026-04-12-auth-route-protection
+login-redirect,Post-login navigation destination,main,,,1,,2026-04-12-auth-route-protection
+login-redirect,Security — Open redirect prevention,main,,,3,,2026-04-12-auth-route-protection
+login-redirect,Reliability,main,,,1,,2026-04-12-auth-route-protection
+logo-rebrand,Brand Mark Component (LogoMark),main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Landing Page Hero Branding,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Chrome Header Branding,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,ChefHat Brand Identity,main,removed,,0,,2026-05-22-brand-logo-refactor
+logo-rebrand,Performance,main,,,1,,2026-05-22-brand-logo-refactor
+logo-rebrand,Operability (Theming),main,,,1,,2026-05-22-brand-logo-refactor
+migration,migration script sets executive-chef for all existing users,main,,,3,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,migration script flags doug@dougis.com as admin,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,npm script db:migrate-tiers,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,Reliability,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+migration,Operability,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+migration-hidden-by-tier,Migration script backfills hiddenByTier on existing documents,main,,,3,,2026-04-22-enforce-tier-content-limits
+migration-hidden-by-tier,Operability,main,,,1,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,`hiddenByTier` field on Recipe and Cookbook models,main,,,2,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,`hiddenByTier` included in list and get response payloads,main,,,2,,2026-04-22-enforce-tier-content-limits
+model-hidden-by-tier,Reliability,main,,,1,,2026-04-22-enforce-tier-content-limits

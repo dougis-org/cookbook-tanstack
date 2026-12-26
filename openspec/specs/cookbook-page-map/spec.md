@@ -1,3 +1,11 @@
+# cookbook-page-map Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
 ### Requirement: buildPageMap computes recipeId-to-pageNumber mapping from ordered recipe list
 
 The system SHALL provide a `buildPageMap(recipes: { id: string }[])`

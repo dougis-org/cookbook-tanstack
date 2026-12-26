@@ -1,4 +1,10 @@
-## ADDED Requirements
+# site-footer Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Site-wide footer renders on every route
 The system SHALL render a `Footer` component on every route, in normal document flow after the

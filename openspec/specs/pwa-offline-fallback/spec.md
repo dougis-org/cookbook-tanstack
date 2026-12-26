@@ -1,8 +1,10 @@
+# pwa-offline-fallback Specification
+
 ## Purpose
 
 Defines the self-contained, branded offline page (`public/offline.html`) shown when a navigation fails for lack of network.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Branded self-contained offline page
 
@@ -35,13 +37,6 @@ The page SHALL default to the dark theme and SHALL apply the theme stored in `lo
 - **Given** localStorage throws
 - **When** the page loads
 - **Then** it renders with the default dark palette without errors
-
-## Traceability
-
-- Proposal (offline page) -> requirements above; [Design](../../changes/archive/2026-12-11-pwa-sw/design.md) Decision 4
-- Requirement -> Task(s): [tasks.md](../../changes/archive/2026-12-11-pwa-sw/tasks.md) task 5
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

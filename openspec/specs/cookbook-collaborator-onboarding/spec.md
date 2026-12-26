@@ -1,8 +1,12 @@
-## ADDED Requirements
+# cookbook-collaborator-onboarding Specification
 
-This document details *changes* to requirements and is additive to the archived [design.md](../../changes/archive/2026-06-02-cookbook-collaborator-onboarding/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Collaborator Onboarding State Tracking
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Collaborator Onboarding State Tracking
 
 The system SHALL persistently track whether a collaborator has acknowledged the welcome onboarding for a specific cookbook invitation.
 
@@ -18,9 +22,7 @@ The system SHALL persistently track whether a collaborator has acknowledged the 
 - **When** they trigger `cookbooks.onboardCollaborator` mutation
 - **Then** the `onboarded` field is updated to `true` in the database.
 
----
-
-### Requirement: ADDED Welcome Onboarding Dialog
+### Requirement: Welcome Onboarding Dialog
 
 The system SHALL display an interactive, role-specific onboarding modal to first-time shared cookbook collaborators.
 
@@ -36,11 +38,7 @@ The system SHALL display an interactive, role-specific onboarding modal to first
 - **When** the page loads
 - **Then** a welcome modal is displayed showing the `Viewer 👁️` role details, read-only boundaries, and actions they can perform.
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Cookbook Fetching Query (`cookbooks.byId`)
+### Requirement: Cookbook Fetching Query (`cookbooks.byId`)
 
 The system SHALL include the `onboarded` status for collaborators in the byId details.
 
@@ -49,30 +47,6 @@ The system SHALL include the `onboarded` status for collaborators in the byId de
 - **Given** a collaborator is querying the cookbook details via `cookbooks.byId`
 - **When** the query is resolved
 - **Then** the response payload includes an array of collaborators, each containing their name, role, and `onboarded` status.
-
----
-
-## REMOVED Requirements
-
-None.
-
----
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - Onboarding state persistence -> Collaborator Onboarding State Tracking
-  - Welcome Onboarding UI -> Welcome Onboarding Dialog
-- Design decision -> Requirement:
-  - Decision 1 (Database tracked field) -> Collaborator Onboarding State Tracking
-  - Decision 2 (Modal dialog layout) -> Welcome Onboarding Dialog
-- Requirement -> Task(s):
-  - Collaborator Onboarding State Tracking -> Task 1, Task 2
-  - Welcome Onboarding Dialog -> Task 3, Task 4
-
----
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

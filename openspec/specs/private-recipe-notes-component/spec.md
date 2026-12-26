@@ -1,8 +1,12 @@
-## ADDED Requirements
+# private-recipe-notes-component Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-01-private-recipe-notes-component/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED PrivateRecipeNotes component — empty state
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: PrivateRecipeNotes component — empty state
 
 The system SHALL render a "Private Notes" card with an "Add a note" affordance when a Sous Chef+ user views a recipe that has no saved note.
 
@@ -18,9 +22,7 @@ The system SHALL render a "Private Notes" card with an "Add a note" affordance w
 - **When** `privateRecipeNotes.get` is pending
 - **Then** a loading skeleton is rendered in place of the card content
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — read mode with note
+### Requirement: PrivateRecipeNotes component — read mode with note
 
 The system SHALL display the saved note body as plain pre-wrapped text in read mode.
 
@@ -30,9 +32,7 @@ The system SHALL display the saved note body as plain pre-wrapped text in read m
 - **When** `privateRecipeNotes.get` returns `{ hasNote: true, note: { body: "My note text", updatedAt: ... } }`
 - **Then** the note body "My note text" is visible in the card with `whitespace-pre-wrap` formatting; an edit button (Pencil icon) is visible
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — edit mode
+### Requirement: PrivateRecipeNotes component — edit mode
 
 The system SHALL allow the user to click-to-edit, displaying a textarea with a character counter and Save / Cancel controls.
 
@@ -60,9 +60,7 @@ The system SHALL allow the user to click-to-edit, displaying a textarea with a c
 - **When** the user modifies the textarea value to differ from the saved body
 - **Then** the Save button becomes enabled
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — save success
+### Requirement: PrivateRecipeNotes component — save success
 
 The system SHALL call `privateRecipeNotes.upsert` on Save, apply an optimistic update, and return to read mode on success.
 
@@ -78,9 +76,7 @@ The system SHALL call `privateRecipeNotes.upsert` on Save, apply an optimistic u
 - **When** the mutation has not yet resolved
 - **Then** the Save button is disabled
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — save failure
+### Requirement: PrivateRecipeNotes component — save failure
 
 The system SHALL display an inline error message and roll back the optimistic update when `upsert` fails.
 
@@ -90,9 +86,7 @@ The system SHALL display an inline error message and roll back the optimistic up
 - **When** the user clicks Save and the `upsert` mutation rejects
 - **Then** the optimistic cache update is rolled back, an inline error message is visible near the Save/Cancel controls, and the user remains in edit mode
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — cancel
+### Requirement: PrivateRecipeNotes component — cancel
 
 The system SHALL revert the textarea to the original body and exit edit mode when the user clicks Cancel.
 
@@ -102,9 +96,7 @@ The system SHALL revert the textarea to the original body and exit edit mode whe
 - **When** the user clicks Cancel
 - **Then** the textarea is hidden, the component returns to read mode, and the original note body (or empty state) is shown unchanged
 
----
-
-### Requirement: ADDED PrivateRecipeNotes component — tier gating
+### Requirement: PrivateRecipeNotes component — tier gating
 
 The system SHALL render nothing for users below Sous Chef tier or unauthenticated users.
 
@@ -114,11 +106,7 @@ The system SHALL render nothing for users below Sous Chef tier or unauthenticate
 - **When** the recipe detail page renders
 - **Then** the Private Notes card is not present in the DOM and no `privateRecipeNotes.get` network request is made
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Recipe detail page layout
+### Requirement: Recipe detail page layout
 
 The recipe detail page (`src/routes/recipes/$recipeId.tsx`) SHALL render the `PrivateRecipeNotes` component between `RecipeDetail` and the action buttons section.
 
@@ -128,27 +116,7 @@ The recipe detail page (`src/routes/recipes/$recipeId.tsx`) SHALL render the `Pr
 - **When** the recipe detail page renders
 - **Then** the Private Notes card appears below the `RecipeDetail` component and above the export/delete action buttons
 
----
-
-## REMOVED Requirements
-
-None.
-
----
-
-## Traceability
-
-- Proposal: "No new npm dependencies" → Design Decision 1 (whitespace-pre-wrap), Decision 2 (inline error) → Requirement: save failure
-- Proposal: "Optimistic update with rollback" → Design Decision 4 → Requirement: save success, save failure
-- Proposal: "Tier gating via useTierEntitlements()" → Design Decision 3 → Requirement: tier gating
-- Design Decision 5 (placement) → Requirement: MODIFIED recipe detail page layout
-- All requirements → tasks.md (implementation tasks)
-
----
-
----
-
-### Requirement: ADDED PrivateRecipeNotes buttons are non-submitting
+### Requirement: PrivateRecipeNotes buttons are non-submitting
 
 The system SHALL render every button in `PrivateRecipeNotes` (Save, Cancel, Add a note, Edit) with `type="button"` so it never submits an enclosing form.
 
@@ -158,7 +126,7 @@ The system SHALL render every button in `PrivateRecipeNotes` (Save, Cancel, Add 
 - **When** the user clicks Add a note, Save, Cancel, or Edit
 - **Then** the form `onSubmit` spy is never called
 
-### Requirement: ADDED PrivateRecipeNotes supports an embedded variant
+### Requirement: PrivateRecipeNotes supports an embedded variant
 
 The system SHALL accept `variant?: 'detail' | 'embedded'` (default `'detail'`) and an optional `onEditingChange?: (editing: boolean) => void`.
 
@@ -179,8 +147,6 @@ The system SHALL accept `variant?: 'detail' | 'embedded'` (default `'detail'`) a
 - **Given** `onEditingChange` is provided
 - **When** the user enters and leaves edit mode
 - **Then** the callback is called with `true` then `false`
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

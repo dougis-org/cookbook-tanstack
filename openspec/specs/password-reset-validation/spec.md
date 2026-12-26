@@ -1,9 +1,12 @@
 # password-reset-validation Specification
 
 ## Purpose
+
 TBD - created by archiving change verify-password-reset-flow. Update Purpose after archive.
+
 ## Requirements
-### Requirement: ADDED Password Reset Request Verification
+
+### Requirement: Password Reset Request Verification
 
 The system SHALL verify that the forgot-password UI sends password reset requests using the existing Better Auth client contract and provides clear success and error feedback.
 
@@ -27,7 +30,7 @@ The system SHALL verify that the forgot-password UI sends password reset request
 - **When** the form handles the failure
 - **Then** the UI shows a human-readable error message
 
-### Requirement: ADDED Password Reset Completion Verification
+### Requirement: Password Reset Completion Verification
 
 The system SHALL verify that the reset-password UI and route correctly handle reset tokens and password submission.
 
@@ -52,7 +55,7 @@ The system SHALL verify that the reset-password UI and route correctly handle re
 - **Then** the UI shows a mismatch error
 - **And** it does not call `authClient.resetPassword`
 
-### Requirement: ADDED Issue Closure Traceability
+### Requirement: Issue Closure Traceability
 
 The system SHALL make the GitHub issue relationship explicit when this verification work is delivered.
 
@@ -62,4 +65,3 @@ The system SHALL make the GitHub issue relationship explicit when this verificat
 - **When** the PR body is prepared for review
 - **Then** it includes `Closes #341`
 - **And** the PR description explains that the feature already existed and this change adds verification and closure evidence
-

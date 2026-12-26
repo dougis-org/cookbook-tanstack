@@ -1,8 +1,11 @@
 # alexa-skill-integration Specification
 
 ## Purpose
+
 TBD - created by archiving change alexa-echo-recipe-skill. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Public voice recipe search
 The system SHALL allow an unauthenticated (not account-linked) Alexa user to search public recipes by name, meal, course, or ingredient via the `SearchRecipesIntent` and receive spoken results plus, on APL-capable devices, a visual results list.
 
@@ -76,4 +79,3 @@ The system SHALL expose Alexa-facing recipe and cookbook data through a dedicate
 #### Scenario: Skill attempts an operation outside the adapter's exposed surface
 - **WHEN** the skill route's handler sends any request for an operation not explicitly exposed by the Alexa read adapter (e.g., an attempt to create or delete a recipe)
 - **THEN** the request SHALL be rejected, since no such procedure is exposed on the adapter surface
-

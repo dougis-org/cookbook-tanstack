@@ -1,4 +1,10 @@
-## ADDED Requirements
+# domain-redirect Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Named non-primary hostname triggers redirect to primary domain
 
@@ -21,8 +27,6 @@ The system SHALL redirect requests whose `Host` header contains a named hostname
 - **Given** `APP_PRIMARY_URL` is `https://recipe.dougis.com`
 - **When** `getDomainRedirectUrl` is called with a request for `/recipes/123?ref=email` on a non-primary host
 - **Then** the returned URL is `https://recipe.dougis.com/recipes/123?ref=email`
-
----
 
 ### Requirement: IP-addressed Host headers pass through without redirect
 
@@ -52,8 +56,6 @@ The system SHALL return `null` from `getDomainRedirectUrl` when the request `Hos
 - **When** `getDomainRedirectUrl` is called with a request whose `Host` header is `127.0.0.1:3000`
 - **Then** the function returns `null`
 
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Security — IP passthrough does not expose redirect bypass
 
 #### Scenario: IP passthrough does not expose redirect bypass for crafted browser requests
@@ -61,10 +63,3 @@ The system SHALL return `null` from `getDomainRedirectUrl` when the request `Hos
 - **Given** an external client sends a request with `Host: 1.2.3.4` (spoofed IP host)
 - **When** the request reaches the domain redirect middleware
 - **Then** the request passes through (not redirected) and the app serves normally — no sensitive behavior is exposed; no authorization is bypassed
-
-## Implementation Notes
-
-- Guard lives in `src/lib/domain-redirect.ts` (`getDomainRedirectUrl`)
-- IPv4 detection: `/^((25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/`
-- IPv6 detection: `requestHostname.startsWith("[")` — WHATWG URL `.hostname` includes brackets for IPv6
-- Guards run after `new URL()` hostname extraction, before named-host comparison

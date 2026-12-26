@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-recipe-grid Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Responsive card grid layout
 The cookbook detail recipe list SHALL render recipe items as cards in a responsive CSS grid with 1 column on phones, 2 columns on tablets (≥640px), and 3 columns on desktops (≥1024px). Each chapter (when present) SHALL have its own independent grid container. The flat (no-chapter) recipe list SHALL also use this grid.
@@ -15,8 +21,6 @@ The cookbook detail recipe list SHALL render recipe items as cards in a responsi
 - **WHEN** a cookbook detail page is viewed on a phone viewport (<640px)
 - **THEN** recipe cards are arranged in a single column
 
----
-
 ### Requirement: Card anatomy — image and metadata
 Each recipe card SHALL display a `CardImage` at height `h-32`, the recipe name as a link to the recipe detail page, and available metadata (prep time, cook time, servings) in a single line below the name.
 
@@ -32,8 +36,6 @@ Each recipe card SHALL display a `CardImage` at height `h-32`, the recipe name a
 - **WHEN** a recipe has no prepTime, cookTime, or servings
 - **THEN** no metadata line is rendered
 
----
-
 ### Requirement: Card anatomy — index number
 Each recipe card SHALL display the recipe's 1-based position within its chapter (or within the flat list when no chapters exist) as a small muted number to the left of the recipe name.
 
@@ -44,8 +46,6 @@ Each recipe card SHALL display the recipe's 1-based position within its chapter 
 #### Scenario: Index is sequential in flat list
 - **WHEN** a cookbook with no chapters is viewed
 - **THEN** recipes are numbered sequentially from 1
-
----
 
 ### Requirement: Owner drag handle on card
 Recipe cards rendered for the cookbook owner SHALL include an explicit drag handle button on the left of the card body (below the image). The handle SHALL use `GripVertical` icon, `cursor-grab` styling, and `aria-label="Drag to reorder"`.
@@ -58,8 +58,6 @@ Recipe cards rendered for the cookbook owner SHALL include an explicit drag hand
 - **WHEN** a non-owner views a cookbook detail page
 - **THEN** no drag handle is rendered on any card
 
----
-
 ### Requirement: Owner remove button on card
 Recipe cards rendered for the cookbook owner SHALL include a remove button overlaid at the top-right corner of the card. The button SHALL be hidden by default and revealed on card hover. It SHALL carry `aria-label="Remove <recipe name>"`.
 
@@ -70,8 +68,6 @@ Recipe cards rendered for the cookbook owner SHALL include a remove button overl
 #### Scenario: Non-owner sees no remove button
 - **WHEN** a non-owner views a cookbook detail page
 - **THEN** no remove button is rendered on any card
-
----
 
 ### Requirement: Drag-and-drop reordering works in grid layout
 The cookbook recipe grid SHALL support drag-and-drop reordering of cards within a chapter and across chapters (when chapters exist), using `rectSortingStrategy` for correct 2D snap behaviour. The underlying reorder mutations and cross-chapter logic SHALL be unchanged.
@@ -88,16 +84,12 @@ The cookbook recipe grid SHALL support drag-and-drop reordering of cards within 
 - **WHEN** the owner drags a recipe card in a cookbook with no chapters
 - **THEN** the cards visually reorder and `reorderRecipes` is called
 
----
-
 ### Requirement: DragOverlay renders recipe card
 While a drag is in progress, the `DragOverlay` SHALL render a recipe card (without drag handle or remove button) at `opacity-90` to represent the item being moved.
 
 #### Scenario: DragOverlay shows card during drag
 - **WHEN** the owner begins dragging a recipe card
 - **THEN** a card-shaped overlay follows the pointer representing the dragged recipe
-
----
 
 ### Requirement: Empty chapter drop zone is full-width
 When a chapter contains no recipes, its drop zone SHALL render as a full-width dashed-border area spanning the entire container width (not card-sized). The drop zone SHALL highlight when a draggable item is hovered over it.

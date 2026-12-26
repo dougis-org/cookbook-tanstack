@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-print-auto-trigger Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Print route auto-triggers the browser print dialog
 

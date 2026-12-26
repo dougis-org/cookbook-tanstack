@@ -1,4 +1,10 @@
-## ADDED Requirements
+# unsaved-changes-guard Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Block in-app navigation when form is dirty
 The system SHALL prevent in-app navigation away from the recipe form and show a confirmation modal when the form has unsaved changes. In Edit mode, this SHALL only apply if changes have not yet been successfully persisted to the server.

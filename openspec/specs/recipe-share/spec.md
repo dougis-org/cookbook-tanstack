@@ -1,3 +1,9 @@
+# recipe-share Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: Copy Recipe URL to Clipboard
@@ -31,8 +37,6 @@ The system SHALL include a Share button in the actions bar on the recipe detail 
 - **Given** a user prints the recipe page or enters print preview
 - **When** the layout is formatted for printing
 - **Then** the Share button is hidden from the print view (styled with `print:hidden`).
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

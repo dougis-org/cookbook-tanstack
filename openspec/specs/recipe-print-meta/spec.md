@@ -1,3 +1,5 @@
+# recipe-print-meta Specification
+
 ## Purpose
 
 Print-only header meta line and footer row rendered by RecipeDetail, driven by the user print placement preferences.
@@ -264,13 +266,3 @@ The system SHALL keep non-configurable items last in their zone regardless of th
 - **GIVEN** a cookbook recipe on page 12 with Category and Servings in `footer` and a custom order
 - **WHEN** the cookbook is printed
 - **THEN** the footer columns are the two elements in the user's order, then `#12`
-
-## Traceability
-
-- Implemented in: `src/components/recipes/RecipeDetail.tsx`
-- Tested in: `src/components/recipes/__tests__/RecipeDetail.test.tsx`
-- Merged via: dougis-org/cookbook-tanstack#288, dougis-org/cookbook-tanstack#488
-- Closes: dougis-org/cookbook-tanstack#284, dougis-org/cookbook-tanstack#461
-- Extended by: dougis-org/cookbook-tanstack#699 (customize-recipe-print-header-footer; PRs #704, #707, #709)
-- Design: [`design.md`](../../changes/archive/2026-10-24-customize-recipe-print-header-footer/design.md), [`tasks.md`](../../changes/archive/2026-10-24-customize-recipe-print-header-footer/tasks.md)
-- Extended by: print-element-order (#753; PRs #754, #755) — [`design.md`](../../changes/archive/2026-12-10-print-element-order/design.md), [`tasks.md`](../../changes/archive/2026-12-10-print-element-order/tasks.md)

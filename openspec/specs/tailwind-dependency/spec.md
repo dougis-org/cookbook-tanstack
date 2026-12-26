@@ -1,8 +1,11 @@
 # tailwind-dependency Specification
 
 ## Purpose
+
 TBD - created by archiving change upgrade-tailwind-css-4-2. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Tailwind CSS packages at version 4.2.2
 Both `tailwindcss` and `@tailwindcss/vite` SHALL be resolved to `4.2.2` in `package-lock.json`. The two packages MUST remain at the same version as `@tailwindcss/vite` is tightly coupled to the `tailwindcss` core.
 
@@ -31,4 +34,3 @@ The update SHALL NOT require changes to any files in `src/`. If a file in `src/`
 #### Scenario: Only package files modified
 - **WHEN** `git diff --name-only` is inspected after the update
 - **THEN** only `package.json` and/or `package-lock.json` appear in the diff (no `src/` files)
-

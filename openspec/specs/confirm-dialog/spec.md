@@ -1,4 +1,10 @@
-## ADDED Requirements
+# confirm-dialog Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Confirmation modal component
 The system SHALL provide a `ConfirmDialog` component that renders a full-screen overlay with a centred confirmation card. It accepts a `message` string, optional `confirmLabel` and `cancelLabel` strings, and `onConfirm` / `onCancel` callbacks.

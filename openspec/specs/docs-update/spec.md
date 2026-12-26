@@ -1,8 +1,12 @@
-## ADDED Requirements
+# docs-update Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-26-add-private-recipe-notes-entitlement/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Private Recipe Notes listed in tier feature-set docs
 
 The system SHALL document "Private Recipe Notes" as a feature available to Sous Chef and Executive Chef tiers in `docs/user-tier-feature-sets.md`, with an explicit note distinguishing it from the existing public `note` field on Recipe documents.
 
@@ -91,28 +95,6 @@ The system SHALL update the `APP_PRIMARY_URL` comment in `.env.example` to refle
 - **Given** `.env.example` is opened
 - **When** the `APP_PRIMARY_URL` comment is read
 - **Then** it references the same canonical domain value as the "Production Secrets & Environment Variables" section in `docs/standards/ci-cd.md`, with no reference to a superseded domain
-
-## MODIFIED Requirements
-
-None. Existing tier entries are not removed or changed, only augmented.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "docs/user-tier-feature-sets.md lists Private Recipe Notes under Sous Chef and Executive Chef" -> Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
-- Design decision 4 (update docs/user-tier-feature-sets.md) -> Requirement: ADDED Private Recipe Notes listed in tier feature-set docs
-- Requirement -> Task: "Update docs/user-tier-feature-sets.md for Private Recipe Notes"
-- Proposal "In Scope: new section in docs/standards/ci-cd.md" -> Requirement: Production secrets and env vars documented in ci-cd.md
-- Proposal "In Scope: What Breaks If Wrong subsection" -> Requirement: High-risk vars have documented failure modes
-- Proposal "In Scope: flag mycookbooks.app/mycookbooks.com" -> Requirement: Non-APP_PRIMARY_URL-driven domain strings are flagged
-- Proposal "In Scope: correct .env.example stale comment" -> Requirement: .env.example production domain comment is current
-- Design decision "Selective risk-detail coverage" -> Requirement: High-risk vars have documented failure modes (selective-coverage scenario)
-- Requirements -> Tasks: doc section write-up, .env.example correction
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

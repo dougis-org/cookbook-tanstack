@@ -26,8 +26,6 @@ The system SHALL display Category, Source, Meal, Course, and Preparation filters
 - **WHEN** a user views the recipe list page on a wide screen
 - **THEN** all five dropdowns appear on the same row
 
----
-
 ### Requirement: Filter order is driven by a config array, with a single global default
 
 The system SHALL read the display order of dropdown filters from a single `FILTER_DROPDOWN_CONFIGS` array in `filterConfigs.ts`, which defines the global default order. The `FilterDropdowns` component SHALL be order-agnostic — it renders whatever order it receives — so that future per-user order preferences can be applied by sorting the config array before passing it in, without any component changes.
@@ -43,8 +41,6 @@ The system SHALL read the display order of dropdown filters from a single `FILTE
 #### Scenario: Future user preference can override order via the configs prop
 - **WHEN** a future feature stores a user's preferred filter order
 - **THEN** the caller passes a reordered array to the optional `configs` prop of `FilterDropdowns`, with no changes required to the component itself
-
----
 
 ### Requirement: Meal, Course, and Preparation support multi-select
 
@@ -66,8 +62,6 @@ The system SHALL allow users to select multiple items from each of the Meal, Cou
 - **WHEN** a user selects items from Course or Preparation dropdowns
 - **THEN** `courseIds` / `preparationIds` URL params are updated accordingly, following the same multi-select behavior as Meal
 
----
-
 ### Requirement: Each dropdown displays item counts
 
 The system SHALL display a recipe count next to each option in all five filter dropdowns.
@@ -76,8 +70,6 @@ The system SHALL display a recipe count next to each option in all five filter d
 - **WHEN** a user opens any of the five filter dropdowns
 - **THEN** each option displays the number of recipes matching that filter value (e.g., "Breakfast (12)")
 
----
-
 ### Requirement: No "More Filters" panel exists
 
 The system SHALL NOT include a "More Filters" collapsible panel or button. All filters are visible inline.
@@ -85,8 +77,6 @@ The system SHALL NOT include a "More Filters" collapsible panel or button. All f
 #### Scenario: No "More Filters" button is present
 - **WHEN** a user views the recipe list page
 - **THEN** there is no "More Filters" button, link, or expandable panel
-
----
 
 ### Requirement: Servings filter is removed
 
@@ -100,8 +90,6 @@ The system SHALL NOT include min/max servings filter inputs anywhere in the filt
 - **WHEN** a user navigates to a URL containing `minServings` or `maxServings` params
 - **THEN** those params are stripped by TanStack Router's schema validation; no error occurs
 
----
-
 ### Requirement: Active filter badges include Meal, Course, and Preparation
 
 The system SHALL display an active filter badge for each selected item across all five dropdown filter types.
@@ -113,8 +101,6 @@ The system SHALL display an active filter badge for each selected item across al
 #### Scenario: Removing a meal badge updates the dropdown
 - **WHEN** a user clicks the X on an active meal badge
 - **THEN** that meal is deselected from `mealIds`; other selected meals remain active; the Meal dropdown updates to reflect the removal
-
----
 
 ### Requirement: Clearing all filters resets all five dropdowns
 

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# collaboration-notifications Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Collaboration Invitation In-App Notification
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Collaboration Invitation In-App Notification
 
 The system SHALL save a persistent notification card in the database for the recipient when they are added as a collaborator to a cookbook.
 
@@ -17,9 +21,7 @@ The system SHALL save a persistent notification card in the database for the rec
 - **When** the owner removes them from the collaborators list
 - **Then** a `Notification` record is created for the removed user with type `'collaboration_removed'` and the sender set to the owner
 
----
-
-### Requirement: ADDED Collaboration Invitation Email Alert
+### Requirement: Collaboration Invitation Email Alert
 
 The system SHALL send an immediate email alert to the invited user when they are added as a collaborator.
 
@@ -29,9 +31,7 @@ The system SHALL send an immediate email alert to the invited user when they are
 - **Then** the server asynchronously triggers the email transport
 - **And** sends an email to the collaborator's registered address containing the inviter's name, the cookbook name, the role, and a direct link to the cookbook detail page
 
----
-
-### Requirement: ADDED Collaboration Activity Notification
+### Requirement: Collaboration Activity Notification
 
 The system SHALL notify the cookbook owner when an editor collaborator performs a modification on the cookbook.
 
@@ -45,25 +45,6 @@ The system SHALL notify the cookbook owner when an editor collaborator performs 
 - **Given** User B is the owner of a cookbook
 - **When** User B adds a recipe to their own cookbook
 - **Then** no notification is created
-
----
-
-## Traceability
-
-- **Proposal element**: In-App Notifications on addition and removal.
-  - -> **Requirement**: ADDED Collaboration Invitation In-App Notification
-- **Proposal element**: Email alerts on collaborator addition.
-  - -> **Requirement**: ADDED Collaboration Invitation Email Alert
-- **Proposal element**: Collaborative edits activity tracking.
-  - -> **Requirement**: ADDED Collaboration Activity Notification
-- **Requirement** -> **Task(s)**:
-  - ADDED Collaboration Invitation In-App Notification -> Task 1: Create `Notification` model, Task 3: Trigger notifications in `addCollaborator` / `removeCollaborator`
-  - ADDED Collaboration Invitation Email Alert -> Task 2: Implement mail dispatcher helper, Task 4: Call helper asynchronously in `addCollaborator`
-  - ADDED Collaboration Activity Notification -> Task 5: Trigger owner notification inside `addRecipe` / `removeRecipe` mutations if caller is a collaborator
-
----
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance (Unread Count Query)
 

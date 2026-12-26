@@ -1,4 +1,10 @@
-## ADDED Requirements
+# account-page Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Consolidated account page at `/account`
 
@@ -56,16 +62,3 @@ in-page section rather than a separate destination.
 - **When** the page renders
 - **Then** no link with the text "Settings" pointing to `/account/settings`
   is present anywhere on the page
-
-## Traceability
-
-- Proposal "Consolidate ... into a single `/account` route" → Requirement:
-  Consolidated account page at `/account`
-- Proposal "no navigation required ... beyond scrolling" acceptance
-  criterion → Requirement: Sections require only scrolling, not navigation
-- Proposal mobile-width acceptance criterion → Requirement: Page remains
-  usable at mobile width
-- Design decision 5 (internal Settings link removed) → Requirement: No
-  in-page link to a separate settings route
-- Requirements → Tasks: `AccountPage` composition task, `ProfileSection`/
-  `StatusSection`/`PreferencesSection` extraction tasks

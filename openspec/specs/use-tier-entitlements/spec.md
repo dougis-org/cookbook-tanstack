@@ -1,3 +1,9 @@
+# use-tier-entitlements Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: useTierEntitlements hook
@@ -27,8 +33,6 @@ The system SHALL provide a `useTierEntitlements()` hook that returns pre-compute
 - **Given** a user is logged in as admin with tier `'executive-chef'`
 - **When** a component calls `useTierEntitlements()`
 - **Then** the hook returns entitlements for `'executive-chef'` — admin bypass is handled server-side only
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

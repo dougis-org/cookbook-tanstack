@@ -1,8 +1,12 @@
-## ADDED Requirements
+# privacy-contract Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-05-personal-source-privacy-e2e/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED E2E coverage — owner view of personalSourceName
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: E2E coverage — owner view of personalSourceName
 
 The system SHALL verify that a recipe owner sees the personal source name in the UI after saving.
 
@@ -12,9 +16,7 @@ The system SHALL verify that a recipe owner sees the personal source name in the
 - **When** User A reloads the recipe detail page
 - **Then** The page displays text matching `/Personal.*·.*Aunt Mary/` in the source line
 
----
-
-### Requirement: ADDED E2E coverage — cross-user privacy at the network level
+### Requirement: E2E coverage — cross-user privacy at the network level
 
 The system SHALL verify that a non-owner user does not receive `personalSourceName` in the tRPC API response.
 
@@ -30,9 +32,7 @@ The system SHALL verify that a non-owner user does not receive `personalSourceNa
 - **When** User B makes a GET request to `/api/trpc/recipes.byId?batch=1&input=<encoded-id>` with their session cookie
 - **Then** The raw HTTP response body does not contain the string "Aunt Mary"
 
----
-
-### Requirement: ADDED E2E coverage — unauthenticated privacy at the network level
+### Requirement: E2E coverage — unauthenticated privacy at the network level
 
 The system SHALL verify that an unauthenticated viewer does not receive `personalSourceName` in the tRPC API response.
 
@@ -47,27 +47,6 @@ The system SHALL verify that an unauthenticated viewer does not receive `persona
 - **Given** User A owns a public Personal recipe with personalSourceName="Aunt Mary"
 - **When** An unauthenticated request is made to `/api/trpc/recipes.byId?batch=1&input=<encoded-id>` (no session cookie)
 - **Then** The raw HTTP response body does not contain the string "Aunt Mary"
-
-## MODIFIED Requirements
-
-None. No existing requirements are modified; this change adds test coverage only.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "Owner happy path" → Requirement "E2E coverage — owner view"
-- Proposal element "Cross-user privacy" → Requirement "E2E coverage — cross-user privacy at network level"
-- Proposal element "Unauthenticated privacy" → Requirement "E2E coverage — unauthenticated privacy at network level"
-- Design Decision 1 (direct tRPC GET) → network-level scenarios
-- Design Decision 3 (beforeEach setup) → all scenarios
-- Requirement "owner view" → Task: write owner happy path test
-- Requirement "cross-user privacy" → Task: write cross-user test with tRPC GET assertion
-- Requirement "unauthenticated privacy" → Task: write unauthenticated test with tRPC GET assertion
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

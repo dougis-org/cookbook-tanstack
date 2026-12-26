@@ -1,8 +1,12 @@
-## ADDED Requirements
+# selector-conditional Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-05-personal-source-privacy-e2e/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED E2E coverage — SourceSelector conditionally reveals Personal Name input
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: E2E coverage — SourceSelector conditionally reveals Personal Name input
 
 The system SHALL verify that the Personal Name input only appears in the recipe form when the Personal source is selected.
 
@@ -23,23 +27,6 @@ The system SHALL verify that the Personal Name input only appears in the recipe 
 - **Given** User A has the Personal source selected (Personal Name input is visible)
 - **When** User A clicks the X button inside `#sourceId` to clear the source
 - **Then** The Personal Name input is no longer visible
-
-## MODIFIED Requirements
-
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "Selector conditional" → all three scenarios above
-- Design Decision 2 (waitForResponse debounce guard) → "Personal Name input revealed" scenario
-- Design Decision 4 (X button selector) → "Personal Name input hidden again" scenario
-- Requirement → Task: write selector-conditional test
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

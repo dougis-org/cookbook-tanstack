@@ -1,0 +1,99 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+recipe-filter-unified-dropdowns,All five dropdown filters appear inline in a single flowing bar,main,,,3,,
+recipe-filter-unified-dropdowns,"Filter order is driven by a config array, with a single global default",main,,,3,,
+recipe-filter-unified-dropdowns,"Meal, Course, and Preparation support multi-select",main,,,4,,
+recipe-filter-unified-dropdowns,Each dropdown displays item counts,main,,,1,,
+recipe-filter-unified-dropdowns,"No ""More Filters"" panel exists",main,,,1,,
+recipe-filter-unified-dropdowns,Servings filter is removed,main,,,2,,
+recipe-filter-unified-dropdowns,"Active filter badges include Meal, Course, and Preparation",main,,,2,,
+recipe-filter-unified-dropdowns,Clearing all filters resets all five dropdowns,main,,,1,,
+recipe-form-image,Pending upload deleted on navigation-away (blocker),2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+recipe-form-image,Pending upload deleted on revert (edit mode),2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,imageUrl included in recipe save payload,2026-04-19-recipe-image-upload,,,3,,2026-04-19-recipe-image-upload
+recipe-form-image,RecipeFormValues zod schema,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-image,Security,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+recipe-form-persistence,LocalStorage Autosave,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Server-side Autosave (Edit Mode),main,,,2,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Save Status Feedback,main,,,3,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Draft Restoration Prompt,main,,,2,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Revert to Server State,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-persistence,Clear Draft on Success,main,,,1,,2026-04-02-recipe-form-persistence
+recipe-form-spellcheck,Editable text fields in the recipe form enable native spellcheck,main,,,3,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,No functional regression to recipe form behavior,main,,,2,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,Recipe form free-text fields use lint-conformant spellcheck syntax,main,,,1,,2026-07-06-recipe-form-native-spellcheck
+recipe-form-spellcheck,Reliability,main,,,1,,2026-07-06-recipe-form-native-spellcheck
+recipe-import,Import page is accessible via navigation,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-import,User can upload a JSON file via drag-and-drop or file picker,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-import,Uploaded file is parsed and validated,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-import,Import preview modal shows parsed data before committing,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+recipe-import,Confirming import creates a new recipe,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+recipe-import,Import handles schema version mismatches gracefully,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-marked-field,Recipe schema stores a marked boolean field,2026-03-27-remove-dead-marked-field,removed,,2,,2026-03-27-remove-dead-marked-field
+recipe-marked-status,Recipe detail page consumes marked from byId response,2026-03-31-recipe-marked-ui,,,3,,2026-03-31-recipe-marked-ui
+recipe-models,Recipe Personal Source Name,main,,,3,,2026-06-14-add-personal-source-name
+recipe-models,Performance,main,,,1,,2026-06-14-add-personal-source-name
+recipe-models,Security,main,,,0,,2026-06-14-add-personal-source-name
+recipe-models,Reliability,main,,,1,,2026-06-14-add-personal-source-name
+recipe-note-model,RecipeNote Mongoose model,main,,,7,,2026-06-14-recipe-note-model
+recipe-note-model,"Compound unique index on (userId, recipeId)",main,,,2,,2026-06-14-recipe-note-model
+recipe-note-model,Barrel export,main,,,1,,2026-06-14-recipe-note-model
+recipe-note-model,recipe-notes collection documented,main,,,1,,2026-06-14-recipe-note-model
+recipe-note-model,hiddenByTier field,main,removed,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Performance,main,,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Security,main,,,0,,2026-06-14-recipe-note-model
+recipe-note-model,Reliability,main,,,1,,2026-06-14-recipe-note-model
+recipe-notes-upgrade-nudge,`RecipeNotesUpgradeNudge` component,main,,,5,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Security,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Performance,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-notes-upgrade-nudge,Reliability,main,,,0,,2026-07-02-recipe-notes-upgrade-nudge
+recipe-print-button,PrintButton component triggers browser print,main,,,3,,
+recipe-print-button,Recipe detail page displays a print button,main,,,4,,
+recipe-print-button,Cookbook standalone pages use the shared PrintButton,main,,,1,,
+recipe-print-meta,FR1 — Meta grid is hidden on print,main,,,1,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,Print footer row,main,,,11,,2026-12-05-print-footer-columns
+recipe-print-meta,FR2 — Compact print meta line is present and print-only,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,FR3 — Compact line shows all non-null/non-zero fields,main,,,6,,2026-12-05-print-footer-columns
+recipe-print-meta,FR4 — Null fields are omitted; element absent when all fields empty,main,,,2,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,NFR1 — Screen layout unchanged,main,,,1,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,FR5 — Recipe Print Metadata Line,main,,,3,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Print elements follow the user's element order,main,,,5,,2026-12-10-print-element-order
+recipe-print-meta,Footer alignment follows element order,main,,,2,,2026-12-10-print-element-order
+recipe-print-meta,Pinned print items stay last,main,,,2,,2026-12-10-print-element-order
+recipe-print-meta,FR3 — Compact line shows all non-null fields,2026-04-09-recipe-print-meta-compact,,,2,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,FR4 — Null fields are omitted from compact line,2026-04-09-recipe-print-meta-compact,,,2,,2026-04-09-recipe-print-meta-compact
+recipe-print-meta,Reliability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Performance,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+recipe-print-meta,Security,2026-10-24-customize-recipe-print-header-footer,,,0,,2026-10-24-customize-recipe-print-header-footer
+recipe-read,Strip personalSourceName from tRPC recipe responses,main,,,3,,2026-06-15-strip-personal-source-name
+recipe-read,Performance,main,,,1,,2026-06-15-strip-personal-source-name
+recipe-read,Security,main,,,0,,2026-06-15-strip-personal-source-name
+recipe-read,Reliability,main,,,1,,2026-06-15-strip-personal-source-name
+recipe-share,Copy Recipe URL to Clipboard,main,,,3,,2026-06-03-add-recipe-share-button
+recipe-share,Recipe Detail Page Actions Layout,main,,,1,,
+recipe-share,Performance,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-share,Security,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-share,Reliability,main,,,1,,2026-06-03-add-recipe-share-button
+recipe-share,Recipe Details Page Actions Layout,2026-06-03-add-recipe-share-button,,,1,,2026-06-03-add-recipe-share-button
+recipe-soft-delete,Recipe delete sets deleted flag,2026-03-24-soft-delete-recipes-2026-03-24,,,4,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Soft-delete filter is automatic and schema-level,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Backward compatibility with existing documents,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-soft-delete,Soft-deleted recipe cannot be edited,2026-03-24-soft-delete-recipes-2026-03-24,,,1,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-source-layout,Source precedes chiclet wrapper in DOM,main,,,2,,
+recipe-source-layout,Inner wrapper has print flex-row classes,main,,,2,,
+recipe-source-layout,Source text size remains text-sm,main,,,1,,
+recipe-source-layout,Actions wrapper is hidden on print,main,,,2,,
+recipe-source-layout,Source attribution display includes personalSourceName,main,,,3,,2026-06-20-recipe-detail-personal-source
+recipe-source-layout,Operability — No custom CSS,main,,,1,,
+recipe-source-layout,Reliability — Existing tests continue to pass,main,,,1,,
+recipe-source-layout,Performance — Rendering overhead,main,,,1,,
+recipe-source-layout,Security,main,,,0,,2026-06-20-recipe-detail-personal-source
+recipe-source-layout,Performance,2026-06-20-recipe-detail-personal-source,,,1,,2026-06-20-recipe-detail-personal-source
+recipe-source-picker,Performance,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Security,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+recipe-source-picker,Reliability,2026-07-09-recipe-form-source-picker,,,1,,2026-07-09-recipe-form-source-picker
+recipe-time-display,N/A toggle for prep time and cook time in RecipeForm,main,,,4,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,"Consistent ""N/A"" display for missing or zero prep/cook time",main,,,3,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Performance,main,,,1,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Security,main,,,0,,2026-07-09-add-na-cook-prep-time
+recipe-time-display,Reliability,main,,,1,,2026-07-09-add-na-cook-prep-time

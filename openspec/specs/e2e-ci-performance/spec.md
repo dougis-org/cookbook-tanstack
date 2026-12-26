@@ -1,7 +1,12 @@
-This document details *changes* to requirements and is additive to the
-`design.md` document, not a replacement.
+# e2e-ci-performance Specification
 
-### Requirement: ADDED Measured Playwright CI runtime visibility
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Measured Playwright CI runtime visibility
 
 The system SHALL provide maintainers with enough observable runtime information
 to identify whether Playwright CI minutes are dominated by worker
@@ -22,9 +27,7 @@ configuration, spec-file skew, or retry-driven instability.
 - **Then** the added observability remains lightweight enough that it does not
   negate the CI-minute savings targeted by this change
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Full-suite pull request E2E execution efficiency
+### Requirement: Full-suite pull request E2E execution efficiency
 
 The system SHALL continue to run the full Playwright suite with E2E coverage on
 every pull request while using a deterministic CI execution model that is more
@@ -53,45 +56,6 @@ efficient than the current serialized baseline.
 - **Then** the high-skew specs or shared setup patterns are rebalanced, split,
   or isolated enough for the chosen worker configuration to remain
   deterministic
-
-## REMOVED Requirements
-
-### Requirement: REMOVED Serialized CI Playwright execution as the default operating mode
-
-Reason for removal:
-
-The repository should no longer treat single-worker CI execution as the default
-long-term operating mode when a safe higher-concurrency configuration can
-reduce CI minutes without reducing pull request coverage.
-
-#### Scenario: serialized execution is not retained solely by inertia
-
-- **Given** the current baseline uses `workers: 1` in CI
-- **When** this change is evaluated for merge
-- **Then** the resulting implementation either adopts a justified
-  higher-concurrency configuration or explicitly documents why the serialized
-  baseline must remain for now
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - keep full-suite PR validation -> MODIFIED Full-suite pull request E2E
-    execution efficiency
-  - add runtime understanding before broader optimization -> ADDED Measured
-    Playwright CI runtime visibility
-  - stop treating serialized CI as the default by assumption -> REMOVED
-    Serialized CI Playwright execution as the default operating mode
-- Design decision -> Requirement:
-  - Decision 1 -> MODIFIED Full-suite pull request E2E execution efficiency
-  - Decision 2 -> MODIFIED Full-suite pull request E2E execution efficiency
-  - Decision 3 -> ADDED Measured Playwright CI runtime visibility
-  - Decision 4 -> MODIFIED Full-suite pull request E2E execution efficiency
-- Requirement -> Task(s):
-  - ADDED Measured Playwright CI runtime visibility -> tasks 1, 2, 4
-  - MODIFIED Full-suite pull request E2E execution efficiency -> tasks 1, 2, 3, 4
-  - REMOVED Serialized CI Playwright execution as the default operating mode -> tasks 2, 4
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 
@@ -130,11 +94,7 @@ reduce CI minutes without reducing pull request coverage.
   enough to restore the prior baseline without affecting unrelated CI
   capabilities
 
----
-
-## Changes from fix-e2e-ci-performance-regression (2026-05-02)
-
-### Requirement: MODIFIED E2E test suite completes within CI budget
+### Requirement: E2E test suite completes within CI budget
 
 The system SHALL execute all 155 Playwright E2E tests to completion within the 10-minute `Run E2E tests` step budget on every CI run, including main-branch pushes.
 
@@ -156,7 +116,7 @@ The system SHALL execute all 155 Playwright E2E tests to completion within the 1
 - **When** any test calls `page.goto("/")` as its first step
 - **Then** `#app-shell` becomes visible within 10 seconds, and the test proceeds without hitting the 30-second test timeout
 
-### Requirement: MODIFIED `continue-on-error` is not required as a permanent workaround
+### Requirement: `continue-on-error` is not required as a permanent workaround
 
 The system SHALL NOT rely on `continue-on-error: true` to mask E2E failures on pull request builds.
 
@@ -166,6 +126,6 @@ The system SHALL NOT rely on `continue-on-error: true` to mask E2E failures on p
 - **When** a pull request CI run encounters an E2E failure
 - **Then** the `Run E2E tests` step reports failure and the PR check fails
 
-### Requirement: ADDED Root cause documented and reproducible locally
+### Requirement: Root cause documented and reproducible locally
 
 The system SHALL have a documented root cause for the regression that can be reproduced in a local environment without CI. Root cause: React 19 (TanStack Start ≥1.167.46) hoists `<link rel="stylesheet">` before inline `<style>` tags, inverting the CSS cascade so `#app-shell { display: none }` wins permanently. Fix: `markLoaded()` sets display values explicitly.

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-time-display Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-09-add-na-cook-prep-time/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED N/A toggle for prep time and cook time in RecipeForm
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: N/A toggle for prep time and cook time in RecipeForm
 
 The system SHALL provide independent "N/A" toggle controls for the Prep Time and Cook Time fields in `RecipeForm`. When a toggle is active, the corresponding number input SHALL be disabled and the field's value SHALL be submitted as `null`. When inactive, the field behaves as a normal number input.
 
@@ -33,7 +37,7 @@ The system SHALL provide independent "N/A" toggle controls for the Prep Time and
 - **When** the autosave debounce interval elapses
 - **Then** the autosave mutation payload includes `prepTime: null`
 
-### Requirement: ADDED Consistent "N/A" display for missing or zero prep/cook time
+### Requirement: Consistent "N/A" display for missing or zero prep/cook time
 
 The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` wherever it is rendered to a user, whenever the underlying value is `null`, `undefined`, or `0`. This applies uniformly across `RecipeDetail`, `RecipeCard`, `CookbookRecipeCard`, and `CookbookStandaloneLayout` (including any print rendering that reuses these components).
 
@@ -54,26 +58,6 @@ The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` whe
 - **Given** a recipe has `prepTime: 0`
 - **When** the recipe is rendered inside a cookbook via `CookbookRecipeCard` or `CookbookStandaloneLayout` (including the print view)
 - **Then** the rendered summary shows "N/A" for prep time rather than omitting it or showing "0m"
-
-## MODIFIED Requirements
-
-None — this is a new capability; no prior requirements exist to modify. (`RecipeDetail`'s existing ad hoc N/A ternary is superseded by the shared formatting requirement above but was never previously specified as a capability requirement.)
-
-## REMOVED Requirements
-
-None
-
-## Traceability
-
-- Proposal element -> Requirement: Explicit N/A toggle that disables the input (requester decision 2) -> ADDED N/A toggle for prep time and cook time in RecipeForm
-- Proposal element -> Requirement: N/A shown consistently in display and printout (requester decision 3) -> ADDED Consistent "N/A" display for missing or zero prep/cook time
-- Proposal element -> Requirement: 0 treated identically to N/A (requester decision 1) -> ADDED Consistent "N/A" display for missing or zero prep/cook time (zero scenarios); ADDED N/A toggle for prep time and cook time in RecipeForm (legacy zero default-toggle scenario)
-- Design decision -> Requirement: Decision 3 (per-field toggle + shared `formatMinutesOrNA` helper) -> both ADDED requirements above
-- Requirement -> Task(s): See [`tasks.md`](../../changes/archive/2026-07-09-add-na-cook-prep-time/tasks.md)
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED). If a functional scenario already covers a given behavior (e.g., access-control rejection, error handling), cross-reference it here instead of repeating it. Only include NFAC scenarios that express genuinely new, non-functional behaviors (latency budgets, throughput limits, recovery SLOs, audit logging, etc.).
 
 ### Requirement: Performance
 

@@ -1,12 +1,12 @@
-## ADDED Requirements
+# library-sharing Specification
 
-This document details *changes* to requirements and is additive to the
-[`design.md`](../../changes/archive/2026-09-30-share-my-library-account-section/design.md) document, not a replacement. It refines the
-`ADDED Managing shares` requirement introduced by the parent change
-(`openspec/changes/share-my-library/specs/library-sharing/spec.md`) with the
-concrete account-page implementation details this change ships.
+## Purpose
 
-### Requirement: ADDED Managing-shares gating by tier and received-share state
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Managing-shares gating by tier and received-share state
 
 The system SHALL show the "I share" list and its invite control only to an
 Executive Chef user. A non-Executive-Chef user SHALL see the "shared with me"
@@ -40,7 +40,7 @@ invite affordance
 - **And** the upgrade affordance's container element uses an adblock-safe
   classname prefix (`.up-*`), never `.promo-*`, `.ad-*`, or `.sponsor-*`
 
-### Requirement: ADDED Invite flow uses single-field search, no role selection
+### Requirement: Invite flow uses single-field search, no role selection
 
 The system SHALL let an Executive Chef invite a recipient by searching for them
 by name or email via `users.search`, selecting a result, and confirming — with
@@ -77,7 +77,7 @@ no role selection, since a library share grants one fixed level of read access.
 - **Then** visible copy states that the grant covers the user's entire library,
   including private content created in the future
 
-### Requirement: ADDED Revoke flow updates the owner's list immediately on success
+### Requirement: Revoke flow updates the owner's list immediately on success
 
 The system SHALL let an Executive Chef revoke any grant they have made from the
 "I share" list, removing it from the list on success.
@@ -95,33 +95,6 @@ The system SHALL let an Executive Chef revoke any grant they have made from the
 - **When** the mutation fails
 - **Then** an inline error message is shown
 - **And** the grant remains listed, since no optimistic removal was applied
-
-## Traceability
-
-- Proposal element: `SharingSection` component, three lists -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state (list rendering)
-- Proposal element: Gating for non-Executive-Chef users -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state
-- Proposal element: Invite and revoke flows -> Requirement: ADDED Invite flow uses
-  single-field search, no role selection; ADDED Revoke flow updates the owner's
-  list immediately on success
-- Design decision: Decision 2 (gating matrix) -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state
-- Design decision: Decision 3 (single-field invite) -> Requirement: ADDED Invite
-  flow uses single-field search, no role selection
-- Design decision: Decision 4 (pending-state, not optimistic, UI) -> Requirement:
-  ADDED Invite flow uses single-field search, no role selection (failure
-  scenario); ADDED Revoke flow updates the owner's list immediately on success
-  (failure scenario)
-- Requirement: ADDED Managing-shares gating by tier and received-share state ->
-  Task(s): `SharingSection` scaffold, gating logic, component tests per matrix row
-- Requirement: ADDED Invite flow uses single-field search, no role selection ->
-  Task(s): invite UI, `users.search` wiring, `shareLibrary` mutation, component
-  tests
-- Requirement: ADDED Revoke flow updates the owner's list immediately on success
-  -> Task(s): revoke control, `revokeLibraryShare` mutation, component tests
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

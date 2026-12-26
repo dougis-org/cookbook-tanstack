@@ -1,0 +1,106 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+print-density,Ingredient 2-column layout in print,2026-04-09-recipe-print-density,,,2,,2026-04-09-recipe-print-density
+print-density,Tighter ingredient spacing in print,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Recipe title print size,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Section heading print size,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Section bottom margin in print,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,@page margin,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Screen layout is unchanged,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Operability — zero screen impact,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-density,Reliability — graceful degradation for minimal content,2026-04-09-recipe-print-density,,,1,,2026-04-09-recipe-print-density
+print-heading-density,print-facing headings use shared density tiers,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,print heading density remains print-only,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,cookbook print surfaces favor page-efficient heading rhythm,main,,,2,,2026-04-08-optimize-print-heading-density
+print-heading-density,print-facing headings inherit unmodified screen spacing,main,removed,,0,,2026-04-08-optimize-print-heading-density
+print-heading-density,Performance,main,,,1,,2026-04-08-optimize-print-heading-density
+print-heading-density,Security,main,,,1,,2026-04-08-optimize-print-heading-density
+print-heading-density,Reliability,main,,,1,,2026-04-08-optimize-print-heading-density
+print-instruction-numbering,Print output hides the instruction step number badge,main,,,2,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Print output uses reduced vertical spacing between instruction steps,main,,,2,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Print output renders instruction step text left-aligned after a small delimiter marker,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-instruction-numbering,Operability,main,,,1,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Reliability,main,,,1,,2026-07-06-remove-print-instruction-numbering
+print-instruction-numbering,Print output renders instruction step text flush left,2026-07-06-remove-print-instruction-numbering,,,1,,2026-07-06-remove-print-instruction-numbering
+print-isolation,`PrintLayout` uses CSS variable scoped overrides (not DOM manipulation),main,,,2,,theme-system-2026-04-11
+print-isolation,`PrintLayout` no longer manipulates `<html>` class,main,,,2,,theme-system-2026-04-11
+print-isolation,`useLayoutEffect` ref-count DOM manipulation in `PrintLayout`,main,removed,,0,,theme-system-2026-04-11
+print-isolation,Reliability,main,,,1,,2026-04-13-light-warm-theme
+print-isolation,Operability,main,,,1,,theme-system-2026-04-11
+print-isolation,Print output is unaffected by Light (warm) theme,2026-04-13-light-warm-theme,,,1,,2026-04-13-light-warm-theme
+print-layout,Paired dark/print color variants on print-surface components,2026-04-10-print-layout-refactor,removed,,0,,2026-04-10-print-layout-refactor
+print-layout,PrintLayout component enforces a fixed light context,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Cookbook print routes wrapped in PrintLayout,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Print-surface components use plain light-mode Tailwind classes,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,CookbookStandalonePage removes print color overrides,2026-04-10-print-layout-refactor,,,1,,2026-04-10-print-layout-refactor
+print-layout,Reliability — no regressions in print output,2026-04-10-print-layout-refactor,,,2,,2026-04-10-print-layout-refactor
+print-layout,Maintainability — CSS variable migration path documented,2026-04-10-print-layout-refactor,,,1,,2026-04-10-print-layout-refactor
+print-list-item-marker,Shared print marker class drives both ingredient and instruction list items,main,,,3,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Print marker is smaller than the current ingredient dot and left-aligned,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Instruction steps render a print-only delimiter marker,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Container-level print layout is unaffected by the shared item class,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,No on-screen visual change to either section,main,,,2,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Operability,main,,,1,,2026-07-12-unify-print-list-item-styling
+print-list-item-marker,Reliability,main,,,1,,2026-07-12-unify-print-list-item-styling
+print-margins,Named `@page` rule for cookbook print sections,main,,,4,,2026-04-14-cookbook-print-margin-optimization
+print-margins,`cookbook-toc-page` class on TOC section wrapper,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Browser tab title during cookbook print,main,,,3,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Performance,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Reliability,main,,,1,,2026-04-14-cookbook-print-margin-optimization
+print-margins,Security,main,,,0,,2026-04-14-cookbook-print-margin-optimization
+print-page-numbers,`pg N` label format,2026-04-06-cookbook-print-page-numbers,removed,,0,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Recipe position label in print view,2026-04-06-cookbook-print-page-numbers,,,3,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,TOC position reference format,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Alphabetical index position reference format,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-page-numbers,Reliability,2026-04-06-cookbook-print-page-numbers,,,1,,2026-04-06-cookbook-print-page-numbers
+print-personal-recipe-notes,Personal note appears in print output when present and entitled,main,,,2,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Personal Notes section omitted when not applicable,main,,,4,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,"Personal Notes section positioned immediately after Notes, independent of Notes",main,,,3,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,No duplicate network request for the private note query,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Performance,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Security,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-personal-recipe-notes,Reliability,main,,,1,,2026-07-16-print-personal-recipe-notes
+print-preferences,Security,2026-10-24-customize-recipe-print-header-footer,,,0,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Reliability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Operability,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+print-preferences,Performance,2026-10-24-customize-recipe-print-header-footer,,,1,,2026-10-24-customize-recipe-print-header-footer
+print-styles,Navigation and UI chrome are hidden when printing,2026-03-11-m08-additional-features,,,2,,2026-03-11-m08-additional-features
+print-styles,Recipe detail page prints readably on paper,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+print-styles,Recipe list page prints cleanly,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+print-styles,Print output is black-and-white friendly,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+print-suppression,Chiclets hidden in print media,main,,,3,,2026-04-07-suppress-print-chiclets
+print-suppression,Recipe card chrome hidden in print media,main,,,3,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Screen display of chiclets is unchanged,main,,,1,,2026-04-07-suppress-print-chiclets
+print-suppression,Screen display of the recipe card is unchanged,main,,,1,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Print styling for `.classification-badge`,main,removed,,0,,2026-04-07-suppress-print-chiclets
+print-suppression,Performance,main,,,0,,2026-07-15-remove-print-parchment-wrapper
+print-suppression,Reliability,main,,,2,,2026-07-15-remove-print-parchment-wrapper
+print-tokens,`--theme-print-*` namespace with hardcoded light defaults,main,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,`@media print` overrides for ink-saving,main,,,1,,2026-04-14-standardize-theme-tokens
+print-tokens,`[data-pdf-export]` override block for PDF export,main,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,CookbookStandaloneLayout uses print tokens throughout,main,,,2,,2026-04-14-standardize-theme-tokens
+print-tokens,Hardcoded light-mode colors in CookbookStandaloneLayout,main,removed,,0,,2026-04-14-standardize-theme-tokens
+print-tokens,Reliability,main,,,1,,2026-04-14-standardize-theme-tokens
+print-tokens,Operability,main,,,1,,2026-04-14-standardize-theme-tokens
+print_view_collaborator_footer,None,2026-06-06-print-collab-footer,removed,,0,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Cookbook Print Credits Footer,2026-06-06-print-collab-footer,,,2,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Recipe Print Metadata Line,2026-06-06-print-collab-footer,,,2,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Performance,2026-06-06-print-collab-footer,,,1,,2026-06-06-print-collab-footer
+print_view_collaborator_footer,Security,2026-06-06-print-collab-footer,,,1,,2026-06-06-print-collab-footer
+privacy-contract,E2E coverage — owner view of personalSourceName,main,,,1,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,E2E coverage — cross-user privacy at the network level,main,,,2,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,E2E coverage — unauthenticated privacy at the network level,main,,,2,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,Security,main,,,0,,2026-07-05-personal-source-privacy-e2e
+privacy-contract,Reliability,main,,,1,,2026-07-05-personal-source-privacy-e2e
+privacy-policy-page,Privacy policy route resolves,main,,,2,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy content is organized into collapsible sections,main,,,1,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy content covers current and forward-looking data handling,main,,,2,,2026-07-19-privacy-policy-page
+privacy-policy-page,Policy page follows the design system,main,,,1,,2026-07-19-privacy-policy-page
+private-notes-nudge-branches,Branch — Anonymous visitor sees upgrade nudge,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Below-tier authenticated user with no existing note sees below-tier nudge,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Below-tier authenticated user with an existing note (downgrade path) sees hidden-by-downgrade nudge,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Branch — Entitled user sees inline editor,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Query enabled guard,main,,,2,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Loading state for below-tier users,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Performance,main,,,1,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Security,main,,,0,,2026-07-04-wire-private-notes-nudges
+private-notes-nudge-branches,Reliability,main,,,1,,2026-07-04-wire-private-notes-nudges

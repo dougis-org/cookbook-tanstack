@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-notes-upgrade-nudge Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-02-recipe-notes-upgrade-nudge/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED `RecipeNotesUpgradeNudge` component
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: `RecipeNotesUpgradeNudge` component
 
 The system SHALL render an inline upgrade nudge in the recipe notes slot when the caller is not entitled to read or write private recipe notes, with copy and CTA varying by the caller's entitlement state.
 
@@ -45,26 +49,6 @@ The system SHALL render an inline upgrade nudge in the recipe notes slot when th
 - **When** the DOM is inspected
 - **Then** the CTA is rendered as an `<a>` element (via `<Link>` from `@tanstack/react-router`)
 - **And** the link has a descriptive accessible name ("Login" or "Upgrade")
-
-## MODIFIED Requirements
-
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: Three unentitled states → Requirement: ADDED `RecipeNotesUpgradeNudge` component (scenarios: anonymous, below-tier, hidden-by-downgrade)
-- Design Decision 1 (prop-driven state) → All three state scenarios
-- Design Decision 2 (inline strip, `.up-*` classnames) → Scenario: Component structure uses adblock-safe classnames
-- Design Decision 3 (Lock icon) → Covered by visual inspection; no dedicated scenario needed
-- Design Decision 4 (single CTA per state) → Scenarios: anonymous CTA, below-tier CTA, downgraded CTA
-- Design Decision 5 (adblock-safe classnames) → Scenario: Component structure uses adblock-safe classnames
-- Requirements → Tasks: all tasks in `tasks.md`
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

@@ -1,3 +1,5 @@
+# email-verification-ui Specification
+
 ## Purpose
 
 Define the email verification UI behavior for registration feedback, unverified-user reminders,
@@ -40,8 +42,6 @@ hide it when the user is unauthenticated, verified, or on any `/auth/*` route.
 - **When** `session.user.emailVerified` becomes `true` (reactive session update)
 - **Then** the banner is no longer rendered without a page reload
 
----
-
 ### Requirement: Resend verification email from banner
 
 The system SHALL allow an unverified user to request a new verification email from the banner, with loading,
@@ -58,8 +58,6 @@ success, and error feedback.
 - **Given** the verification banner is visible
 - **When** the user clicks "Resend" and BetterAuth returns an error
 - **Then** an error message is displayed (surfacing BetterAuth's error message)
-
----
 
 ### Requirement: Email verification landing page
 
@@ -90,8 +88,6 @@ with success and error states.
 - **When** the user clicks "Resend verification email"
 - **Then** loading → success/error feedback behaves identically to banner resend
 
----
-
 ### Requirement: Post-registration "check your email" feedback
 
 The system SHALL show a confirmation message after successful registration rather than immediately navigating away,
@@ -120,7 +116,7 @@ state in place.
 - **When** `onSuccess` fires
 - **Then** `navigate({ to: "/" })` is NOT called; `isSubmitted` state is set to `true`
 
-### Requirement: ADDED `from` search param on `/auth/verify-email` route (email-verification-hard-gate)
+### Requirement: `from` search param on `/auth/verify-email` route (email-verification-hard-gate)
 
 The system SHALL accept an optional `from` search parameter on the `/auth/verify-email` route. After a user's email is verified, the "Continue" navigation SHALL direct the user to the `from` path if present and a valid relative path, or to `/` otherwise.
 
@@ -150,7 +146,7 @@ The system SHALL accept an optional `from` search parameter on the `/auth/verify
 - **When** `validateSearch` processes the route search params
 - **Then** `from` is stripped (returns `undefined`)
 
-### Requirement: MODIFIED `VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate)
+### Requirement: `VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate)
 
 `VerifyEmailPage` accepts a `from?: string` prop and uses it as the navigation target when the email-verified state is shown.
 
@@ -159,8 +155,6 @@ The system SHALL accept an optional `from` search parameter on the `/auth/verify
 - **Given** the route resolves `from: '/cookbooks/'` from `validateSearch`
 - **When** `VerifyEmailRoute` renders `VerifyEmailPage`
 - **Then** the "Continue" element navigates to `/cookbooks/`
-
----
 
 ### Requirement: Performance
 

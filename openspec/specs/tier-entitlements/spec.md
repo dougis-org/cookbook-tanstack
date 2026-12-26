@@ -1,8 +1,12 @@
-## ADDED Requirements
+# tier-entitlements Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-26-add-private-recipe-notes-entitlement/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED EntitlementTier type
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: EntitlementTier type
 
 The system SHALL export an `EntitlementTier` type from `src/lib/tier-entitlements.ts` that is `UserTier | 'anonymous'`.
 
@@ -18,9 +22,7 @@ The system SHALL export an `EntitlementTier` type from `src/lib/tier-entitlement
 - **When** the value `'super-admin'` is used as an `EntitlementTier`
 - **Then** TypeScript rejects the value at compile time
 
----
-
-### Requirement: ADDED TIER_LIMITS constant
+### Requirement: TIER_LIMITS constant
 
 The system SHALL export `TIER_LIMITS` keyed on `EntitlementTier` with `recipes` and `cookbooks` counts matching `docs/user-tier-feature-sets.md`.
 
@@ -30,9 +32,7 @@ The system SHALL export `TIER_LIMITS` keyed on `EntitlementTier` with `recipes` 
 - **When** each tier key is accessed
 - **Then** `TIER_LIMITS['anonymous']` is `{ recipes: 0, cookbooks: 0 }`, `TIER_LIMITS['home-cook']` is `{ recipes: 10, cookbooks: 1 }`, `TIER_LIMITS['prep-cook']` is `{ recipes: 100, cookbooks: 10 }`, `TIER_LIMITS['sous-chef']` is `{ recipes: 500, cookbooks: 25 }`, `TIER_LIMITS['executive-chef']` is `{ recipes: 2500, cookbooks: 200 }`
 
----
-
-### Requirement: ADDED getRecipeLimit helper
+### Requirement: getRecipeLimit helper
 
 The system SHALL export `getRecipeLimit(tier: EntitlementTier): number` returning the recipe count for that tier.
 
@@ -42,9 +42,7 @@ The system SHALL export `getRecipeLimit(tier: EntitlementTier): number` returnin
 - **When** called with each valid `EntitlementTier` value
 - **Then** returns the same value as `TIER_LIMITS[tier].recipes`
 
----
-
-### Requirement: ADDED getCookbookLimit helper
+### Requirement: getCookbookLimit helper
 
 The system SHALL export `getCookbookLimit(tier: EntitlementTier): number` returning the cookbook count for that tier.
 
@@ -54,9 +52,7 @@ The system SHALL export `getCookbookLimit(tier: EntitlementTier): number` return
 - **When** called with each valid `EntitlementTier` value
 - **Then** returns the same value as `TIER_LIMITS[tier].cookbooks`
 
----
-
-### Requirement: ADDED showUserAds helper
+### Requirement: showUserAds helper
 
 The system SHALL export `showUserAds(tier: EntitlementTier): boolean` returning `true` only for `anonymous` and `home-cook`.
 
@@ -78,9 +74,7 @@ The system SHALL export `showUserAds(tier: EntitlementTier): boolean` returning 
 - **When** called with `'prep-cook'`, `'sous-chef'`, or `'executive-chef'`
 - **Then** returns `false` for each
 
----
-
-### Requirement: ADDED canCreatePrivate helper
+### Requirement: canCreatePrivate helper
 
 The system SHALL export `canCreatePrivate(tier: EntitlementTier): boolean` returning `true` for `sous-chef` and above.
 
@@ -102,9 +96,7 @@ The system SHALL export `canCreatePrivate(tier: EntitlementTier): boolean` retur
 - **When** called with `'anonymous'`, `'home-cook'`, or `'prep-cook'`
 - **Then** returns `false` for each
 
----
-
-### Requirement: ADDED canImport helper
+### Requirement: canImport helper
 
 The system SHALL export `canImport(tier: EntitlementTier): boolean` returning `true` for `executive-chef` only.
 
@@ -120,9 +112,7 @@ The system SHALL export `canImport(tier: EntitlementTier): boolean` returning `t
 - **When** called with `'anonymous'`, `'home-cook'`, `'prep-cook'`, or `'sous-chef'`
 - **Then** returns `false` for each
 
----
-
-### Requirement: ADDED canUsePrivateRecipeNotes helper
+### Requirement: canUsePrivateRecipeNotes helper
 
 The system SHALL export a `canUsePrivateRecipeNotes(tier: string | null | undefined): boolean`
 function from `src/lib/tier-entitlements.ts` that returns `true` if and only if the tier is
@@ -158,11 +148,7 @@ function from `src/lib/tier-entitlements.ts` that returns `true` if and only if 
 - **When** `canUsePrivateRecipeNotes(undefined)` is called
 - **Then** it returns `false`
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED ad-policy exports
+### Requirement: ad-policy exports
 
 The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `src/lib/ad-policy.ts` with identical behavior.
 
@@ -177,32 +163,6 @@ The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `s
 - **Given** `isPageAdEligible` is called with a `public-content` page role
 - **When** session has a `home-cook` user
 - **Then** `showUserAds('home-cook')` is the mechanism that returns `true` for the tier gate
-
----
-
-## REMOVED Requirements
-
-### Requirement: REMOVED inline tier check in ad-policy.ts
-
-Reason for removal: The `!hasAtLeastTier(session.user, 'prep-cook')` inline check in `isAdEligible` is replaced by a call to `showUserAds`. No behavior changes — implementation consolidates to the new module.
-
----
-
-## Traceability
-
-- Proposal: "Single source of truth for all numeric and boolean entitlement values" → Requirements: TIER_LIMITS, getRecipeLimit, getCookbookLimit, showUserAds, canCreatePrivate, canImport
-- Proposal element "add canUsePrivateRecipeNotes at sous-chef+" → Requirement: ADDED canUsePrivateRecipeNotes helper
-- Proposal: "`anonymous` uses wider `EntitlementTier` union" → Requirement: ADDED EntitlementTier type
-- Proposal: "Rename `isAdEligible` → `isPageAdEligible`" → Requirement: MODIFIED ad-policy exports
-- Design Decision 1 → EntitlementTier type requirement
-- Design Decision 2 → showUserAds requirement
-- Design Decision 3 → MODIFIED ad-policy exports requirement
-- Design Decision 4 → canCreatePrivate, canImport requirements
-- Design Decision 5 → getRecipeLimit, getCookbookLimit requirements
-- All ADDED requirements → Task: create `src/lib/tier-entitlements.ts`
-- MODIFIED requirement → Task: refactor `src/lib/ad-policy.ts`
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

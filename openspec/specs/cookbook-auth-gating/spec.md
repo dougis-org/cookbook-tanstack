@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-auth-gating Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: New Cookbook button hidden from unauthenticated users
 The cookbooks list page SHALL hide the "New Cookbook" button in the page header when the user is not authenticated.

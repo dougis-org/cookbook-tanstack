@@ -1,3 +1,9 @@
+# pre-emptive-affordances Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: Disabled create buttons at tier limit
@@ -53,8 +59,6 @@ The system SHALL hide or disable the recipe import entry point for Home Cook and
 - **Given** a `sous-chef` user views the same page
 - **When** the component renders
 - **Then** the import entry point is present and interactive
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

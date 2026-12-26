@@ -1,0 +1,109 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+email-verification-ui,Verification banner for unverified authenticated users,main,,,5,,
+email-verification-ui,Resend verification email from banner,main,,,2,,
+email-verification-ui,Email verification landing page,main,,,4,,
+email-verification-ui,"Post-registration ""check your email"" feedback",main,,,2,,
+email-verification-ui,RegisterForm navigation on success,main,,,1,,
+email-verification-ui,`from` search param on `/auth/verify-email` route (email-verification-hard-gate),main,,,4,,
+email-verification-ui,`VerifyEmailPage` accepts and uses `from` prop (email-verification-hard-gate),main,,,1,,
+email-verification-ui,Performance,main,,,1,,
+email-verification-ui,Security,main,,,2,,
+email-verification-ui,Reliability,main,,,1,,
+factory-options,`RouterMockOptions` interface exported from `src/test-helpers/mocks.ts`,2026-04-20-centralize-router-mock,,,2,,2026-04-20-centralize-router-mock
+factory-options,`createRouterMockForHooks` export,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+factory-options,`createRouterMock` return type includes all previously-inline mock fields,2026-04-20-centralize-router-mock,,,2,,2026-04-20-centralize-router-mock
+factory-options,Operability,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+fly-deployment,fly.toml exists and configures the app for Fly.io,main,,,4,,2026-03-16-deploy-fly-io
+fly-deployment,Dockerfile produces a deployable production image,main,,,3,,2026-03-16-deploy-fly-io
+fly-deployment,Dockerfile accepts client-exposed build-time variables via ARG,main,,,2,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Deploy workflow forwards client-exposed configuration as build args,main,,,2,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Deploy job validates required build-time variables before deploying,main,,,3,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,GitHub Actions workflow deploys on PR merge to main or manual dispatch,main,,,5,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,GitHub Actions workflow deploys only on PR merge to main,2026-03-16-deploy-fly-io,,,4,,2026-03-16-deploy-fly-io
+fly-deployment,Performance,2026-07-20-fix-adsense-buildarg-plumbing,,,1,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Security,2026-07-20-fix-adsense-buildarg-plumbing,,,0,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Reliability,2026-07-20-fix-adsense-buildarg-plumbing,,,0,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-deployment,Operability,2026-07-20-fix-adsense-buildarg-plumbing,,,1,,2026-07-20-fix-adsense-buildarg-plumbing
+fly-health-check,fly.toml health check sends explicit Host header,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
+fly-health-check,App is reachable on both domains after deploy,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
+fly-health-check,Reliability,2026-04-21-fix-health-check-domain-redirect,,,1,,2026-04-21-fix-health-check-domain-redirect
+fouc-prevention,FR-1 — Dark theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-2 — Light-cool theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-3 — Light-warm theme background visible on first paint,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-4 — CSS stylesheet preloaded (main app only),main,,,2,,
+fouc-prevention,FR-5 — Theme maintenance checklist documented,main,,,2,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,FR-6 — Themed boot loader before app stylesheet readiness,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-7 — App shell cloaked until app stylesheet loads,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-8 — Boot loader follows active theme resolution,main,,,4,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-9 — Delayed stylesheet feedback and retry,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-10 — Print stylesheet preload removed,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-11 — Theme and boot CSS maintenance documented,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-LSHEET-1 — Boot-loader resolves via `l.sheet` fast-path on cached stylesheet load,main,,,2,,
+fouc-prevention,`<head>` and body structure in `__root.tsx`,main,,,1,,
+fouc-prevention,Print stylesheet preload,main,removed,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Performance,main,,,2,,2026-04-19-dark-greens-theme
+fouc-prevention,Security,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Reliability,main,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,Operability,main,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,FR-4 — CSS stylesheet preloaded,2026-04-19-fix-themed-boot-loader-css-gate,,,2,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,`<head>` structure in `__root.tsx`,2026-04-18-fix-fouc-theme-flash,,,1,,2026-04-18-fix-fouc-theme-flash
+fouc-prevention,Head structure in `__root.tsx`,2026-04-19-fix-themed-boot-loader-css-gate,,,1,,2026-04-19-fix-themed-boot-loader-css-gate
+fouc-prevention,No flash of unstyled content on dark-greens load,2026-04-19-dark-greens-theme,,,2,,2026-04-19-dark-greens-theme
+fouc-prevention,criticalCss covers all four themes,2026-04-19-dark-greens-theme,,,1,,2026-04-19-dark-greens-theme
+foundation,Transactional Email Service,main,,,2,,2026-04-16-mailtrap-email-foundation
+foundation,BetterAuth Email Hooks,main,,,2,,2026-04-16-mailtrap-email-foundation
+foundation,Security,main,,,1,,2026-04-16-mailtrap-email-foundation
+foundation,Performance,main,,,1,,2026-04-16-mailtrap-email-foundation
+foundation,Reliability,main,,,1,,2026-04-16-mailtrap-email-foundation
+github-actions-maintenance,All GitHub Actions pins use Node-22+ compatible versions,main,,,4,,2026-03-11-update-github-actions-versions
+github-actions-maintenance,CI passes after action version updates,main,,,1,,2026-03-11-update-github-actions-versions
+github-actions-maintenance,CI uploads E2E coverage to Codacy as partial reports,main,,,3,,2026-03-25-e2e-coverage-reporting
+github-actions-maintenance,resolve-outdated-comments workflow uses a current checkout action,main,,,1,,2026-03-11-update-github-actions-versions
+header,Header user link navigates to the consolidated account page,main,,,2,,2026-08-20-consolidate-account-page
+header-search,Recipe page search input,2026-04-10-header-search-consolidation,removed,,0,,2026-04-10-header-search-consolidation
+header-search,Header search requires form submission,2026-04-10-header-search-consolidation,removed,,0,,2026-04-10-header-search-consolidation
+header-search,Auto-filter on keypress,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Mobile search overlay,2026-04-10-header-search-consolidation,,,3,,2026-04-10-header-search-consolidation
+header-search,Active search indicator (cyan dot),2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Header input syncs from URL,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Desktop header search always visible,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+header-search,Performance,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+header-search,Accessibility,2026-04-10-header-search-consolidation,,,2,,2026-04-10-header-search-consolidation
+header-search,Reliability,2026-04-10-header-search-consolidation,,,1,,2026-04-10-header-search-consolidation
+health-endpoint,Fly.io health check on `/`,2026-05-03-operational-readiness-health-endpoint,removed,,0,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint — healthy response,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint — degraded response,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Health endpoint triggers SSR bundle load,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Fly.io health check path,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Performance,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Security,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+health-endpoint,Reliability,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+home-dashboard-navigation,Usage tiles are non-interactive summary containers,2026-05-24-issue-469-dashboard-usage-tiles-links,removed,,0,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Dashboard usage tiles support full-link navigation,2026-05-24-issue-469-dashboard-usage-tiles-links,,,2,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Dashboard keeps duplicate navigation affordances,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Performance,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Security,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-dashboard-navigation,Reliability,2026-05-24-issue-469-dashboard-usage-tiles-links,,,1,,2026-05-24-issue-469-dashboard-usage-tiles-links
+home-hero-pricing,Single CTA on anonymous home hero,2026-04-29-add-pricing-links,removed,,0,,2026-04-29-add-pricing-links
+home-hero-pricing,"Anonymous home hero shall include ""View Plans and Pricing"" secondary CTA",2026-04-29-add-pricing-links,,,5,,2026-04-29-add-pricing-links
+home-hero-pricing,Home page hero CTA section,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+home-hero-pricing,Accessibility,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+home-hero-pricing,Visual hierarchy,2026-04-29-add-pricing-links,,,1,,2026-04-29-add-pricing-links
+home-page-experience,Authenticated Home Route,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Landing Route Redirect,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Landing Content,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Public Browsing Access,main,,,2,,2026-04-19-revamp-home-page-experience
+home-page-experience,Authenticated Home Route Dashboard Affordances,main,,,2,,
+home-page-experience,Root Route as Universal Feature Dashboard,main,removed,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Anonymous Create CTA on Landing Page,main,removed,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Performance,main,,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Security,main,,,1,,2026-04-19-revamp-home-page-experience
+home-page-experience,Reliability,main,,,1,,2026-04-19-revamp-home-page-experience
+image-upload-field,Image file selection and inline upload,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+image-upload-field,File size validation before upload,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Remove uploaded image,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+image-upload-field,Replace pending upload,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,RecipeForm accepts and submits imageUrl,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Performance,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Security,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+image-upload-field,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload

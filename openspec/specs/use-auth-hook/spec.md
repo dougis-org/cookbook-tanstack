@@ -1,4 +1,10 @@
-## ADDED Requirements
+# use-auth-hook Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: useAuth hook returns canonical auth state
 The system SHALL provide a `useAuth` hook in `src/hooks/useAuth.ts` that wraps `useSession` from Better Auth and returns `{ session, isPending, isLoggedIn, userId }` as the canonical frontend auth state interface.

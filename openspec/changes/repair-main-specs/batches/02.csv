@@ -1,0 +1,106 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+auth-route-guards,Route guard on `/import`,main,,,3,,2026-04-12-auth-route-protection
+auth-route-guards,`beforeLoad` guard on `/recipes/new`,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,`beforeLoad` guard on `/recipes/:recipeId/edit`,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,Session available in router context,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,`requireAuth()` redirect includes reason and from params,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,Legacy `/auth/profile` route redirects authenticated visitors to `/account`,main,,,2,,2026-08-20-consolidate-account-page
+auth-route-guards,Legacy `/account/settings` route redirects authenticated visitors to `/account`,main,,,2,,2026-08-20-consolidate-account-page
+auth-route-guards,Route protection for `/recipes/new` and `/recipes/:id/edit`,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,`server.middleware: [authMiddleware]` on route files,main,removed,,0,,2026-04-12-auth-route-protection
+auth-route-guards,`requireVerifiedAuth()` route guard (email-verification-hard-gate),main,removed,,4,,
+auth-route-guards,`requireVerifiedAuth()` applied to content-creation and tier-change routes,main,removed,,3,,
+auth-route-guards,Security,main,,,2,,2026-04-12-auth-route-protection
+auth-route-guards,Reliability,main,,,1,,2026-04-12-auth-route-protection
+auth-route-guards,TypeScript,main,,,1,,2026-04-12-auth-route-protection
+badge-tokens,Per-category badge token sets defined in base CSS,main,,,2,,2026-04-14-standardize-theme-tokens
+badge-tokens,Dark theme badge overrides for base and text,main,,,2,,2026-04-14-standardize-theme-tokens
+badge-tokens,Badge components use token-based classes,main,,,1,,2026-04-14-standardize-theme-tokens
+badge-tokens,Hardcoded badge color classes with manual dark: variants,main,removed,,0,,2026-04-14-standardize-theme-tokens
+badge-tokens,Reliability,main,,,1,,2026-04-14-standardize-theme-tokens
+badge-tokens,Operability,main,,,1,,2026-04-14-standardize-theme-tokens
+branding,Application Branding,main,,,3,,2026-05-22-refactor-site-title-engagement
+branding,Global Typography,main,,,1,,2026-05-22-refactor-site-title-engagement
+branding,"Generic ""CookBook"" Branding",main,removed,,0,,2026-05-22-refactor-site-title-engagement
+branding,Performance (Font Loading),main,,,1,,2026-05-22-refactor-site-title-engagement
+branding,Operability (Responsive Design),main,,,1,,2026-05-22-refactor-site-title-engagement
+cached-lsheet,FR-LSHEET-1 — Boot-loader resolves via `l.sheet` fast-path on cached stylesheet load,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,2,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+cached-lsheet,Reliability,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,1,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+cached-lsheet,Performance,2026-05-03-e2e-boot-loader-lsheet-fast-path,,,1,,2026-05-03-e2e-boot-loader-lsheet-fast-path
+can-helper,`can()` generic capability helper,main,,,6,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,hook uses `can()` internally,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,Reliability,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+can-helper,Security,main,,,0,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,`CAPABILITY_TIERS` constant,main,,,3,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,named wrapper exports delegate to `can()`,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+capability-map,Reliability,main,,,1,,2026-06-28-refactor-tier-entitlements-capability-map
+ci-build-status-comment,PR build-status comment is deleted when all required jobs succeed,main,,,2,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment is created on first failure,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment is updated in place on repeat failure,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,PR build-status comment failure history is capped at 5 entries,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,Reliability,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-build-status-comment,Operability,main,,,1,,2026-07-16-fix-build-status-comment-dedup
+ci-config,Undocumented 60-second webServer timeout,2026-05-02-fix-e2e-ci-performance-regression,removed,,0,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,h3 override matches npm latest,2026-05-02-fix-e2e-ci-performance-regression,,,2,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,`webServer.timeout` is justified and documented,2026-05-02-fix-e2e-ci-performance-regression,,,2,,2026-05-02-fix-e2e-ci-performance-regression
+ci-config,Operability,2026-05-02-fix-e2e-ci-performance-regression,,,1,,2026-05-02-fix-e2e-ci-performance-regression
+ci-parallelism,Separated CI test suite filters,main,,,2,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,CI Workflow Execution Order,main,,,2,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Sequential execution of E2E and integration suites in a single runner job,main,removed,,0,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Performance (CI Throughput),main,,,1,,2026-05-31-parallel-ci-pipeline
+ci-parallelism,Reliability (Codacy Coverage Sync),main,,,1,,2026-05-31-parallel-ci-pipeline
+ci-warmup,CI warmup step — blocks tests until server is ready,2026-05-03-operational-readiness-health-endpoint,,,2,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,CI warmup step — SSR bundle primed before tests,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Playwright `reuseExistingServer` — always true,2026-05-03-operational-readiness-health-endpoint,,,3,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Performance,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Reliability,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+ci-warmup,Security,2026-05-03-operational-readiness-health-endpoint,,,1,,2026-05-03-operational-readiness-health-endpoint
+collaboration-notifications,Collaboration Invitation In-App Notification,main,,,2,,2026-06-01-collaboration-notifications
+collaboration-notifications,Collaboration Invitation Email Alert,main,,,1,,2026-06-01-collaboration-notifications
+collaboration-notifications,Collaboration Activity Notification,main,,,2,,2026-06-01-collaboration-notifications
+collaboration-notifications,Performance (Unread Count Query),main,,,1,,2026-06-01-collaboration-notifications
+color-system,Light (cool) full token set with shadow tokens,main,,,3,,2026-04-12-light-cool-theme
+color-system,WCAG AA contrast compliance for all token-driven text in light-cool,main,,,5,,2026-04-12-light-cool-theme
+color-system,`--theme-fg-subtle` value in light theme corrected for WCAG compliance,main,,,1,,2026-04-12-light-cool-theme
+color-system,PageLayout gradient produces visual hierarchy in light-cool,main,,,1,,2026-04-12-light-cool-theme
+color-system,Cyan accent in placeholder light theme,main,removed,,0,,2026-04-12-light-cool-theme
+color-system,Accessibility — WCAG AA contrast across all text roles,main,,,1,,2026-04-12-light-cool-theme
+color-system,Reliability — dark theme token values unchanged,main,,,2,,2026-04-12-light-cool-theme
+component-migration,Filter chips use theme tokens in all themes,main,,,3,,
+component-migration,Modals and overlays use theme tokens for all surfaces,main,,,3,,
+component-migration,CookbookCard Private badge uses theme token,main,,,1,,
+component-migration,CookbookRecipeCard and CookbookFields use theme tokens,main,,,1,,
+component-migration,Auth form link colours use theme accent token,main,,,1,,
+component-migration,RecipeDetail and RecipeForm CTA elements use theme tokens,main,,,1,,
+component-migration,ImportDropzone uses theme tokens,main,,,1,,
+component-migration,Header sign-in button uses accessible text,main,,,1,,
+component-migration,Home page hero text uses theme tokens,main,,,1,,
+component-migration,Hardcoded dark colours in non-exempt component files,main,removed,,0,,
+component-migration,Reliability — zero hardcoded dark colours in non-exempt files after migration,main,,,1,,
+component-migration,Accessibility — all interactive elements meet contrast in light-cool,main,,,1,,
+component-migration,Reliability — dark theme unaffected by component migration,main,,,1,,
+component-migration,base.css imported before theme files,main,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,No hardcoded Tailwind color classes remain in migrated component files,main,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,Components render correctly in all three themes after migration,main,,,2,,2026-04-14-standardize-theme-tokens
+component-migration,Manual `dark:` variant classes on status and badge colors,main,removed,,0,,2026-04-14-standardize-theme-tokens
+component-migration,Performance,main,,,1,,2026-04-14-standardize-theme-tokens
+component-migration,Reliability,main,,,1,,2026-04-14-standardize-theme-tokens
+component-migration,Security,main,,,0,,2026-04-14-standardize-theme-tokens
+component-migration,"Hardcoded `bg-slate-900`, `bg-gray-800`, `text-white`, `dark:*` etc. on themed surfaces",theme-system-2026-04-11,removed,,0,,theme-system-2026-04-11
+component-migration,All themed surfaces use `--theme-*` CSS variables,theme-system-2026-04-11,,,2,,theme-system-2026-04-11
+component-migration,Classification badge colours are exempt from token migration,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-migration,`dark:` Tailwind variants are removed from themed components,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-migration,Operability,theme-system-2026-04-11,,,1,,theme-system-2026-04-11
+component-token-migration,Hardcoded dark colours in non-exempt component files,2026-04-12-light-cool-theme,removed,,0,,2026-04-12-light-cool-theme
+component-token-migration,Filter chips use theme tokens in all themes,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+component-token-migration,Modals and overlays use theme tokens for all surfaces,2026-04-12-light-cool-theme,,,3,,2026-04-12-light-cool-theme
+component-token-migration,CookbookCard Private badge uses theme token,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,CookbookRecipeCard and CookbookFields use theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Auth form link colours use theme accent token,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,RecipeDetail and RecipeForm CTA elements use theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,ImportDropzone uses theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Header sign-in button uses accessible text,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Home page hero text uses theme tokens,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Reliability — zero hardcoded dark colours in non-exempt files after migration,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Accessibility — all interactive elements meet contrast in light-cool,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme
+component-token-migration,Reliability — dark theme unaffected by component migration,2026-04-12-light-cool-theme,,,1,,2026-04-12-light-cool-theme

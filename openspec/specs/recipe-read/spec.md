@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-read Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-15-strip-personal-source-name/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Strip personalSourceName from tRPC recipe responses
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Strip personalSourceName from tRPC recipe responses
 
 The system SHALL completely omit/strip `personalSourceName` from any tRPC response returning recipe data unless the authenticated viewer is the owner of the recipe.
 
@@ -23,25 +27,6 @@ The system SHALL completely omit/strip `personalSourceName` from any tRPC respon
 - **Given** the visitor is not authenticated
 - **When** the recipe is returned via tRPC (e.g. `byId`, `list`, or nested in a cookbook)
 - **Then** the `personalSourceName` key is completely absent from the returned object
-
-## MODIFIED Requirements
-
-None
-
-## REMOVED Requirements
-
-None
-
-## Traceability
-
-- Proposal element -> Requirement: Centralized helper to delete `personalSourceName` -> ADDED Strip personalSourceName from tRPC recipe responses
-- Design decision -> Requirement: Decision 1 (Shared Helper) -> ADDED Strip personalSourceName from tRPC recipe responses
-- Design decision -> Requirement: Decision 2 (delete operator) -> ADDED Strip personalSourceName from tRPC recipe responses
-- Requirement -> Task(s): See [tasks.md](../../changes/archive/2026-06-15-strip-personal-source-name/tasks.md)
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED). If a functional scenario already covers a given behavior (e.g., access-control rejection, error handling), cross-reference it here instead of repeating it. Only include NFAC scenarios that express genuinely new, non-functional behaviors (latency budgets, throughput limits, recovery SLOs, audit logging, etc.).
 
 ### Requirement: Performance
 

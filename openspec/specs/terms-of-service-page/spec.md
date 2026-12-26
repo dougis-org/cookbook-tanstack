@@ -1,6 +1,10 @@
-## ADDED Requirements
+# terms-of-service-page Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-08-09-publish-terms-of-service/design.md) document, not a replacement.
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Terms of Service route resolves
 
@@ -64,23 +68,6 @@ The Terms of Service page SHALL use only theme-token colors (no hardcoded hex va
 - **Given** the active theme is `dark`, `dark-greens`, `light-cool`, or `light-warm`
 - **When** a reader views `/terms`
 - **Then** all text and section chrome remain readable with sufficient contrast in each theme
-
-## Traceability
-
-- Proposal element "New `/terms` route" -> Requirement: "Terms of Service route resolves"
-- Proposal element "ToS content covering 8 named topics" -> Requirement: "Terms content covers required topics"
-- Proposal element "RegisterForm.tsx `<a>` to `<Link>` swap" -> Requirement: "Terms of Service route resolves" (scenario: registration link resolves)
-- Design decision 1 (route mirrors `/privacy-policy`) -> Requirement: "Terms of Service route resolves", "Content is organized into collapsible sections"
-- Design decision 3 (cross-link, not restate) -> Requirement: "Terms content covers required topics" (scenario: third-party section cross-references)
-- Design decision 4 (`RegisterForm.tsx` link swap) -> Requirement: "Terms of Service route resolves" (scenario: registration link resolves)
-- Requirement "Terms of Service route resolves" -> Task(s): route creation, RegisterForm link update (see tasks.md)
-- Requirement "Content is organized into collapsible sections" -> Task(s): route creation (SECTIONS array using AccordionItem[])
-- Requirement "Terms content covers required topics" -> Task(s): content drafting/finalization
-- Requirement "Terms page follows the design system" -> Task(s): visual QA across themes
-
-## Non-Functional Acceptance Criteria
-
-> NFAC scenarios below do not duplicate the functional scenarios above.
 
 ### Requirement: Security
 

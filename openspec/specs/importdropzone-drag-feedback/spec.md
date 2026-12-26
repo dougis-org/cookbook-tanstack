@@ -1,4 +1,10 @@
-## ADDED Requirements
+# importdropzone-drag-feedback Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Drop zone uses semantically correct element
 The drop zone SHALL be rendered as a `<div>` with `role="button"` and `tabIndex={0}` rather than a native `<button>` element, so that the element's semantics accurately reflect its purpose as a drag-and-drop target while remaining accessible.
@@ -15,8 +21,6 @@ The drop zone SHALL be rendered as a `<div>` with `role="button"` and `tabIndex=
 - **WHEN** the ImportDropzone component is rendered
 - **THEN** the drop zone element SHALL have `tabIndex={0}`
 
----
-
 ### Requirement: Drop zone activates file picker via keyboard
 The drop zone SHALL open the hidden file input when the user presses Enter or Space while the drop zone is focused, matching the expected keyboard behavior of a `role="button"` element.
 
@@ -32,8 +36,6 @@ The drop zone SHALL open the hidden file input when the user presses Enter or Sp
 - **WHEN** the drop zone is focused and the user presses any key other than Enter or Space
 - **THEN** the hidden file input SHALL NOT be triggered
 
----
-
 ### Requirement: Drop zone shows visual feedback when a file is dragged over it
 The drop zone border SHALL change to `border-cyan-500` when a file is dragged over the zone, giving the user visual confirmation that a drop will be accepted. The border SHALL return to `border-slate-600` when the drag leaves or the drop completes.
 
@@ -48,8 +50,6 @@ The drop zone border SHALL change to `border-cyan-500` when a file is dragged ov
 #### Scenario: Drop completes
 - **WHEN** a file is dropped on the drop zone
 - **THEN** the drop zone border SHALL return to `border-slate-600`
-
----
 
 ### Requirement: Drag-over feedback does not flicker when crossing child elements
 The drag-over visual state SHALL remain stable while the pointer moves between child elements inside the drop zone (e.g., between the heading and the description text), with no intermediate reset or flicker of the border color.

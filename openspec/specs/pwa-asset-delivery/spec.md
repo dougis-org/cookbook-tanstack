@@ -1,10 +1,12 @@
+# pwa-asset-delivery Specification
+
 ## Purpose
 
 Define how the PWA files (service worker, manifest, offline page, icons) are delivered over HTTP by the production Nitro server so browsers install and update them reliably, without authentication or redirects.
 
 This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-12-12-pwa-headers/design.md) document, not a replacement.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Service worker header contract
 
@@ -135,11 +137,3 @@ The system SHALL serve `/sw.js` so that whenever the browser checks for a worker
 - **Given** an updated `/sw.js` deployed
 - **When** a returning client navigates
 - **Then** see functional scenario: Service worker revalidates on every navigation
-
-## Traceability
-
-- Proposal "header contract" -> Requirements: Service worker, Manifest, Offline page, Icon cache policy -> Tasks 2-6
-- Proposal "not intercepted by auth/404/redirect" -> Requirement: PWA paths bypass auth, redirects and 404 handling -> Task 7
-- Proposal "CSP/HTTPS/robots/ads" -> Requirement: Transport and policy posture -> Task 8
-- Proposal "automated test" / Design Decision 2 -> Requirement: Rules are single-sourced -> Tasks 1, 2
-- Proposal "domain migration / unregister path" / Design Decision 4 -> Requirements: Manifest relative scope, Unregister path documented -> Tasks 7, 9

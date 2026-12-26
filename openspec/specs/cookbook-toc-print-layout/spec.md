@@ -1,3 +1,11 @@
+# cookbook-toc-print-layout Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
 ### Requirement: TOC layout is implemented by a shared component used by both the standalone TOC and the full-print routes
 
 The system SHALL implement the TOC recipe list rendering in a single shared
@@ -92,7 +100,7 @@ The system SHALL display the cookbook creator and collaborator list on the print
 - **WHEN** the print page loads for an unauthenticated anonymous visitor on a public collaborative cookbook
 - **THEN** the Table of Contents print footer displays "Created by: [Owner Name]" but the collaborators list is completely hidden
 
-### Requirement: MODIFIED Standalone page background matches the print token family
+### Requirement: Standalone page background matches the print token family
 
 The shared `CookbookStandalonePage` wrapper (used by both `/cookbooks/$id/toc`
 and `/cookbooks/$id/print`) SHALL render its on-screen background using the
@@ -131,4 +139,3 @@ chunk that falls outside the app's boot-loader stylesheet-readiness gate
 - **THEN** the printed page background remains white, as already enforced by the existing `@media print` rule in `src/styles/print.css`, unchanged by this requirement
 
 See [design.md](../../changes/archive/2026-07-11-fix-cookbook-print-toc-code-splitting/design.md) and [tasks.md](../../changes/archive/2026-07-11-fix-cookbook-print-toc-code-splitting/tasks.md) for the change that introduced this requirement.
-

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# nav-visibility Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Hamburger nav hides auth-required items when unauthenticated
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Hamburger nav hides auth-required items when unauthenticated
 
 The system SHALL hide the "New Recipe" and "Import Recipe" navigation links in the hamburger sidebar when the user is not logged in.
 
@@ -26,9 +30,7 @@ The system SHALL hide the "New Recipe" and "Import Recipe" navigation links in t
 - **When** the hamburger menu is opened
 - **Then** "New Recipe" and "Import Recipe" links are not shown (treat pending as unauthenticated for display purposes)
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Header hamburger nav renders auth-aware items
+### Requirement: Header hamburger nav renders auth-aware items
 
 The header sidebar SHALL conditionally render "New Recipe" and "Import Recipe" based on session state, using the existing `useAuth()` hook.
 
@@ -37,19 +39,6 @@ The header sidebar SHALL conditionally render "New Recipe" and "Import Recipe" b
 - **Given** the user was logged out and the hamburger menu was open
 - **When** the user logs in (session becomes available reactively)
 - **Then** the "New Recipe" and "Import Recipe" links appear in the nav without a full page reload
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: "hide New Recipe and Import Recipe in hamburger nav when unauthenticated" → Requirement: ADDED hamburger nav hides auth-required items
-- Proposal: "useAuth() hook for UI rendering" → Requirement: MODIFIED header renders auth-aware items
-- Design Decision 7 (useAuth for reactive UI) → Both requirements in this spec
-- Requirements → Tasks: Task: update Header.tsx nav items to conditionally render based on session
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

@@ -1,8 +1,12 @@
-## ADDED Requirements
+# user-settings Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-17-user-settings-preferences/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Authenticated settings route at `/account/settings`
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Authenticated settings route at `/account/settings`
 
 The system SHALL expose a route at `/account/settings`, guarded by `requireAuth()`, that lets the current user view and edit their stored preferences, starting with `theme`.
 
@@ -18,7 +22,7 @@ The system SHALL expose a route at `/account/settings`, guarded by `requireAuth(
 - **When** a request is made to `/account/settings`
 - **Then** the `requireAuth()` guard redirects the request, identical to the existing behavior on `/account`
 
-### Requirement: ADDED Saving a preference calls Better-Auth's `updateUser` directly
+### Requirement: Saving a preference calls Better-Auth's `updateUser` directly
 
 The system SHALL save preference changes by calling `authClient.updateUser` with the changed field(s); no new tRPC mutation SHALL be introduced for preference writes.
 
@@ -36,7 +40,7 @@ The system SHALL save preference changes by calling `authClient.updateUser` with
 - **Then** an inline error message is shown
 - **And** `'light-warm'` remains the selected value in the form (not silently reverted to the last-saved value)
 
-### Requirement: ADDED Saved preferences reflect immediately without waiting on session cache expiry
+### Requirement: Saved preferences reflect immediately without waiting on session cache expiry
 
 The system SHALL reflect a successfully saved preference in the current session state immediately, without requiring the 5-minute `cookieCache` window to elapse.
 
@@ -46,7 +50,7 @@ The system SHALL reflect a successfully saved preference in the current session 
 - **When** any component reading `useAuth()`/`useSession()` re-renders after the save resolves
 - **Then** `session.user.theme` reflects `'light-warm'`, not the prior value
 
-### Requirement: ADDED Settings page is discoverable from the Account page
+### Requirement: Settings page is discoverable from the Account page
 
 The system SHALL provide a link from `/account` to `/account/settings`.
 
@@ -55,8 +59,6 @@ The system SHALL provide a link from `/account` to `/account/settings`.
 - **Given** a logged-in user viewing `/account`
 - **When** the page renders
 - **Then** a link to `/account/settings` is present
-
-## MODIFIED Requirements
 
 ### Requirement: Preferences are edited within the consolidated `/account` page, not a separate route
 
@@ -136,54 +138,6 @@ session object refreshes in the background before the user saves.
   session re-fetch)
 - **Then** the user's in-progress, unsaved selection remains displayed and
   is not reverted to the value from the refreshed session
-
-## REMOVED Requirements
-
-### Requirement: ADDED Authenticated settings route at `/account/settings`
-
-**Reason**: Superseded by the consolidated `/account` page (see the
-`account-page` capability added in this change). Preferences are now a
-section of `/account`, not a standalone authenticated route.
-
-**Migration**: `/account/settings` becomes a redirect-only route (see the
-`auth-route-guards` capability delta in this change) that sends both logged-
-in and logged-out visitors through the same guard/redirect path as before,
-landing authenticated visitors on `/account` instead of a dedicated settings
-page.
-
-### Requirement: ADDED Settings page is discoverable from the Account page
-
-**Reason**: Superseded by the consolidated page itself — Preferences is now
-always visible as a section of `/account`, so a link from `/account` to
-reach it no longer applies. See `account-page` capability's "No in-page
-link to a separate settings route" requirement.
-
-**Migration**: No user-facing action needed; the `/account/settings` link
-previously rendered inside `AccountPage` is removed outright with no
-replacement.
-
-## Traceability
-
-- Proposal element (new `/account/settings` route) → Requirement: ADDED Authenticated settings route at `/account/settings`
-- Proposal element (Better-Auth-native write path, no new tRPC mutation) → Requirement: ADDED Saving a preference calls Better-Auth's `updateUser` directly
-- Proposal element (session-cache staleness resolved) → Requirement: ADDED Saved preferences reflect immediately without waiting on session cache expiry
-- Design decision 1 (`updateUser` direct call) → Requirement: ADDED Saving a preference calls Better-Auth's `updateUser` directly
-- Design decision 4 (new route, linked from `/account`) → Requirements: ADDED Authenticated settings route, ADDED Settings page is discoverable from the Account page
-- Requirements → Tasks: settings route implementation, settings form implementation, `AccountPage` nav link
-- Proposal "Extract a PreferencesSection ... composed by the consolidated
-  AccountPage" → Requirement: Preferences are edited within the
-  consolidated `/account` page, not a separate route
-- Proposal constraint "preserve `authClient.updateUser` save/error behavior
-  exactly" → Requirements: Saving a preference calls updateUser directly,
-  Save failure shows an explicit error, Saved preferences reflect
-  immediately, An in-progress edit is not overwritten
-- Design decision 1 (`PreferencesSection` owns its own `useAuth()` call and
-  hydration `useEffect`, ported verbatim) → Requirement: An in-progress,
-  unsaved edit is not overwritten by an async session refresh
-- Requirements → Tasks: `PreferencesSection` extraction task, redirect-route
-  task for `/account/settings`
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

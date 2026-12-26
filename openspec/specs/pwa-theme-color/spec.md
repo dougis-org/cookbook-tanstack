@@ -82,16 +82,6 @@ The SSR `theme-color` meta fallback (`#0f172a`) and the init script SHALL NOT ca
 - **When** the page loads and hydrates
 - **Then** no hydration mismatch warning is logged and the meta matches the active theme
 
-## Traceability
-
-- Color map, drift test -> Theme color map mirrors theme backgrounds -> tasks 1, 2
-- Init script -> Meta set before first paint -> task 3
-- ThemeContext/Header paths -> Meta follows every runtime theme change -> tasks 4, 5
-- Hydration -> No hydration mismatch -> task 6
-- Design Decisions 1-5 map to the requirements above in order.
-
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Performance
 
 #### Scenario: No flash of wrong chrome color

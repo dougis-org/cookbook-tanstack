@@ -1,4 +1,10 @@
-## ADDED Requirements
+# recipe-form-persistence Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: LocalStorage Autosave
 The system SHALL automatically persist the current recipe form state to `localStorage` whenever a change is detected, using a 1-2 second debounce.

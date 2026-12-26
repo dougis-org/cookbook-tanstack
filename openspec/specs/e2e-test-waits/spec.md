@@ -1,8 +1,12 @@
-## ADDED Requirements
+# e2e-test-waits Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-10-02-e2e-hydration-wait-migration/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED E2E waits use state-based signals, never `networkidle` or fixed sleeps
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: E2E waits use state-based signals, never `networkidle` or fixed sleeps
 
 The E2E suite under `src/e2e/**` SHALL wait on an explicit, state-based
 readiness signal — the hydration marker (`waitForHydration` /
@@ -47,25 +51,6 @@ or `page.waitForTimeout(...)`.
 - **Then** the test asserts `expect(page.getByText("Saved")).toBeVisible()`
   (with an appropriate timeout covering the debounce plus any mutation
   round-trip) instead of `page.waitForTimeout(...)`
-
-## Traceability
-
-- Proposal element: "Every `page.waitForLoadState("networkidle")` call
-  under `src/e2e/**`" (Scope/What Changes) -> Requirement: ADDED E2E waits
-  use state-based signals
-- Proposal element: "Every `page.waitForTimeout(...)` call under
-  `src/e2e/**`" (Scope/What Changes) -> Requirement: ADDED E2E waits use
-  state-based signals (autosave scenario)
-- Design decision: Decision 1 (classification table) -> Requirement: ADDED
-  E2E waits use state-based signals (all three scenarios)
-- Design decision: Decision 2 (`cookbooks-collaboration.spec.ts` in scope)
-  -> Requirement: ADDED E2E waits use state-based signals (post-navigation
-  and redundant-wait scenarios apply to lines 91 and 132 respectively)
-- Requirement: ADDED E2E waits use state-based signals -> Task(s): see
-  [`tasks.md`](../../changes/archive/2026-10-02-e2e-hydration-wait-migration/tasks.md),
-  one task per file in the design.md classification table
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

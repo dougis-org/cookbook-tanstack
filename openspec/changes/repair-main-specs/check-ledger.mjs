@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks ledger.csv: every main-spec and archived requirement must have a recorded, evidenced outcome.
-// Usage: check-ledger.mjs --base <sha> [--mismatches] | --base <sha> --draft | --self-test
+// Usage: check-ledger.mjs --base <sha> [--mismatches | --batch <NN>] | --base <sha> --draft | --self-test
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -120,7 +120,7 @@ export function replay(root, base) {
 
 export function baseSpecs(root, base) {
   const specs = new Map();
-  for (const [path, text] of blobs(root, base, SPECS)) if (basename(path) === 'spec.md') specs.set(capabilityOf(path), parseSpec(text));
+  for (const [path, text] of blobs(root, base, SPECS)) specs.set(capabilityOf(path), [...(specs.get(capabilityOf(path)) ?? []), ...parseSpec(text)]);
   return specs;
 }
 
@@ -132,6 +132,19 @@ export function treeSpecs(root) {
     if (existsSync(file)) specs.set(name, parseSpec(readFileSync(file, 'utf8')));
   }
   return specs;
+}
+
+// Spec files outside openspec/specs/<capability>/spec.md, which the validator skips.
+export function misplaced(root) {
+  const dir = join(root, SPECS);
+  const files = existsSync(dir) ? readdirSync(dir, { recursive: true }).map((f) => f.replaceAll('\\', '/')) : [];
+  return files.filter((f) => f.endsWith('.md') && !/^[^/]+\/spec\.md$/.test(f)).sort();
+}
+
+// Keeps only the errors a batch owner can fix: its own rows and its own capabilities.
+export function batchErrors(errors, rows) {
+  const own = new Set(rows.map((r) => r.capability));
+  return errors.filter((e) => !e.startsWith('no row: ') && !e.startsWith('misplaced') && (!e.startsWith('no row targets: ') || own.has(e.slice(16).split(' / ')[0])));
 }
 
 export function parseCsv(text) {
@@ -186,7 +199,7 @@ function evidenceExists(root, evidence) {
 }
 
 export function check(root, base, rows, exempt = new Set(['main-spec-validation'])) {
-  const errors = [];
+  const errors = misplaced(root).map((f) => `misplaced spec file: ${f}`);
   const tree = treeSpecs(root);
   const find = (capability, name) => tree.get(capability)?.find((r) => nameKey(r.name) === nameKey(name));
 
@@ -332,6 +345,20 @@ function selfTest() {
     }
     return clean(check(root, base, [row({ evidence: '' })]));
   });
+  run('T19 a misplaced spec file needs rows and must be moved', ({ root, write, commit }) => {
+    write('openspec/specs/cap.md', spec(req('A')));
+    const base = commit();
+    const before = expect(check(root, base, []), /no row: cap \/ A \(main\)/) ?? expect(check(root, base, [row()]), /misplaced spec file: cap\.md/);
+    if (before) return before;
+    rmSync(join(root, 'openspec/specs/cap.md'));
+    write(main, spec(req('A')));
+    return clean(check(root, base, [row()]));
+  });
+  run('T20 a batch reports its own problems and no others', ({ root, write, commit }) => {
+    write(main, spec(req('A'), req('B'))); write('openspec/specs/other/spec.md', spec(req('C')));
+    const errors = batchErrors(check(root, commit(), [row()]), [row()]);
+    return errors.join() === 'no row targets: cap / B' ? null : JSON.stringify(errors);
+  });
   return failed;
 }
 
@@ -341,12 +368,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 if (args.includes('--self-test')) process.exitCode = selfTest() ? 1 : 0;
 else if (args.includes('--base')) {
   const root = git(here, 'rev-parse', '--show-toplevel').trim();
-  const ledger = join(here, 'ledger.csv');
+  const batch = args.includes('--batch') ? option('--batch') : null;
+  const ledger = batch ? join(here, 'batches', `${batch}.csv`) : join(here, 'ledger.csv');
   if (args.includes('--draft')) writeFileSync(ledger, toCsv(draft(root, option('--base'))));
   else {
     const rows = existsSync(ledger) ? parseCsv(readFileSync(ledger, 'utf8')) : [];
     if (args.includes('--mismatches')) rows.filter((r) => r.outcome === 'mismatch').forEach((r) => console.log(`${r.capability} / ${r.requirement}: ${r.evidence}`));
-    const errors = check(root, option('--base'), rows);
+    const all = check(root, option('--base'), rows);
+    const errors = batch ? batchErrors(all, rows) : all;
     errors.forEach((e) => console.log(e));
     console.log(`${rows.length} rows, ${errors.length} errors`);
     process.exitCode = errors.length ? 1 : 0;

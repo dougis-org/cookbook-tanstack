@@ -1,8 +1,12 @@
-## ADDED Requirements
+# library-sharing-foundation Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-09-25-share-my-library-foundation/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED LibraryShare grant storage
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: LibraryShare grant storage
 
 The system SHALL provide a `LibraryShare` collection storing one document per
 (owner, recipient) grant pair, uniquely constrained on that pair, with indexes
@@ -28,7 +32,7 @@ supporting lookup by either party.
 - **When** the document is persisted
 - **Then** `addedAt` is set to the time of creation
 
-### Requirement: ADDED Live owner-eligibility resolution in one query
+### Requirement: Live owner-eligibility resolution in one query
 
 The system SHALL resolve, for each authenticated request, the set of owners currently
 sharing their library with the caller — filtered to owners whose tier is Executive
@@ -81,7 +85,7 @@ caller holds no grants, so the `$lookup` into owner tier data never executes.
   `ctx.sharedOwnerIds`, projecting only the owner id field, whether or not the caller
   holds any grants
 
-### Requirement: ADDED Visibility filter shared-owner clause
+### Requirement: Visibility filter shared-owner clause
 
 The system SHALL extend `visibilityFilter` to accept a set of shared-owner ids and, when
 non-empty, treat documents owned by any of those ids as visible to the caller, subject
@@ -128,7 +132,7 @@ to the same hidden-content exclusion applied to every other visibility clause.
 - **Then** the returned filter restricts results to public, non-hidden,
   non-pending-verification content only
 
-### Requirement: ADDED Owner-eligibility lookup fails closed
+### Requirement: Owner-eligibility lookup fails closed
 
 The system SHALL treat a failure in resolving owner tier eligibility as an empty
 shared-owner set for that request, rather than propagating the failure or granting
@@ -146,49 +150,6 @@ unintended access.
 - **Given** the same failure condition as above
 - **When** the resulting context is used to build a visibility filter
 - **Then** the filter contains no shared-owner clause for that request
-
-## MODIFIED Requirements
-
-No existing requirement is modified by this change in a way that alters observed
-behavior for any current caller; the `visibilityFilter` and context-composition
-requirements from the epic spec (`openspec/changes/share-my-library/specs/library-sharing/spec.md`)
-are extended additively, as described in the ADDED requirements above.
-
-## REMOVED Requirements
-
-No requirements are removed by this change.
-
-## Traceability
-
-- Proposal element "New `LibraryShare` collection" -> Requirement: ADDED LibraryShare
-  grant storage
-- Proposal element "`ctx.sharedOwnerIds` costs one query" -> Requirement: ADDED Live
-  owner-eligibility resolution in one query
-- Proposal element "`visibilityFilter` fourth clause, defaulted parameter" ->
-  Requirement: ADDED Visibility filter shared-owner clause
-- Proposal element "Fail-closed tier lookup" -> Requirement: ADDED Owner-eligibility
-  lookup fails closed
-- Proposal element "Relocate `userLookupStages`" -> covered under NFAC Operability
-  below (regression guard, not a new user-facing requirement)
-- Design Decision 1 (one aggregation) -> Requirement: ADDED Live owner-eligibility
-  resolution in one query
-- Design Decision 3 (grants never deleted) -> Requirement: ADDED Live
-  owner-eligibility resolution in one query (downgrade/re-upgrade scenarios)
-- Design Decision 4 (fail closed) -> Requirement: ADDED Owner-eligibility lookup fails
-  closed
-- Requirement: ADDED LibraryShare grant storage -> Task 1.3 (model)
-- Requirement: ADDED Live owner-eligibility resolution in one query -> Task 1.4
-  (context)
-- Requirement: ADDED Visibility filter shared-owner clause -> Task 1.1
-- Requirement: ADDED Owner-eligibility lookup fails closed -> Task 1.4 (context)
-
-## Non-Functional Acceptance Criteria
-
-> NFAC scenarios below express only genuinely non-functional properties not already
-> covered by the functional scenarios above. The query-count and fail-closed behaviors
-> are already fully specified as functional scenarios under ADDED Live
-> owner-eligibility resolution in one query and ADDED Owner-eligibility lookup fails
-> closed; see those instead of duplicating them here.
 
 ### Requirement: Performance
 

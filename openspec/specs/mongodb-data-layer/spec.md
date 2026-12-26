@@ -1,4 +1,10 @@
-## ADDED Requirements
+# mongodb-data-layer Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: MongoDB connection singleton
 The system SHALL establish a single Mongoose connection to MongoDB using `MONGODB_URI` environment variable, exported from `src/db/index.ts`. The connection SHALL throw an error on startup if `MONGODB_URI` is not set.

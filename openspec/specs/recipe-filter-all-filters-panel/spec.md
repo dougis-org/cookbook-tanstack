@@ -1,12 +1,13 @@
 # recipe-filter-all-filters-panel Specification
 
-> **SUPERSEDED** — This capability was eliminated by the `refactor-filter-display` change (2026-03-20, GH #164). The "More Filters" collapsible panel no longer exists. All taxonomy filters (Meal, Course, Preparation) are now inline multi-select dropdowns. See `recipe-filter-unified-dropdowns` spec for the current design.
-
 ## Purpose
+
 ~~TBD - created by archiving change filter-ux-improvements. Update Purpose after archive.~~
 
 This spec describes a design that was implemented and subsequently replaced. It is retained for historical reference only.
+
 ## Requirements
+
 ### Requirement: Provide expandable "More Filters" panel for comprehensive filtering
 The system SHALL display an expandable "More Filters" panel that mirrors the taxonomy chip layout from the recipe edit form, allowing users to set any combination of filters in a single, organized view. All filters applied in Row 1 or Row 2 SHALL be reflected (highlighted/selected) in the "More Filters" panel.
 
@@ -103,4 +104,3 @@ The system SHALL render the More Filters panel responsively, expanding responsib
 #### Scenario: More Filters panel layout optimizes for larger screens
 - **WHEN** a user opens the More Filters panel on a desktop or tablet (≥ 640px width)
 - **THEN** the panel displays in a multi-column layout similar to RecipeForm.tsx, with sections arranged for efficient scanning
-

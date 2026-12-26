@@ -1,6 +1,10 @@
-## Requirements
+# library-sharing-router Specification
 
-This document is additive to the [`design.md`](../../changes/archive/2026-09-30-share-my-library-sharing-router/design.md) document, not a replacement.
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Granting library access
 
@@ -127,8 +131,6 @@ Executive Chef.
 - **And** Recipient calls `sharing.mySharedLibraries`
 - **Then** both responses include the grant again
 - **And** no new `LibraryShare` document was created to make this happen
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

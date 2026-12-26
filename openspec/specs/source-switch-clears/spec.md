@@ -1,8 +1,12 @@
-## ADDED Requirements
+# source-switch-clears Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-05-personal-source-privacy-e2e/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED E2E coverage — server normalization clears personalSourceName on source switch
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: E2E coverage — server normalization clears personalSourceName on source switch
 
 The system SHALL verify that when a recipe owner saves the recipe with a non-Personal source, the server nulls `personalSourceName`, and a subsequent edit that re-selects Personal shows an empty name field.
 
@@ -12,23 +16,6 @@ The system SHALL verify that when a recipe owner saves the recipe with a non-Per
 - **When** User A opens the edit form, clears the source (clicks the X button in #sourceId), selects any other source, and saves the recipe
 - **And** User A opens the edit form again, clears that source, and selects Personal
 - **Then** The Personal Name input (`getByLabel("Personal Name")`) has an empty value
-
-## MODIFIED Requirements
-
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "Source switch clears" → Requirement "server normalization clears personalSourceName"
-- Design Decision 4 (X button selector `page.locator('#sourceId').getByRole('button')`) → scenario interaction steps
-- Design Decision 2 (waitForResponse timing) → source selection steps
-- Requirement → Task: write source-switch-clears test
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

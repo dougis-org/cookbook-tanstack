@@ -1,0 +1,106 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+conditional-image-display,CardImage component renders only when src is truthy,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,RecipeCard uses CardImage for conditional image display,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,RecipeDetail uses CardImage for conditional image display,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,CookbookCard image header hidden when no image; BookOpen icon inline with title,main,,,3,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,CategoryCard renders no image area,main,,,1,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,Cookbook recipe row thumbnail hidden when no image,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-image-display,Cookbook recipe picker thumbnail hidden when no image,main,,,2,,2026-03-23-suppress-blank-image-areas
+conditional-recipe-image,RecipeCard image container hidden when no image,main,,,2,,2026-03-18-suppress-empty-image-space
+conditional-recipe-image,RecipeDetail image section hidden when no image,main,,,2,,2026-03-18-suppress-empty-image-space
+confirm-dialog,Confirmation modal component,main,,,6,,2026-03-27-unsaved-changes-guard-2026-03-26
+cookbook-auth-gating,New Cookbook button hidden from unauthenticated users,main,,,2,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Empty-state create button hidden from unauthenticated users,main,,,2,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Create form inaccessible to unauthenticated users,main,,,1,,2026-03-24-hide-new-cookbook-button-unauthenticated
+cookbook-auth-gating,Chapter mutations are owner-only,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Chapter data model,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Create chapter,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Rename chapter,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Delete chapter,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Reorder chapters,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Add recipe with chapter assignment,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Reorder recipes across chapters,main,,,4,,2026-04-04-fix-empty-chapter-drag-drop
+cookbook-chapters,Cookbook list shows chapter count,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Cookbook detail header shows chapter count and management buttons,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,Expanded recipe list with chapter headers,main,,,4,,2026-03-25-cookbook-chapters
+cookbook-chapters,Collapsed (chapter-sort) mode,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Add Recipe modal chapter picker,main,,,2,,2026-03-25-cookbook-chapters
+cookbook-chapters,TOC renders chapter sections,main,,,3,,2026-03-25-cookbook-chapters
+cookbook-chapters,Build chapters by category,main,,,9,,2026-07-11-build-chapters-by-category
+cookbook-chapters,"Cookbook detail header ""Build Chapters by Category"" action",main,,,6,,2026-07-11-build-chapters-by-category
+cookbook-chapters,Title sort normalization,main,,,5,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Sort entire cookbook by recipe title,main,,,6,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Sort single chapter by recipe title,main,,,5,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Performance,2026-07-13-sort-cookbook-recipes-by-title,,,1,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Security,2026-07-13-sort-cookbook-recipes-by-title,,,0,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-chapters,Reliability,2026-07-13-sort-cookbook-recipes-by-title,,,1,,2026-07-13-sort-cookbook-recipes-by-title
+cookbook-collaboration,Collaborator model,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collabCookbookIds to Context,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,visibilityFilter accepts collabCookbookIds,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,reconcileCollaborationOnDowngrade,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.addCollaborator procedure,2026-05-18-collaborative-cookbooks,,,4,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.removeCollaborator procedure,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.myCollaborations procedure,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collaboratorCount to cookbooks.list,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,collaborators array to cookbooks.byId,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,users.search procedure,2026-05-18-collaborative-cookbooks,,,4,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,"""Invited by"" display in collaborators panel",2026-05-18-collaborative-cookbooks,,,1,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,cookbooks.byId to include accessLevel derivation hint,2026-05-18-collaborative-cookbooks,,,3,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,Reliability,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaboration,Operability,2026-05-18-collaborative-cookbooks,,,2,,2026-05-18-collaborative-cookbooks
+cookbook-collaborator-onboarding,Collaborator Onboarding State Tracking,main,,,2,,
+cookbook-collaborator-onboarding,Welcome Onboarding Dialog,main,,,2,,
+cookbook-collaborator-onboarding,Cookbook Fetching Query (`cookbooks.byId`),main,,,1,,
+cookbook-collaborator-onboarding,Performance,main,,,1,,
+cookbook-collaborator-onboarding,Security,main,,,1,,
+cookbook-collaborator-onboarding,Reliability,main,,,1,,
+cookbook-detail-owner-gating,Owner-only header controls hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-detail-owner-gating,Owner-only Add Recipe control hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-detail-owner-gating,Recipe row owner controls hidden from non-owners,main,,,3,,2026-03-24-cookbook-detail-owner-controls-2026-03-23
+cookbook-page-map,buildPageMap computes recipeId-to-pageNumber mapping from ordered recipe list,main,,,4,,
+cookbook-page-map,"buildPageMap is reusable across TOC, index, and print consumers",main,,,1,,
+cookbook-page-map,"Display ordering is shared across TOC, print, and index consumers",main,,,2,,
+cookbook-print-auto-trigger,Print route auto-triggers the browser print dialog,main,,,4,,2026-04-02-auto-trigger-cookbook-print
+cookbook-print-e2e-validation,valid private cookbook print fixture,main,,,2,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,private cookbook print-route validation,main,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,lower-tier UI fixture may create private cookbook,main,removed,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Performance,main,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Security,main,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Reliability,main,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-e2e-validation,Operability,main,,,1,,2026-04-23-fix-public-only-creation-e2e-validation
+cookbook-print-toc-e2e-coverage,E2E coverage for cookbook print TOC ordering,main,,,3,,2026-07-06-fix-toc-e2e-doubled-numbers
+cookbook-print-view,Print route is accessible at a stable URL,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Unauthenticated users can access public cookbook print routes,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Each recipe renders as full content on its own page,2026-03-25-cookbook-print-view,,,4,,2026-03-25-cookbook-print-view
+cookbook-print-view,ServingSizeAdjuster is hidden on the print route,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Screen-only chrome is hidden when printing,2026-03-25-cookbook-print-view,,,2,,2026-03-25-cookbook-print-view
+cookbook-print-view,Cookbook detail Print button navigates to print route,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Data is fetched via a single tRPC call,2026-03-25-cookbook-print-view,,,1,,2026-03-25-cookbook-print-view
+cookbook-print-view,Reliability,2026-07-15-remove-print-parchment-wrapper,,,1,,2026-07-15-remove-print-parchment-wrapper
+cookbook-recipe-grid,Responsive card grid layout,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Card anatomy — image and metadata,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Card anatomy — index number,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Owner drag handle on card,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Owner remove button on card,main,,,2,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Drag-and-drop reordering works in grid layout,main,,,3,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,DragOverlay renders recipe card,main,,,1,,cookbook-recipe-grid-layout
+cookbook-recipe-grid,Empty chapter drop zone is full-width,main,,,2,,cookbook-recipe-grid-layout
+cookbook-toc-print-layout,TOC layout is implemented by a shared component used by both the standalone TOC and the full-print routes,main,,,4,,2026-04-06-toc-display-two-column
+cookbook-toc-print-layout,TOC entry displays cookbook position reference,main,,,4,,
+cookbook-toc-print-layout,Prep and cook time is hidden in print TOC,main,,,2,,2026-04-05-cookbook-alpha-index
+cookbook-toc-print-layout,Cookbook Print Credits Footer,main,,,2,,
+cookbook-toc-print-layout,Standalone page background matches the print token family,main,,,5,,2026-07-11-fix-cookbook-print-toc-code-splitting
+cookbook-toc-print-layout,TOC recipe list renders in 2 columns when printed,2026-03-26-toc-print-2col-2026-03-26,,,3,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Recipe entries do not split across column breaks when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Chapter headings do not orphan when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Print container is wider than screen container,2026-03-26-toc-print-2col-2026-03-26,,,2,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,Recipe titles wrap within their column when printed,2026-03-26-toc-print-2col-2026-03-26,,,1,,2026-03-26-toc-print-2col-2026-03-26
+cookbook-toc-print-layout,TOC entry displays estimated print page number,2026-04-05-cookbook-alpha-index,,,4,,2026-04-05-cookbook-alpha-index
+cookbook-toc-print-layout,Reliability,2026-07-11-fix-cookbook-print-toc-code-splitting,,,1,,2026-07-11-fix-cookbook-print-toc-code-splitting
+cookbook-toc-print-layout,Performance,2026-07-11-fix-cookbook-print-toc-code-splitting,,,1,,2026-07-11-fix-cookbook-print-toc-code-splitting
+cookbooks,cookbook creation visibility enforcement,main,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks,cookbook update visibility enforcement,main,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks,Security,main,,,1,,2026-04-21-enforce-public-only-creation
+cookbooks-create-limit,Cookbook creation limit enforced by tier,main,,,5,,2026-04-22-enforce-tier-content-limits
+cookbooks-create-limit,`cookbooks.create` response shape,main,,,1,,2026-04-22-enforce-tier-content-limits
+cookbooks-create-limit,Security,main,,,1,,2026-04-22-enforce-tier-content-limits

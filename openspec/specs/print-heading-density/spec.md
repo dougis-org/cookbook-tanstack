@@ -1,8 +1,12 @@
-## ADDED Requirements
+# print-heading-density Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED print-facing headings use shared density tiers
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: print-facing headings use shared density tiers
 
 The system SHALL apply a shared print-heading density pattern to print-facing recipe and cookbook components so that printed output uses less vertical space while preserving readable hierarchy.
 
@@ -20,7 +24,7 @@ The system SHALL apply a shared print-heading density pattern to print-facing re
 - **Then** those headings use the shared print-heading pattern with level-appropriate density tiers
 - **And** major headings remain visually distinct from subordinate headings in print
 
-### Requirement: ADDED print heading density remains print-only
+### Requirement: print heading density remains print-only
 
 The system SHALL scope heading density changes to print behavior and SHALL NOT alter screen typography or introduce new content sections.
 
@@ -36,9 +40,7 @@ The system SHALL scope heading density changes to print behavior and SHALL NOT a
 - **When** the recipe is rendered for screen or print
 - **Then** the notes content remains body text rather than a newly introduced Notes heading
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED cookbook print surfaces favor page-efficient heading rhythm
+### Requirement: cookbook print surfaces favor page-efficient heading rhythm
 
 The system SHALL render print-facing cookbook and recipe headings with a denser vertical rhythm than the current screen-oriented defaults, while avoiding cramped printed output.
 
@@ -54,30 +56,6 @@ The system SHALL render print-facing cookbook and recipe headings with a denser 
 - **Given** unrelated application pages also render heading elements
 - **When** the print-heading density change is implemented
 - **Then** those unrelated pages are not affected through a global `h1`-`h6` print reset
-
-## REMOVED Requirements
-
-### Requirement: REMOVED print-facing headings inherit unmodified screen spacing
-
-Reason for removal: Print-facing headings should no longer rely on unmodified screen-first spacing and sizing because that wastes page space in printed output.
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - Shared print-heading density approach -> `ADDED print-facing headings use shared density tiers`
-  - Keep changes print-only and avoid new sections -> `ADDED print heading density remains print-only`
-  - Improve page-space efficiency without feeling cramped -> `MODIFIED cookbook print surfaces favor page-efficient heading rhythm`
-- Design decision -> Requirement:
-  - Decision 1 -> `ADDED print-facing headings use shared density tiers`
-  - Decision 2 -> `ADDED print-facing headings use shared density tiers`, `MODIFIED cookbook print surfaces favor page-efficient heading rhythm`
-  - Decision 3 -> `MODIFIED cookbook print surfaces favor page-efficient heading rhythm`
-  - Decision 4 -> all requirements in this spec via class-based verification
-- Requirement -> Task(s):
-  - `ADDED print-facing headings use shared density tiers` -> Task 2, Task 3, Task 4
-  - `ADDED print heading density remains print-only` -> Task 2, Task 3, Task 4
-  - `MODIFIED cookbook print surfaces favor page-efficient heading rhythm` -> Task 2, Task 3, Task 5
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

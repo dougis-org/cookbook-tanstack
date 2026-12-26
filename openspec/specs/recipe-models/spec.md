@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-models Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-14-add-personal-source-name/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Recipe Personal Source Name
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Recipe Personal Source Name
 
 The system SHALL allow saving and retrieving an optional `personalSourceName` string for a Recipe, bounded to 80 characters.
 
@@ -23,24 +27,6 @@ The system SHALL allow saving and retrieving an optional `personalSourceName` st
 - **Given** a new or existing recipe being saved
 - **When** the payload includes an empty string for `personalSourceName`
 - **Then** the recipe is saved successfully without raising a validation error, and the empty string is semantically equivalent to "no name"
-
-## MODIFIED Requirements
-
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element -> Requirement: Add `personalSourceName` -> Requirement: ADDED Recipe Personal Source Name
-- Design decision -> Requirement: Decision 1 & 2 -> Requirement: ADDED Recipe Personal Source Name
-- Requirement -> Task(s): ADDED Recipe Personal Source Name -> (See Tasks 1-5)
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED). If a functional scenario already covers a given behavior (e.g., access-control rejection, error handling), cross-reference it here instead of repeating it. Only include NFAC scenarios that express genuinely new, non-functional behaviors (latency budgets, throughput limits, recovery SLOs, audit logging, etc.).
 
 ### Requirement: Performance
 

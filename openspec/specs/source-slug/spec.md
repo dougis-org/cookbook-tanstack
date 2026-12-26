@@ -1,8 +1,12 @@
-## ADDED Requirements
+# source-slug Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-14-source-slug-backfill/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Source slug field on schema
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Source slug field on schema
 
 The system SHALL include a `slug` field on every `Source` document — a unique, indexed, kebab-cased string derived from the source's `name`.
 
@@ -30,7 +34,7 @@ The system SHALL include a `slug` field on every `Source` document — a unique,
 - **When** the collection indexes are inspected
 - **Then** an index exists on the `slug` field
 
-### Requirement: ADDED Idempotent backfill of existing Source slugs
+### Requirement: Idempotent backfill of existing Source slugs
 
 The system SHALL provide a `backfillSourceSlugs()` function that derives a slug from each Source's `name` using the established `slugify()` function, and skips documents that already have a slug.
 
@@ -58,7 +62,7 @@ The system SHALL provide a `backfillSourceSlugs()` function that derives a slug 
 - **When** `backfillSourceSlugs()` is executed
 - **Then** the function logs a warning that zero documents were updated (not a silent no-op)
 
-### Requirement: ADDED Source seed wired into standard seed entrypoint
+### Requirement: Source seed wired into standard seed entrypoint
 
 The system SHALL call `backfillSourceSlugs()` from `src/db/seeds/index.ts` so it runs as part of `npm run db:seed`.
 
@@ -67,29 +71,6 @@ The system SHALL call `backfillSourceSlugs()` from `src/db/seeds/index.ts` so it
 - **Given** the standard seed command `npm run db:seed`
 - **When** the command runs against a database with un-slugged Source documents
 - **Then** all Source documents receive their slug and the command exits successfully
-
-## MODIFIED Requirements
-
-None. This change is purely additive to the Source model.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element "Add slug to ISource and sourceSchema" -> Requirement: Source slug field on schema
-- Proposal element "Backfill existing 150 prod documents" -> Requirement: Idempotent backfill of existing Source slugs
-- Proposal element "Wire into db:seed" -> Requirement: Source seed wired into standard seed entrypoint
-- Design Decision 1 (reuse slugify) -> Requirement: Idempotent backfill — backfill spec scenarios
-- Design Decision 2 (deploy order) -> Requirement: Source slug field — required constraint scenario
-- Design Decision 3 (seeds location) -> Requirement: Source seed wired into standard seed entrypoint
-- Design Decision 4 (skip-if-present) -> Requirement: Idempotent backfill — idempotency scenario
-- Requirement "Source slug field on schema" -> Task: Update source.ts model
-- Requirement "Idempotent backfill" -> Task: Create src/db/seeds/sources.ts
-- Requirement "Source seed wired into entrypoint" -> Task: Update src/db/seeds/index.ts
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

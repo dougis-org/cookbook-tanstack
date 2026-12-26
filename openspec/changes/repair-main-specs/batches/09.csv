@@ -1,0 +1,107 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+private-notes-visual-integration,PrivateRecipeNotes matches the recipe card's width,main,,,3,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,PrivateRecipeNotes renders as a visual continuation of the recipe card,main,,,3,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Visual integration holds across all supported themes,main,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Performance,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Security,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-notes-visual-integration,Reliability,2026-08-08-stitch-private-notes-into-recipe-card,,,1,,2026-08-08-stitch-private-notes-into-recipe-card
+private-recipe-notes-component,PrivateRecipeNotes component — empty state,main,,,2,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — read mode with note,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — edit mode,main,,,4,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — save success,main,,,2,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — save failure,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — cancel,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes component — tier gating,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Recipe detail page layout,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,PrivateRecipeNotes buttons are non-submitting,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+private-recipe-notes-component,PrivateRecipeNotes supports an embedded variant,main,,,3,,2026-10-25-add-private-notes-to-recipe-edit
+private-recipe-notes-component,Performance,main,,,0,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Security,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-component,Reliability,main,,,1,,2026-07-01-private-recipe-notes-component
+private-recipe-notes-router,`privateRecipeNotes.get` procedure,main,,,6,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes.upsert` procedure,main,,,7,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes.delete` procedure,main,,,3,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,`privateRecipeNotes` registered on `appRouter`,main,,,1,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,Security,main,,,0,,2026-06-27-private-recipe-notes-router
+private-recipe-notes-router,Reliability,main,,,1,,2026-06-27-private-recipe-notes-router
+pwa-asset-delivery,Service worker header contract,main,,,3,,2026-12-12-pwa-headers
+pwa-asset-delivery,Manifest header contract,main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Offline page header contract,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Icon cache policy,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,"PWA paths bypass auth, redirects and 404 handling",main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Transport and policy posture,main,,,2,,2026-12-12-pwa-headers
+pwa-asset-delivery,Rules are single-sourced and unit-testable,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Old-host worker unregister path is documented,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,PWA assets are public and leak no session state,main,,,1,,2026-12-12-pwa-headers
+pwa-asset-delivery,Updated worker is never pinned by caching,main,,,1,,2026-12-12-pwa-headers
+pwa-documentation,PWA documentation content,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-documentation,Documentation links,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-documentation,Markdown quality,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,PWA e2e spec coverage,main,,,5,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Service worker isolation in the general suite,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Optional Lighthouse installability check,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Manual device verification and kill switch,main,,,2,,2026-12-12-pwa-e2e-docs
+pwa-e2e-verification,Offline test reliability,main,,,1,,2026-12-12-pwa-e2e-docs
+pwa-install-metadata,Manifest and icon links in the head,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Platform meta tags,main,,,2,,2026-12-11-pwa-head
+pwa-install-metadata,Viewport with safe-area opt-in,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Safe-area insets respected,main,,,2,,2026-12-11-pwa-head
+pwa-install-metadata,Standalone navigation always offers a way back,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Print output unchanged,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Existing boot behavior preserved,main,,,1,,2026-12-11-pwa-head
+pwa-install-metadata,Reliability,main,,,1,,2026-12-11-pwa-head
+pwa-offline-fallback,Branded self-contained offline page,main,,,2,,2026-12-11-pwa-sw
+pwa-offline-fallback,Theme-aware colors,main,,,2,,2026-12-11-pwa-sw
+pwa-offline-fallback,Performance,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Install precaches only the offline shell,main,,,2,,2026-12-11-pwa-sw
+pwa-service-worker,Activate removes stale caches,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Navigation-only network-first handling,main,,,3,,2026-12-11-pwa-sw
+pwa-service-worker,Everything else falls through untouched,main,,,2,,2026-12-11-pwa-sw
+pwa-service-worker,Security,main,,,1,,2026-12-11-pwa-sw
+pwa-service-worker,Reliability,main,,,1,,2026-12-11-pwa-sw
+pwa-sw-registration,Gated registration,main,,,4,,2026-12-11-pwa-sw
+pwa-sw-registration,Non-blocking and failure tolerant,main,,,2,,2026-12-11-pwa-sw
+pwa-theme-color,Theme color map mirrors theme backgrounds,main,,,2,,2026-12-11-pwa-themecolor
+pwa-theme-color,Meta set before first paint,main,,,4,,2026-12-11-pwa-themecolor
+pwa-theme-color,Meta follows every runtime theme change,main,,,3,,2026-12-11-pwa-themecolor
+pwa-theme-color,No hydration mismatch,main,,,1,,2026-12-11-pwa-themecolor
+pwa-theme-color,Performance,main,,,1,,2026-12-11-pwa-themecolor
+pwa-theme-color,Security,main,,,1,,2026-12-11-pwa-themecolor
+pwa-web-manifest,Manifest identity and display,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Origin-relative URLs,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Theme colors,main,,,1,,2026-12-11-pwa-manifest
+pwa-web-manifest,Icon entries,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Manifest is served,main,,,2,,2026-12-11-pwa-manifest
+pwa-web-manifest,Reliability,main,,,1,,2026-12-11-pwa-manifest
+rate-limiter,RateLimiter class,2026-05-15-url-recipe-import,,,5,,2026-05-15-url-recipe-import
+rate-limiter,urlImportRateLimiter singleton,2026-05-15-url-recipe-import,,,1,,2026-05-15-url-recipe-import
+recipe-delete-cascade,R1 — Cascade on Delete,2026-03-24-soft-delete-recipes-2026-03-24,,,3,,2026-03-24-soft-delete-recipes-2026-03-24
+recipe-detail-blank-line-sections,Blank lines in ingredient text render as visual spacers,main,,,4,,2026-03-26-preserve-blank-lines
+recipe-detail-blank-line-sections,Blank lines in instructions text render as visual spacers with no step number,main,,,4,,2026-03-26-preserve-blank-lines
+recipe-detail-blank-line-sections,Serving size scaling is unaffected by blank-line entries,main,,,1,,2026-03-26-preserve-blank-lines
+recipe-detail-notes-placement,Notes render as a labeled section,main,,,2,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Recipe detail section order includes notes after instructions,main,,,2,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Notes render as unlabeled introductory text above recipe metadata,main,removed,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Performance,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Security,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-detail-notes-placement,Reliability,main,,,1,,2026-04-08-move-recipe-notes-after-instructions
+recipe-edit-private-notes,Edit screen private notes panel,main,,,3,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Create-mode hint,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Tier nudges on edit screen,main,,,2,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Move to Private Notes,main,,,6,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Performance,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Security,main,,,0,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Reliability,main,,,0,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-edit-private-notes,Usability / Theming,main,,,1,,2026-10-25-add-private-notes-to-recipe-edit
+recipe-export,Export button is visible on the recipe detail page,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-export,Clicking Export downloads the recipe as a JSON file,2026-03-11-m08-additional-features,,,3,,2026-03-11-m08-additional-features
+recipe-export,Export file is correctly formatted JSON,2026-03-11-m08-additional-features,,,1,,2026-03-11-m08-additional-features
+recipe-filter-all-filters-panel,"Provide expandable ""More Filters"" panel for comprehensive filtering",main,,,14,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel layout is configurable,main,,,2,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel manages state consistently with Row 1 and Row 2,main,,,3,,2026-03-20-filter-ux-improvements
+recipe-filter-all-filters-panel,More Filters panel supports mobile-first responsive design,main,,,2,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Display advanced filters in Row 2,2026-03-20-filter-ux-improvements,,,7,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,URL params for Row 2 filters use array form,2026-03-20-multi-select-filter-dropdowns,,,3,,2026-03-20-multi-select-filter-dropdowns
+recipe-filter-layer-ui,Active filter badges show one badge per selected category or source,2026-03-20-multi-select-filter-dropdowns,,,3,,2026-03-20-multi-select-filter-dropdowns
+recipe-filter-layer-ui,Filter layout is configurable,2026-03-20-filter-ux-improvements,,,4,,2026-03-20-filter-ux-improvements
+recipe-filter-layer-ui,Display servings range inputs in Row 2,2026-03-20-filter-ux-improvements,,,3,,2026-03-20-filter-ux-improvements

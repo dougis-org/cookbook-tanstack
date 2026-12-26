@@ -1,4 +1,10 @@
-## ADDED Requirements
+# related-recipes-section Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Related recipes section appears on recipe detail page
 The system SHALL render a "Related Recipes" section at the bottom of the recipe detail page when the current recipe has a `classificationId` set and at least one other recipe shares that classification (subject to visibility rules).

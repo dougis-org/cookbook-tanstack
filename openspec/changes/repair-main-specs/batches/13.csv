@@ -1,0 +1,104 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+tier-entitlements,EntitlementTier type,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,TIER_LIMITS constant,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,getRecipeLimit helper,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,getCookbookLimit helper,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,showUserAds helper,main,,,3,,2026-04-21-tier-entitlements
+tier-entitlements,canCreatePrivate helper,main,,,3,,2026-04-21-tier-entitlements
+tier-entitlements,canImport helper,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,canUsePrivateRecipeNotes helper,main,,,5,,
+tier-entitlements,ad-policy exports,main,,,2,,2026-04-21-tier-entitlements
+tier-entitlements,inline tier check in ad-policy.ts,main,removed,,0,,2026-04-21-tier-entitlements
+tier-entitlements,Reliability,main,,,1,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Operability,main,,,1,,2026-04-21-tier-entitlements
+tier-entitlements,Performance (canUsePrivateRecipeNotes),main,,,1,,
+tier-entitlements,Security (canUsePrivateRecipeNotes),main,,,0,,
+tier-entitlements,Reliability (canUsePrivateRecipeNotes),main,,,1,,
+tier-entitlements,canUsePrivateRecipeNotes entitlement helper,2026-06-26-add-private-recipe-notes-entitlement,,,5,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Performance,2026-06-26-add-private-recipe-notes-entitlement,,,1,,2026-06-26-add-private-recipe-notes-entitlement
+tier-entitlements,Security,2026-06-26-add-private-recipe-notes-entitlement,,,0,,2026-06-26-add-private-recipe-notes-entitlement
+tier-wall-component,TierWall component — inline display,main,,,3,,2026-04-29-tier-wall-ux
+tier-wall-component,TierWall component — modal display,main,,,3,,2026-04-29-tier-wall-ux
+tier-wall-component,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+tier-wall-component,Security,main,,,1,,2026-04-29-tier-wall-ux
+tierwall-link,TierWall renders a link to /pricing in inline display mode,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+tierwall-link,Accessibility,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+trpc-procedures,"tierProcedure(tier) enforces ""at least this tier"" server-side",main,,,4,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,adminProcedure stub,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,UserDocument interface in users.ts,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,Security,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-procedures,Reliability,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+trpc-request-context,"Collaboration cookbook ID resolution is scoped, memoized, and fails loud",main,,,3,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Performance,main,,,1,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Security,main,,,0,,2026-09-26-scope-collab-cookbook-lookup
+trpc-request-context,Reliability,main,,,1,,2026-09-26-scope-collab-cookbook-lookup
+trusted-origins,Env-driven trusted origins for Better Auth,2026-04-19-domain-redirect-and-trusted-origins,,,3,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Better Auth configuration,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Security,2026-04-19-domain-redirect-and-trusted-origins,,,2,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Operability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+trusted-origins,Reliability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
+ui-accordion,Shared Accordion component,main,,,2,,2026-07-19-privacy-policy-page
+ui-accordion,Accordion uses accessible disclosure semantics,main,,,1,,2026-07-19-privacy-policy-page
+ui-accordion,Accordion follows the design system,main,,,1,,2026-07-19-privacy-policy-page
+unsaved-changes-guard,Block in-app navigation when form is dirty,main,,,6,,2026-04-02-recipe-form-persistence
+unsaved-changes-guard,Block tab close / refresh when form is dirty,main,,,3,,2026-04-02-recipe-form-persistence
+unsaved-changes-guard,Dirty state correctly detects RHF field changes,main,,,2,,2026-03-27-unsaved-changes-guard-2026-03-26
+unsaved-changes-guard,Dirty state correctly detects external taxonomy and source changes,main,,,3,,2026-03-27-unsaved-changes-guard-2026-03-26
+unsaved-changes-guard,Cancel navigates back via history,main,,,2,,2026-03-27-unsaved-changes-guard-2026-03-26
+upgrade-compatibility,Pinned older TanStack versions,2026-05-01-upgrade-tanstack-packages,removed,,0,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Package version upgrade to latest coherent TanStack set,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Route tree regenerated after upgrade,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,E2E test failure root cause documented,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,All E2E tests pass,2026-05-01-upgrade-tanstack-packages,,,2,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Unit and integration tests pass,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Production build succeeds,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Reliability,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Operability,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-compatibility,Performance,2026-05-01-upgrade-tanstack-packages,,,1,,2026-05-01-upgrade-tanstack-packages
+upgrade-stub,`/upgrade` route renders stub acknowledging upgrade intent,main,,,2,,2026-04-24-build-tier-pricing-page
+upgrade-stub,Reliability,main,,,1,,2026-04-24-build-tier-pricing-page
+upload-api,POST /api/upload — upload file to ImageKit,2026-04-19-recipe-image-upload,,,5,,2026-04-19-recipe-image-upload
+upload-api,DELETE /api/upload/:fileId — delete file from ImageKit,2026-04-19-recipe-image-upload,,,4,,2026-04-19-recipe-image-upload
+upload-api,Security,2026-04-19-recipe-image-upload,,,2,,2026-04-19-recipe-image-upload
+upload-api,Reliability,2026-04-19-recipe-image-upload,,,1,,2026-04-19-recipe-image-upload
+url-import-pipeline,fetchAndNormalizeRecipe,2026-05-15-url-recipe-import,,,10,,2026-05-15-url-recipe-import
+url-import-pipeline,HTML body truncation,2026-05-15-url-recipe-import,,,1,,2026-05-15-url-recipe-import
+usage-router,`usage.getOwned` returns authenticated user's content counts,main,,,3,,2026-04-24-build-tier-pricing-page
+usage-router,Usage count predicate matches `enforceContentLimit` predicate,main,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,`usage` router registered in tRPC root,main,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,Security,main,,,1,,2026-04-24-build-tier-pricing-page
+usage-router,Reliability,main,,,1,,2026-04-24-build-tier-pricing-page
+use-auth-hook,useAuth hook returns canonical auth state,main,,,3,,2026-04-05-use-auth-hook
+use-auth-hook,All production components use useAuth instead of useSession,main,,,2,,2026-04-05-use-auth-hook
+use-auth-hook,Test mocks target useAuth,main,,,2,,2026-04-05-use-auth-hook
+use-auth-hook,useAuth has unit tests,main,,,2,,2026-04-05-use-auth-hook
+use-tier-entitlements,useTierEntitlements hook,main,,,4,,2026-04-29-tier-wall-ux
+use-tier-entitlements,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+user-settings,Authenticated settings route at `/account/settings`,main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saving a preference calls Better-Auth's `updateUser` directly,main,replaced,,2,,2026-08-20-consolidate-account-page
+user-settings,Saved preferences reflect immediately without waiting on session cache expiry,main,replaced,,1,,2026-08-20-consolidate-account-page
+user-settings,Settings page is discoverable from the Account page,main,,,1,,2026-08-20-consolidate-account-page
+user-settings,"Preferences are edited within the consolidated `/account` page, not a separate route",main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saving a preference calls Better-Auth's `updateUser` directly,main,,,2,,2026-08-20-consolidate-account-page
+user-settings,Saved preferences reflect immediately without waiting on session cache expiry,main,,,1,,2026-08-20-consolidate-account-page
+user-settings,"An in-progress, unsaved edit is not overwritten by an async session refresh",main,,,1,,2026-08-20-consolidate-account-page
+user-settings,Authenticated settings route at `/account/settings`,main,removed,,0,,2026-08-20-consolidate-account-page
+user-settings,Settings page is discoverable from the Account page,main,removed,,0,,2026-08-20-consolidate-account-page
+user-settings,Security,main,,,0,,2026-07-17-user-settings-preferences
+user-settings,Reliability,main,,,1,,2026-07-17-user-settings-preferences
+user-tier-model,UserTier string union type,main,,,2,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,TIER_RANK ordinal map,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,hasAtLeastTier helper,main,,,6,,2026-04-15-extend-user-tiers-and-admin-flag
+user-tier-model,Reliability,main,,,1,,2026-04-15-extend-user-tiers-and-admin-flag
+users-router-data-access,`users.search` and `users.updateProfile` access the `user` collection via the shared singleton accessor,main,,,2,,2026-08-21-fix-users-router-db-singleton
+users-router-data-access,`users.search` query input is trimmed and length-bounded,main,,,5,,2026-08-21-fix-users-router-db-singleton
+users-router-data-access,Security,main,,,1,,2026-08-21-fix-users-router-db-singleton
+verify-email-ux,"`from` search param on `/auth/verify-email` route (FR-4, FR-5, NFR-1)",2026-05-06-email-verification-hard-gate,,,4,,2026-05-06-email-verification-hard-gate
+verify-email-ux,`VerifyEmailPage` accepts and uses `from` prop,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+verify-email-ux,Security,2026-05-06-email-verification-hard-gate,,,1,,2026-05-06-email-verification-hard-gate
+visibility-filter-hidden-by-tier-tests,visibilityFilter excludes hiddenByTier documents for all users including owners,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,5,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+visibility-filter-hidden-by-tier-tests,visibilityFilter behavior validated with real MongoDB documents,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,2,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+visibility-filter-hidden-by-tier-tests,Testability,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests,,,2,,2026-04-30-fix-visibilityfilter-hidden-by-tier-owner-tests
+workflow-security,Secure context passing to shell,main,,,1,,2026-04-14-fix-shell-injection-build-and-test
+workflow-security,Lockfile update push,main,,,1,,2026-04-14-fix-shell-injection-build-and-test
+workflow-security,Security,main,,,1,,2026-04-14-fix-shell-injection-build-and-test

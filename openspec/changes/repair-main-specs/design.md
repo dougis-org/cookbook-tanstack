@@ -34,6 +34,7 @@
   - `source` is `main`, or the archived change a lost requirement comes from.
   - `outcome` is one of `kept`, `reworded`, `split`, `merged`, `restored`, `replaced`, `removed`, `not-current`, `mismatch`.
   - `evidence` is a later archived change, or a code or test path.
+  - `batches/NN.csv` holds the rows each reviewer fills in; they are deleted once merged into `ledger.csv`.
   - `check-ledger.mjs`, next to it, reads the specs at a recorded base commit, the archive and the working tree. It fails on a requirement with no row, an unexplained scenario loss, a missing target, or an outcome without evidence. `--self-test` covers its own rules, so no repo test runner picks it up.
 - Alternatives considered: review the diff by eye (too large to catch a dropped scenario); a permanent script (this repair happens once).
 - Proposal element addressed: before-and-after report; lost-content risk.
@@ -69,7 +70,7 @@
 
 ### Decision 7: One PR, separate commits
 
-- Chosen: commits in this order: structure only, history and restored requirements, wording and Purposes, CI job. Specs are handled in batches of about 25, and each batch passes the script before the next.
+- Chosen: commits in this order: structure and moved files, then reviewed batches of about 100 requirements, then the CI job. Each batch passes `check-ledger.mjs --batch NN` before it is merged.
 - Alternatives considered: one PR per batch. Rejected because the CI job can pass only when every spec is repaired.
 - Proposal element addressed: review size.
 - Requirements and testability: the structure commit changes no requirement wording, shown by the script.

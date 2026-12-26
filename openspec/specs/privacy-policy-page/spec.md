@@ -1,4 +1,10 @@
-## ADDED Requirements
+# privacy-policy-page Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
+## Requirements
 
 ### Requirement: Privacy policy route resolves
 The system SHALL serve a `/privacy-policy` route that renders privacy policy content, without requiring authentication.

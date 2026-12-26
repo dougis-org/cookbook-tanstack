@@ -1,8 +1,12 @@
-## ADDED Requirements
+# print-personal-recipe-notes Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-16-print-personal-recipe-notes/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Personal note appears in print output when present and entitled
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Personal note appears in print output when present and entitled
 
 The system SHALL render the current user's saved private recipe note as a "Personal Notes" section in print output when the user is logged in, `canUsePrivateRecipeNotes(tier)` is true, and the saved note body is non-empty after trimming.
 
@@ -19,9 +23,7 @@ The system SHALL render the current user's saved private recipe note as a "Perso
 - **When** the recipe detail page renders on screen (not printed)
 - **Then** the "Personal Notes" section added by this change is not visible on screen
 
----
-
-### Requirement: ADDED Personal Notes section omitted when not applicable
+### Requirement: Personal Notes section omitted when not applicable
 
 The system SHALL NOT render the "Personal Notes" section in print output when the user is anonymous, the user's tier does not satisfy `canUsePrivateRecipeNotes`, or no non-empty saved note exists for that user and recipe.
 
@@ -49,9 +51,7 @@ The system SHALL NOT render the "Personal Notes" section in print output when th
 - **When** the recipe detail page is printed
 - **Then** no "Personal Notes" section appears in the print output
 
----
-
-### Requirement: ADDED Personal Notes section positioned immediately after Notes, independent of Notes
+### Requirement: Personal Notes section positioned immediately after Notes, independent of Notes
 
 The system SHALL render the "Personal Notes" section immediately after the existing public `Notes` section within the shared `RecipeDetail` component's section order, and this positioning SHALL NOT depend on whether the `Notes` section itself rendered.
 
@@ -73,9 +73,7 @@ The system SHALL render the "Personal Notes" section immediately after the exist
 - **When** the recipe detail page is printed
 - **Then** neither the "Notes" section nor the "Personal Notes" section appears in the print output
 
----
-
-### Requirement: ADDED No duplicate network request for the private note query
+### Requirement: No duplicate network request for the private note query
 
 The system SHALL fetch the current user's private recipe note at most once per recipe-detail page load, even though both the route and the on-screen `PrivateRecipeNotes` component consume the same underlying query.
 
@@ -84,35 +82,6 @@ The system SHALL fetch the current user's private recipe note at most once per r
 - **Given** a logged-in, tier-entitled user viewing a recipe detail page
 - **When** the page renders both the print-only "Personal Notes" section (via the route) and the on-screen `PrivateRecipeNotes` widget
 - **Then** exactly one network request is made for `trpc.privateRecipeNotes.get` for that page load
-
----
-
-## MODIFIED Requirements
-
-None.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - "Personal note appears in print output" -> `ADDED Personal note appears in print output when present and entitled`
-  - "Section does not render when not applicable" -> `ADDED Personal Notes section omitted when not applicable`
-  - "Section positioned immediately after Notes, independent of Notes" -> `ADDED Personal Notes section positioned immediately after Notes, independent of Notes`
-  - "No duplicate network request" -> `ADDED No duplicate network request for the private note query`
-- Design decision -> Requirement:
-  - Decision 1 (route owns fetch, `RecipeDetail` stays pure) -> all requirements (data flow enabling every scenario)
-  - Decision 2 (shared `queryOptions` factory call for dedup) -> `ADDED No duplicate network request for the private note query`
-  - Decision 3 (standalone section, positioned after Notes) -> `ADDED Personal Notes section positioned immediately after Notes, independent of Notes`
-- Requirement -> Task(s):
-  - `ADDED Personal note appears in print output when present and entitled` -> tasks 1, 2, 3
-  - `ADDED Personal Notes section omitted when not applicable` -> tasks 1, 2, 3
-  - `ADDED Personal Notes section positioned immediately after Notes, independent of Notes` -> tasks 1, 3
-  - `ADDED No duplicate network request for the private note query` -> tasks 2, 4
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

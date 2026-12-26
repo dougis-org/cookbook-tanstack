@@ -1,8 +1,12 @@
-## MODIFIED Requirements
+# trpc-request-context Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-09-26-scope-collab-cookbook-lookup/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: Collaboration cookbook ID resolution is scoped, memoized, and fails loud
 
 The system SHALL resolve `collabCookbookIds` lazily — the underlying `Collaborator` lookup SHALL execute only when a `cookbooks` router procedure actually reads the value, never unconditionally for every authenticated request. Within a single request, repeated reads SHALL resolve to the same memoized result without issuing additional `Collaborator` queries. If the underlying `Collaborator` lookup fails, the system SHALL reject with a `TRPCError` carrying a retry-friendly message, rather than propagating the raw underlying exception or silently degrading to an empty list.
 
@@ -26,16 +30,6 @@ The system SHALL resolve `collabCookbookIds` lazily — the underlying `Collabor
 - **When** a procedure that does not read collaboration IDs (e.g. a `recipes`, `privateRecipeNotes`, or `alexa` router procedure) is invoked in the same request lifecycle
 - **Then** the procedure call succeeds normally, unaffected by the lookup's failure
 - **And** the `Collaborator` lookup is never invoked for that request
-
-## Traceability
-
-- Proposal element: "scope it to where it's actually consumed" -> Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud (isolation scenario)
-- Proposal element: "throw a TRPCError... instead of letting a raw exception propagate, and instead of degrading to `[]`" -> Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud (failure scenario)
-- Design decision: Decision 1 (lazy, memoized accessor on `ctx`) -> Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud (successful-resolution scenario)
-- Design decision: Decision 2 (TRPCError, retry-message convention) -> Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud (failure scenario)
-- Requirement: MODIFIED Collaboration cookbook ID resolution is scoped, memoized, and fails loud -> Task(s): see [tasks.md](../../changes/archive/2026-09-26-scope-collab-cookbook-lookup/tasks.md), context.ts/cookbooks.ts/alexa.ts retrofit and test-fixture update tasks
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Performance
 

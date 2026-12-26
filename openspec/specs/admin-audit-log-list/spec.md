@@ -1,8 +1,12 @@
-## ADDED Requirements
+# admin-audit-log-list Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-28-admin-audit-log-viewer/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED `admin.auditLog.list` tRPC procedure
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: `admin.auditLog.list` tRPC procedure
 
 The system SHALL expose a paginated, filterable read procedure for `adminAuditLog` entries, accessible only to admins.
 
@@ -42,9 +46,7 @@ The system SHALL expose a paginated, filterable read procedure for `adminAuditLo
 - **When** `admin.auditLog.list` is called
 - **Then** a `UNAUTHORIZED` or `FORBIDDEN` TRPCError is thrown and no entries are returned
 
----
-
-### Requirement: ADDED `/admin/audit` route
+### Requirement: `/admin/audit` route
 
 The system SHALL render a paginated, filterable audit log table at `/admin/audit`, protected by the existing admin layout guard.
 
@@ -84,9 +86,7 @@ The system SHALL render a paginated, filterable audit log table at `/admin/audit
 - **When** the entry renders in the table
 - **Then** the Before column shows "Home Cook" and the After column shows "Sous Chef"
 
----
-
-### Requirement: MODIFIED "View audit log" links in `/admin/users`
+### Requirement: "View audit log" links in `/admin/users`
 
 The system SHALL replace the disabled stub anchors in the users table with real navigable `<Link>` elements pointing to `/admin/audit?userId=<id>`.
 
@@ -102,9 +102,7 @@ The system SHALL replace the disabled stub anchors in the users table with real 
 - **When** the DOM is inspected
 - **Then** the "View audit log" element is an enabled `<Link>` with `href="/admin/audit?userId=<id>"` (not a disabled anchor)
 
----
-
-### Requirement: ADDED "Audit Log" nav link in `AdminLayout`
+### Requirement: "Audit Log" nav link in `AdminLayout`
 
 The system SHALL display an "Audit Log" nav link in the admin nav bar, parallel to "Users".
 
@@ -119,32 +117,6 @@ The system SHALL display an "Audit Log" nav link in the admin nav bar, parallel 
 - **Given** an authenticated admin is on `/admin/audit`
 - **When** the nav renders
 - **Then** the "Audit Log" link has the active style (accent color, font-medium) and "Users" does not
-
-## MODIFIED Requirements
-
-None — no existing requirements are changed. The "View audit log" stub links in `/admin/users` are an in-progress stub (not a shipped requirement), so replacing them is captured above as ADDED.
-
-## REMOVED Requirements
-
-None.
-
-## Traceability
-
-- Proposal: `admin.auditLog.list` tRPC procedure → Requirement: ADDED `admin.auditLog.list`
-- Proposal: New route `/admin/audit` → Requirement: ADDED `/admin/audit` route
-- Proposal: Replace stub links → Requirement: MODIFIED "View audit log" links
-- Proposal: Nav link in `AdminLayout` → Requirement: ADDED "Audit Log" nav link
-- Design Decision 1 (sub-router) → Requirement: ADDED `admin.auditLog.list`
-- Design Decision 2 (offset pagination) → Scenarios: Paginate results, Page out of range
-- Design Decision 3 (URL search params) → Scenarios: Pre-filtered by userId, Page resets on filter change
-- Design Decision 4 (page reset) → Scenario: Page resets on filter change
-- Design Decision 6 (tier display names) → Scenario: Tier displayed as human-readable label
-- Requirement: ADDED `admin.auditLog.list` → Tasks: tRPC procedure, unit tests
-- Requirement: ADDED `/admin/audit` route → Tasks: route file, E2E test
-- Requirement: MODIFIED "View audit log" links → Tasks: update users.tsx
-- Requirement: ADDED "Audit Log" nav link → Tasks: update admin.tsx
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Security
 

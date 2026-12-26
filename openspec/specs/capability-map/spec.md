@@ -1,8 +1,12 @@
-## ADDED Requirements
+# capability-map Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-28-refactor-tier-entitlements-capability-map/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED `CAPABILITY_TIERS` constant
+To be written (TOOLS-16 task 7).
+
+## Requirements
+
+### Requirement: `CAPABILITY_TIERS` constant
 
 The system SHALL export a `CAPABILITY_TIERS` constant from `src/lib/tier-entitlements.ts` that maps every boolean tier-gated capability name to its minimum required `UserTier`.
 
@@ -24,9 +28,7 @@ The system SHALL export a `CAPABILITY_TIERS` constant from `src/lib/tier-entitle
 - **When** they add `bulkExport: 'executive-chef'` to `CAPABILITY_TIERS`
 - **Then** `can('bulkExport', tier)` works correctly with no other changes required
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED named wrapper exports delegate to `can()`
+### Requirement: named wrapper exports delegate to `can()`
 
 The system SHALL retain `canCreatePrivate`, `canUsePrivateRecipeNotes`, and `canImport` as exported functions, but each SHALL delegate to `can()` rather than calling `hasAtLeastTier` directly.
 
@@ -35,20 +37,6 @@ The system SHALL retain `canCreatePrivate`, `canUsePrivateRecipeNotes`, and `can
 - **Given** a caller invokes `canCreatePrivate(tier)` for any tier value including `null` and `undefined`
 - **When** the function executes
 - **Then** it returns the same boolean as it did before the refactor
-
-## REMOVED Requirements
-
-No requirements are removed. All existing public exports are preserved.
-
-## Traceability
-
-- Proposal element "CAPABILITY_TIERS map as data-driven source of truth" → Requirement: ADDED `CAPABILITY_TIERS` constant
-- Design decision 1 (`as const satisfies Record<string, UserTier>`) → Requirement: ADDED `CAPABILITY_TIERS` constant
-- Design decision 3 (wrappers as one-line delegations) → Requirement: MODIFIED named wrapper exports delegate to `can()`
-- Requirement: ADDED `CAPABILITY_TIERS` constant → tasks: add-capability-tiers-map
-- Requirement: MODIFIED named wrapper exports → tasks: rewire-wrappers
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 

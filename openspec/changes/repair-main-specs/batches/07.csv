@@ -1,0 +1,105 @@
+capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
+mongodb-data-layer,MongoDB connection singleton,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Mongoose models replace Drizzle schema,main,,,4,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,Better-Auth uses MongoDB adapter (single source of truth),main,,,3,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,tRPC ID validators accept ObjectId strings,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Taxonomy seeds work with MongoDB,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Integration tests use mongodb-memory-server,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Environment variable migration,main,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,Recipe schema indexes foreign key filter fields,main,,,6,,2026-04-03-recipe-index-missing-fk-fields-2026-04-02
+mongodb-data-layer,Code audit confirms legacy collections not referenced,main,,,2,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,Seed and initialization scripts do not create legacy collections,main,,,2,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,Better-Auth uses MongoDB adapter,2026-03-15-mongodb-migration,,,2,,2026-03-15-mongodb-migration
+mongodb-data-layer,"Legacy User, Session, Account model definitions",2026-03-20-remove-redundant-auth-collections,removed,,0,,2026-03-20-remove-redundant-auth-collections
+mongodb-data-layer,"Mongoose models named User, Session, Account",2026-03-20-remove-redundant-auth-collections,removed,,0,,2026-03-20-remove-redundant-auth-collections
+nav-visibility,Hamburger nav hides auth-required items when unauthenticated,main,,,3,,2026-04-12-auth-route-protection
+nav-visibility,Header hamburger nav renders auth-aware items,main,,,1,,2026-04-12-auth-route-protection
+nav-visibility,Reliability,main,,,1,,2026-04-12-auth-route-protection
+nav-visibility,Accessibility,main,,,1,,2026-04-12-auth-route-protection
+no-inline-router-mocks,Inline router mock duplication,2026-04-20-centralize-router-mock,removed,,0,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,No inline router mocks in test files,2026-04-20-centralize-router-mock,,,3,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,`createRouterMock` in `src/test-helpers/mocks.ts`,2026-04-20-centralize-router-mock,,,4,,2026-04-20-centralize-router-mock
+no-inline-router-mocks,Reliability,2026-04-20-centralize-router-mock,,,1,,2026-04-20-centralize-router-mock
+notes-tier-visibility,Tier-change integration tests for `privateRecipeNotes.get`,main,,,4,,2026-06-29-notes-tier-change-integration-tests
+notes-tier-visibility,Reliability,main,,,1,,2026-06-29-notes-tier-change-integration-tests
+notes-tier-visibility,Security,main,,,0,,2026-06-29-notes-tier-change-integration-tests
+null-tier-edge-cases,Null-tier enforcement defaults to home-cook for recipes.create,2026-05-03-tier-enforcement-tests-and-docs,,,2,,2026-05-03-tier-enforcement-tests-and-docs
+null-tier-edge-cases,Null-tier enforcement defaults to home-cook for cookbooks.create,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+null-tier-edge-cases,Reliability,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
+onboarding,Collaborator Onboarding State Tracking,2026-06-02-cookbook-collaborator-onboarding,,,2,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Welcome Onboarding Dialog,2026-06-02-cookbook-collaborator-onboarding,,,2,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Cookbook Fetching Query (`cookbooks.byId`),2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Performance,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Security,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+onboarding,Reliability,2026-06-02-cookbook-collaborator-onboarding,,,1,,2026-06-02-cookbook-collaborator-onboarding
+owner-icon,Owner icon on recipe card,main,,,3,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on cookbook card,main,,,3,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on recipe detail page,main,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Owner icon on cookbook detail page,main,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Print suppression of owner icon,main,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`userId` field in `cookbooks.list` response,main,,,2,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Explicit `userId` in `recipes.list` response,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`RecipeCard` props interface,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,`CookbookCard` props interface,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Performance,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Security,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+owner-icon,Accessibility,main,,,1,,2026-04-14-owner-icon-listings-and-detail
+password-reset-validation,Password Reset Request Verification,main,,,3,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Password Reset Completion Verification,main,,,3,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Issue Closure Traceability,main,,,1,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Performance,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Security,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+password-reset-validation,Reliability,2026-04-27-verify-password-reset-flow,,,1,,2026-04-27-verify-password-reset-flow
+path-resolution,vite-tsconfig-paths plugin dependency,2026-04-16-remove-vite-tsconfig-paths,removed,,0,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Deprecation warning,2026-04-16-remove-vite-tsconfig-paths,removed,,1,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Native tsconfig path resolution,2026-04-16-remove-vite-tsconfig-paths,,,3,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Plugin order test accuracy,2026-04-16-remove-vite-tsconfig-paths,,,2,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Operability — clean warning output,2026-04-16-remove-vite-tsconfig-paths,,,1,,2026-04-16-remove-vite-tsconfig-paths
+path-resolution,Reliability — no regression in resolution,2026-04-16-remove-vite-tsconfig-paths,,,1,,2026-04-16-remove-vite-tsconfig-paths
+paywall-nudges,Progressive Warning Thresholds (Soft & Loud),main,,,3,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,100% Hard Wall Block Enforcement,main,,,1,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Direct hard wall inline alert without comparison matrix,main,removed,,0,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Performance,main,,,1,,2026-05-24-progressive-paywall-nudges
+paywall-nudges,Security,main,,,1,,2026-05-24-progressive-paywall-nudges
+personal-source-seed,Seeding Personal Source,main,,,2,,2026-06-20-seed-personal-source
+personal-source-seed,Performance,main,,,0,,2026-06-20-seed-personal-source
+personal-source-seed,Security,main,,,0,,2026-06-20-seed-personal-source
+personal-source-seed,Reliability,main,,,1,,2026-06-20-seed-personal-source
+pre-emptive-affordances,Disabled create buttons at tier limit,main,,,3,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Private toggle hidden for ineligible tiers,main,,,2,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Import entry point hidden for ineligible tiers,main,,,2,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Reliability,main,,,1,,2026-04-29-tier-wall-ux
+pre-emptive-affordances,Security,main,,,1,,2026-04-29-tier-wall-ux
+pricing-card-private-notes,Pricing page tier cards display Private Recipe Notes availability,main,,,2,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Pricing page uses `can()` for all boolean entitlement rows,main,,,2,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Performance,main,,,0,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Security,main,,,0,,2026-07-05-private-recipe-notes-tier-docs
+pricing-card-private-notes,Reliability,main,,,1,,2026-07-05-private-recipe-notes-tier-docs
+pricing-page,Pricing page renders tier comparison table from entitlement module,main,,,2,,2026-04-24-build-tier-pricing-page
+pricing-page,Current tier highlighted for authenticated users,main,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Ad slots shown above and below tier cards for eligible visitors,main,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Per-tier CTAs linking to appropriate destinations,main,,,3,,2026-04-24-build-tier-pricing-page
+pricing-page,Tier description copy displayed per tier,main,,,2,,2026-04-24-build-tier-pricing-page
+pricing-page,Performance,main,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page,Security,main,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page,Reliability,main,,,1,,2026-04-24-build-tier-pricing-page
+pricing-page-display,Per-Tier Upgrade/Downgrade Buttons,2026-05-02-add-tier-pricing-to-pricing-page,removed,,0,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Tier Pricing Display,2026-05-02-add-tier-pricing-to-pricing-page,,,3,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Ad Status Display,2026-05-02-add-tier-pricing-to-pricing-page,,,3,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Import Entitlement Boundary,2026-05-02-add-tier-pricing-to-pricing-page,,,4,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Per-Tier CTA Removal,2026-05-02-add-tier-pricing-to-pricing-page,,,4,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Performance,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Security,2026-05-02-add-tier-pricing-to-pricing-page,,,1,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Maintainability,2026-05-02-add-tier-pricing-to-pricing-page,,,1,,2026-05-02-add-tier-pricing-to-pricing-page
+pricing-page-display,Static Side-by-Side Dual Prices,2026-05-31-pricing-page-v2,removed,,0,,2026-05-31-pricing-page-v2
+pricing-page-display,Single Global CTA Under Grid,2026-05-31-pricing-page-v2,removed,,0,,2026-05-31-pricing-page-v2
+pricing-page-display,Billing Frequency Toggle,2026-05-31-pricing-page-v2,,,2,,2026-05-31-pricing-page-v2
+pricing-page-display,Cheapest Paid Tier Visual Highlight,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Reassurance Trust Row,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,FAQ Accordion,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+pricing-page-display,Context-aware Tier Card CTAs,2026-05-31-pricing-page-v2,,,2,,2026-05-31-pricing-page-v2
+pricing-page-display,Accessibility & Operability,2026-05-31-pricing-page-v2,,,1,,2026-05-31-pricing-page-v2
+print-behavior,`hideServingAdjuster` prop suppresses print controls,2026-04-07-move-serving-adjuster-to-meta,removed,,0,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Serving controls suppressed in print via CSS,2026-04-07-move-serving-adjuster-to-meta,,,2,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Print route does not require `hideServingAdjuster` prop,2026-04-07-move-serving-adjuster-to-meta,,,2,,2026-04-07-move-serving-adjuster-to-meta
+print-behavior,Operability — TypeScript build passes,2026-04-07-move-serving-adjuster-to-meta,,,1,,2026-04-07-move-serving-adjuster-to-meta

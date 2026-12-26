@@ -1,3 +1,9 @@
+# tier-wall-component Specification
+
+## Purpose
+
+To be written (TOOLS-16 task 7).
+
 ## Requirements
 
 ### Requirement: TierWall component — inline display
@@ -43,8 +49,6 @@ The system SHALL render a dismissible modal overlay with the tier-wall message a
 - **Given** a user submits a recipe create form and the mutation returns `PAYMENT_REQUIRED` with `appError.reason === 'count-limit'`
 - **When** the `onError` handler processes the tRPC error
 - **Then** a modal TierWall with `reason="count-limit"` is rendered
-
-## Non-Functional Acceptance Criteria
 
 ### Requirement: Reliability
 
