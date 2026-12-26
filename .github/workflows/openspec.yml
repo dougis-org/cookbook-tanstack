@@ -15,3 +15,23 @@ jobs:
       extra-test-patterns: |
         src/test-helpers/**
         src/test-setup.ts
+
+  main-specs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      OPENSPEC_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install OpenSpec CLI outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: npm install --prefix "$RUNNER_TEMP/openspec-cli" --ignore-scripts --no-audit --no-fund @fission-ai/openspec@2.3.0
+      - name: Validate main specs
+        run: '"$RUNNER_TEMP/openspec-cli/node_modules/.bin/openspec" validate --specs --strict'
