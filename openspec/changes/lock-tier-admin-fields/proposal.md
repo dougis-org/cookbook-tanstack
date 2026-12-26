@@ -29,7 +29,7 @@
 
 ### Modified Capabilities
 
-- `auth-integration` — `tier` and `isAdmin` can only be set by the server.
+- `auth-integration` — `tier` and `isAdmin` can only be set by the server. Its main spec is at `openspec/specs/user-tiers/auth-integration.md` until TOOLS-16 moves it to `openspec/specs/auth-integration/spec.md`. Archive this change after that move.
 
 ## Risks
 

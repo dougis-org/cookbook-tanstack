@@ -13,8 +13,14 @@ The system SHALL NOT accept `tier` or `isAdmin` from a client on any Better Auth
 #### Scenario: Profile update includes privileged fields
 
 - **Given** a signed-in user
-- **When** they call update-user with `isAdmin` or `tier`
+- **When** they call update-user with `isAdmin: true` or a named `tier`
 - **Then** the response is 400 and none of the submitted fields are saved
+
+#### Scenario: Profile update includes empty privileged values
+
+- **Given** a signed-in user
+- **When** they call update-user with `isAdmin: false` or an empty `tier`
+- **Then** their stored `tier` and `isAdmin` do not change
 
 #### Scenario: Profile update has only preferences
 

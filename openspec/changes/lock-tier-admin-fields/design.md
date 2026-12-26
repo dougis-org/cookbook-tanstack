@@ -10,7 +10,7 @@
 
 ### Decision 1: Set `input: false` on both fields
 
-- Chosen: Better Auth's own setting for server-only fields. Sign-up ignores the values and stores the defaults, and update-user returns 400. Alternatives: a `before` hook that strips the fields, which has to list every endpoint; a validator, which would still let users submit allowed values.
+- Chosen: Better Auth's own setting for server-only fields. Sign-up ignores the values and stores the defaults, and update-user returns 400. For `false` or an empty string, Better Auth drops the field and saves the rest, which is safe because the stored value does not change. Alternatives: a `before` hook that strips the fields, which has to list every endpoint; a validator, which would still let users submit allowed values.
 - Proposal element addressed: refuse client-supplied values.
 - Requirements and testability (functional / non-functional): security, tested through the real request handler for both endpoints.
 

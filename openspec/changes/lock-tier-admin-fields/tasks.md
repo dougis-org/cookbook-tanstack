@@ -14,7 +14,7 @@ Ownership: Implementer: assigned agent | Reviewer(s): separate Devin review sess
 
 ## Execution
 
-- [x] 1. Set `input: false` on `tier` and `isAdmin` — verify: `src/lib/__tests__/auth-privileged-fields.integration.test.ts` fails before and passes after; tests: T1, T2, T3
+- [x] 1. Set `input: false` on `tier` and `isAdmin` — verify: `src/lib/__tests__/auth-privileged-fields.integration.test.ts` fails before and passes after; tests: T1 to T4
 
 ## Pre-Commit Code Review
 
@@ -31,7 +31,7 @@ Ownership: Implementer: assigned agent | Reviewer(s): separate Devin review sess
 
 ## Traceability
 
-- Users cannot set their own tier or isAdmin -> Sign-up includes privileged fields; Profile update includes privileged fields; Profile update has only preferences -> 1
+- Users cannot set their own tier or isAdmin -> Sign-up includes privileged fields; Profile update includes privileged fields; Profile update includes empty privileged values; Profile update has only preferences -> 1
 
 ## Post-Merge
 

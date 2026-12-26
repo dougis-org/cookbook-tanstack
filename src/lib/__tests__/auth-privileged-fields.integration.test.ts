@@ -95,6 +95,13 @@ describe("privileged user fields", () => {
       expect(await storedUser(user.id)).toMatchObject({ tier: "home-cook", isAdmin: false, theme: "dark" })
     })
 
+    it.each([{ isAdmin: false }, { tier: "" }])("never writes the empty value %j", async (fields) => {
+      const granted = { tier: "sous-chef", isAdmin: true }
+      await getBetterAuthCollection("user").updateOne({ _id: new ObjectId(user.id) }, { $set: granted })
+      await post("/update-user", { ...fields, theme: "light-cool" }, user.cookie)
+      expect(await storedUser(user.id)).toMatchObject(granted)
+    })
+
     it("still updates a user preference", async () => {
       const res = await post("/update-user", { theme: "light-cool" }, user.cookie)
       expect(res.status).toBe(200)
