@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines client and server route protection guards (`requireAuth()` and `requireVerifiedAuth()`), router session context loading, and legacy account/profile redirect routes in TanStack Router.
 
 ## Requirements
 
@@ -90,10 +90,7 @@ The system SHALL include `reason=auth-required` and `from=<attempted-path>` in t
 
 ### Requirement: Legacy `/auth/profile` route redirects authenticated visitors to `/account`
 
-The system SHALL guard `/auth/profile` with `requireAuth()` and, for an
-authenticated visitor, redirect to `/account` instead of rendering a page.
-The component/page previously rendered at this route is removed; the route
-file becomes redirect-only.
+The system SHALL guard `/auth/profile` with `requireAuth()` and, for an authenticated visitor, redirect to `/account` instead of rendering a page. The component/page previously rendered at this route is removed; the route file becomes redirect-only.
 
 #### Scenario: Authenticated visitor to /auth/profile is redirected
 
@@ -106,24 +103,17 @@ file becomes redirect-only.
 
 - **Given** no active session
 - **When** a request is made to `/auth/profile`
-- **Then** `requireAuth()` redirects to `/auth/login` (with the standard
-  `reason=auth-required` and `from` params)
-- **And** the visitor is never redirected to `/account` as an intermediate
-  step
+- **Then** `requireAuth()` redirects to `/auth/login` (with the standard `reason=auth-required` and `from` params)
+- **And** the visitor is never redirected to `/account` as an intermediate step
 
 ### Requirement: Legacy `/account/settings` route redirects authenticated visitors to `/account`
 
-The system SHALL guard `/account/settings` with `requireAuth()` and, for an
-authenticated visitor, redirect to `/account` (not to any anchor, tab, or
-query-parameterized variant — the bare `/account` path) instead of
-rendering the settings form. The component/page previously rendered at this
-route is removed; the route file becomes redirect-only.
+The system SHALL guard `/account/settings` with `requireAuth()` and, for an authenticated visitor, redirect to `/account` (not to any anchor, tab, or query-parameterized variant — the bare `/account` path) instead of rendering the settings form. The component/page previously rendered at this route is removed; the route file becomes redirect-only.
 
 #### Scenario: Authenticated visitor to /account/settings is redirected
 
 - **Given** a logged-in user
-- **When** they navigate to `/account/settings` (e.g. via an old bookmark or
-  a stale e2e test)
+- **When** they navigate to `/account/settings` (e.g. via an old bookmark or a stale e2e test)
 - **Then** they are redirected to `/account`
 - **And** no settings-form content renders at `/account/settings`
 
@@ -131,10 +121,8 @@ route is removed; the route file becomes redirect-only.
 
 - **Given** no active session
 - **When** a request is made to `/account/settings`
-- **Then** `requireAuth()` redirects to `/auth/login` (with the standard
-  `reason=auth-required` and `from` params)
-- **And** the visitor is never redirected to `/account` as an intermediate
-  step
+- **Then** `requireAuth()` redirects to `/auth/login` (with the standard `reason=auth-required` and `from` params)
+- **And** the visitor is never redirected to `/account` as an intermediate step
 
 ### Requirement: Route protection for `/recipes/new` and `/recipes/:id/edit`
 
@@ -146,7 +134,59 @@ The system SHALL protect these routes via `beforeLoad` instead of `server.middle
 - **When** the user navigates to `/recipes/new` via a link click (no full page reload)
 - **Then** the guard fires (was previously bypassed) and redirects to login
 
+### Requirement: `requireVerifiedAuth()` route guard (email-verification-hard-gate)
+
+The system SHALL redirect unauthenticated users to `/auth/login` and redirect authenticated-but-unverified users to `/auth/verify-email?from=<path>` when accessing any route guarded by `requireVerifiedAuth()`. Authenticated verified users SHALL pass through without redirect.
+
+#### Scenario: FR-1 — Unauthenticated user is redirected to login
+
+- **Given** `context.session` is `null`
+- **When** `requireVerifiedAuth()` runs in `beforeLoad`
+- **Then** a redirect is thrown to `/auth/login` with `reason: 'auth-required'` and `from: <current path>` search params
+
+#### Scenario: FR-2 — Authenticated unverified user is redirected to verify-email
+
+- **Given** `context.session.user.emailVerified` is `false`
+- **When** `requireVerifiedAuth()` runs in `beforeLoad`
+- **Then** a redirect is thrown to `/auth/verify-email` with `from: <current path>` search param
+
+#### Scenario: FR-3 — Authenticated verified user passes through
+
+- **Given** `context.session.user.emailVerified` is `true`
+- **When** `requireVerifiedAuth()` runs in `beforeLoad`
+- **Then** no redirect is thrown and the route renders normally
+
+#### Scenario: NFR-2 — Legacy session with undefined emailVerified passes through
+
+- **Given** `context.session.user.emailVerified` is `undefined`
+- **When** `requireVerifiedAuth()` runs in `beforeLoad`
+- **Then** no redirect is thrown (only explicit `false` gates)
+
+### Requirement: `requireVerifiedAuth()` applied to content-creation and tier-change routes
+
+The system SHALL apply `requireVerifiedAuth()` as the `beforeLoad` guard on `/recipes/$recipeId/edit`, `/import`, and `/change-tier` (while `/recipes/new` uses `requireAuth()` under deferred verification). The `/cookbooks/` listing page is intentionally public and is NOT guarded at the route level; instead, the `cookbooks.create` tRPC mutation uses `verifiedProcedure` to enforce verification at the API level.
+
+#### Scenario: Unverified user navigates to recipe edit
+
+- **Given** an authenticated user with `emailVerified: false`
+- **When** they navigate to `/recipes/abc123/edit`
+- **Then** they are redirected to `/auth/verify-email?from=/recipes/abc123/edit`
+
+#### Scenario: Unverified user navigates to tier change
+
+- **Given** an authenticated user with `emailVerified: false`
+- **When** they navigate to `/change-tier`
+- **Then** they are redirected to `/auth/verify-email?from=/change-tier`
+
+#### Scenario: Unverified user attempts to create a cookbook via API
+
+- **Given** an authenticated user with `emailVerified: false`
+- **When** they call the `cookbooks.create` tRPC mutation
+- **Then** the mutation returns a `FORBIDDEN` error with cause `email-not-verified`
+
 ### Requirement: Security
+
+The system SHALL enforce `beforeLoad` guards on server-side direct URL requests before protected page HTML is sent, and SHALL NOT retain legacy `authMiddleware` code.
 
 #### Scenario: Server-side direct URL access is also blocked
 
@@ -162,6 +202,8 @@ The system SHALL protect these routes via `beforeLoad` instead of `server.middle
 
 ### Requirement: Reliability
 
+The system SHALL handle expired or null sessions in `requireAuth()` by redirecting to login without throwing an unhandled error.
+
 #### Scenario: Session load returns null (e.g., session expired mid-navigation)
 
 - **Given** Better-Auth's `getSession` returns `null` (expired or invalid session)
@@ -169,6 +211,8 @@ The system SHALL protect these routes via `beforeLoad` instead of `server.middle
 - **Then** `context.session` is `null`, the guard redirects to login — no error thrown, no crash
 
 ### Requirement: TypeScript
+
+The system SHALL type `RouterContext` with `session: AuthSession | null` so all `beforeLoad` guards receive type-safe session context.
 
 #### Scenario: Type-safe context in all guard calls
 

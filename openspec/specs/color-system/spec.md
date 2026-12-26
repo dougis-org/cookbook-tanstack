@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `light-cool` theme token set, elevation shadows, WCAG AA text contrast requirements, and preservation of dark theme token values.
 
 ## Requirements
 
@@ -84,6 +84,8 @@ The system SHALL render the page background as a flat `--theme-bg` colour so car
 
 ### Requirement: Accessibility — WCAG AA contrast across all text roles
 
+The system SHALL maintain at least a 4.5:1 WCAG AA contrast ratio across all text token roles against their page and surface backgrounds in `light-cool`.
+
 #### Scenario: Page subtitle (fg-subtle) in light-cool passes WCAG AA
 
 - **Given** `html.light-cool` is active and the recipes page subtitle is visible
@@ -91,6 +93,8 @@ The system SHALL render the page background as a flat `--theme-bg` colour so car
 - **Then** the contrast ratio is ≥ 4.5:1
 
 ### Requirement: Reliability — dark theme token values unchanged
+
+The system SHALL keep dark theme colour token values unchanged and render dark theme shadow tokens as visually inert (`0 0 0 0 transparent`).
 
 #### Scenario: Dark theme shadow tokens are visually inert
 

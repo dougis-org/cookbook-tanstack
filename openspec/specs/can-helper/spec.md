@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the generic `can()` tier-capability helper exported from `src/lib/tier-entitlements.ts` and its internal use by `useTierEntitlements`.
 
 ## Requirements
 
@@ -48,22 +48,10 @@ The system SHALL export a `can(capability: keyof typeof CAPABILITY_TIERS, tier: 
 
 ### Requirement: hook uses `can()` internally
 
-The system SHALL update `src/hooks/useTierEntitlements.ts` to call `can()` directly for boolean capability fields, rather than calling the named wrapper functions.
+The system SHALL have `src/hooks/useTierEntitlements.ts` call `can()` directly for boolean capability fields, rather than calling the named wrapper functions.
 
 #### Scenario: Hook return shape is unchanged after internal update
 
 - **Given** `useTierEntitlements` is rendered for a `'sous-chef'` session user
 - **When** the hook resolves
 - **Then** it returns `{ tier: 'sous-chef', canCreatePrivate: true, canUsePrivateRecipeNotes: true, canImport: false, recipeLimit: 500, cookbookLimit: 25 }` — identical to pre-refactor
-
-### Requirement: Reliability
-
-#### Scenario: All existing hook tests pass without modification
-
-- **Given** the test file `src/hooks/__tests__/useTierEntitlements.test.ts` tests the hook's return values
-- **When** `npm run test` is executed after the refactor
-- **Then** all tests in that file pass with zero modifications to the test file
-
-### Requirement: Security
-
-See functional scenarios above: `can()` delegates directly to `hasAtLeastTier`, which already handles admin bypass and tier ranking. No new security surface is introduced.

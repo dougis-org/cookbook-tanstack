@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines CSS custom property token usage across migrated UI components, stylesheet import ordering (`base.css` before theme files), and theme consistency and contrast invariants across light and dark themes.
 
 ## Requirements
 
@@ -132,6 +132,8 @@ The system SHALL remove the hardcoded `text-white` from the home page hero `<h1>
 
 ### Requirement: Reliability — zero hardcoded dark colours in non-exempt files after migration
 
+The system SHALL contain zero unexpected hardcoded dark colour classes (`slate-*`, `bg-gray-*`, `text-white`, `text-cyan-[123]`) in non-exempt files under `src/components` and `src/routes`.
+
 #### Scenario: Post-migration grep finds no unexpected hardcoded dark colours
 
 - **Given** the component migration is complete
@@ -140,6 +142,8 @@ The system SHALL remove the hardcoded `text-white` from the home page hero `<h1>
 
 ### Requirement: Accessibility — all interactive elements meet contrast in light-cool
 
+The system SHALL ensure interactive element text in filter chips, modals, and auth forms meets WCAG AA contrast (≥ 4.5:1) in `light-cool`.
+
 #### Scenario: Filter chip, modal, and auth form text pass WCAG AA in light-cool E2E
 
 - **Given** `html.light-cool` is active
@@ -147,6 +151,8 @@ The system SHALL remove the hardcoded `text-white` from the home page hero `<h1>
 - **Then** all visible text elements pass a computed contrast ratio check of ≥ 4.5:1 against their local background
 
 ### Requirement: Reliability — dark theme unaffected by component migration
+
+The system SHALL preserve dark theme rendering across migrated components so dark theme E2E tests continue to pass without regression.
 
 #### Scenario: Component migration does not regress dark theme rendering
 
@@ -202,22 +208,12 @@ The system SHALL produce no visual regressions across dark, light-cool, and ligh
 - **When** a form renders with a validation error (using `--theme-error` and `--theme-error-bg`)
 - **Then** the error text has a contrast ratio ≥ 4.5:1 against the surface background
 
-### Requirement: Performance
-
-#### Scenario: No JS bundle size increase
-
-- **Given** the migration adds only CSS files and removes hardcoded Tailwind classes
-- **When** the production build is analyzed
-- **Then** the JS bundle size is unchanged (CSS changes only affect the CSS bundle, which may slightly decrease due to removed inline `dark:` variants)
-
 ### Requirement: Reliability
+
+The CI pipeline SHALL enforce a hardcoded color grep check that fails pull requests introducing raw hardcoded color classes into migrated files.
 
 #### Scenario: Hardcoded color grep enforced in CI
 
 - **Given** the CI pipeline runs after this change merges
 - **When** a future PR introduces a hardcoded color class in a migrated file
 - **Then** the grep check fails and blocks the PR from merging
-
-### Requirement: Security
-
-No security-relevant changes. This is a pure CSS token refactor with no authentication, authorization, or data handling impact.

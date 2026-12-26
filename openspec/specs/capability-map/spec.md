@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the `CAPABILITY_TIERS` mapping constant in `src/lib/tier-entitlements.ts` and requires named boolean capability wrappers to delegate to `can()`.
 
 ## Requirements
 
@@ -30,18 +30,10 @@ The system SHALL export a `CAPABILITY_TIERS` constant from `src/lib/tier-entitle
 
 ### Requirement: named wrapper exports delegate to `can()`
 
-The system SHALL retain `canCreatePrivate`, `canUsePrivateRecipeNotes`, and `canImport` as exported functions, but each SHALL delegate to `can()` rather than calling `hasAtLeastTier` directly.
+The system SHALL retain `canCreatePrivate`, `canUsePrivateRecipeNotes`, and `canImport` as exported functions, and each SHALL delegate to `can()` rather than calling `hasAtLeastTier` directly.
 
 #### Scenario: Wrappers produce identical results to before the refactor
 
 - **Given** a caller invokes `canCreatePrivate(tier)` for any tier value including `null` and `undefined`
 - **When** the function executes
 - **Then** it returns the same boolean as it did before the refactor
-
-### Requirement: Reliability
-
-#### Scenario: All existing tests pass without modification
-
-- **Given** the test file `src/lib/__tests__/tier-entitlements.test.ts` imports named wrapper exports
-- **When** `npm run test` is executed after the refactor
-- **Then** all tests in that file pass with zero modifications to the test file
