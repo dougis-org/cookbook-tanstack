@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how the recipe form marks prep and cook time as not applicable, and how a missing or zero time is shown as "N/A" on recipe and cookbook pages.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ The system SHALL provide independent "N/A" toggle controls for the Prep Time and
 
 ### Requirement: Consistent "N/A" display for missing or zero prep/cook time
 
-The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` wherever it is rendered to a user, whenever the underlying value is `null`, `undefined`, or `0`. This applies uniformly across `RecipeDetail`, `RecipeCard`, `CookbookRecipeCard`, and `CookbookStandaloneLayout` (including any print rendering that reuses these components).
+The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` wherever it is rendered to a user, whenever the underlying value is `null`, `undefined`, or `0`. This applies uniformly across `RecipeDetail`, `RecipeCard`, `CookbookRecipeCard`, and `CookbookStandaloneLayout` (including any print rendering that reuses these components). The compact print meta line and print footer row are the exception: they omit missing times, as defined in `recipe-print-meta`.
 
 #### Scenario: Recipe detail page shows N/A for a null prep time
 
@@ -59,7 +59,9 @@ The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` whe
 - **When** the recipe is rendered inside a cookbook via `CookbookRecipeCard` or `CookbookStandaloneLayout` (including the print view)
 - **Then** the rendered summary shows "N/A" for prep time rather than omitting it or showing "0m"
 
-### Requirement: Performance
+### Requirement: Performance of prep and cook time formatting
+
+The system SHALL format prep and cook times with a synchronous function that performs no I/O.
 
 #### Scenario: Latency budget
 
@@ -67,11 +69,9 @@ The system SHALL display the literal text "N/A" for `prepTime` or `cookTime` whe
 - **When** `formatMinutesOrNA` is called for each recipe card in a list or grid view
 - **Then** the formatting adds no measurable rendering overhead (pure synchronous string function, no I/O)
 
-### Requirement: Security
+### Requirement: Reliability of prep and cook time display
 
-See functional scenarios: N/A (this capability is a display/UI formatting and form-state change; it introduces no new access-control surface).
-
-### Requirement: Reliability
+The system SHALL display "N/A" without failing when a recipe record has no `prepTime` or `cookTime` key.
 
 #### Scenario: Recovery behavior
 

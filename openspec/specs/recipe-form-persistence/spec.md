@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how the recipe form saves work in progress: local drafts for new and existing recipes, server autosave when editing, save status feedback, draft restoration, and reverting edits.
 
 ## Requirements
 

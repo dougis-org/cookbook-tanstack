@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Print-only header meta line and footer row rendered by RecipeDetail, driven by the user print placement preferences.
+Defines the print-only header meta line and footer row that `RecipeDetail` renders in place of the on-screen meta grid, following the user's print placement and element order preferences.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ The system SHALL apply `print:hidden` to the recipe meta grid container in `Reci
 
 ### Requirement: Print footer row
 
-The system SHALL render, at the end of each printed recipe, a single print-only footer row with one column per item: the elements placed in `footer` (fixed order), then the `printFooter` node (cookbook print `#N`) last. With n items the first floor(n/2) SHALL be left-aligned, the last floor(n/2) right-aligned, and for odd n greater than 1 the middle item centered; one item is left-aligned. The row SHALL render only with at least one item, SHALL use `break-inside: avoid`, and SHALL render once per recipe.
+The system SHALL render, at the end of each printed recipe, a single print-only footer row with one column per item: the elements placed in `footer` (in the user's element order), then the `printFooter` node (cookbook print `#N`) last. The row SHALL render only with at least one item, SHALL use `break-inside: avoid`, and SHALL render once per recipe.
 
 #### Scenario: Single item (default category footer)
 
@@ -88,6 +88,12 @@ The system SHALL render, at the end of each printed recipe, a single print-only 
 - **When** it renders in a screen context
 - **Then** the footer row is not visible
 
+#### Scenario: Footer survives page breaks
+
+- **Given** a long cookbook recipe near a page boundary
+- **When** it is printed
+- **Then** the footer row is not split across pages and `#N` appears with the recipe's final content
+
 ### Requirement: FR2 — Compact print meta line is present and print-only
 
 The system SHALL render a sibling element with classes `hidden` and `print:block` (`data-testid="print-meta-line"`) containing, joined by ` · `, the elements the user has placed in `header`, followed by "Added by: <name>" when the recipe has a collaborator who added it. The element SHALL NOT render when it would be empty.
@@ -112,7 +118,7 @@ The system SHALL render a sibling element with classes `hidden` and `print:block
 
 ### Requirement: FR3 — Compact line shows all non-null/non-zero fields
 
-The system SHALL include each present header-placed field (prepTime, cookTime, servings, difficulty, and the classification name for Category) in the compact line, joined by ` · `. `prepTime` and `cookTime` use truthy guards (omit `0` and null); `servings` and `difficulty` use `!= null` guards (`servings: 0` is valid). Servings reflects `currentServings` (the user-scaled value). Category prints the classification name as plain text and prints nothing when the recipe has no classification. The same value rules apply to footer-placed fields, each rendered as its own footer column instead of joined.
+The system SHALL include each header-placed field that has a value (prepTime, cookTime, servings, difficulty, and the classification name for Category) in the compact line, joined by ` · `. A prep or cook time of `0` counts as missing; servings of `0` is a valid value. Servings reflects the user-scaled value. The same value rules apply to footer-placed fields, each rendered as its own footer column instead of joined.
 
 #### Scenario: All fields present
 
@@ -132,11 +138,17 @@ The system SHALL include each present header-placed field (prepTime, cookTime, s
 - **When** `RecipeDetail` renders
 - **Then** the `print-meta-line` contains `Serves: 5`
 
+#### Scenario: Zero values
+
+- **Given** a recipe with `prepTime: 0`, `cookTime: 0` and `servings: 0`, all placed in `header`
+- **When** `RecipeDetail` renders
+- **Then** the `print-meta-line` contains `Serves: 0` and contains neither `Prep:` nor `Cook:`
+
 #### Scenario: Category in header
 
 - **Given** a recipe with classification "Soups" and Category placed in `header`
 - **When** `RecipeDetail` renders
-- **Then** `print-meta-line` contains `Soups`
+- **Then** `print-meta-line` contains `Soups` as plain text
 
 #### Scenario: No classification
 
@@ -168,7 +180,7 @@ The system SHALL omit null/zero meta fields from the compact print line and the 
 
 ### Requirement: NFR1 — Screen layout unchanged
 
-The system SHALL NOT change the visible screen layout of the recipe meta block.
+The system SHALL keep the recipe meta grid visible on screen; only print output replaces it with the header meta line and footer row.
 
 #### Scenario: Existing meta grid still renders on screen
 
@@ -208,11 +220,11 @@ The system SHALL render the elements placed in the header, and the elements plac
 - **WHEN** the recipe is printed
 - **THEN** the header line reads Difficulty, Servings, Prep time, separated by ` · `
 
-#### Scenario: Default order is unchanged
+#### Scenario: Default order without a stored order
 
 - **GIVEN** a user with no stored order and Prep time, Cook time and Servings placed in `header`
 - **WHEN** the recipe is printed
-- **THEN** the header line reads Prep, Cook, Servings, exactly as before this change
+- **THEN** the header line reads Prep, Cook, Servings
 
 #### Scenario: Order applies per zone
 
@@ -236,7 +248,7 @@ The system SHALL render the elements placed in the header, and the elements plac
 
 ### Requirement: Footer alignment follows element order
 
-The system SHALL assign footer alignment by position as before, so reordering footer elements changes which side each prints on.
+The system SHALL assign footer alignment by position, so reordering footer elements changes which side each prints on. With n items the first floor(n/2) SHALL be left-aligned, the last floor(n/2) right-aligned, and for odd n greater than 1 the middle item centered; one item is left-aligned.
 
 #### Scenario: Reversing the order swaps left and right
 

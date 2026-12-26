@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines where and how the recipe detail page shows a recipe's source, including the personal source name, relative to the title, tags and actions on screen and in print.
 
 ## Requirements
 
@@ -86,30 +86,22 @@ The system SHALL append the custom personal source name, preceded by a middle-do
 - **When** the `RecipeDetail` component renders
 - **Then** the source attribution paragraph displays `"Source: Personal"` and no middle-dot separator is rendered
 
-### Requirement: Operability — No custom CSS
+### Requirement: Source print layout uses Tailwind utilities
+
+The system SHALL lay out the title and source for print through `print:` Tailwind utilities in `RecipeDetail`, without custom `@media print` CSS for them.
 
 #### Scenario: Styles are Tailwind-only
 
-- **Given** the change is implemented
-- **When** `src/styles.css` is inspected
-- **Then** no `@media print` blocks have been added; all print layout is handled via `print:` Tailwind utilities in the component
-
-### Requirement: Reliability — Existing tests continue to pass
-
-#### Scenario: Full test suite after change
-
-- **Given** the component change is applied
-- **When** `npm run test` is executed
-- **Then** all existing tests pass (zero regressions); updated DOM-order assertions in `RecipeDetail.test.tsx` also pass
+- **Given** the title and source row in `RecipeDetail`
+- **When** `src/styles.css` and `src/styles/print.css` are inspected
+- **Then** neither contains a print rule for the title and source layout
 
 ### Requirement: Performance — Rendering overhead
+
+The system SHALL render the source line from recipe data that is already loaded.
 
 #### Scenario: Rendering overhead
 
 - **Given** any recipe detail rendering flow
 - **When** the source line is rendered
-- **Then** the parsing and trimming of `personalSourceName` introduces no added asynchronous work, network requests, or meaningful additional rendering complexity.
-
-### Requirement: Security
-
-See functional scenario: Non-owner viewing personal recipe.
+- **Then** the parsing and trimming of `personalSourceName` introduces no asynchronous work or network requests

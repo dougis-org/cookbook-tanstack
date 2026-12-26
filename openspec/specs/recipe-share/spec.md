@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the Share button on the recipe detail page, which copies the page link to the clipboard, confirms success, and falls back when the clipboard is unavailable.
 
 ## Requirements
 
@@ -38,7 +38,9 @@ The system SHALL include a Share button in the actions bar on the recipe detail 
 - **When** the layout is formatted for printing
 - **Then** the Share button is hidden from the print view (styled with `print:hidden`).
 
-### Requirement: Performance
+### Requirement: Performance of link copy feedback
+
+The system SHALL show the "Copied!" state within 50ms of a completed copy.
 
 #### Scenario: Latency budget
 
@@ -46,7 +48,9 @@ The system SHALL include a Share button in the actions bar on the recipe detail 
 - **When** the copy operation completes
 - **Then** the transition to the "Copied!" state completes within 50ms.
 
-### Requirement: Security
+### Requirement: Security of the manual copy alert
+
+The system SHALL take the shared link only from `window.location.href`.
 
 #### Scenario: Direct location binding
 
@@ -54,7 +58,9 @@ The system SHALL include a Share button in the actions bar on the recipe detail 
 - **When** the link is populated in the manual copy instructions
 - **Then** the link is read directly from `window.location.href` to prevent arbitrary injection.
 
-### Requirement: Reliability
+### Requirement: Reliability of link copying
+
+The system SHALL continue to the next copy method when `navigator.clipboard` is missing or fails, without an uncaught exception.
 
 #### Scenario: Recovery behavior
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the optional personal source name stored on a recipe: its length limit and how it is validated. Who can read it is defined in `recipe-read`, and when it is kept or cleared in `recipe-write`.
 
 ## Requirements
 
@@ -13,8 +13,8 @@ The system SHALL allow saving and retrieving an optional `personalSourceName` st
 #### Scenario: Valid personalSourceName
 
 - **Given** a new or existing recipe being saved
-- **When** the payload includes a `personalSourceName` of 80 characters or fewer
-- **Then** the recipe is saved successfully and the field is returned on subsequent reads
+- **When** the recipe uses the Personal source and the payload includes a `personalSourceName` of 80 characters or fewer
+- **Then** the recipe is saved successfully and the field is returned when the owner reads the recipe
 
 #### Scenario: Exceeds maxlength validation
 
@@ -28,24 +28,12 @@ The system SHALL allow saving and retrieving an optional `personalSourceName` st
 - **When** the payload includes an empty string for `personalSourceName`
 - **Then** the recipe is saved successfully without raising a validation error, and the empty string is semantically equivalent to "no name"
 
-### Requirement: Performance
+### Requirement: Reliability of personal source name validation
 
-#### Scenario: Latency budget
-
-- **Given** the recipe query load
-- **When** retrieving recipes
-- **Then** the addition of the optional string field must not degrade read latency (no new indexes required)
-
-### Requirement: Security
-
-> If access-control rejections are already fully specified by functional scenarios above, replace the scenario below with a cross-reference: "See functional scenarios: [scenario name(s)]". Only add a distinct scenario here if there is a security property not expressed by the functional requirements (e.g., audit log written, token not leaked in error body).
-
-Deferred: Privacy controls for this field are deferred to a subsequent issue (Issue E).
-
-### Requirement: Reliability
+The system SHALL accept a corrected `personalSourceName` after an earlier save was rejected for exceeding the length limit.
 
 #### Scenario: Recovery behavior
 
 - **Given** a failed save due to validation (e.g., >80 chars)
 - **When** the client retries with a shortened string
-- **Then** the save succeeds seamlessly
+- **Then** the save succeeds

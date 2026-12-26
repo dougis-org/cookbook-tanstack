@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines how private recipe notes are stored: one note per user and recipe, with required fields, a body length limit and a database uniqueness constraint.
 
 ## Requirements
 
@@ -88,15 +88,9 @@ The system SHALL document the `recipe-notes` collection in `docs/database.md` wi
 - **When** searching for `recipe-notes`
 - **Then** the collection is listed with `userId`, `recipeId`, `body`, `createdAt`, `updatedAt`, and notes on the compound unique index and tier gate
 
-### Requirement: Performance
+### Requirement: Reliability of RecipeNote model registration
 
-No latency budget applies at the model layer. Index efficiency for future API queries is covered by the compound unique index serving as a covering index for `(userId, recipeId)` lookups. No standalone scenario needed.
-
-### Requirement: Security
-
-Access-control enforcement (Sous Chef+ gate) is out of scope for this model-layer change and will be specified in the #492 API routes change. No NFAC security scenario applies here — no access path exists yet.
-
-### Requirement: Reliability
+The system SHALL reuse an already compiled `RecipeNote` model when the model file is executed again.
 
 #### Scenario: Hot-reload safety
 
