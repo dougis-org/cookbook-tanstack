@@ -91,7 +91,6 @@ When analysis tools find issues:
 
 See tool-specific configuration in `.github/instructions/`:
 - **Codacy:** [codacy.instructions.md](../../.github/instructions/codacy.instructions.md)
-- **Snyk:** [snyk_rules.instructions.md](../../.github/instructions/snyk_rules.instructions.md)
 - **Markdown:** [markdown.instructions.md](../../.github/instructions/markdown.instructions.md)
 
 Tool configurations reference these standards for behavioral guidelines.
