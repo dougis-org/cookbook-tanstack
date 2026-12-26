@@ -102,11 +102,13 @@ export const auth = betterAuth({
         type: "string" as const,
         defaultValue: "home-cook",
         required: false,
+        input: false,
       },
       isAdmin: {
         type: "boolean" as const,
         defaultValue: false,
         required: false,
+        input: false,
       },
       theme: {
         type: "string" as const,
