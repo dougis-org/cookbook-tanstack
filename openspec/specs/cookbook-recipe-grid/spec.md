@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the responsive recipe card grid layout, card anatomy, drag-and-drop reordering, drag overlay, and empty chapter drop zone on the cookbook detail page.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ The cookbook detail recipe list SHALL render recipe items as cards in a responsi
 - **THEN** recipe cards are arranged in a single column
 
 ### Requirement: Card anatomy — image and metadata
-Each recipe card SHALL display a `CardImage` at height `h-32`, the recipe name as a link to the recipe detail page, and available metadata (prep time, cook time, servings) in a single line below the name.
+Each recipe card SHALL display a `CardImage` at height `h-32`, the recipe name as a link to the recipe detail page, and a single metadata line below the name showing prep time and cook time (formatted as `N/A` when missing or zero) plus servings when present.
 
 #### Scenario: Card shows image and name link
 - **WHEN** a recipe card is rendered
@@ -32,9 +32,9 @@ Each recipe card SHALL display a `CardImage` at height `h-32`, the recipe name a
 - **WHEN** a recipe has prepTime, cookTime, or servings
 - **THEN** they are displayed in a single metadata line below the name (e.g. "Prep 20m · Cook 35m · 4 servings")
 
-#### Scenario: Card omits absent metadata fields
+#### Scenario: Card shows N/A for missing prep and cook times and omits absent servings
 - **WHEN** a recipe has no prepTime, cookTime, or servings
-- **THEN** no metadata line is rendered
+- **THEN** the metadata line renders "Prep N/A · Cook N/A" without a servings segment
 
 ### Requirement: Card anatomy — index number
 Each recipe card SHALL display the recipe's 1-based position within its chapter (or within the flat list when no chapters exist) as a small muted number to the left of the recipe name.

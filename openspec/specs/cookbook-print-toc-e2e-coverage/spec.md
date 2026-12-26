@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines end-to-end Playwright coverage verifying cookbook print TOC recipe ordering and the absence of duplicate position or page numbers within `.cookbook-toc-page`.
 
 ## Requirements
 

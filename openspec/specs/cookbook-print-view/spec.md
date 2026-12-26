@@ -97,14 +97,7 @@ or preview purposes without triggering the browser print dialog.
 
 ### Requirement: Print route renders recipe position labels
 
-The system SHALL render a `#N` cookbook position label for each printed
-recipe as trailing content inside that recipe's own print flow (rendered
-via `RecipeDetail`'s `printFooter` slot), rather than as a separate element
-positioned outside and below the recipe's card, so no independent
-border/padding block is required solely to hold the label. The label
-SHALL use the same display-ordered page map as the TOC and alphabetical
-index so the cross-references remain consistent, including when chapters
-reorder the cookbook display.
+The system SHALL render a `#N` cookbook position label for each printed recipe as trailing content inside that recipe's own print flow via `RecipeDetail`'s `printFooter` slot, rather than as a sibling element outside the card. The label SHALL use the same display-ordered page map as the alphabetical index so cross-references remain consistent across chaptered and unchaptered cookbooks.
 
 #### Scenario: Each recipe section shows a `#N` label inside its own content flow
 
@@ -125,3 +118,97 @@ reorder the cookbook display.
 - **THEN** the `#N` recipe section labels are visible on screen in muted
   gray, inside each recipe's content flow, without triggering the browser
   print dialog
+
+### Requirement: Print route is accessible at a stable URL
+
+The system SHALL provide a dedicated route at `/cookbooks/$cookbookId/print` that renders a print-optimised layout for the cookbook.
+
+#### Scenario: Navigating to the print route
+
+- **WHEN** a user navigates to `/cookbooks/$cookbookId/print` for a public cookbook
+- **THEN** the page renders a full-page print layout (no site header, no navigation shell)
+
+#### Scenario: Print route not found for unknown cookbook
+
+- **WHEN** a user navigates to `/cookbooks/nonexistent-id/print`
+- **THEN** the page displays a "Cookbook not found" message
+
+### Requirement: Unauthenticated users can access public cookbook print routes
+
+The system SHALL allow unauthenticated users to view the print route for any public cookbook, consistent with `cookbook-auth-gating`.
+
+#### Scenario: Unauthenticated access to public cookbook print
+
+- **WHEN** an unauthenticated user navigates to the print route for a public cookbook
+- **THEN** the print layout renders successfully without redirecting to login
+
+#### Scenario: Unauthenticated access to private cookbook print
+
+- **WHEN** an unauthenticated user navigates to the print route for a private cookbook
+- **THEN** the page displays a "Cookbook not found" message (same as unknown cookbook)
+
+### Requirement: Each recipe renders as full content on its own page
+
+The system SHALL render each recipe with its complete content — name, meta (prep time, cook time, servings, difficulty), ingredients, instructions, notes, nutrition (if present), classification, and taxonomy tags — with a page break before each recipe.
+
+#### Scenario: Full recipe content rendered
+
+- **WHEN** the print route renders a recipe
+- **THEN** the recipe section shows: name, meta grid (prepTime, cookTime, servings, difficulty), ingredients list, instructions list, notes (if present), and nutrition panel (if present)
+
+#### Scenario: Page break before each recipe
+
+- **WHEN** the document is printed
+- **THEN** each recipe section begins on a new page (page-break-before: always)
+
+#### Scenario: No trailing page break after last recipe
+
+- **WHEN** the document is printed
+- **THEN** the last recipe does not generate an empty trailing page (the page-break-before on the last recipe does not produce a blank final page)
+
+#### Scenario: Recipe image is not rendered
+
+- **WHEN** the print route renders a recipe that has an imageUrl
+- **THEN** no image is shown (images are excluded from the print view)
+
+### Requirement: Screen-only chrome is hidden when printing
+
+The system SHALL show a back link and print button on screen but hide them from the printed output.
+
+#### Scenario: Print button visible on screen
+
+- **WHEN** a user views the print route in a browser
+- **THEN** a "Print" button is visible that triggers `window.print()`
+
+#### Scenario: Navigation chrome hidden in print output
+
+- **WHEN** the document is printed
+- **THEN** the back link, print button, and breadcrumb navigation are not present in the printed output
+
+### Requirement: Cookbook detail Print button navigates to print route
+
+The system SHALL replace the existing `window.print()` Print button on the cookbook detail page with a navigation link to the print route.
+
+#### Scenario: Print button navigates to print route
+
+- **WHEN** a user clicks the "Print" button on the cookbook detail page (`/cookbooks/$cookbookId`)
+- **THEN** the browser navigates to `/cookbooks/$cookbookId/print`
+
+### Requirement: Data is fetched via a single tRPC call
+
+The system SHALL fetch cookbook metadata and all full recipe documents (including ingredients, instructions, nutrition, taxonomy, source) in a single tRPC call (`cookbooks.printById`).
+
+#### Scenario: Full recipe data available on print route
+
+- **WHEN** the print route loads
+- **THEN** all recipes display their ingredients and instructions (not just summary fields like name and prep time)
+
+### Requirement: Reliability of cookbook print page breaks
+
+Each `.cookbook-recipe-section` SHALL preserve page-break-before behavior so that every recipe, including its internal `#N` position label, renders on its own printed page.
+
+#### Scenario: Page-break behavior unaffected
+
+- **Given** a cookbook print document with multiple recipes
+- **When** the document is printed
+- **Then** `.cookbook-recipe-section` page-break-before behavior is unchanged, and each recipe (including its now-internal `#N` label) still renders on its own page

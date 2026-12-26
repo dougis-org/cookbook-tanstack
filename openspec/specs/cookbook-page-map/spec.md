@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the pure `buildPageMap` and `getDisplayOrderedRecipes` utilities in `src/lib/cookbookPages.ts` that compute consistent cookbook display ordering and estimated print page numbers across TOC, print, and alphabetical index consumers.
 
 ## Requirements
 

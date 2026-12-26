@@ -2,19 +2,19 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines tier-based active cookbook count enforcement and response shape for `cookbooks.create`.
 
 ## Requirements
 
 ### Requirement: Cookbook creation limit enforced by tier
 
-The system SHALL reject `cookbooks.create` with a `FORBIDDEN` error when the authenticated user's active cookbook count is at or above their tier limit.
+The system SHALL reject `cookbooks.create` with a `PAYMENT_REQUIRED` error (and tier-wall cause) when the authenticated user's active cookbook count is at or above their tier limit.
 
 #### Scenario: At-limit rejection
 
 - **Given** an authenticated user with tier `home-cook` (limit: 1) who owns exactly 1 active cookbook (not `hiddenByTier: true`)
 - **When** the user calls `cookbooks.create`
-- **Then** the mutation throws `TRPCError` with code `FORBIDDEN`
+- **Then** the mutation throws `TRPCError` with code `PAYMENT_REQUIRED`
 
 #### Scenario: Under-limit success
 
@@ -38,7 +38,7 @@ The system SHALL reject `cookbooks.create` with a `FORBIDDEN` error when the aut
 
 - **Given** an authenticated user with `tier: undefined` who owns 1 active cookbook
 - **When** the user calls `cookbooks.create`
-- **Then** the mutation throws `FORBIDDEN` (defaulted to `home-cook` limit of 1)
+- **Then** the mutation throws `PAYMENT_REQUIRED` (defaulted to `home-cook` limit of 1)
 
 ### Requirement: `cookbooks.create` response shape
 
@@ -50,10 +50,12 @@ The system SHALL include `hiddenByTier` (boolean) in the `cookbooks.create` resp
 - **When** the user calls `cookbooks.create`
 - **Then** the response includes `hiddenByTier: false`
 
-### Requirement: Security
+### Requirement: Security of cookbook creation limit
+
+The server SHALL derive `isAdmin` and tier entitlement solely from the authenticated session context so a non-admin user cannot bypass the cookbook creation limit through request input.
 
 #### Scenario: Limit not bypassable by non-admin authenticated user
 
 - **Given** an authenticated user with `isAdmin: false` at their cookbook limit
 - **When** the user calls `cookbooks.create`
-- **Then** the mutation returns `FORBIDDEN`; the user cannot influence the isAdmin flag through request input
+- **Then** the mutation returns `PAYMENT_REQUIRED`; the user cannot influence the isAdmin flag through request input

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the reusable `ConfirmDialog` modal component used to confirm destructive or unsaved-change actions with customizable labels and callbacks.
 
 ## Requirements
 
