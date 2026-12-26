@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Provide TanStack Router `beforeLoad` route guard factories (`requireTier` and `requireAdmin`) in `src/lib/auth-guard.ts` that enforce tier and administrator access from the server-issued session context.
 
 ## Requirements
 
@@ -40,9 +40,9 @@ The system SHALL implement `requireTier(tier: UserTier)` as a `beforeLoad`-compa
 - **When** an authenticated user with `tier: 'home-cook'` and `isAdmin: true` navigates
 - **Then** navigation proceeds
 
-### Requirement: requireAdmin() stub
+### Requirement: requireAdmin() route guard
 
-The system SHALL provide a `requireAdmin()` function in `auth-guard.ts` that redirects non-admin users to `/account` with `reason: 'tier-limit-reached'`. No routes use it yet; it is available for future wiring.
+The system SHALL provide a `requireAdmin()` function in `auth-guard.ts` that redirects non-admin users to `/account` with `reason: 'tier-limit-reached'`.
 
 #### Scenario: Admin user proceeds
 
@@ -56,17 +56,9 @@ The system SHALL provide a `requireAdmin()` function in `auth-guard.ts` that red
 - **When** an authenticated user with `isAdmin: false` navigates
 - **Then** the user is redirected to `/account` with `reason: 'tier-limit-reached'`
 
-### Requirement: requireTier stub replaced with implementation
-
-The `@future requireTier` stub comment in `auth-guard.ts` SHALL be replaced by the live implementation. The `RedirectReason` type and `REDIRECT_REASON_MESSAGES` record already exist and SHALL NOT be changed.
-
-#### Scenario: Existing requireAuth behaviour is unchanged
-
-- **Given** a route protected with `beforeLoad: requireAuth()`
-- **When** an unauthenticated user navigates
-- **Then** behaviour is identical to the current implementation (redirect to `/auth/login` with `reason: 'auth-required'`)
-
 ### Requirement: Security
+
+The system SHALL read tier and admin status exclusively from the server-issued `context.session.user` object rather than client-supplied request data.
 
 #### Scenario: requireTier does not trust client-supplied tier data
 
@@ -75,6 +67,8 @@ The `@future requireTier` stub comment in `auth-guard.ts` SHALL be replaced by t
 - **Then** tier enforcement reads from `context.session.user.tier` (server-issued session), not from query params, headers, or request body
 
 ### Requirement: Reliability
+
+The system SHALL treat a missing `tier` field on `context.session.user` as `'home-cook'` without throwing a runtime error.
 
 #### Scenario: requireTier handles missing tier gracefully
 

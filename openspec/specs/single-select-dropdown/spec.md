@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Provide a reusable `SingleSelectDropdown` component with alphabetical sorting, selected-item pinning, and local search filtering, used by `SourcePickerDropdown` and `CategoryPickerDropdown`.
 
 ## Requirements
 
@@ -56,6 +56,8 @@ The system SHALL render the category picker using the new `SingleSelectDropdown`
 
 ### Requirement: Performance
 
+The system SHALL filter dropdown options locally within 100ms for typical option list sizes.
+
 #### Scenario: Local filtering responsiveness
 
 - **Given** a dropdown with 100 options
@@ -64,9 +66,17 @@ The system SHALL render the category picker using the new `SingleSelectDropdown`
 
 ### Requirement: Security
 
-See functional scenarios. No new security properties are introduced; this is pure UI state.
+The system SHALL treat dropdown search input as plain text using substring matching without executing regular expressions or injecting raw HTML.
+
+#### Scenario: Special characters in search input do not cause regex or XSS issues
+
+- **Given** a dropdown with options including `"Dinner"`
+- **When** the user types `"[a-z]+<script>"` into the search input
+- **Then** the dropdown performs plain substring matching without throwing a regex error or rendering unescaped HTML
 
 ### Requirement: Reliability
+
+The system SHALL render an empty state gracefully without crashing when provided an empty options list.
 
 #### Scenario: Fallback when options are empty
 

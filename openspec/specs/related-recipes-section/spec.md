@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Display up to 6 clickable related recipe cards sharing the current recipe's classification at the bottom of the recipe detail page, excluding the current recipe and hiding the section in print output.
 
 ## Requirements
 

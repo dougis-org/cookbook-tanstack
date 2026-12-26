@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Ensure the mobile navigation sidebar closes reliably on outside backdrop click, X button click, nav link navigation, and sign-out, while keeping the backdrop hidden from assistive technologies and omitted from the DOM when closed.
 
 ## Requirements
 
@@ -14,29 +14,13 @@ The system SHALL close the mobile sidebar when the user clicks or taps anywhere 
 
 - **Given** the mobile sidebar is open
 - **When** the user clicks anywhere on the backdrop overlay (outside the `<aside>`)
-- **Then** the sidebar slides out of view (`translate-x-full`) and the backdrop is removed from the DOM
+- **Then** the sidebar slides out of view (`-translate-x-full`) and the backdrop is removed from the DOM
 
 #### Scenario: Click inside the sidebar does not close it
 
 - **Given** the mobile sidebar is open
 - **When** the user clicks on an area inside the `<aside>` that has no explicit close handler (e.g., the sidebar title area)
 - **Then** the sidebar remains open
-
-### Requirement: Close sidebar on theme selection (AC2)
-
-The system SHALL close the mobile sidebar when the user selects a theme from the sidebar theme picker.
-
-#### Scenario: Theme selection closes the sidebar and applies the theme
-
-- **Given** the mobile sidebar is open
-- **When** the user clicks a theme button (e.g., "Light", "Dark", "Cool")
-- **Then** the sidebar closes AND the selected theme is applied (the `<html>` element `className` updates to the chosen theme)
-
-#### Scenario: Theme selection on already-active theme still closes the sidebar
-
-- **Given** the mobile sidebar is open and the "Dark" theme is already active
-- **When** the user clicks the "Dark" theme button again
-- **Then** the sidebar closes (theme remains "Dark" — no change, no error)
 
 ### Requirement: Sidebar close behaviors remain intact (AC3)
 

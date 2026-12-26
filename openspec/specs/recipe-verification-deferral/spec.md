@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defer email verification for recipe creation by saving recipes submitted by unverified users with `pendingVerification: true`, showing a post-submit verification gate, hiding pending recipes from non-owners and counts, and automatically publishing them upon email verification.
 
 ## Requirements
 
@@ -169,6 +169,8 @@ The system SHALL exclude pending recipes from all taxonomy aggregation counts (m
 
 ### Requirement: Security
 
+The system SHALL prevent non-owners from accessing or discovering pending recipes via `recipes.byId` or any public `recipes.list` query.
+
 #### Scenario: Pending recipe not accessible via direct URL by non-owner
 
 - **Given** a pending recipe with a known ID owned by User A
@@ -182,6 +184,8 @@ The system SHALL exclude pending recipes from all taxonomy aggregation counts (m
 - **Then** no pending recipe appears in the response
 
 ### Requirement: Reliability
+
+The system SHALL publish pending recipes reliably and idempotently on server-side email verification regardless of which device initiates verification.
 
 #### Scenario: Cross-device verification publishes pending recipes
 

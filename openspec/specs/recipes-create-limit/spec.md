@@ -2,19 +2,19 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Enforce tier-based active recipe count limits on `recipes.create`, excluding hidden and pending recipes while allowing admin bypass and returning `hiddenByTier` in the response.
 
 ## Requirements
 
 ### Requirement: Recipe creation limit enforced by tier
 
-The system SHALL reject `recipes.create` with a `FORBIDDEN` error when the authenticated user's active recipe count is at or above their tier limit.
+The system SHALL reject `recipes.create` with a `PAYMENT_REQUIRED` tier-wall error when the authenticated user's active recipe count is at or above their tier limit.
 
 #### Scenario: At-limit rejection
 
 - **Given** an authenticated user with tier `home-cook` (limit: 10) who owns exactly 10 active recipes (not deleted, not `hiddenByTier: true`)
 - **When** the user calls `recipes.create`
-- **Then** the mutation throws `TRPCError` with code `FORBIDDEN`
+- **Then** the mutation throws `TRPCError` with code `PAYMENT_REQUIRED` and `cause: { type: 'tier-wall', reason: 'count-limit' }`
 
 #### Scenario: Under-limit success
 
@@ -38,7 +38,7 @@ The system SHALL reject `recipes.create` with a `FORBIDDEN` error when the authe
 
 - **Given** an authenticated user with `tier: undefined` who owns 10 active recipes
 - **When** the user calls `recipes.create`
-- **Then** the mutation throws `FORBIDDEN` (defaulted to `home-cook` limit of 10)
+- **Then** the mutation throws `PAYMENT_REQUIRED` (defaulted to `home-cook` limit of 10)
 
 ### Requirement: `recipes.create` response shape
 
@@ -52,13 +52,17 @@ The system SHALL include `hiddenByTier` (boolean) in the `recipes.create` respon
 
 ### Requirement: Security
 
+The system SHALL enforce recipe creation limits server-side using the authenticated session's `isAdmin` and `tier` fields so non-admin users cannot bypass limits via request input.
+
 #### Scenario: Limit not bypassable by non-admin authenticated user
 
 - **Given** an authenticated user with `isAdmin: false` at their recipe limit
 - **When** the user calls `recipes.create`
-- **Then** the mutation returns `FORBIDDEN`; the user cannot influence the isAdmin flag through request input
+- **Then** the mutation returns `PAYMENT_REQUIRED`; the user cannot influence the isAdmin flag through request input
 
 ### Requirement: Reliability
+
+The system SHALL tolerate concurrent `recipes.create` requests near the tier limit without crashing or requiring distributed locks.
 
 #### Scenario: Race condition tolerance
 
