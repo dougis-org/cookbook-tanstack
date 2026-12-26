@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines authentication and ownership gating for cookbook creation controls on the cookbooks list page and chapter mutation procedures.
 
 ## Requirements
 

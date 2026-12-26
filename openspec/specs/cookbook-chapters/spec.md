@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the cookbook chapter data model, CRUD and reordering APIs, detail-page chapter management UI, Table of Contents chapter grouping, category-based chapter building, and title-based recipe sorting.
 
 ## Requirements
 
@@ -187,7 +187,7 @@ The TOC page SHALL render chapter names as section headers when chapters exist. 
 
 ### Requirement: Build chapters by category
 
-The system SHALL allow the cookbook owner or an `editor` collaborator to bulk-create/merge chapters via `cookbooks.buildChaptersByCategory`. The operation SHALL examine only recipe stubs with no `chapterId`, group them by the recipe's category (`classificationName`, or `"Uncategorized"` when the recipe has no `classificationId`), and for each group either merge into an existing chapter whose name matches case-insensitively and trimmed, or create a new chapter. The entire result SHALL be applied via a single atomic update.
+The system SHALL allow the cookbook owner or an `editor` collaborator to bulk-create or merge chapters via `cookbooks.buildChaptersByCategory`. It SHALL group only unchaptered recipe stubs by category (`classificationName`, or `"Uncategorized"` when absent), merge case-insensitively (trimmed) into matching existing chapters or create new chapters alphabetically after existing ones, and apply the result in a single atomic update unless `dryRun` is set.
 
 #### Scenario: Only unchaptered recipes are examined
 
@@ -314,14 +314,7 @@ display.
 
 ### Requirement: Sort entire cookbook by recipe title
 
-The system SHALL allow the cookbook owner (or a collaborator with edit
-access) to sort every recipe in the cookbook by title, via a "Sort Chapters by Recipe Title"
-action in the cookbook detail page header, positioned next to the existing
-"Build Chapters by Category" action. Each chapter's recipes SHALL be
-sorted independently, and any unchaptered recipes SHALL be sorted
-independently within their own bucket. No recipe's `chapterId` SHALL be
-changed by this action. The action SHALL require explicit confirmation
-before executing.
+The system SHALL allow the cookbook owner or an `editor` collaborator to sort all cookbook recipes by title via a "Sort Chapters by Recipe Title" header action positioned next to "Build Chapters by Category". Each chapter and any unchaptered recipes SHALL be sorted independently without changing any recipe's `chapterId`, and the action SHALL require explicit confirmation before executing.
 
 #### Scenario: Sorting a chaptered cookbook sorts each chapter independently
 
@@ -386,3 +379,21 @@ before executing.
 
 - **WHEN** a user without edit access views a chapter header
 - **THEN** the chapter-level sort icon is not rendered
+
+### Requirement: Performance of recipe title sorting
+
+Title sort actions SHALL reuse the existing `cookbooks.reorderRecipes` mutation so that sorting a typical cookbook completes within the same latency budget as drag-and-drop chapter reordering.
+
+#### Scenario: Latency budget
+
+- **WHEN** "Sort Chapters by Recipe Title" is confirmed on a cookbook of typical size (tens of recipes across a handful of chapters)
+- **THEN** the reorder request completes with the same latency characteristics as drag-and-drop chapter reordering by submitting a comparable full-cookbook payload to `reorderRecipes`
+
+### Requirement: Reliability of recipe title sorting
+
+Title sort actions SHALL preserve the exact set of recipe IDs in the cookbook without dropping or duplicating any recipe.
+
+#### Scenario: No recipe is lost or duplicated by a sort
+
+- **WHEN** either cookbook-level or chapter-level sort is confirmed
+- **THEN** the set of recipe IDs present in the cookbook after the action is identical (same members, same count) to the set present before the action, changing only ordering within each chapter or unchaptered bucket

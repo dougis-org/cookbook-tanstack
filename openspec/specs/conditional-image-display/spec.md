@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the shared `CardImage` primitive and conditional image rendering rules across cards, detail views, and recipe pickers so no empty image containers or placeholder areas appear when an item has no image.
 
 ## Requirements
 
@@ -67,17 +67,6 @@ The `CardImage` component (`src/components/ui/CardImage.tsx`) SHALL render nothi
 - **WHEN** `CategoryCard` renders with any `ClassificationWithCount` value
 - **THEN** no image container or "No Image" text is present in the DOM
 - **THEN** the category name heading is the first visible element inside the card
-
-### Requirement: Cookbook recipe row thumbnail hidden when no image
-In the cookbook detail recipe list, the `h-12 w-12` thumbnail SHALL NOT render when `recipe.imageUrl` is absent.
-
-#### Scenario: Recipe row with no imageUrl — no thumbnail
-- **WHEN** a recipe row in the cookbook detail list renders with `imageUrl` absent or falsy
-- **THEN** no thumbnail container is present in the DOM for that row
-
-#### Scenario: Recipe row with imageUrl — thumbnail rendered
-- **WHEN** a recipe row renders with a truthy `imageUrl`
-- **THEN** `CardImage` renders the `h-12 w-12` thumbnail with the recipe image
 
 ### Requirement: Cookbook recipe picker thumbnail hidden when no image
 In the cookbook detail add-recipe picker, the `h-10 w-10` thumbnail SHALL NOT render when `recipe.imageUrl` is absent.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines visibility gating of cookbook detail header controls, Add Recipe actions, and recipe list editing controls based on cookbook ownership.
 
 ## Requirements
 

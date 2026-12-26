@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines end-to-end test validation requirements for the private cookbook print route under tier-based public-only creation rules.
 
 ## Requirements
 
@@ -35,7 +35,9 @@ The system SHALL continue to verify that anonymous users cannot view private coo
 - **Then** the page shows `Cookbook not found`
 - **And** private cookbook content is not visible
 
-### Requirement: Performance
+### Requirement: Performance of private cookbook print E2E fixture
+
+The private cookbook print-route E2E fixture SHALL remain scoped to the affected test without adding unnecessary cross-suite setup or long-running global dependencies.
 
 #### Scenario: affected E2E remains focused
 
@@ -43,7 +45,9 @@ The system SHALL continue to verify that anonymous users cannot view private coo
 - **When** the affected Playwright spec is run
 - **Then** the fixture setup does not add unnecessary cross-suite setup or new long-running global dependencies
 
-### Requirement: Security
+### Requirement: Security of private cookbook print route
+
+An unauthenticated request to a private cookbook print route SHALL NOT expose private cookbook metadata, recipe entries, or print content.
 
 #### Scenario: anonymous private print-route access denied
 
@@ -51,18 +55,12 @@ The system SHALL continue to verify that anonymous users cannot view private coo
 - **When** the browser requests a private cookbook print route
 - **Then** the route does not expose private cookbook metadata, recipe entries, or print content
 
-### Requirement: Reliability
+### Requirement: Reliability of private cookbook print E2E
+
+The private cookbook print-route scenario in `src/e2e/cookbooks-print.spec.ts` SHALL pass deterministically in CI and locally without relying on retries.
 
 #### Scenario: CI validates corrected fixture
 
 - **Given** the corrected fixture setup is committed
 - **When** `src/e2e/cookbooks-print.spec.ts` runs in CI or locally with the configured test environment
 - **Then** the private cookbook print-route scenario passes without relying on retry success
-
-### Requirement: Operability
-
-#### Scenario: validation evidence is available before merge
-
-- **Given** the follow-up PR is ready for review
-- **When** validation is reported
-- **Then** the results include the affected E2E command and standard local quality gates relevant to the files changed

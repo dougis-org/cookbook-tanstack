@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines collaborator welcome onboarding state persistence, role-specific onboarding modal presentation, and onboarding status reporting in `cookbooks.byId`.
 
 ## Requirements
 
@@ -48,7 +48,9 @@ The system SHALL include the `onboarded` status for collaborators in the byId de
 - **When** the query is resolved
 - **Then** the response payload includes an array of collaborators, each containing their name, role, and `onboarded` status.
 
-### Requirement: Performance
+### Requirement: Performance of collaborator onboarding
+
+The `cookbooks.onboardCollaborator` mutation SHALL complete in under 200ms under standard network load.
 
 #### Scenario: Latency budget
 
@@ -56,7 +58,9 @@ The system SHALL include the `onboarded` status for collaborators in the byId de
 - **When** executing the `cookbooks.onboardCollaborator` mutation
 - **Then** the backend response completes in under 200ms.
 
-### Requirement: Security
+### Requirement: Security of collaborator onboarding
+
+The `cookbooks.onboardCollaborator` mutation SHALL reject users who are not collaborators on the target cookbook with a `FORBIDDEN` error.
 
 #### Scenario: Access control
 
@@ -64,7 +68,9 @@ The system SHALL include the `onboarded` status for collaborators in the byId de
 - **When** they attempt to execute `cookbooks.onboardCollaborator` for that cookbook
 - **Then** the server denies the mutation throwing a FORBIDDEN error.
 
-### Requirement: Reliability
+### Requirement: Reliability of collaborator onboarding
+
+If the `cookbooks.onboardCollaborator` mutation fails, the welcome onboarding modal SHALL remain visible, display an error message, and keep its action button enabled for retry.
 
 #### Scenario: Recovery behavior
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines automatic invocation of the browser print dialog when the cookbook print route finishes loading, along with suppression via `?displayonly=1` and manual re-printing.
 
 ## Requirements
 
