@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the `usage.getOwned` tRPC procedure in `src/server/trpc/routers/usage.ts` and its shared non-hidden content-count predicate with `enforceContentLimit`.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ The system SHALL use the same count predicate `{ userId, hiddenByTier: { $ne: tr
 
 ### Requirement: `usage` router registered in tRPC root
 
-The system SHALL register the `usage` router under the `usage` namespace in `src/server/trpc/root.ts`.
+The system SHALL register the `usage` router under the `usage` namespace in `src/server/trpc/router.ts`.
 
 #### Scenario: `trpc.usage.getOwned` callable from client
 
@@ -50,6 +50,8 @@ The system SHALL register the `usage` router under the `usage` namespace in `src
 
 ### Requirement: Security
 
+`usage.getOwned` SHALL scope counts strictly to `ctx.user.id` and SHALL NOT accept a caller-supplied `userId`.
+
 #### Scenario: `getOwned` cannot return another user's counts
 
 - **Given** user A is authenticated
@@ -57,6 +59,8 @@ The system SHALL register the `usage` router under the `usage` namespace in `src
 - **Then** counts are scoped to `ctx.user.id`; no way to pass a different `userId` from the client
 
 ### Requirement: Reliability
+
+`usage.getOwned` SHALL treat legacy documents with a missing `hiddenByTier` field as visible and include them in the returned counts.
 
 #### Scenario: Counts remain correct after `hiddenByTier` migration
 

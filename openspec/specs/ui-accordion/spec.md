@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the reusable `Accordion` disclosure component in `src/components/ui/Accordion.tsx`, including its native `<details>`/`<summary>` accessibility semantics and theme-token styling.
 
 ## Requirements
 

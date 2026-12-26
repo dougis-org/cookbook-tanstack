@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define shell-injection prevention and secure environment-variable passing for GitHub context values in `.github/workflows/build-and-test.yml`, specifically the automated lockfile update push step.
 
 ## Requirements
 
@@ -28,6 +28,8 @@ The system SHALL push lockfile updates using securely passed environment variabl
 - **And** The PR branch is updated with the new lockfile
 
 ### Requirement: Security
+
+Workflow `run` steps SHALL pass untrusted GitHub context values such as branch names via environment variables rather than inline `${{ ... }}` interpolation so shell metacharacters are never evaluated.
 
 #### Scenario: Prevention of command execution via branch name
 

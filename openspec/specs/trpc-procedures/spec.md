@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define server-side tRPC authorization procedures (`tierProcedure` and `adminProcedure`) in `src/server/trpc/init.ts` and the `UserDocument` tier/admin fields in `src/server/trpc/routers/users.ts`.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ The system SHALL provide `tierProcedure(tier: UserTier)` as a tRPC procedure fac
 
 ### Requirement: adminProcedure stub
 
-The system SHALL provide `adminProcedure` as a tRPC procedure that throws `TRPCError({ code: 'FORBIDDEN' })` when `ctx.user.isAdmin` is `false`. No routers use it yet.
+The system SHALL provide `adminProcedure` as a tRPC procedure that throws `TRPCError({ code: 'FORBIDDEN' })` when `ctx.user.isAdmin` is `false`.
 
 #### Scenario: Admin procedure allows admin user
 
@@ -68,6 +68,8 @@ The `UserDocument` interface in `src/server/trpc/routers/users.ts` SHALL be exte
 
 ### Requirement: Security
 
+`tierProcedure` SHALL enforce tier authorization server-side independently of any client-side route guard.
+
 #### Scenario: Server enforces tier independently of route guard
 
 - **Given** a tRPC procedure wrapped with `tierProcedure('sous-chef')`
@@ -75,6 +77,8 @@ The `UserDocument` interface in `src/server/trpc/routers/users.ts` SHALL be exte
 - **Then** a `TRPCError` with code `'FORBIDDEN'` is thrown; the procedure body does not execute
 
 ### Requirement: Reliability
+
+`tierProcedure` SHALL handle an absent or undefined `tier` field on the session user without throwing an unhandled exception.
 
 #### Scenario: Procedure guard handles undefined tier without crashing
 

@@ -2,13 +2,13 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define per-request lazy resolution, memoization, and fail-loud error handling for collaborative cookbook IDs (`getCollabCookbookIds`) in the tRPC request context (`src/server/trpc/context.ts`).
 
 ## Requirements
 
 ### Requirement: Collaboration cookbook ID resolution is scoped, memoized, and fails loud
 
-The system SHALL resolve `collabCookbookIds` lazily — the underlying `Collaborator` lookup SHALL execute only when a `cookbooks` router procedure actually reads the value, never unconditionally for every authenticated request. Within a single request, repeated reads SHALL resolve to the same memoized result without issuing additional `Collaborator` queries. If the underlying `Collaborator` lookup fails, the system SHALL reject with a `TRPCError` carrying a retry-friendly message, rather than propagating the raw underlying exception or silently degrading to an empty list.
+The system SHALL resolve `collabCookbookIds` lazily only when a `cookbooks` procedure reads it, memoize the lookup within each request, and reject lookup failures with a retry-friendly `TRPCError` instead of propagating raw exceptions or degrading to an empty list.
 
 #### Scenario: Successful resolution is unaffected and memoized across multiple reads in one request
 
@@ -33,17 +33,17 @@ The system SHALL resolve `collabCookbookIds` lazily — the underlying `Collabor
 
 ### Requirement: Performance
 
+The tRPC request context SHALL execute at most one `Collaborator.find()` query per request regardless of how many times `getCollabCookbookIds()` is read.
+
 #### Scenario: At most one underlying query per request regardless of read count
 
 - **Given** a single request that reads the collaboration IDs from more than one call site (as in the `printById` procedure, which reads the value at three points)
 - **When** the request completes
 - **Then** the underlying `Collaborator.find()` query has executed at most once for that request
 
-### Requirement: Security
-
-See functional scenario: "Non-cookbooks procedures are unaffected by lookup failure and never trigger the lookup" — this change introduces no new access-control property; it only changes failure-handling scope and error shape. Visibility/authorization semantics for collaborators (which cookbooks a collaborator can see) are unchanged and are governed by the existing `library-sharing-foundation` capability's `visibilityFilter` scenarios, not restated here.
-
 ### Requirement: Reliability
+
+A `Collaborator` lookup failure in one request SHALL NOT be cached across or poison subsequent requests.
 
 #### Scenario: A transient lookup failure does not poison subsequent, unrelated requests
 

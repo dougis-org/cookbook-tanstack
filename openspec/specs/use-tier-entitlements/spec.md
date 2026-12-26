@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the `useTierEntitlements` React hook in `src/hooks/useTierEntitlements.ts` that derives tier capability flags and content limits from the active auth session for client-side UI affordances.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ The system SHALL provide a `useTierEntitlements()` hook that returns pre-compute
 
 - **Given** a user is logged in with tier `'sous-chef'`
 - **When** a component calls `useTierEntitlements()`
-- **Then** `canCreatePrivate` is `true`, `canImport` is `true`, `recipeLimit` is `500`, `cookbookLimit` is `25`
+- **Then** `canCreatePrivate` is `true`, `canUsePrivateRecipeNotes` is `true`, `canImport` is `false`, `recipeLimit` is `500`, `cookbookLimit` is `25`
 
 #### Scenario: Null session returns home-cook fallback
 
@@ -35,6 +35,8 @@ The system SHALL provide a `useTierEntitlements()` hook that returns pre-compute
 - **Then** the hook returns entitlements for `'executive-chef'` — admin bypass is handled server-side only
 
 ### Requirement: Reliability
+
+`useTierEntitlements` SHALL fail with a clear error when called outside `AuthProvider` by inheriting the `useAuth()` context guard.
 
 #### Scenario: Hook is safe to call outside AuthProvider during tests
 
