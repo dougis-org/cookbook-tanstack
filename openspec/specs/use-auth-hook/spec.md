@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the canonical `useAuth` React hook in `src/hooks/useAuth.ts`, its adoption across production components and test mocks, and its unit test coverage.
 
 ## Requirements
 

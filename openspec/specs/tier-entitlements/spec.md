@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the `EntitlementTier` type, tier content limits, and pure capability helper functions in `src/lib/tier-entitlements.ts`, along with ad-eligibility delegation in `src/lib/ad-policy.ts`. These helpers serve as the shared entitlement contract between server enforcement and client UI affordances.
 
 ## Requirements
 
@@ -166,6 +166,8 @@ The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `s
 
 ### Requirement: Reliability
 
+The entitlement helper functions in `src/lib/tier-entitlements.ts` SHALL be pure, synchronous, deterministic functions with no side effects.
+
 #### Scenario: pure functions, no side effects
 
 - **Given** any helper in `tier-entitlements.ts` is called
@@ -173,6 +175,8 @@ The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `s
 - **Then** returns a deterministic value with no I/O, no async, no mutation of external state
 
 ### Requirement: Operability
+
+`src/lib/tier-entitlements.ts` SHALL include a file-header comment referencing `docs/user-tier-feature-sets.md` as the authoritative source of tier limit values.
 
 #### Scenario: source of truth comment present
 
@@ -182,6 +186,8 @@ The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `s
 
 ### Requirement: Performance (canUsePrivateRecipeNotes)
 
+`canUsePrivateRecipeNotes` SHALL complete synchronously in constant time with no I/O.
+
 #### Scenario: Latency budget
 
 - **Given** the function is called in a hot request path
@@ -189,12 +195,9 @@ The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `s
 - **Then** it completes synchronously with no I/O and negligible CPU overhead (constant-time
   `TIER_RANK` Record lookup and a single numeric comparison via `hasAtLeastTier`)
 
-### Requirement: Security (canUsePrivateRecipeNotes)
-
-See functional scenarios above: "Returns false for tiers below sous-chef", "Returns false for null
-tier", "Returns false for undefined tier". All access-control boundaries are fully expressed there.
-
 ### Requirement: Reliability (canUsePrivateRecipeNotes)
+
+`canUsePrivateRecipeNotes` SHALL safely deny unrecognized tier strings by defaulting them to `home-cook` rank.
 
 #### Scenario: Recovery behavior for unrecognised tier
 

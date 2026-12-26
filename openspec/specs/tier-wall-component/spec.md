@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the presentational `TierWall` component in `src/components/ui/TierWall.tsx` for displaying inline and modal tier-upgrade prompts with accessible links to `/pricing`.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ The system SHALL render a compact inline upgrade prompt suitable for placement a
 
 - **Given** a component renders `<TierWall reason="count-limit" display="inline" />`
 - **When** the component mounts
-- **Then** the text describes the applicable recipe or cookbook count limit and includes a link to `/pricing`
+- **Then** the text describes the applicable recipe or cookbook count limit and includes an accessible "Upgrade" link (`role="link"`) pointing to `/pricing`
 
 #### Scenario: Inline TierWall shows correct message for private-content
 
@@ -26,7 +26,7 @@ The system SHALL render a compact inline upgrade prompt suitable for placement a
 
 - **Given** a component renders `<TierWall reason="import" display="inline" />`
 - **When** the component mounts
-- **Then** the text explains that recipe import requires sous-chef tier or above and includes a link to `/pricing`
+- **Then** the text explains that recipe import requires executive-chef tier and includes a link to `/pricing`
 
 ### Requirement: TierWall component — modal display
 
@@ -52,6 +52,8 @@ The system SHALL render a dismissible modal overlay with the tier-wall message a
 
 ### Requirement: Reliability
 
+`TierWall` SHALL render without throwing even when the parent session is null or the user's tier is unknown.
+
 #### Scenario: TierWall renders without crash when tier is unknown
 
 - **Given** `TierWall` is rendered with a valid `reason` and `display` but the parent session is null
@@ -59,6 +61,8 @@ The system SHALL render a dismissible modal overlay with the tier-wall message a
 - **Then** it renders without throwing (shows generic upgrade message)
 
 ### Requirement: Security
+
+`TierWall` SHALL remain purely presentational and SHALL NOT issue tRPC mutations or server requests.
 
 #### Scenario: TierWall is purely presentational — no server calls
 

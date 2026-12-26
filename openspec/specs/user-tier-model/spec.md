@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the core `UserTier` union type, `TIER_RANK` ordinal mapping, and `hasAtLeastTier` comparison helper in `src/types/user.ts`.
 
 ## Requirements
 
@@ -73,6 +73,8 @@ The system SHALL provide `hasAtLeastTier(user, requiredTier)` that returns `true
 - **Then** it returns `false`
 
 ### Requirement: Reliability
+
+`hasAtLeastTier` SHALL handle missing or undefined `tier` fields safely at runtime without throwing.
 
 #### Scenario: Runtime safety for undefined tier
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define shared Better-Auth `user` collection access and trimmed, length-bounded `query` input validation for `users.search` and `users.updateProfile` in `src/server/trpc/routers/users.ts`.
 
 ## Requirements
 
@@ -65,4 +65,6 @@ The system SHALL bound the `search` query length to reduce unnecessary resource-
 
 #### Scenario: Over-length query never reaches the database
 
-See functional scenario: "Query exceeding the maximum boundary is rejected" — Zod validation rejects the input before the `search` handler body (and therefore before any `.find()` call against the `user` collection) executes.
+- **Given** an authenticated, email-verified `executive-chef`-tier user
+- **When** the caller invokes `users.search` with a `query` longer than 254 characters after trimming
+- **Then** Zod input validation rejects the request before the `search` handler body or any `.find()` call against the `user` collection executes

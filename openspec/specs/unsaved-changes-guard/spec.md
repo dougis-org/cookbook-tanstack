@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define unsaved-changes navigation blocking, dirty-state detection across form and taxonomy fields, and history-based Cancel behavior for the recipe form (`src/components/recipes/RecipeForm.tsx`).
 
 ## Requirements
 
