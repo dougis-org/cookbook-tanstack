@@ -47,7 +47,7 @@ Write the failing test first. One checkbox per task, naming its verification and
 ## Traceability
 
 - Main specs pass strict validation -> All main specs are valid -> 3, 7
-- CI rejects invalid main specs -> A pull request breaks a main spec; A pull request changes only Markdown; All main specs are valid in a pull request -> 8
+- CI rejects invalid main specs -> A pull request breaks a main spec; A pull request changes only Markdown; A main spec is saved in the wrong place; All main specs are valid in a pull request -> 8
 - Main specs describe current behavior only -> A later change replaced a requirement; A change removed a requirement -> 2, 4, 5, 6
 - Main specs describe current behavior only -> A later change left a requirement alone -> 2, 5, 6
 - Main spec validation uses least privilege -> The job's permissions and install are inspected -> 8

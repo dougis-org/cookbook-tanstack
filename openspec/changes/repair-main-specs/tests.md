@@ -5,7 +5,7 @@ description: Tests for the change
 
 # Tests
 
-Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T6, T19 and T20 are cases in `check-ledger.mjs --self-test`, each on a small temporary repo.
+Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T6 and T19 to T22 are cases in `check-ledger.mjs --self-test`, each on a small temporary repo.
 
 ## Test Cases
 
@@ -29,3 +29,6 @@ Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T
 - [x] T18 (task 9, scenario: All main specs are valid): each active change's MODIFIED, REMOVED and RENAMED entries name a requirement in the repaired spec
 - [x] T19 (task 3, scenario: All main specs are valid): a spec file outside `<capability>/spec.md` needs ledger rows, and fails the check until it is moved
 - [x] T20 (tasks 4 to 7, scenario: A later change left a requirement alone): checking one batch reports that batch's problems only
+- [x] T21 (task 2, scenario: A later change left a requirement alone): a requirement archived in the older `openspec/archive/` folder with no ledger row fails the check
+- [x] T22 (task 4, scenario: A later change left a requirement alone): a row whose `scenarios_before` differs from the base spec fails the check
+- [x] T23 (task 8, scenario: A main spec is saved in the wrong place): the job's location step exits 1 and names a stray `openspec/specs/x.md`, and exits 0 on this repo

@@ -30,6 +30,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Reject main specs that OpenSpec would skip
+        run: |
+          misplaced=$(find openspec/specs -type f -name '*.md' ! -name spec.md; find openspec/specs -maxdepth 1 -name spec.md)
+          if [ -n "$misplaced" ]; then
+            echo "Move each file to openspec/specs/<capability>/spec.md:"
+            echo "$misplaced"
+            exit 1
+          fi
       - name: Install OpenSpec CLI outside the checkout
         working-directory: ${{ runner.temp }}
         run: npm install --prefix "$RUNNER_TEMP/openspec-cli" --ignore-scripts --no-audit --no-fund @fission-ai/openspec@2.3.0

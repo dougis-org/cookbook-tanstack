@@ -16,13 +16,19 @@ Every spec under `openspec/specs/` SHALL pass `openspec validate --specs --stric
 
 ### Requirement: CI rejects invalid main specs
 
-CI SHALL run strict validation of all main specs on every pull request, and SHALL fail the check when any spec is invalid.
+CI SHALL run strict validation of all main specs on every pull request, and SHALL fail the check when any spec is invalid or is saved outside `openspec/specs/<capability>/spec.md`, where strict validation skips it.
 
 #### Scenario: A pull request breaks a main spec
 
 - **Given** a pull request that removes `## Purpose` from one main spec
 - **When** CI runs
 - **Then** the `main-specs` job fails and its log names that spec
+
+#### Scenario: A main spec is saved in the wrong place
+
+- **Given** a pull request that adds `openspec/specs/example.md`
+- **When** CI runs
+- **Then** the `main-specs` job fails and its log names that file
 
 #### Scenario: A pull request changes only Markdown
 
