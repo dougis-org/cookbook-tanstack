@@ -1,8 +1,12 @@
-## ADDED Requirements
+# recipe-write Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-14-normalize-personal-source-name/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Trim personalSourceName
+Define validation, normalization, and form-wiring rules for recipe write mutations (`recipes.create` and `recipes.update`), covering `personalSourceName` trimming and source-scoped persistence as well as nullable non-negative `prepTime` and `cookTime` values.
+
+## Requirements
+
+### Requirement: Trim personalSourceName
 
 The system SHALL trim leading and trailing whitespace from the `personalSourceName` field during validation.
 
@@ -12,9 +16,9 @@ The system SHALL trim leading and trailing whitespace from the `personalSourceNa
 - **When** the payload is validated against `recipeFields`
 - **Then** the resulting parsed string has the whitespace removed
 
-### Requirement: ADDED Wire personalSourceName to RecipeForm
+### Requirement: Wire personalSourceName to RecipeForm
 
-The system SHALL accept and display the `personalSourceName` field inside `RecipeForm`, passing it into `SourceSelector`, and including it in create/edit submit and autosave payloads.
+The system SHALL accept and display the `personalSourceName` field inside `RecipeForm`, passing it into `RecipeSourcePicker`, and including it in create/edit submit and autosave payloads.
 
 #### Scenario: Create recipe with Personal source and personalSourceName
 
@@ -26,7 +30,7 @@ The system SHALL accept and display the `personalSourceName` field inside `Recip
 
 - **Given** a recipe has `"personal"` source and `personalSourceName` `"Aunt Mary"`
 - **When** the user opens the "Edit Recipe" page
-- **Then** the `"Personal Name"` field inside `SourceSelector` is pre-filled with `"Aunt Mary"`.
+- **Then** the `"Personal Name"` field inside `RecipeSourcePicker` is pre-filled with `"Aunt Mary"`.
 
 #### Scenario: Revert recipe edits including personalSourceName
 
@@ -41,7 +45,7 @@ The system SHALL accept and display the `personalSourceName` field inside `Recip
 - **Then** the save status goes to `"error"`
 - **And** the user is allowed to manually retry when online.
 
-### Requirement: ADDED Accept explicit N/A (null) for prepTime and cookTime
+### Requirement: Accept explicit N/A (null) for prepTime and cookTime
 
 The system SHALL accept `null` for `prepTime` and `cookTime` in the `recipes.create` and `recipes.update` tRPC mutations, treating `null` as an explicit "N/A" (not applicable) value, and SHALL accept `0` as a valid input that is equivalent to N/A.
 
@@ -73,9 +77,7 @@ The system SHALL accept `null` for `prepTime` and `cookTime` in the `recipes.cre
 - **Then** the mutation succeeds
 - **And** the persisted value is stored as `0` (display-layer normalization to "N/A" is handled by the `recipe-time-display` capability, not by rewriting the stored value)
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Normalize personalSourceName on create/update
+### Requirement: Normalize personalSourceName on create/update
 
 The system SHALL enforce that `personalSourceName` is only retained if the `sourceId` exactly matches the Personal source ID.
 
@@ -97,7 +99,7 @@ The system SHALL enforce that `personalSourceName` is only retained if the `sour
 - **When** a user updates the recipe to a non-Personal `sourceId` (and either provides or omits `personalSourceName` in the payload)
 - **Then** the `personalSourceName` is scrubbed/set to `null` in the database
 
-### Requirement: MODIFIED recipeFields prepTime/cookTime validation
+### Requirement: recipeFields prepTime/cookTime validation
 
 The system SHALL validate `prepTime` and `cookTime` as `nullable`, non-negative integers, replacing the prior `positive`-only, non-nullable constraint.
 
@@ -107,32 +109,9 @@ The system SHALL validate `prepTime` and `cookTime` as `nullable`, non-negative 
 - **When** the owner calls `recipes.update` with a payload that does not include a `prepTime` key at all
 - **Then** the persisted recipe's `prepTime` remains `20`
 
-## REMOVED Requirements
-
-None
-
-## Traceability
-
-- Proposal element -> Requirement: Add `.trim()` to schema -> ADDED Trim personalSourceName
-- Proposal element -> Requirement: Normalize `personalSourceName` in `create` and `update` -> MODIFIED Normalize personalSourceName on create/update
-- Design decision -> Requirement: Decision 3 (Trimming) -> ADDED Trim personalSourceName
-- Design decision -> Requirement: Decision 2 (Scrubbing mechanism) -> MODIFIED Normalize personalSourceName on create/update
-- Requirement -> Task(s): See [`tasks.md`](../../changes/archive/2026-06-14-normalize-personal-source-name/tasks.md)
-- Proposal element -> Requirement: Add `personalSourceName` to RecipeForm state and form-submit payload -> ADDED Wire personalSourceName to RecipeForm
-- Proposal element -> Requirement: Pass it (and its setter) into `SourceSelector` -> ADDED Wire personalSourceName to RecipeForm
-- Design decision -> Requirement: Decision 1 (Use React state in `RecipeForm` for `personalSourceName`) -> ADDED Wire personalSourceName to RecipeForm
-- ADDED Wire personalSourceName to RecipeForm -> Task 2 (Implement state and payload wiring in `RecipeForm.tsx`) (see [`tasks.md`](../../changes/archive/2026-06-18-recipe-form-personal-source-name/tasks.md))
-- Proposal element -> Requirement: Server schema rejects `null` outright for `prepTime`/`cookTime` -> MODIFIED recipeFields prepTime/cookTime validation
-- Proposal element -> Requirement: `0` should be accepted, not rejected, and treated as N/A downstream -> ADDED Accept explicit N/A (null) for prepTime and cookTime (zero scenario)
-- Design decision -> Requirement: Decision 1 (N/A represented as `null`) -> ADDED Accept explicit N/A (null) for prepTime and cookTime
-- Design decision -> Requirement: Decision 2 (schema-only backend change, `.nonnegative().nullable().optional()`) -> MODIFIED recipeFields prepTime/cookTime validation
-- Requirement -> Task(s): See [`tasks.md`](../../changes/archive/2026-07-09-add-na-cook-prep-time/tasks.md)
-
-## Non-Functional Acceptance Criteria
-
-> **Important:** NFAC scenarios MUST NOT duplicate scenarios already expressed in the functional requirements sections above (ADDED/MODIFIED/REMOVED). If a functional scenario already covers a given behavior (e.g., access-control rejection, error handling), cross-reference it here instead of repeating it. Only include NFAC scenarios that express genuinely new, non-functional behaviors (latency budgets, throughput limits, recovery SLOs, audit logging, etc.).
-
 ### Requirement: Performance
+
+The system SHALL keep `personalSourceName` source lookup and nullable `prepTime`/`cookTime` validation within low-latency bounds during `recipes.create` and `recipes.update`.
 
 #### Scenario: Latency budget
 
@@ -148,9 +127,18 @@ None
 
 ### Requirement: Security
 
-See functional scenario "Negative prepTime or cookTime is still rejected" above — the nullable `prepTime`/`cookTime` change introduces no new access-control surface; existing ownership/tier checks in `recipes.update`/`recipes.create` are unmodified. The `personalSourceName` normalization behavior in this capability is a data-integrity concern, not access control.
+The system SHALL preserve existing authentication, ownership, and input-validation checks on `recipes.create` and `recipes.update` for `personalSourceName`, `prepTime`, and `cookTime`.
+
+#### Scenario: Non-owner cannot modify recipe time or personal source fields
+
+- **Given** an existing recipe owned by User A
+- **When** User B calls `recipes.update` with `{ id, prepTime: null, personalSourceName: "Other" }`
+- **Then** the mutation throws a `FORBIDDEN` error
+- **And** the recipe document is unchanged
 
 ### Requirement: Reliability
+
+The system SHALL handle missing Personal source records gracefully during writes and preserve legacy zero-valued `prepTime`/`cookTime` fields without error on read.
 
 #### Scenario: Recovery behavior
 

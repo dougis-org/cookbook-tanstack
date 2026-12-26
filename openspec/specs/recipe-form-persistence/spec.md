@@ -1,4 +1,10 @@
-## ADDED Requirements
+# recipe-form-persistence Specification
+
+## Purpose
+
+Defines how the recipe form saves work in progress: local drafts for new and existing recipes, server autosave when editing, save status feedback, draft restoration, and reverting edits.
+
+## Requirements
 
 ### Requirement: LocalStorage Autosave
 The system SHALL automatically persist the current recipe form state to `localStorage` whenever a change is detected, using a 1-2 second debounce.
@@ -24,24 +30,25 @@ For existing recipes (`isEdit` is true), the system SHALL automatically commit v
 The system SHALL provide a non-blocking visual indicator of the current persistence status.
 
 #### Scenario: Status shows "Saving..." during active persistence
-- **WHEN** a `localStorage` or server-side save operation is in progress
+- **WHEN** a server-side save operation is in progress
 - **THEN** the status indicator shows "Saving..."
 
 #### Scenario: Status shows "Saved" after successful persistence
 - **WHEN** the latest changes have been successfully saved to both `localStorage` and the server (if applicable)
 - **THEN** the status indicator shows "Saved"
+- **AND** a save to `localStorage` only goes straight to "Saved" without showing "Saving..."
 
 #### Scenario: Status shows "Failed to save" on error
 - **WHEN** a server-side autosave operation fails
 - **THEN** the status indicator shows "Failed to save" and provides a "Retry" action
 
 ### Requirement: Draft Restoration Prompt
-On initialization of the recipe form, the system SHALL check for a corresponding `localStorage` draft and prompt the user to restore it if it is newer than the initial state.
+On initialization of the recipe form, the system SHALL check for a corresponding `localStorage` draft and prompt the user to restore it if it differs from the initial form values.
 
 #### Scenario: User prompted to restore draft
-- **GIVEN** a `localStorage` draft exists for the current recipe
+- **GIVEN** a `localStorage` draft exists for the current recipe and differs from the form values
 - **WHEN** the form is loaded
-- **THEN** the system shows a non-blocking prompt: "An unsaved draft was found. Would you like to restore it?"
+- **THEN** the system shows a non-blocking prompt: "You have an unsaved draft. Would you like to restore it?"
 
 #### Scenario: User restores draft
 - **GIVEN** the restoration prompt is visible

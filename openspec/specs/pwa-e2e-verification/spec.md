@@ -1,8 +1,10 @@
+# pwa-e2e-verification Specification
+
 ## Purpose
 
 Defines the automated and manual verification that keeps My CookBooks installable as a PWA and prevents regressions from the service worker in other suites.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: PWA e2e spec coverage
 
@@ -64,22 +66,6 @@ The system SHALL offer a Lighthouse script asserting installability that, if run
 - **When** it fails
 - **Then** required PR checks still pass and the failure is visible in the job log
 
-### Requirement: Manual device verification and kill switch
-
-The system SHALL record results of a manual checklist and one preview-environment kill-switch test before this change is considered done.
-
-#### Scenario: Manual checklist recorded
-
-- **Given** the checklist in `docs/pwa.md`
-- **When** verification is complete
-- **Then** the PR or issue lists a result for each item (Android Chrome, iOS Safari, desktop Chrome/Edge, four themes standalone, auth flow, ads/tier surfaces/print, Lighthouse on production), with device limitations noted
-
-#### Scenario: Kill switch removes the worker
-
-- **Given** an installed or visited preview deployment with an active worker
-- **When** the documented kill-switch procedure is applied
-- **Then** the worker is unregistered, caches are cleared, and the next load is served without the worker
-
 ### Requirement: Offline test reliability
 
 The PWA spec SHALL be deterministic under CI retries.
@@ -89,11 +75,3 @@ The PWA spec SHALL be deterministic under CI retries.
 - **Given** CI retries set to 2
 - **When** the PWA spec runs
 - **Then** it passes without relying on fixed sleeps (web-first assertions and `serviceWorker.ready` only)
-
-## Traceability
-
-- Proposal element (pwa.spec.ts) -> PWA e2e spec coverage; Decision 2, 3
-- Proposal element (Playwright config) -> Service worker isolation; Decision 1
-- Proposal element (Lighthouse) -> Optional Lighthouse installability check; Decision 4
-- Proposal element (manual, kill switch) -> Manual device verification and kill switch; Decision 6
-- Requirement -> Task(s): PWA e2e spec coverage -> tasks 2-3; isolation -> task 1; Lighthouse -> task 4; manual -> tasks 7-8

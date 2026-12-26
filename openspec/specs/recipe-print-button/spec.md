@@ -1,4 +1,10 @@
-## ADDED Requirements
+# recipe-print-button Specification
+
+## Purpose
+
+Defines the shared Print button and where it appears: on the recipe detail page for every viewer, and on cookbook standalone pages.
+
+## Requirements
 
 ### Requirement: PrintButton component triggers browser print
 
@@ -36,7 +42,7 @@ The system SHALL render a `PrintButton` on the recipe detail page, visible to al
 #### Scenario: Print button appears without Edit Recipe for non-owners
 
 - **WHEN** the viewing user is not the recipe owner
-- **THEN** only the Print button appears in the action row (no Edit Recipe link)
+- **THEN** the Print button appears in the action row without an Edit Recipe link
 
 #### Scenario: Print button is hidden during printing
 
@@ -45,9 +51,9 @@ The system SHALL render a `PrintButton` on the recipe detail page, visible to al
 
 ### Requirement: Cookbook standalone pages use the shared PrintButton
 
-The system SHALL use the `PrintButton` component in `CookbookStandaloneLayout` instead of the previously inline button, with identical behavior.
+The system SHALL use the `PrintButton` component in `CookbookStandaloneLayout`, with the same behavior as on the recipe detail page.
 
-#### Scenario: Cookbook print button behavior is unchanged
+#### Scenario: Cookbook print button triggers print
 
 - **WHEN** a user clicks the print button on a cookbook standalone page
-- **THEN** `window.print()` is called (same as before the refactor)
+- **THEN** `window.print()` is called

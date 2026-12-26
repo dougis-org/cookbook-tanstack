@@ -1,3 +1,11 @@
+# cookbook-page-map Specification
+
+## Purpose
+
+Defines the pure `buildPageMap` and `getDisplayOrderedRecipes` utilities in `src/lib/cookbookPages.ts` that compute consistent cookbook display ordering and estimated print page numbers across TOC, print, and alphabetical index consumers.
+
+## Requirements
+
 ### Requirement: buildPageMap computes recipeId-to-pageNumber mapping from ordered recipe list
 
 The system SHALL provide a `buildPageMap(recipes: { id: string }[])`

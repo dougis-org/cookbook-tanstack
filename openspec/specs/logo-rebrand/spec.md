@@ -1,8 +1,12 @@
-## ADDED Requirements
+# logo-rebrand Specification
 
-This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Brand Mark Component (LogoMark)
+Defines the custom inline SVG `LogoMark` brand mark component and its usage in the landing page hero and application header chrome with automatic theme-color inheritance.
+
+## Requirements
+
+### Requirement: Brand Mark Component (LogoMark)
 
 The system SHALL render the custom SVG logo mark component in frontend views.
 
@@ -12,9 +16,7 @@ The system SHALL render the custom SVG logo mark component in frontend views.
 - **When** the page mounts
 - **Then** the rendered SVG element has a width of `48px`, a height of `48px`, and the CSS class `text-cyan-400`.
 
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Landing Page Hero Branding
+### Requirement: Landing Page Hero Branding
 
 The system SHALL render the custom brand mark instead of the Lucide ChefHat icon in the marketing hero.
 
@@ -24,7 +26,7 @@ The system SHALL render the custom brand mark instead of the Lucide ChefHat icon
 - **When** the hero section renders
 - **Then** they see the custom Open Book + Steam brand mark rendered in the hero section, and they do not see the generic ChefHat icon.
 
-### Requirement: MODIFIED Chrome Header Branding
+### Requirement: Chrome Header Branding
 
 The system SHALL render the custom brand mark instead of the Lucide ChefHat icon in the app chrome.
 
@@ -34,31 +36,9 @@ The system SHALL render the custom brand mark instead of the Lucide ChefHat icon
 - **When** the header navigation mounts
 - **Then** both the desktop branding link and the mobile drawer sidebar render the custom Open Book + Steam brand mark.
 
-## REMOVED Requirements
+### Requirement: Static inline SVG rendering of brand mark
 
-### Requirement: REMOVED ChefHat Brand Identity
-
-Reason for removal:
-ChefHat is no longer the brand mark of the application. It is being replaced by the custom brand mark SVG to drive brand alignment.
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - Reusable `<LogoMark>` React component -> ADDED Brand Mark Component (LogoMark)
-  - Landing Hero Rebrand -> MODIFIED Landing Page Hero Branding
-  - Header Brand Icon Swap -> MODIFIED Chrome Header Branding
-- Design decision -> Requirement:
-  - Decision 1 (Create component) -> ADDED Brand Mark Component (LogoMark)
-  - Decision 2 (Hero swap) -> MODIFIED Landing Page Hero Branding
-  - Decision 3 (Header swap) -> MODIFIED Chrome Header Branding
-- Requirement -> Task(s):
-  - ADDED Brand Mark Component (LogoMark) -> Task 1 (Implement `LogoMark.tsx` component and unit tests)
-  - MODIFIED Landing Page Hero Branding -> Task 2 (Update `src/routes/index.tsx` hero and verify E2E tests)
-  - MODIFIED Chrome Header Branding -> Task 3 (Update `src/components/Header.tsx` brand links and verify unit/E2E tests)
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
+The system SHALL render the `LogoMark` brand mark as an inline SVG during initial render without asynchronous asset fetching.
 
 #### Scenario: Latency and bundle impact
 
@@ -67,6 +47,8 @@ ChefHat is no longer the brand mark of the application. It is being replaced by 
 - **Then** the brand mark SVG is rendered statically in the initial HTML paint without any async JS network fetch.
 
 ### Requirement: Operability (Theming)
+
+The system SHALL style `LogoMark` strokes using `currentColor` so the brand mark inherits active theme colors automatically.
 
 #### Scenario: Theme responsiveness
 

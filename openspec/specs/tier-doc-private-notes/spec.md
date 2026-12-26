@@ -1,8 +1,12 @@
-## MODIFIED Requirements
+# tier-doc-private-notes Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-05-private-recipe-notes-tier-docs/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: MODIFIED Home Cook tier section explicitly excludes private recipe notes
+Defines the documentation requirements in `docs/user-tier-feature-sets.md` that explicitly exclude private recipe notes from the Home Cook and Prep Cook tiers while distinguishing them from public recipe notes.
+
+## Requirements
+
+### Requirement: Home Cook tier section explicitly excludes private recipe notes
 
 The Home Cook section of `docs/user-tier-feature-sets.md` SHALL include an explicit statement that private recipe notes are not available to Home Cook users.
 
@@ -12,7 +16,7 @@ The Home Cook section of `docs/user-tier-feature-sets.md` SHALL include an expli
 - **When** they read the Home Cook section
 - **Then** the section contains a sentence stating that private recipe notes are not available (in addition to the existing restrictions on private recipes, private cookbooks, and import)
 
-### Requirement: MODIFIED Prep Cook tier section explicitly excludes private recipe notes
+### Requirement: Prep Cook tier section explicitly excludes private recipe notes
 
 The Prep Cook section of `docs/user-tier-feature-sets.md` SHALL include an explicit statement that private recipe notes are not available to Prep Cook users.
 
@@ -22,7 +26,7 @@ The Prep Cook section of `docs/user-tier-feature-sets.md` SHALL include an expli
 - **When** they read the Prep Cook section
 - **Then** the section contains a sentence stating that private recipe notes are not available (in addition to the existing restrictions on private recipes, private cookbooks, and import)
 
-### Requirement: MODIFIED Doc distinguishes public recipe notes from private recipe notes
+### Requirement: Doc distinguishes public recipe notes from private recipe notes
 
 The `docs/user-tier-feature-sets.md` exclusion language SHALL make clear that public recipe notes remain available to all tiers; only private recipe notes are the excluded feature.
 
@@ -32,22 +36,9 @@ The `docs/user-tier-feature-sets.md` exclusion language SHALL make clear that pu
 - **When** they read the private notes exclusion sentence
 - **Then** the sentence distinguishes "private recipe notes" from the existing public note field, confirming public notes remain available
 
-## REMOVED Requirements
+### Requirement: Documentation Markdown validity
 
-None.
-
-## Traceability
-
-- Proposal element (Home Cook missing exclusion) -> Requirement: MODIFIED Home Cook tier section
-- Proposal element (Prep Cook missing exclusion) -> Requirement: MODIFIED Prep Cook tier section
-- Design decision 2 (prose additions, not table changes) -> Both MODIFIED requirements above
-- Both requirements -> tasks.md task: Update docs/user-tier-feature-sets.md
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Reliability
-
-No runtime behavior is involved. This spec covers documentation content only.
+The `docs/user-tier-feature-sets.md` file SHALL remain valid Markdown with all existing headings, tables, and links intact.
 
 #### Scenario: Doc remains valid Markdown
 

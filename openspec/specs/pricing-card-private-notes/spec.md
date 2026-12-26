@@ -1,8 +1,12 @@
-## MODIFIED Requirements
+# pricing-card-private-notes Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-05-private-recipe-notes-tier-docs/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: MODIFIED Pricing page tier cards display Private Recipe Notes availability
+Define how tier cards on the `/pricing` page display Private Recipe Notes availability and derive all boolean entitlement feature rows through the generic `can()` helper without runtime errors across tiers.
+
+## Requirements
+
+### Requirement: Pricing page tier cards display Private Recipe Notes availability
 
 The `src/routes/pricing.tsx` tier card SHALL include a Private Recipe Notes feature row that reflects entitlement for each tier.
 
@@ -18,7 +22,7 @@ The `src/routes/pricing.tsx` tier card SHALL include a Private Recipe Notes feat
 - **When** they inspect the Home Cook or Prep Cook tier card
 - **Then** the card contains a row indicating Private Recipe Notes are not included (e.g., "No private notes")
 
-### Requirement: MODIFIED Pricing page uses `can()` for all boolean entitlement rows
+### Requirement: Pricing page uses `can()` for all boolean entitlement rows
 
 The `src/routes/pricing.tsx` tier card SHALL derive all boolean feature rows — private recipes, import, private recipe notes — from the generic `can(capability, tier)` function, not named wrapper imports.
 
@@ -35,28 +39,9 @@ The `src/routes/pricing.tsx` tier card SHALL derive all boolean feature rows —
 - **When** the TypeScript compiler checks the file
 - **Then** no type errors are produced (all three keys are valid members of `keyof typeof CAPABILITY_TIERS`)
 
-## REMOVED Requirements
+### Requirement: Reliability of pricing card rendering across tiers
 
-None.
-
-## Traceability
-
-- Proposal element (pricing page missing Private Recipe Notes row) -> Requirement: MODIFIED Pricing page tier cards display Private Recipe Notes availability
-- Proposal element (avoid wrapper proliferation) -> Requirement: MODIFIED Pricing page uses `can()` for all boolean entitlement rows
-- Design decision 1 (`can()` in pricing.tsx) -> Both MODIFIED requirements above
-- Both requirements -> tasks.md task: Update src/routes/pricing.tsx
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
-
-See functional scenarios above. The change adds a single boolean evaluation per tier card render — no measurable latency impact.
-
-### Requirement: Security
-
-No access-control logic changes. Entitlement is read-only display on a public pricing page. No distinct NFAC security scenario applies.
-
-### Requirement: Reliability
+The `/pricing` page SHALL render all four non-anonymous tier cards with the Private Recipe Notes row without runtime errors for any valid `EntitlementTier`.
 
 #### Scenario: Pricing page renders without error for all tiers
 

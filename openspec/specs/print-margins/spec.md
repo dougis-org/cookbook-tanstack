@@ -1,12 +1,12 @@
-# Spec: Cookbook Print Margin Optimization
+# print-margins Specification
 
-Capability specifications for the cookbook print margin and browser title changes defined in `design.md`.
+## Purpose
 
----
+Defines named `@page cookbook-page` print margins for cookbook print and TOC sections, and temporary `document.title` swapping during cookbook print dialog invocation.
 
-## ADDED Requirements
+## Requirements
 
-### Requirement: ADDED Named `@page` rule for cookbook print sections
+### Requirement: Named `@page` rule for cookbook print sections
 
 The system SHALL apply reduced top/bottom (0.5 cm) and defined left/right (1 cm) margins to every cookbook recipe section and TOC page when printing, using a named `@page cookbook-page` rule.
 
@@ -34,9 +34,7 @@ The system SHALL apply reduced top/bottom (0.5 cm) and defined left/right (1 cm)
 - **When** the browser renders the cookbook print layout
 - **Then** the browser silently ignores `page: cookbook-page` and falls back to the global `@page { margin: 1 cm }` rule — no layout breakage occurs
 
----
-
-### Requirement: ADDED `cookbook-toc-page` class on TOC section wrapper
+### Requirement: `cookbook-toc-page` class on TOC section wrapper
 
 The system SHALL apply a `cookbook-toc-page` CSS class to the TOC section wrapper in the cookbook print route component.
 
@@ -46,11 +44,7 @@ The system SHALL apply a `cookbook-toc-page` CSS class to the TOC section wrappe
 - **When** the route component renders
 - **Then** the TOC section wrapper element has the CSS class `cookbook-toc-page`
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Browser tab title during cookbook print
+### Requirement: Browser tab title during cookbook print
 
 The system SHALL temporarily set `document.title` to the cookbook name before triggering `window.print()`, and SHALL restore the original title after the print dialog closes (or on component unmount).
 
@@ -72,46 +66,22 @@ The system SHALL temporarily set `document.title` to the cookbook name before tr
 - **When** the component mounts
 - **Then** `document.title` is NOT changed (title swap is gated behind `!displayOnly`)
 
----
+### Requirement: Print margin CSS performance
 
-## REMOVED Requirements
-
-No requirements are removed by this change.
-
----
-
-## Traceability
-
-- Proposal element "reduce browser chrome / gain print real estate" → MODIFIED requirement: browser tab title
-- Proposal element "tighter page margins for cookbook print" → ADDED requirement: named `@page` rule
-- Proposal element "TOC also gets tighter margins" → ADDED requirement: `cookbook-toc-page` class
-- Design decision D1 (named `@page cookbook-page`) → ADDED: named `@page` rule + TOC class
-- Design decision D2 (`document.title` swap) → MODIFIED: browser tab title during print
-- Design decision D3 (CSS literal values, no variables) → ADDED: named `@page` rule (no variable usage)
-- ADDED: named `@page` rule → Task: add rule to `src/styles/print.css`; add `page: cookbook-page` to `.cookbook-recipe-section`
-- ADDED: `cookbook-toc-page` class → Task: add class to TOC wrapper in `cookbooks.$cookbookId_.print.tsx`; add `page: cookbook-page` for `.cookbook-toc-page` in `print.css`
-- MODIFIED: browser tab title → Task: update `useEffect` in `cookbooks.$cookbookId_.print.tsx`
-
----
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
+The system SHALL apply cookbook print margins purely through static `@media print` CSS with no measurable rendering overhead.
 
 #### Scenario: No rendering overhead from CSS change
 
 - **Given** a cookbook print page with 20+ recipes
 - **When** the browser renders the print layout
-- **Then** the named `@page` rule adds no measurable rendering delay compared to the baseline, because the change is limited to static print CSS
+- **Then** the named `@page` rule adds no measurable rendering delay because it is static print CSS
 
-### Requirement: Reliability
+### Requirement: Title restoration on print error or unmount
+
+The system SHALL restore `document.title` to its original value even if `window.print()` throws or the component unmounts.
 
 #### Scenario: Title is always restored even if print errors
 
 - **Given** the `window.print()` call throws or the component unmounts before `window.print()` is called
 - **When** the `useEffect` cleanup function runs
 - **Then** `document.title` is restored to its original value regardless of whether `window.print()` completed successfully
-
-### Requirement: Security
-
-No security surface changes. `document.title` is set to a value sourced from the authenticated user's cookbook name (server-fetched tRPC data); no user-controlled input is reflected unsanitised.

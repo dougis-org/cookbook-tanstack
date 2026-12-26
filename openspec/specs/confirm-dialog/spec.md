@@ -1,4 +1,10 @@
-## ADDED Requirements
+# confirm-dialog Specification
+
+## Purpose
+
+Defines the reusable `ConfirmDialog` modal component used to confirm destructive or unsaved-change actions with customizable labels and callbacks.
+
+## Requirements
 
 ### Requirement: Confirmation modal component
 The system SHALL provide a `ConfirmDialog` component that renders a full-screen overlay with a centred confirmation card. It accepts a `message` string, optional `confirmLabel` and `cancelLabel` strings, and `onConfirm` / `onCancel` callbacks.

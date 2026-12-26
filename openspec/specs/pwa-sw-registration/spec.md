@@ -1,8 +1,10 @@
+# pwa-sw-registration Specification
+
 ## Purpose
 
 Defines how the client registers the service worker: gated by environment, non-blocking, and failure-tolerant.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Gated registration
 
@@ -47,8 +49,3 @@ Registration SHALL never block rendering, SHALL be invoked from a client-only ef
 - **Given** `navigator.serviceWorker` is undefined
 - **When** the helper runs
 - **Then** it returns without error
-
-## Traceability
-
-- Proposal (registration, update flow) -> requirements above; [Design](../../changes/archive/2026-12-11-pwa-sw/design.md) Decision 5
-- Requirement -> Task(s): [tasks.md](../../changes/archive/2026-12-11-pwa-sw/tasks.md) tasks 6-7

@@ -1,8 +1,12 @@
-## MODIFIED Requirements
+# cookbook-print-toc-e2e-coverage Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-07-06-fix-toc-e2e-doubled-numbers/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: MODIFIED E2E coverage for cookbook print TOC ordering
+Defines end-to-end Playwright coverage verifying cookbook print TOC recipe ordering and the absence of duplicate position or page numbers within `.cookbook-toc-page`.
+
+## Requirements
+
+### Requirement: E2E coverage for cookbook print TOC ordering
 
 The `src/e2e/cookbooks-print.spec.ts` test suite SHALL verify, scoped to
 the `.cookbook-toc-page` region of `/cookbooks/:id/print?displayonly=1`,
@@ -33,26 +37,3 @@ rendered in the TOC.
 - **Then** the pre-existing test covering `.cookbook-recipe-position-label`
   footers (outside `.cookbook-toc-page`) continues to assert `#1`/`#2`
   labels are present, unchanged by this modification
-
-## Traceability
-
-- Proposal element: "Update stale assertions in `cookbooks-print.spec.ts`
-  to match number-free TOC" -> Requirement: MODIFIED E2E coverage for
-  cookbook print TOC ordering
-- Design decision: Decision 1 (scope to `.cookbook-toc-page`), Decision 2
-  (DOM-order assertion) -> Requirement: MODIFIED E2E coverage for cookbook
-  print TOC ordering, Scenario "TOC lists recipes in correct cookbook order"
-- Design decision: Decision 3 (absence assertions) -> Requirement:
-  MODIFIED E2E coverage for cookbook print TOC ordering, Scenario "TOC
-  does not render duplicate position numbers"
-- Design decision: Decision 4 (rename) -> reflected in the scenario titles
-  above (no scenario references "1-based position numbers" as a positive
-  expectation)
-- Requirement -> Task(s): see `tasks.md`, task "Rewrite stale TOC ordering
-  E2E test"
-
-## Non-Functional Acceptance Criteria
-
-Not applicable — this change is test-only and does not introduce new
-performance, security, or reliability surface. See functional scenarios
-above for the full behavior covered.

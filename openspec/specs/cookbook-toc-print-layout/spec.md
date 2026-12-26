@@ -1,28 +1,24 @@
+# cookbook-toc-print-layout Specification
+
+## Purpose
+
+Defines the shared `CookbookTocList` and `CookbookStandalonePage` layout used by both the standalone Table of Contents (`/cookbooks/$id/toc`) and full cookbook print (`/cookbooks/$id/print`) routes, including responsive and print column rules, break handling, print credits footer, and print-token background styling.
+
+## Requirements
+
 ### Requirement: TOC layout is implemented by a shared component used by both the standalone TOC and the full-print routes
 
-The system SHALL implement the TOC recipe list rendering in a single shared
-`CookbookTocList` component, used by both the standalone TOC page
-(`/cookbooks/$id/toc`) and the full cookbook print page
-(`/cookbooks/$id/print`), so that both routes produce identical TOC output when
-printed. `CookbookTocList` SHALL derive display order with the shared cookbook
-page-order utility, call `buildPageMap()` with that display-ordered list, and
-pass the resulting position number to each `RecipePageRow` as a `pageNumber`
-prop. On screens at the `sm` breakpoint (≥ 640px) and above,
-`CookbookTocList` SHALL render its recipe list in two columns. On screens
-narrower than `sm`, it SHALL render in a single column. Printed output SHALL
-always render in two columns regardless of screen width.
+The system SHALL implement the TOC recipe list in a single shared `CookbookTocList` component used by both `/cookbooks/$id/toc` and `/cookbooks/$id/print` so both routes produce identical printed TOC output. `CookbookTocList` SHALL render in two columns at the `sm` breakpoint (≥ 640px) and above, in a single column below `sm`, and always in two columns when printed.
 
 #### Scenario: Standalone TOC and full-print TOC are visually identical when printed
 
 - **WHEN** the standalone TOC page and the full-print page are both printed for the same cookbook
-- **THEN** the TOC sections are visually identical: same column layout, same
-  chapter grouping, same numbering, same entry format, same page numbers
+- **THEN** the TOC sections are visually identical: same column layout, same chapter grouping, same ordering, and same entry format
 
 #### Scenario: CookbookTocList is the sole location for TOC print CSS
 
 - **WHEN** a developer inspects the TOC print styling
-- **THEN** the 2-column, break-inside-avoid, and chapter-break-after-avoid
-  classes exist only in `CookbookTocList` (not duplicated in route files)
+- **THEN** the 2-column, break-inside-avoid, and chapter-break-after-avoid classes exist only in `CookbookTocList` (not duplicated in route files)
 
 #### Scenario: TOC renders in 2 columns on screens at sm breakpoint and above
 
@@ -34,39 +30,9 @@ always render in two columns regardless of screen width.
 - **WHEN** a user views the TOC page on a screen narrower than 640px
 - **THEN** the recipe list is rendered in a single column
 
-### Requirement: TOC entry displays cookbook position reference
-
-The system SHALL render each TOC entry as: index number, recipe name, and the
-cookbook position reference, in that order. The position reference SHALL use
-`#N` format, SHALL be right-aligned, and SHALL be de-emphasized on screen.
-
-#### Scenario: TOC entry shows position reference in screen view
-
-- **WHEN** a user views the TOC page in a browser
-- **THEN** each recipe entry shows a position reference (e.g. `#5`) to the
-  right, styled with low contrast (`text-gray-500`) so it is de-emphasized
-  relative to the recipe name
-
-#### Scenario: TOC entry shows position reference in print
-
-- **WHEN** the TOC page is printed or shown in print preview
-- **THEN** each recipe entry displays: index number, recipe name, and the `#N` position reference in full-contrast black
-
-#### Scenario: First recipe shows position #1
-
-- **WHEN** the TOC is rendered for a cookbook with at least one recipe
-- **THEN** the first recipe entry shows `#1`
-
-#### Scenario: Position references are sequential
-
-- **WHEN** the TOC is rendered for a cookbook with N recipes
-- **THEN** recipe entries show position references `#1`, `#2`, … `#N` in order
-
 ### Requirement: Prep and cook time is hidden in print TOC
 
-The system SHALL hide the prep/cook time span (`RecipeTimeSpan`) in the printed
-TOC so that print output conforms to standard TOC formatting
-(index, name, page number only).
+The system SHALL hide the prep/cook time span (`RecipeTimeSpan`) in the printed TOC so that print output omits screen-only time metadata.
 
 #### Scenario: Time is visible on screen
 
@@ -92,18 +58,9 @@ The system SHALL display the cookbook creator and collaborator list on the print
 - **WHEN** the print page loads for an unauthenticated anonymous visitor on a public collaborative cookbook
 - **THEN** the Table of Contents print footer displays "Created by: [Owner Name]" but the collaborators list is completely hidden
 
-### Requirement: MODIFIED Standalone page background matches the print token family
+### Requirement: Standalone page background matches the print token family
 
-The shared `CookbookStandalonePage` wrapper (used by both `/cookbooks/$id/toc`
-and `/cookbooks/$id/print`) SHALL render its on-screen background using the
-same always-light `--theme-print-*` token family already used by its
-descendant text and border colors, regardless of the currently active site
-theme (`dark`, `dark-greens`, `light-cool`, `light-warm`) — **and this
-rendering SHALL be available at first paint, with no window in which the
-route's component or its styling is not yet loaded.** The `toc` and `print`
-route components SHALL NOT be split into a separate lazily-loaded bundle
-chunk that falls outside the app's boot-loader stylesheet-readiness gate
-(`#app-shell` visibility in `src/routes/__root.tsx`).
+The shared `CookbookStandalonePage` wrapper (used by `/cookbooks/$id/toc` and `/cookbooks/$id/print`) SHALL render its on-screen background with the always-light `--theme-print-bg` token regardless of the active site theme, available at first paint. The `toc` and `print` route components SHALL NOT be split into separate lazy bundle chunks outside the `#app-shell` stylesheet-readiness gate in `src/routes/__root.tsx`.
 
 #### Scenario: TOC/print page background is light in the dark theme
 
@@ -130,5 +87,53 @@ chunk that falls outside the app's boot-loader stylesheet-readiness gate
 - **WHEN** a user on `/cookbooks/$id/print` triggers the browser print dialog
 - **THEN** the printed page background remains white, as already enforced by the existing `@media print` rule in `src/styles/print.css`, unchanged by this requirement
 
-See [design.md](../../changes/archive/2026-07-11-fix-cookbook-print-toc-code-splitting/design.md) and [tasks.md](../../changes/archive/2026-07-11-fix-cookbook-print-toc-code-splitting/tasks.md) for the change that introduced this requirement.
+### Requirement: Recipe entries do not split across column breaks when printed
 
+The system SHALL prevent individual recipe entries from splitting across a column or page break when printed.
+
+#### Scenario: Recipe entry is not split
+
+- **WHEN** the TOC page is printed and a column break falls within a recipe entry
+- **THEN** the entire recipe entry moves to the next column rather than splitting
+
+### Requirement: Chapter headings do not orphan when printed
+
+The system SHALL prevent a chapter heading from appearing alone at the bottom of a column with no recipes below it.
+
+#### Scenario: Chapter heading stays with its recipes
+
+- **WHEN** the TOC page is printed and a column break would leave a chapter heading without any recipes below it in the same column
+- **THEN** the chapter heading flows to the next column with its recipes
+
+### Requirement: Print container is wider than screen container
+
+The system SHALL use a wider maximum width for the TOC page container when printing, to provide adequate space for 2 columns.
+
+#### Scenario: Container widens for print
+
+- **WHEN** the TOC page is printed
+- **THEN** the content container renders at up to `max-w-4xl` width
+
+#### Scenario: Screen container width is unchanged
+
+- **WHEN** the TOC page is viewed in a browser (not printed)
+- **THEN** the content container renders at `max-w-2xl` width
+
+### Requirement: Recipe titles wrap within their column when printed
+
+The system SHALL allow recipe titles that exceed the column width to wrap to the next line rather than being truncated.
+
+#### Scenario: Long recipe title wraps
+
+- **WHEN** the TOC page is printed and a recipe title is longer than the column width
+- **THEN** the title wraps to the next line and the full title is visible
+
+### Requirement: Reliability of TOC and print background contrast E2E
+
+The `src/e2e/cookbooks-print-theme-contrast.spec.ts` suite SHALL pass across all supported themes and route variants without relying on Playwright retries.
+
+#### Scenario: e2e background-contrast spec passes without relying on retries
+
+- **Given** `src/e2e/cookbooks-print-theme-contrast.spec.ts`'s full parametrized suite (4 themes × 3 route variants)
+- **When** it is run repeatedly in CI or locally
+- **Then** it passes without needing Playwright's automatic retry mechanism to reach a green result

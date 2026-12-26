@@ -1,9 +1,12 @@
-## ADDED Requirements
+# library-sharing-read-path Specification
 
-This document details *changes* to requirements and is additive to the
-[`design.md`](../../changes/archive/2026-09-28-share-my-library-read-path-integration/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Recipient visibility
+Defines read-path integration for library sharing across recipes and cookbooks, including recipient visibility with batched `sharedBy` attribution, read-only enforcement, cross-owner cookbook entries, unavailable entry handling, and hidden-content exclusions.
+
+## Requirements
+
+### Requirement: Recipient visibility
 
 The system SHALL make every private recipe and every cookbook owned by a sharing
 owner readable by that owner's grantees via `recipes.list`, `recipes.byId`,
@@ -68,7 +71,7 @@ and SHALL annotate such content with the owner's identity.
   id and display name
 - **And** the owner's email address and tier are absent from the payload
 
-### Requirement: ADDED Read-only enforcement
+### Requirement: Read-only enforcement
 
 The system SHALL reject every attempt by a grantee to modify, delete, or re-share
 content belonging to the sharing owner, and this guarantee SHALL be verified by a
@@ -125,7 +128,7 @@ router definitions rather than a hand-authored list.
   Owner
 - **Then** the call fails with a tRPC `FORBIDDEN` error
 
-### Requirement: ADDED Adding shared recipes to own cookbooks
+### Requirement: Adding shared recipes to own cookbooks
 
 The system SHALL allow a grantee to add a recipe they can see (owned by a sharing
 owner, public, or via collaboration) into a cookbook the grantee owns, without
@@ -166,7 +169,7 @@ schema change to the cookbook's recipe-entry shape.
 - **Then** the call fails with a tRPC `FORBIDDEN` or `NOT_FOUND` error
 - **And** the cookbook's `recipes[]` is unchanged
 
-### Requirement: ADDED Unavailable shared entries
+### Requirement: Unavailable shared entries
 
 The system SHALL preserve a cross-owner cookbook entry when access to the referenced
 recipe ends, marking it unavailable rather than removing it or exposing its content,
@@ -219,9 +222,8 @@ status rather than from any persisted flag.
   that cookbook
 - **Then** the cross-owner entry is excluded from the rendered output entirely
 - **And** it is not rendered as an `unavailable` placeholder or by any other means
-- **And** this exclusion remains in place until #669 defines print-view attribution
 
-### Requirement: ADDED Hidden content stays hidden in shared reads
+### Requirement: Hidden content stays hidden in shared reads
 
 The system SHALL NOT expose content that is hidden by tier or soft-deleted to
 grantees at any of the four touched endpoints, regardless of an active share.
@@ -240,35 +242,9 @@ grantees at any of the four touched endpoints, regardless of an active share.
 - **When** Recipient calls `recipes.list`
 - **Then** the response excludes that recipe
 
-## Traceability
+### Requirement: Batched sharedBy owner name resolution
 
-- Proposal element: Thread `sharedOwnerIds` through every `visibilityFilter` call
-  site -> Requirement: ADDED Recipient visibility
-- Proposal element: `sharedBy` on read payloads via single batched lookup ->
-  Requirement: ADDED Recipient visibility (owner-attribution scenarios); NFAC
-  Performance
-- Proposal element: Recipient adds shared recipe to own cookbook; unavailable
-  fallback -> Requirement: ADDED Adding shared recipes to own cookbooks; ADDED
-  Unavailable shared entries
-- Proposal element: Table-driven, router-derived read-only enforcement sweep ->
-  Requirement: ADDED Read-only enforcement
-- Design decision: Decision 1 (explicit-parameter threading) -> Requirement: ADDED
-  Recipient visibility
-- Design decision: Decision 2 (batched `$lookup` for `sharedBy`) -> Requirement:
-  ADDED Recipient visibility (owner-attribution scenarios); NFAC Performance
-- Design decision: Decision 3 (derived cross-owner state) -> Requirement: ADDED
-  Adding shared recipes to own cookbooks; ADDED Unavailable shared entries
-- Design decision: Decision 4 (router-introspecting enforcement test) -> Requirement:
-  ADDED Read-only enforcement
-- Requirement: ADDED Recipient visibility -> Task(s): 3.1, 3.2
-- Requirement: ADDED Read-only enforcement -> Task(s): 3.4
-- Requirement: ADDED Adding shared recipes to own cookbooks -> Task(s): 3.3
-- Requirement: ADDED Unavailable shared entries -> Task(s): 3.3
-- Requirement: ADDED Hidden content stays hidden in shared reads -> Task(s): 3.1
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
+The system SHALL resolve `sharedBy` owner display names in `recipes.list` and `cookbooks.list` using a single batched database query rather than one query per item.
 
 #### Scenario: `sharedBy` resolution is batched, not per-row
 
@@ -278,31 +254,21 @@ grantees at any of the four touched endpoints, regardless of an active share.
 - **Then** owner display names for `sharedBy` are resolved via exactly one
   additional batched database query, not N queries
 
-### Requirement: Security
+### Requirement: Revoked shared content is not recoverable by ID
 
-#### Scenario: Access control
-
-- See functional scenarios: all scenarios under ADDED Read-only enforcement;
-  "Non-grantee sees nothing" under ADDED Recipient visibility; "Recipient cannot add
-  a recipe they cannot see" under ADDED Adding shared recipes to own cookbooks; and
-  both scenarios under ADDED Hidden content stays hidden in shared reads.
-
-#### Scenario: Owner identity is the only owner data exposed
-
-- See functional scenario: "Owner attribution exposes no other owner data" under
-  ADDED Recipient visibility.
+The system SHALL return `null` from `recipes.byId` and `cookbooks.byId` when a previously shared document is re-requested after the grant is revoked.
 
 #### Scenario: Revoked access is not recoverable from client state
 
 - **Given** a grantee whose client holds a previously fetched payload of shared
   content
 - **When** the grant is revoked and the client re-requests that content by id
-- **Then** `recipes.byId`/`cookbooks.byId` resolve to `null` for each shared document
-  (their existing, pre-change contract for anything the caller can't see — they are
-  public queries and don't throw `NOT_FOUND`)
+- **Then** `recipes.byId` and `cookbooks.byId` resolve to `null` for each shared document
 - **And** no shared content is returned from any endpoint
 
-### Requirement: Reliability
+### Requirement: Orphaned grants are inert on read endpoints
+
+The system SHALL ignore `LibraryShare` records whose `recipientId` references a non-existent user without granting access or raising an error.
 
 #### Scenario: Orphaned grants are inert
 

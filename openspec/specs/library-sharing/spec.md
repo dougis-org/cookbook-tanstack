@@ -1,12 +1,12 @@
-## ADDED Requirements
+# library-sharing Specification
 
-This document details *changes* to requirements and is additive to the
-[`design.md`](../../changes/archive/2026-09-30-share-my-library-account-section/design.md) document, not a replacement. It refines the
-`ADDED Managing shares` requirement introduced by the parent change
-(`openspec/changes/share-my-library/specs/library-sharing/spec.md`) with the
-concrete account-page implementation details this change ships.
+## Purpose
 
-### Requirement: ADDED Managing-shares gating by tier and received-share state
+Defines the account-page "Sharing & Collaboration" UI for managing library shares and viewing collaborations, along with excluding shared content from recipient tier quota counts.
+
+## Requirements
+
+### Requirement: Managing-shares gating by tier and received-share state
 
 The system SHALL show the "I share" list and its invite control only to an
 Executive Chef user. A non-Executive-Chef user SHALL see the "shared with me"
@@ -21,8 +21,7 @@ upgrade affordance in place of the entire section only when both are empty.
 - **And** the "shared with me" and "my collaborations" lists are shown, each with
   their own empty state if empty
 
-#### Scenario: Non-Executive-Chef user with received shares sees everything but the
-invite affordance
+#### Scenario: Non-Executive-Chef user with received shares sees everything but the invite affordance
 
 - **Given** an authenticated non-Executive-Chef user who has at least one library
   shared with them or holds at least one cookbook collaboration
@@ -40,7 +39,7 @@ invite affordance
 - **And** the upgrade affordance's container element uses an adblock-safe
   classname prefix (`.up-*`), never `.promo-*`, `.ad-*`, or `.sponsor-*`
 
-### Requirement: ADDED Invite flow uses single-field search, no role selection
+### Requirement: Invite flow uses single-field search, no role selection
 
 The system SHALL let an Executive Chef invite a recipient by searching for them
 by name or email via `users.search`, selecting a result, and confirming — with
@@ -61,14 +60,12 @@ no role selection, since a library share grants one fixed level of read access.
 - **And** on success the "I share" list includes the new grant without a full
   page reload
 
-#### Scenario: A failed invite surfaces an error and resets the control
+#### Scenario: A failed invite surfaces an error and reverts the pending row
 
 - **Given** an invite mutation is in flight
 - **When** the mutation fails (e.g. duplicate grant, network error)
-- **Then** an inline error message is shown
-- **And** the invite control returns to its enabled, non-pending state
-- **And** the "I share" list is not optimistically altered beforehand — see
-  Non-Functional Acceptance Criteria for the explicit non-optimistic-UI contract
+- **Then** an inline error message is shown with `role="alert"`
+- **And** the optimistic pending row is removed from the "I share" list
 
 #### Scenario: Scope-warning copy is present
 
@@ -77,79 +74,46 @@ no role selection, since a library share grants one fixed level of read access.
 - **Then** visible copy states that the grant covers the user's entire library,
   including private content created in the future
 
-### Requirement: ADDED Revoke flow updates the owner's list immediately on success
+### Requirement: Revoke flow updates the owner's list immediately on success
 
 The system SHALL let an Executive Chef revoke any grant they have made from the
-"I share" list, removing it from the list on success.
+"I share" list, removing it from the list and restoring it with an error alert
+if the revocation fails.
 
 #### Scenario: Revoking a grant removes it from the list
 
 - **Given** an Executive Chef user with at least one active grant displayed
 - **When** the user activates the revoke control for that grant
 - **Then** `sharing.revokeLibraryShare` is called with that grant's id
-- **And** on success the grant no longer appears in the "I share" list
+- **And** the grant no longer appears in the "I share" list
 
-#### Scenario: A failed revoke surfaces an error and leaves the grant listed
+#### Scenario: A failed revoke surfaces an error and restores the grant
 
 - **Given** a revoke mutation is in flight
 - **When** the mutation fails
-- **Then** an inline error message is shown
-- **And** the grant remains listed, since no optimistic removal was applied
+- **Then** an inline error message is shown with `role="alert"`
+- **And** the grant is restored to the "I share" list at its original position
 
-## Traceability
+### Requirement: Quota displays exclude shared content
 
-- Proposal element: `SharingSection` component, three lists -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state (list rendering)
-- Proposal element: Gating for non-Executive-Chef users -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state
-- Proposal element: Invite and revoke flows -> Requirement: ADDED Invite flow uses
-  single-field search, no role selection; ADDED Revoke flow updates the owner's
-  list immediately on success
-- Design decision: Decision 2 (gating matrix) -> Requirement: ADDED
-  Managing-shares gating by tier and received-share state
-- Design decision: Decision 3 (single-field invite) -> Requirement: ADDED Invite
-  flow uses single-field search, no role selection
-- Design decision: Decision 4 (pending-state, not optimistic, UI) -> Requirement:
-  ADDED Invite flow uses single-field search, no role selection (failure
-  scenario); ADDED Revoke flow updates the owner's list immediately on success
-  (failure scenario)
-- Requirement: ADDED Managing-shares gating by tier and received-share state ->
-  Task(s): `SharingSection` scaffold, gating logic, component tests per matrix row
-- Requirement: ADDED Invite flow uses single-field search, no role selection ->
-  Task(s): invite UI, `users.search` wiring, `shareLibrary` mutation, component
-  tests
-- Requirement: ADDED Revoke flow updates the owner's list immediately on success
-  -> Task(s): revoke control, `revokeLibraryShare` mutation, component tests
+The system SHALL compute tier quota usage from content the user owns, excluding content visible to them through a library share.
 
-## Non-Functional Acceptance Criteria
+#### Scenario: Shared recipes do not count toward the recipient's limit
 
-### Requirement: Reliability
-
-#### Scenario: Invite/revoke mutations use pending-state UI, not optimistic UI
-with rollback
-
-- **Given** this change deliberately defers true optimistic-UI-with-rollback to a
-  follow-up (tracked outside this capability's scope)
-- **When** an invite or revoke mutation is in flight
-- **Then** the acting control is disabled and shows a pending label
-- **And** no speculative change is applied to any list before the server
-  responds, so there is nothing to roll back on failure
-
-### Requirement: Security
-
-#### Scenario: Access control
-
-- See functional scenarios under the parent change's `ADDED Granting library
-  access`, `ADDED Recipient visibility`, and `ADDED Revoking a share`
-  requirements (`openspec/changes/share-my-library/specs/library-sharing/spec.md`).
-  Client-side gating in this change (Managing-shares gating by tier) is
-  presentation only; it introduces no new trust boundary.
+- **Given** Recipient's tier is `home-cook` with a limit of 10 recipes
+- **And** Recipient owns 3 recipes
+- **And** Owner has shared a library containing 50 private recipes with Recipient
+- **When** Recipient's quota usage is displayed or evaluated
+- **Then** the usage reported is 3 of 10
+- **And** Recipient can still create additional recipes up to the limit
 
 ### Requirement: Accessibility / design-system compliance
+
+The system SHALL style the "Sharing & Collaboration" section using semantic theme tokens so it renders legibly across all supported themes with no hard-coded hex colors.
 
 #### Scenario: Section renders legibly across all themes with no hard-coded colors
 
 - **Given** the "Sharing & Collaboration" section is rendered
 - **When** the active theme is `dark`, `dark-greens`, `light-cool`, or `light-warm`
-- **Then** all text and controls remain legible and no CSS declaration in the new
+- **Then** all text and controls remain legible and no CSS declaration in the
   component uses a hard-coded theme-able hex value

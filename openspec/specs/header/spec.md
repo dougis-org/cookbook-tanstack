@@ -1,13 +1,17 @@
-## ADDED Requirements
+# header Specification
+
+## Purpose
+
+Define where the Header's authenticated user link goes at every viewport width.
+
+## Requirements
 
 ### Requirement: Header user link navigates to the consolidated account page
 
 The system SHALL point the Header's authenticated user link (the element
-showing the user's name/email, previously targeting `/auth/profile`) at
-`/account`. This is the same single link element that renders across all
-viewport widths (icon-only below the `sm` breakpoint, icon + name/email at
-`sm:` and above) — no separate mobile-drawer entry needs to change since
-none currently exists for this link.
+showing the user's name/email) at `/account`. The same single link element
+SHALL render across all viewport widths: icon-only below the `sm`
+breakpoint, and icon plus name/email at `sm:` and above.
 
 #### Scenario: Clicking the Header user link opens the consolidated account page
 
@@ -22,13 +26,3 @@ none currently exists for this link.
 - **When** they tap the icon
 - **Then** they navigate to `/account`, identical to the desktop-width
   behavior
-
-## Traceability
-
-- Proposal "Repoint the existing Header user link ... to the consolidated
-  account page" → Requirement: Header user link navigates to the
-  consolidated account page
-- Proposal assumption (single link element covers desktop + mobile widths,
-  no separate drawer entry) → Requirement: Link behavior is consistent at
-  narrow viewport widths
-- Requirements → Tasks: `Header.tsx` link-target update task

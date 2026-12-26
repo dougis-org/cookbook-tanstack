@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cookbook-print-auto-trigger Specification
+
+## Purpose
+
+Defines automatic invocation of the browser print dialog when the cookbook print route finishes loading, along with suppression via `?displayonly=1` and manual re-printing.
+
+## Requirements
 
 ### Requirement: Print route auto-triggers the browser print dialog
 

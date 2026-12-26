@@ -1,4 +1,10 @@
-## ADDED Requirements
+# ui-accordion Specification
+
+## Purpose
+
+Define the reusable `Accordion` disclosure component in `src/components/ui/Accordion.tsx`, including its native `<details>`/`<summary>` accessibility semantics and theme-token styling.
+
+## Requirements
 
 ### Requirement: Shared Accordion component
 The system SHALL provide a reusable `Accordion` component at `src/components/ui/Accordion.tsx` that renders a list of independently-collapsible sections from a generic `items` prop, suitable for reuse outside the privacy policy page (e.g. a future pricing FAQ).

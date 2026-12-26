@@ -1,3 +1,9 @@
+# app-error-cause Specification
+
+## Purpose
+
+Defines the typed `AppErrorCause` payload forwarded by the tRPC `errorFormatter`, `PAYMENT_REQUIRED` tier-limit error codes, and safe handling of unexpected or internal error causes.
+
 ## Requirements
 
 ### Requirement: AppErrorCause type and tRPC errorFormatter
@@ -38,9 +44,9 @@ The system SHALL throw `PAYMENT_REQUIRED` (not `FORBIDDEN`) for all tier-limit v
 - **When** the `update` mutation checks `canCreatePrivate`
 - **Then** a `PAYMENT_REQUIRED` error is thrown with `cause: { type: 'tier-wall', reason: 'private-content' }`
 
-## Non-Functional Acceptance Criteria
+### Requirement: Safe errorFormatter handling of unexpected cause shapes
 
-### Requirement: Reliability
+The system SHALL return `appError: null` without throwing when the tRPC `errorFormatter` encounters a non-object or unrecognized error `cause`.
 
 #### Scenario: Formatter does not break on unexpected cause shape
 
@@ -48,7 +54,9 @@ The system SHALL throw `PAYMENT_REQUIRED` (not `FORBIDDEN`) for all tier-limit v
 - **When** the errorFormatter processes it
 - **Then** `shape.data.appError` is `null` and no exception is thrown by the formatter itself
 
-### Requirement: Security
+### Requirement: Error formatter strips internal details from appError
+
+The system SHALL forward only explicitly allow-listed `AppErrorCause` fields in `data.appError` and SHALL NOT leak stack traces or internal error details.
 
 #### Scenario: Formatter does not leak internal error details
 

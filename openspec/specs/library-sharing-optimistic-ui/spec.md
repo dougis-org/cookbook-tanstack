@@ -1,8 +1,12 @@
-## ADDED Requirements
+# library-sharing-optimistic-ui Specification
 
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-10-02-optimistic-sharing-ui/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Optimistic invite with pending row
+Defines optimistic UI behavior for inviting and revoking library shares in "Libraries You Share", including the reusable `optimisticListMutation` helper, rapid concurrent invites, inverse-operation rollback, and accessible pending and error states.
+
+## Requirements
+
+### Requirement: Optimistic invite with pending row
 
 The system SHALL, when an Executive Chef selects a user in "Libraries You Share", immediately add a pending row for that user to the list and clear the search input, without waiting for the server response.
 
@@ -36,7 +40,7 @@ The system SHALL, when an Executive Chef selects a user in "Libraries You Share"
 - **When** the user selects "Alice" again
 - **Then** no second "Alice" row is added to the list
 
-### Requirement: ADDED Rapid invites
+### Requirement: Rapid invites
 
 The system SHALL keep the search input and result buttons enabled while one or more invites are in flight.
 
@@ -52,7 +56,7 @@ The system SHALL keep the search input and result buttons enabled while one or m
 - **When** "Bob"'s request rejects while "Carol"'s is still pending
 - **Then** the "Bob" row is removed and "Carol"'s pending row remains
 
-### Requirement: ADDED Optimistic revoke
+### Requirement: Optimistic revoke
 
 The system SHALL remove a share row from "Libraries You Share" immediately when its Revoke control is activated, and restore it at its original position if the request fails.
 
@@ -74,7 +78,7 @@ The system SHALL remove a share row from "Libraries You Share" immediately when 
 - **When** "Alice"'s request rejects while "Bob"'s is pending
 - **Then** "Alice" reappears and "Bob" remains absent
 
-### Requirement: ADDED Shared optimistic list helper
+### Requirement: Shared optimistic list helper
 
 The system SHALL provide a reusable helper that produces `onMutate`/`onError`/`onSettled` handlers for a list query from an apply function and an inverse revert function, with rollback by inverse operation and invalidation deferred until no other mutation of the same key is in flight.
 
@@ -102,9 +106,9 @@ The system SHALL provide a reusable helper that produces `onMutate`/`onError`/`o
 - **When** `onMutate` runs
 - **Then** the refetch is cancelled before the optimistic change is applied
 
-### Requirement: ADDED List-driven pending state (replaces disabled-while-pending controls)
+### Requirement: List-driven pending state
 
-The system SHALL reflect invite and revoke state through the list contents (pending/removed rows) rather than by disabling the search input, result buttons, or per-row Revoke button for the duration of the request.
+The system SHALL reflect invite and revoke state through the list contents (pending and removed rows) rather than by disabling the search input, result buttons, or per-row Revoke button for the duration of the request.
 
 #### Scenario: Invite no longer locks the input
 
@@ -118,25 +122,9 @@ The system SHALL reflect invite and revoke state through the list contents (pend
 - **When** the list is inspected
 - **Then** the revoked row is absent and no "Revoking…" label is rendered
 
-> The capability is new, so the behavior change from the #675 pending-state UI (disabled input/buttons, "Revoking…") is expressed as ADDED requirements; nothing in `openspec/specs/` is modified or removed.
+### Requirement: Immediate optimistic UI feedback
 
-## Traceability
-
-- Proposal element (Optimistic invite with pending row) -> Requirement: ADDED Optimistic invite with pending row
-- Proposal element (Free input for rapid invites) -> Requirement: ADDED Rapid invites
-- Proposal element (Optimistic revoke) -> Requirement: ADDED Optimistic revoke
-- Proposal element (Shared helper) -> Requirement: ADDED Shared optimistic list helper
-- Proposal element (Updating existing tests / pending-state removal) -> Requirement: ADDED List-driven pending state
-- Design decision 1, 4 -> Shared optimistic list helper
-- Design decision 2, 3 -> Optimistic invite with pending row
-- Design decision 5 -> Rapid invites; ADDED List-driven pending state
-- Design decision 6 -> Optimistic revoke
-- Design decision 7 -> Invite failure reverts; Revoke failure reverts
-- Requirement -> Task(s): see `../../changes/archive/2026-10-02-optimistic-sharing-ui/tasks.md` Execution sections E1 (helper), E2 (invite), E3 (revoke), E4 (test migration)
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
+The system SHALL reflect invite and revoke mutations in the share list synchronously within the same React flush without waiting for the network response.
 
 #### Scenario: Immediate feedback
 
@@ -144,11 +132,9 @@ The system SHALL reflect invite and revoke state through the list contents (pend
 - **When** the user triggers invite or revoke
 - **Then** the list reflects the change in the same React `act` flush, with no dependency on the network promise
 
-### Requirement: Security
+### Requirement: Server-state convergence after optimistic mutations
 
-See functional scenario: "Pending row has no Revoke" (temp id never sent to the server). Authorization is unchanged and remains covered by the existing router tests in `src/server/trpc/routers/__tests__/sharing.test.ts`.
-
-### Requirement: Reliability
+The system SHALL invalidate `myLibraryShares` once all in-flight share mutations settle so the displayed list converges to server state.
 
 #### Scenario: Convergence with server state
 
@@ -156,7 +142,9 @@ See functional scenario: "Pending row has no Revoke" (temp id never sent to the 
 - **When** all mutations have settled
 - **Then** `myLibraryShares` is invalidated and the displayed list equals the refetched server list
 
-### Requirement: Operability
+### Requirement: Accessible pending and error announcements
+
+The system SHALL expose pending invite rows with `aria-busy="true"` and mutation failure messages with `role="alert"`.
 
 #### Scenario: Accessible pending and error state
 

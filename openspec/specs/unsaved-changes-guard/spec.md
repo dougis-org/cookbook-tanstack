@@ -1,4 +1,10 @@
-## ADDED Requirements
+# unsaved-changes-guard Specification
+
+## Purpose
+
+Define unsaved-changes navigation blocking, dirty-state detection across form and taxonomy fields, and history-based Cancel behavior for the recipe form (`src/components/recipes/RecipeForm.tsx`).
+
+## Requirements
 
 ### Requirement: Block in-app navigation when form is dirty
 The system SHALL prevent in-app navigation away from the recipe form and show a confirmation modal when the form has unsaved changes. In Edit mode, this SHALL only apply if changes have not yet been successfully persisted to the server.

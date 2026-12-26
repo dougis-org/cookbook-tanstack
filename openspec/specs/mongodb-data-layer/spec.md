@@ -1,4 +1,10 @@
-## ADDED Requirements
+# mongodb-data-layer Specification
+
+## Purpose
+
+Define the MongoDB and Mongoose data layer for the application, including connection management, non-authentication Mongoose models, Better-Auth's single-source-of-truth MongoDB adapter, ObjectId validation, taxonomy seeding, integration test database setup, environment configuration, and Recipe query indexes.
+
+## Requirements
 
 ### Requirement: MongoDB connection singleton
 The system SHALL establish a single Mongoose connection to MongoDB using `MONGODB_URI` environment variable, exported from `src/db/index.ts`. The connection SHALL throw an error on startup if `MONGODB_URI` is not set.
@@ -12,7 +18,7 @@ The system SHALL establish a single Mongoose connection to MongoDB using `MONGOD
 - **THEN** Mongoose connects and the db module exports the mongoose instance without error
 
 ### Requirement: Mongoose models replace Drizzle schema
-The system SHALL define Mongoose models in `src/db/models/` covering only non-authentication entities: Recipe, Cookbook, Classification, Source, Meal, Course, Preparation, RecipeLike. The Verification model MAY be retained if referenced by custom Better-Auth hooks; otherwise it should also be removed. Each model SHALL be exported from a barrel `src/db/models/index.ts`. Authentication entities (User, Session, Account, Verification) are exclusively managed by Better-Auth's MongoDB adapter and SHALL NOT have corresponding Mongoose models.
+The system SHALL define Mongoose models in `src/db/models/` for non-authentication entities (Recipe, Cookbook, Classification, Source, Meal, Course, Preparation, RecipeLike, and optional Verification if used by hooks), barrel-exported from `src/db/models/index.ts`. Authentication entities (User, Session, Account) are managed exclusively by Better-Auth and SHALL NOT have Mongoose models.
 
 #### Scenario: Recipe model with embedded taxonomy arrays exists
 - **WHEN** a Recipe document is created
@@ -46,15 +52,15 @@ The system SHALL configure Better-Auth using `mongodbAdapter` (native MongoDB dr
 - **THEN** Better-Auth shares the MongoDB connection established by Mongoose (no second connection string or client instantiation)
 
 ### Requirement: tRPC ID validators accept ObjectId strings
-All tRPC router input schemas that validate IDs SHALL use `z.string()` (not `z.string().uuid()`), since MongoDB ObjectIds are 24-character hexadecimal strings, not UUID format.
+All tRPC router input schemas that validate IDs SHALL accept only 24-character hexadecimal strings, the MongoDB ObjectId format, and SHALL reject anything else during input validation.
 
 #### Scenario: Valid ObjectId accepted
 - **WHEN** a tRPC procedure receives a valid 24-char hex ObjectId as an ID parameter
 - **THEN** the request succeeds and the document is found
 
-#### Scenario: UUID format rejected at model layer
-- **WHEN** an invalid ID string is passed to a Mongoose query
-- **THEN** Mongoose throws a CastError which the tRPC router converts to a `NOT_FOUND` or `BAD_REQUEST` error
+#### Scenario: Invalid ID rejected at input validation
+- **WHEN** a tRPC procedure receives a UUID or any other string that is not a 24-character hex ObjectId
+- **THEN** input validation fails with a `BAD_REQUEST` error and no query runs
 
 ### Requirement: Taxonomy seeds work with MongoDB
 The system SHALL provide idempotent seed scripts in `src/db/seeds/` that insert meals, courses, and preparations into their respective MongoDB collections. Seeds SHALL use `updateOne` with `upsert: true` keyed on `slug` to remain idempotent.
@@ -68,7 +74,7 @@ The system SHALL provide idempotent seed scripts in `src/db/seeds/` that insert 
 - **THEN** no duplicate documents are created and no errors are thrown
 
 ### Requirement: Integration tests use mongodb-memory-server
-All Vitest integration tests that interact with the database SHALL use `mongodb-memory-server` to spin up an in-process MongoDB instance. Tests SHALL connect before the test suite and disconnect after.
+All Vitest integration tests that interact with the database SHALL share one `mongodb-memory-server` replica set, started once in global setup, unless `TEST_MONGODB_URI` names a running server. All test files SHALL use one shared test database and clean up only the data they create.
 
 #### Scenario: Tests run without Docker
 - **WHEN** `npm run test` is executed without Docker running
@@ -76,7 +82,7 @@ All Vitest integration tests that interact with the database SHALL use `mongodb-
 
 #### Scenario: Test isolation per suite
 - **WHEN** multiple test files run in parallel
-- **THEN** each suite connects to its own in-memory MongoDB instance (or the collections are cleared between tests)
+- **THEN** they use the same database with unique data, and each file removes only its own records
 
 ### Requirement: Environment variable migration
 The environment configuration SHALL replace `DATABASE_URL` (PostgreSQL connection string) with `MONGODB_URI` (MongoDB connection string). `.env.example` SHALL document the default local development value (e.g., `mongodb://localhost:27017/cookbook`).
@@ -115,25 +121,3 @@ The Recipe Mongoose schema SHALL define compound ascending indexes on all fields
 #### Scenario: isPublic compound index exists
 - **WHEN** the Recipe Mongoose schema is inspected
 - **THEN** a `{ isPublic: 1, createdAt: -1 }` index SHALL be declared on `recipeSchema`
-
-### Requirement: Code audit confirms legacy collections not referenced
-The system SHALL pass a code audit verifying that the legacy plurally-named auth collections (`users`, `sessions`, `accounts`) are not referenced in any production code, server logic, tRPC procedures, middleware, routes, tests, or documentation.
-
-#### Scenario: Grep audit shows zero references
-- **WHEN** the development team runs grep/search for "users", "sessions", and "accounts" collection references
-- **THEN** no production code, server files, or active test files contain references to these collections
-
-#### Scenario: Database documentation reflects single source of truth
-- **WHEN** `docs/database.md` is reviewed
-- **THEN** it lists the 8 active non-auth collections (recipes, classifications, sources, cookbooks, meals, courses, preparations, recipelikes) plus Better-Auth's 4 singular auth collections (`user`, `session`, `account`, `verification`), with no mention of legacy `users`, `sessions`, or `accounts`
-
-### Requirement: Seed and initialization scripts do not create legacy collections
-The system SHALL remove or update any seed scripts, database initialization code, or Docker entrypoints that attempt to create documents in the legacy `users`, `sessions`, or `accounts` collections.
-
-#### Scenario: Seed scripts only target taxonomy
-- **WHEN** `npm run db:seed` executes
-- **THEN** only meal, course, and preparation taxonomy documents are created; no legacy auth collections are touched
-
-#### Scenario: Database DDL/migration does not define legacy collections
-- **WHEN** database schema is initialized from migration scripts or `.env` defaults
-- **THEN** only non-auth collections are created; legacy `users`, `sessions`, `accounts` collections are not auto-generated

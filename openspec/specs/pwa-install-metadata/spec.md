@@ -1,10 +1,10 @@
+# pwa-install-metadata Specification
+
 ## Purpose
 
 Defines the root document head metadata and standalone-mode layout behavior that let browsers and iOS Safari recognize My CookBooks as an installable app.
 
-## ADDED Requirements
-
-This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-12-11-pwa-head/design.md) document, not a replacement.
+## Requirements
 
 ### Requirement: Manifest and icon links in the head
 
@@ -88,16 +88,9 @@ The system SHALL keep FOUC prevention and the `data-hydrated` marker working.
 - **When** `fouc-prevention` and `hydration-marker` specs run
 - **Then** they pass unchanged
 
-## Traceability
-
-- Head links/meta -> Requirements 1-2 -> tasks 1-2
-- Viewport/safe-area (Decision 3) -> Requirements 3-4 -> tasks 3-4
-- Navigation audit (Decision 5) -> Requirement 5 -> task 5
-- Print / boot preserved -> Requirements 6-7 -> task 6
-
-## Non-Functional Acceptance Criteria
-
 ### Requirement: Reliability
+
+The system SHALL prevent duplicate `theme-color`, viewport, or icon tags from accumulating in `<head>` across client-side route navigations.
 
 #### Scenario: Dedupe stability
 

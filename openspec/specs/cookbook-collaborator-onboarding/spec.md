@@ -1,8 +1,12 @@
-## ADDED Requirements
+# cookbook-collaborator-onboarding Specification
 
-This document details *changes* to requirements and is additive to the archived [design.md](../../changes/archive/2026-06-02-cookbook-collaborator-onboarding/design.md) document, not a replacement.
+## Purpose
 
-### Requirement: ADDED Collaborator Onboarding State Tracking
+Defines collaborator welcome onboarding state persistence, role-specific onboarding modal presentation, and onboarding status reporting in `cookbooks.byId`.
+
+## Requirements
+
+### Requirement: Collaborator Onboarding State Tracking
 
 The system SHALL persistently track whether a collaborator has acknowledged the welcome onboarding for a specific cookbook invitation.
 
@@ -18,9 +22,7 @@ The system SHALL persistently track whether a collaborator has acknowledged the 
 - **When** they trigger `cookbooks.onboardCollaborator` mutation
 - **Then** the `onboarded` field is updated to `true` in the database.
 
----
-
-### Requirement: ADDED Welcome Onboarding Dialog
+### Requirement: Welcome Onboarding Dialog
 
 The system SHALL display an interactive, role-specific onboarding modal to first-time shared cookbook collaborators.
 
@@ -36,11 +38,7 @@ The system SHALL display an interactive, role-specific onboarding modal to first
 - **When** the page loads
 - **Then** a welcome modal is displayed showing the `Viewer 👁️` role details, read-only boundaries, and actions they can perform.
 
----
-
-## MODIFIED Requirements
-
-### Requirement: MODIFIED Cookbook Fetching Query (`cookbooks.byId`)
+### Requirement: Cookbook Fetching Query (`cookbooks.byId`)
 
 The system SHALL include the `onboarded` status for collaborators in the byId details.
 
@@ -50,31 +48,9 @@ The system SHALL include the `onboarded` status for collaborators in the byId de
 - **When** the query is resolved
 - **Then** the response payload includes an array of collaborators, each containing their name, role, and `onboarded` status.
 
----
+### Requirement: Performance of collaborator onboarding
 
-## REMOVED Requirements
-
-None.
-
----
-
-## Traceability
-
-- Proposal element -> Requirement:
-  - Onboarding state persistence -> Collaborator Onboarding State Tracking
-  - Welcome Onboarding UI -> Welcome Onboarding Dialog
-- Design decision -> Requirement:
-  - Decision 1 (Database tracked field) -> Collaborator Onboarding State Tracking
-  - Decision 2 (Modal dialog layout) -> Welcome Onboarding Dialog
-- Requirement -> Task(s):
-  - Collaborator Onboarding State Tracking -> Task 1, Task 2
-  - Welcome Onboarding Dialog -> Task 3, Task 4
-
----
-
-## Non-Functional Acceptance Criteria
-
-### Requirement: Performance
+The `cookbooks.onboardCollaborator` mutation SHALL complete in under 200ms under standard network load.
 
 #### Scenario: Latency budget
 
@@ -82,7 +58,9 @@ None.
 - **When** executing the `cookbooks.onboardCollaborator` mutation
 - **Then** the backend response completes in under 200ms.
 
-### Requirement: Security
+### Requirement: Security of collaborator onboarding
+
+The `cookbooks.onboardCollaborator` mutation SHALL reject users who are not collaborators on the target cookbook with a `FORBIDDEN` error.
 
 #### Scenario: Access control
 
@@ -90,7 +68,9 @@ None.
 - **When** they attempt to execute `cookbooks.onboardCollaborator` for that cookbook
 - **Then** the server denies the mutation throwing a FORBIDDEN error.
 
-### Requirement: Reliability
+### Requirement: Reliability of collaborator onboarding
+
+If the `cookbooks.onboardCollaborator` mutation fails, the welcome onboarding modal SHALL remain visible, display an error message, and keep its action button enabled for retry.
 
 #### Scenario: Recovery behavior
 
