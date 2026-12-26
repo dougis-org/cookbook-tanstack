@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the MongoDB and Mongoose data layer for the application, including connection management, non-authentication Mongoose models, Better-Auth's single-source-of-truth MongoDB adapter, ObjectId validation, taxonomy seeding, integration test database setup, environment configuration, and Recipe query indexes.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ The system SHALL establish a single Mongoose connection to MongoDB using `MONGOD
 - **THEN** Mongoose connects and the db module exports the mongoose instance without error
 
 ### Requirement: Mongoose models replace Drizzle schema
-The system SHALL define Mongoose models in `src/db/models/` covering only non-authentication entities: Recipe, Cookbook, Classification, Source, Meal, Course, Preparation, RecipeLike. The Verification model MAY be retained if referenced by custom Better-Auth hooks; otherwise it should also be removed. Each model SHALL be exported from a barrel `src/db/models/index.ts`. Authentication entities (User, Session, Account, Verification) are exclusively managed by Better-Auth's MongoDB adapter and SHALL NOT have corresponding Mongoose models.
+The system SHALL define Mongoose models in `src/db/models/` for non-authentication entities (Recipe, Cookbook, Classification, Source, Meal, Course, Preparation, RecipeLike, and optional Verification if used by hooks), barrel-exported from `src/db/models/index.ts`. Authentication entities (User, Session, Account) are managed exclusively by Better-Auth and SHALL NOT have Mongoose models.
 
 #### Scenario: Recipe model with embedded taxonomy arrays exists
 - **WHEN** a Recipe document is created
@@ -121,25 +121,3 @@ The Recipe Mongoose schema SHALL define compound ascending indexes on all fields
 #### Scenario: isPublic compound index exists
 - **WHEN** the Recipe Mongoose schema is inspected
 - **THEN** a `{ isPublic: 1, createdAt: -1 }` index SHALL be declared on `recipeSchema`
-
-### Requirement: Code audit confirms legacy collections not referenced
-The system SHALL pass a code audit verifying that the legacy plurally-named auth collections (`users`, `sessions`, `accounts`) are not referenced in any production code, server logic, tRPC procedures, middleware, routes, tests, or documentation.
-
-#### Scenario: Grep audit shows zero references
-- **WHEN** the development team runs grep/search for "users", "sessions", and "accounts" collection references
-- **THEN** no production code, server files, or active test files contain references to these collections
-
-#### Scenario: Database documentation reflects single source of truth
-- **WHEN** `docs/database.md` is reviewed
-- **THEN** it lists the 8 active non-auth collections (recipes, classifications, sources, cookbooks, meals, courses, preparations, recipelikes) plus Better-Auth's 4 singular auth collections (`user`, `session`, `account`, `verification`), with no mention of legacy `users`, `sessions`, or `accounts`
-
-### Requirement: Seed and initialization scripts do not create legacy collections
-The system SHALL remove or update any seed scripts, database initialization code, or Docker entrypoints that attempt to create documents in the legacy `users`, `sessions`, or `accounts` collections.
-
-#### Scenario: Seed scripts only target taxonomy
-- **WHEN** `npm run db:seed` executes
-- **THEN** only meal, course, and preparation taxonomy documents are created; no legacy auth collections are touched
-
-#### Scenario: Database DDL/migration does not define legacy collections
-- **WHEN** database schema is initialized from migration scripts or `.env` defaults
-- **THEN** only non-auth collections are created; legacy `users`, `sessions`, `accounts` collections are not auto-generated

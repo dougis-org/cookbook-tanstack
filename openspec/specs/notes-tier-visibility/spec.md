@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define integration test coverage verifying that `privateRecipeNotes.get` immediately reflects tier changes made via `admin.users.setTier` without mutating stored `RecipeNote` documents.
 
 ## Requirements
 
@@ -34,14 +34,12 @@ The test suite SHALL prove that note-body visibility on `privateRecipeNotes.get`
 - **When** an admin calls `admin.users.setTier` to downgrade to `home-cook`, then calls `admin.users.setTier` to `home-cook` again
 - **Then** the RecipeNote document remains identical to the pre-change snapshot — no fields were added, removed, or mutated
 
-### Requirement: Reliability
+### Requirement: Test isolation for notes tier-change integration tests
+
+Each notes tier-change integration test SHALL clean up the database documents it creates so no test state persists into subsequent tests.
 
 #### Scenario: Test isolation — each test cleans up its DB state
 
 - **Given** any of the four tier-change scenarios runs
 - **When** the test completes (pass or fail)
-- **Then** `withCleanDb` ensures no documents from that test persist into subsequent tests
-
-### Requirement: Security
-
-See functional scenarios above: the downgrade and re-upgrade scenarios directly verify that note content is not leaked to below-tier callers. No additional security scenario is required.
+- **Then** scoped `afterEach` cleanup (`createCleanupTracker`) ensures no documents from that test persist into subsequent tests

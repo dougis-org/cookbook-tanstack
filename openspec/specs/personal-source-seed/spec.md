@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define idempotent database seeding for the default "Personal" recipe source (`slug: "personal"`), ensuring exactly one document exists across repeated or concurrent seed runs.
 
 ## Requirements
 
@@ -22,15 +22,9 @@ The system SHALL idempotently seed a default "Personal" source with slug "person
 - **When** `npm run db:seed` is executed
 - **Then** no duplicate source document is created and no error is thrown, leaving exactly one source with slug "personal" in the database
 
-### Requirement: Performance
+### Requirement: Reliability of personal source seeding
 
-See functional scenarios. No latency budget or throughput limits affected.
-
-### Requirement: Security
-
-See functional scenarios. No new access control properties introduced.
-
-### Requirement: Reliability
+Database seeding SHALL enforce uniqueness on slug `"personal"` so repeated or concurrent runs leave exactly one Personal source document without crashing.
 
 #### Scenario: Idempotency under concurrent runs
 

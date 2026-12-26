@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change verify-password-reset-flow. Update Purpose after archive.
+Define automated test verification for the forgot-password and reset-password flows, ensuring Better Auth client contracts, token handling, neutral non-enumerating feedback, and lightweight mocked execution.
 
 ## Requirements
 
@@ -55,13 +55,12 @@ The system SHALL verify that the reset-password UI and route correctly handle re
 - **Then** the UI shows a mismatch error
 - **And** it does not call `authClient.resetPassword`
 
-### Requirement: Issue Closure Traceability
+### Requirement: Performance of password reset verification tests
 
-The system SHALL make the GitHub issue relationship explicit when this verification work is delivered.
+The password reset verification test suite SHALL run using mocked authentication boundaries without requiring live SMTP or inbox polling.
 
-#### Scenario: Implementation PR closes the issue
+#### Scenario: Verification tests stay lightweight
 
-- **Given** a PR is opened for the implementation of this change
-- **When** the PR body is prepared for review
-- **Then** it includes `Closes #341`
-- **And** the PR description explains that the feature already existed and this change adds verification and closure evidence
+- **Given** the password reset verification suite runs in local development or CI
+- **When** the focused auth tests are executed
+- **Then** they complete using mocked auth boundaries without depending on live SMTP or inbox polling

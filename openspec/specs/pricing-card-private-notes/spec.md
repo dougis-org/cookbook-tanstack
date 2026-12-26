@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define how tier cards on the `/pricing` page display Private Recipe Notes availability and derive all boolean entitlement feature rows through the generic `can()` helper without runtime errors across tiers.
 
 ## Requirements
 
@@ -39,15 +39,9 @@ The `src/routes/pricing.tsx` tier card SHALL derive all boolean feature rows —
 - **When** the TypeScript compiler checks the file
 - **Then** no type errors are produced (all three keys are valid members of `keyof typeof CAPABILITY_TIERS`)
 
-### Requirement: Performance
+### Requirement: Reliability of pricing card rendering across tiers
 
-See functional scenarios above. The change adds a single boolean evaluation per tier card render — no measurable latency impact.
-
-### Requirement: Security
-
-No access-control logic changes. Entitlement is read-only display on a public pricing page. No distinct NFAC security scenario applies.
-
-### Requirement: Reliability
+The `/pricing` page SHALL render all four non-anonymous tier cards with the Private Recipe Notes row without runtime errors for any valid `EntitlementTier`.
 
 #### Scenario: Pricing page renders without error for all tiers
 

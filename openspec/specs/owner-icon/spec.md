@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Define the ownership indicator (`User` icon) displayed on recipe and cookbook cards and detail pages when the signed-in user owns the item, its suppression in print output, and the `userId` fields required on list responses.
 
 ## Requirements
 
@@ -144,7 +144,9 @@ The `CookbookCard` component SHALL accept an optional `isOwner` boolean prop.
 - **When** the component renders
 - **Then** no `User` icon is shown (backward-compatible default)
 
-### Requirement: Performance
+### Requirement: Performance of ownership indicator mapping
+
+Mapping `userId` onto recipe and cookbook list responses SHALL be performed in memory without adding database queries.
 
 #### Scenario: No additional DB queries from ownership indicator
 
@@ -152,7 +154,9 @@ The `CookbookCard` component SHALL accept an optional `isOwner` boolean prop.
 - **When** `userId` is added to the mapped response
 - **Then** no additional database round-trips are introduced (string `toString()` is in-memory only)
 
-### Requirement: Security
+### Requirement: Security of `userId` exposure on list endpoints
+
+The `userId` field returned by `cookbooks.list` and `recipes.list` SHALL only be exposed on items the visibility filter already permits the caller to view.
 
 #### Scenario: `userId` exposure is scoped to already-visible items
 
@@ -160,7 +164,9 @@ The `CookbookCard` component SHALL accept an optional `isOwner` boolean prop.
 - **When** the response is received
 - **Then** `userId` is only present on items the visibility filter already permits the caller to see — no additional data leakage beyond what `byId` endpoints already return
 
-### Requirement: Accessibility
+### Requirement: Accessibility of owner icon
+
+The owner `User` icon SHALL include `aria-label="You own this"` and `role="img"` so assistive technologies announce ownership.
 
 #### Scenario: Owner icon is screen-reader accessible
 
