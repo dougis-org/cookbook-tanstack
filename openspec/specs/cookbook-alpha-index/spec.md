@@ -25,10 +25,10 @@ with an ASCII letter SHALL be grouped under a `#` section.
   least one recipe shown as a label item above those recipes within the same
   shared list
 
-#### Scenario: Position references match the TOC for the same cookbook
+#### Scenario: Position references follow cookbook display order
 
-- **WHEN** `CookbookAlphaIndex` is rendered for the same cookbook content used by `CookbookTocList`
-- **THEN** each recipe's `#N` position reference in the index is identical to its position reference in the TOC
+- **WHEN** `CookbookAlphaIndex` is rendered for a cookbook
+- **THEN** each recipe's `#N` position reference in the index is its position in the display order that `CookbookTocList` uses, as returned by `buildPageMap()`
 
 #### Scenario: Non-letter first characters go into the # bucket
 

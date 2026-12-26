@@ -36,7 +36,7 @@ The system SHALL redirect unauthenticated users to `/auth/login` and redirect au
 
 ### Requirement: guard applied to content-creation and tier-change routes
 
-The system SHALL apply `requireVerifiedAuth()` as the `beforeLoad` guard on `/recipes/$recipeId/edit`, `/import`, and `/change-tier`, and SHALL enforce verification on `cookbooks.create` via `verifiedProcedure` (`/recipes/new` uses `requireAuth()` under deferred recipe verification).
+The system SHALL apply `requireVerifiedAuth()` as the `beforeLoad` guard on `/recipes/$recipeId/edit`, `/import`, and `/change-tier`, and SHALL enforce verification on `cookbooks.create` via `verifiedProcedure` (`/recipes/new` uses `requireAuth()` under deferred recipe verification). The `/cookbooks/` listing page is public and has no route guard.
 
 #### Scenario: Unverified user navigates to recipe edit
 

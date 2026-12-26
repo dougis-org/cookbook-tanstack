@@ -258,8 +258,7 @@ The system SHALL keep the inline boot CSS and boot script to the rules and logic
 
 - **Given** a cold first navigation to the app
 - **When** browser network requests are captured
-- **Then** the main app stylesheet may be preloaded
-- **And** the print stylesheet is not preloaded
+- **Then** neither the main app stylesheet nor the print stylesheet has a preload hint
 
 ### Requirement: Security
 

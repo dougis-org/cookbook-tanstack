@@ -148,22 +148,6 @@ function from `src/lib/tier-entitlements.ts` that returns `true` if and only if 
 - **When** `canUsePrivateRecipeNotes(undefined)` is called
 - **Then** it returns `false`
 
-### Requirement: ad-policy exports
-
-The system SHALL export `isPageAdEligible` (renamed from `isAdEligible`) from `src/lib/ad-policy.ts` with identical behavior.
-
-#### Scenario: isPageAdEligible replicates old isAdEligible behavior
-
-- **Given** `isPageAdEligible` is imported from `src/lib/ad-policy.ts`
-- **When** called with any previously-tested `(role, session)` combination
-- **Then** returns the same boolean as the old `isAdEligible` did for the same inputs
-
-#### Scenario: isPageAdEligible delegates tier check to showUserAds
-
-- **Given** `isPageAdEligible` is called with a `public-content` page role
-- **When** session has a `home-cook` user
-- **Then** `showUserAds('home-cook')` is the mechanism that returns `true` for the tier gate
-
 ### Requirement: Reliability
 
 The entitlement helper functions in `src/lib/tier-entitlements.ts` SHALL be pure, synchronous, deterministic functions with no side effects.

@@ -12,14 +12,14 @@ breaks between sections.
 ### Requirement: Print layout begins with a Table of Contents
 
 The system SHALL render a Table of Contents section as the first content block,
-listing all recipes in their display-ordered sequence with `#N` position
-references, using the same two-column print layout and chapter grouping as the
+listing all recipes in their display-ordered sequence without position
+numbers, using the same two-column print layout and chapter grouping as the
 standalone TOC page.
 
 #### Scenario: TOC renders all recipes in order
 
 - **WHEN** the print route loads for a cookbook with recipes
-- **THEN** the TOC lists each recipe by name with its 1-based `#N` position reference in cookbook display order
+- **THEN** the TOC lists each recipe by name in cookbook display order, with no sequence or `#N` number
 
 #### Scenario: TOC section forces a page break before recipes
 
@@ -35,7 +35,7 @@ standalone TOC page.
 
 - **WHEN** the print route loads for a cookbook with chapters
 - **THEN** the TOC groups recipes under their chapter headings, in chapter
-  order, with global sequential numbering across all chapters
+  order
 
 #### Scenario: Chapter headings stay with their recipes when printed
 
@@ -46,7 +46,7 @@ standalone TOC page.
 #### Scenario: Recipe entries do not split across column breaks when printed
 
 - **WHEN** the document is printed and a column break falls within a recipe entry in the TOC
-- **THEN** the entire recipe entry (number, name, time) moves to the next column rather than splitting
+- **THEN** the entire recipe entry moves to the next column rather than splitting
 
 #### Scenario: TOC recipe entries link to individual recipe pages
 
@@ -57,8 +57,8 @@ standalone TOC page.
 
 The system SHALL render a `CookbookAlphaIndex` section as the final content
 block in the print view, after all recipe content sections. The index SHALL use
-the same display-ordered recipe list as the TOC so that page numbers are
-consistent across both print artifacts. The index section SHALL always begin on
+the same display-ordered recipe list as the TOC, so its `#N` references match the
+position labels on the printed recipes. The index section SHALL always begin on
 a new print page.
 
 #### Scenario: Index appears at the end of the print document
@@ -71,12 +71,11 @@ a new print page.
 - **WHEN** the document is printed for a cookbook with recipes
 - **THEN** the alphabetical index section begins on a new page, never sharing a page with the last recipe content section
 
-#### Scenario: Index position references match the TOC
+#### Scenario: Index position references match the recipe labels
 
 - **WHEN** the print route is rendered for a cookbook
 - **THEN** a given recipe's `#N` position reference in the alphabetical index
-  is identical to its position reference in the TOC section of the same
-  document
+  is identical to the `#N` label printed with that recipe
 
 #### Scenario: Empty cookbook shows no index section
 
@@ -106,11 +105,11 @@ The system SHALL render a `#N` cookbook position label for each printed recipe a
   recipe's own content container (rendered via `RecipeDetail`'s `printFooter`
   prop), not a sibling element positioned after `RecipeDetail`
 
-#### Scenario: Recipe section labels match TOC and index references
+#### Scenario: Recipe section labels match index references
 
 - **WHEN** the print route is rendered for a chaptered or unchaptered cookbook
 - **THEN** a recipe's `#N` label inside its content flow matches the same
-  recipe's reference in the TOC and alphabetical index
+  recipe's reference in the alphabetical index
 
 #### Scenario: Recipe section label is visible in displayonly mode
 
@@ -166,10 +165,10 @@ The system SHALL render each recipe with its complete content — name, meta (pr
 - **WHEN** the document is printed
 - **THEN** the last recipe does not generate an empty trailing page (the page-break-before on the last recipe does not produce a blank final page)
 
-#### Scenario: Recipe image is not rendered
+#### Scenario: Recipe image is hidden by default
 
-- **WHEN** the print route renders a recipe that has an imageUrl
-- **THEN** no image is shown (images are excluded from the print view)
+- **WHEN** the print route renders a recipe that has an imageUrl and `printShowImage` is not `true`
+- **THEN** no image is shown (see `print-recipe-image` for the opt-in)
 
 ### Requirement: Screen-only chrome is hidden when printing
 

@@ -56,17 +56,6 @@ The system SHALL support a `right-rail` `GoogleAdSenseSlotPosition` for sticky s
 - **When** `getGoogleAdSenseSlotId('right-rail')` is called
 - **Then** it returns `"1234567890"`
 
-### Requirement: Adblock-safe class naming in SponsorSlot
-
-The system SHALL use only adblock-safe `.up-*` class names in `SponsorSlot` markup and SHALL NOT emit blocked ad class families.
-
-#### Scenario: No blocked class families in ad slot markup
-
-- **Given** `SponsorSlot` renders on a home-cook user's page
-- **When** the page HTML is inspected for class names
-- **Then** no class matches patterns: `.ad-*`, `.sponsor-*`, `.sponsored-*`, `.promo-*`, `.banner-*`, `.adv-*`, `.adsbygoogle`
-- **And** all ad container classes use only the `.up-*` prefix family
-
 ### Requirement: AdSense feature flag toggle for ad slot rendering
 
 The system SHALL default `VITE_ADSENSE_ENABLED` to off so `SponsorSlot` renders by default, and SHALL render Google AdSense `<ins>` elements when `VITE_ADSENSE_ENABLED` is `"true"` in production with a valid slot ID.

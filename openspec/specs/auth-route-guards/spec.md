@@ -26,7 +26,7 @@ The system SHALL redirect unauthenticated users to `/auth/login` when they navig
 
 #### Scenario: Authenticated user can access /import
 
-- **Given** the user is logged in (valid session)
+- **Given** the user is logged in and `emailVerified` is not `false` (see `auth-guard-verified`)
 - **When** the user navigates to `/import`
 - **Then** the import page renders normally with no redirect
 
@@ -58,7 +58,7 @@ The system SHALL protect `/recipes/:recipeId/edit` via `beforeLoad`.
 
 #### Scenario: Authenticated user can access edit route
 
-- **Given** the user is logged in
+- **Given** the user is logged in and `emailVerified` is not `false` (see `auth-guard-verified`)
 - **When** the user navigates to `/recipes/abc123/edit`
 - **Then** the edit form renders normally
 
@@ -123,66 +123,6 @@ The system SHALL guard `/account/settings` with `requireAuth()` and, for an auth
 - **When** a request is made to `/account/settings`
 - **Then** `requireAuth()` redirects to `/auth/login` (with the standard `reason=auth-required` and `from` params)
 - **And** the visitor is never redirected to `/account` as an intermediate step
-
-### Requirement: Route protection for `/recipes/new` and `/recipes/:id/edit`
-
-The system SHALL protect these routes via `beforeLoad` instead of `server.middleware`, ensuring both server and client navigation are guarded.
-
-#### Scenario: Protection works on client-side navigation (was broken)
-
-- **Given** the user is not logged in and the app is already hydrated client-side
-- **When** the user navigates to `/recipes/new` via a link click (no full page reload)
-- **Then** the guard fires (was previously bypassed) and redirects to login
-
-### Requirement: `requireVerifiedAuth()` route guard (email-verification-hard-gate)
-
-The system SHALL redirect unauthenticated users to `/auth/login` and redirect authenticated-but-unverified users to `/auth/verify-email?from=<path>` when accessing any route guarded by `requireVerifiedAuth()`. Authenticated verified users SHALL pass through without redirect.
-
-#### Scenario: FR-1 — Unauthenticated user is redirected to login
-
-- **Given** `context.session` is `null`
-- **When** `requireVerifiedAuth()` runs in `beforeLoad`
-- **Then** a redirect is thrown to `/auth/login` with `reason: 'auth-required'` and `from: <current path>` search params
-
-#### Scenario: FR-2 — Authenticated unverified user is redirected to verify-email
-
-- **Given** `context.session.user.emailVerified` is `false`
-- **When** `requireVerifiedAuth()` runs in `beforeLoad`
-- **Then** a redirect is thrown to `/auth/verify-email` with `from: <current path>` search param
-
-#### Scenario: FR-3 — Authenticated verified user passes through
-
-- **Given** `context.session.user.emailVerified` is `true`
-- **When** `requireVerifiedAuth()` runs in `beforeLoad`
-- **Then** no redirect is thrown and the route renders normally
-
-#### Scenario: NFR-2 — Legacy session with undefined emailVerified passes through
-
-- **Given** `context.session.user.emailVerified` is `undefined`
-- **When** `requireVerifiedAuth()` runs in `beforeLoad`
-- **Then** no redirect is thrown (only explicit `false` gates)
-
-### Requirement: `requireVerifiedAuth()` applied to content-creation and tier-change routes
-
-The system SHALL apply `requireVerifiedAuth()` as the `beforeLoad` guard on `/recipes/$recipeId/edit`, `/import`, and `/change-tier` (while `/recipes/new` uses `requireAuth()` under deferred verification). The `/cookbooks/` listing page is intentionally public and is NOT guarded at the route level; instead, the `cookbooks.create` tRPC mutation uses `verifiedProcedure` to enforce verification at the API level.
-
-#### Scenario: Unverified user navigates to recipe edit
-
-- **Given** an authenticated user with `emailVerified: false`
-- **When** they navigate to `/recipes/abc123/edit`
-- **Then** they are redirected to `/auth/verify-email?from=/recipes/abc123/edit`
-
-#### Scenario: Unverified user navigates to tier change
-
-- **Given** an authenticated user with `emailVerified: false`
-- **When** they navigate to `/change-tier`
-- **Then** they are redirected to `/auth/verify-email?from=/change-tier`
-
-#### Scenario: Unverified user attempts to create a cookbook via API
-
-- **Given** an authenticated user with `emailVerified: false`
-- **When** they call the `cookbooks.create` tRPC mutation
-- **Then** the mutation returns a `FORBIDDEN` error with cause `email-not-verified`
 
 ### Requirement: Security
 

@@ -12,7 +12,7 @@ The system SHALL define `--theme-error-base`, `--theme-error`, `--theme-error-bg
 
 #### Scenario: Status tokens resolve in all themes
 
-- **Given** any of the three themes (`dark`, `light-cool`, `light-warm`) is active on `<html>`
+- **Given** any of the four themes (`dark`, `dark-greens`, `light-cool`, `light-warm`) is active on `<html>`
 - **When** a component uses `text-[var(--theme-error)]` or `bg-[color:var(--theme-error-bg)]`
 - **Then** the resolved color is non-empty, visible against the theme's surface color, and differs from `transparent`
 

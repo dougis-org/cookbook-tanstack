@@ -192,9 +192,9 @@ The system SHALL have zero occurrences of raw Tailwind color scale classes match
 - **When** the component is migrated
 - **Then** `text-gray-400` is replaced with `text-[var(--theme-fg-subtle)]` or equivalent structural token; no manual `dark:` variant is needed
 
-### Requirement: Components render correctly in all three themes after migration
+### Requirement: Components render correctly in all themes after migration
 
-The system SHALL produce no visual regressions across dark, light-cool, and light-warm themes for all migrated components.
+The system SHALL produce no visual regressions across the dark, dark-greens, light-cool and light-warm themes for all migrated components.
 
 #### Scenario: Dark theme renders identically before and after migration
 
