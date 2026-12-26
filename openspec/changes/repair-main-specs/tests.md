@@ -22,7 +22,7 @@ Strict TDD per task: failing test first, minimal code to pass, refactor. T1 to T
 - [x] T11 (tasks 5 and 6, scenario: A later change left a requirement alone): every `restored` requirement is in its target spec with its scenarios, and its evidence path exists
 - [x] T12 (task 7, scenario: All main specs are valid): `openspec validate --specs --strict` exits 0 with 0 failed
 - [x] T13 (task 7, scenario: All main specs are valid): no Purpose contains the placeholder text that `openspec archive` writes
-- [ ] T14 (task 8, scenario: A pull request breaks a main spec): a temporary commit that removes one `## Purpose` fails `main-specs` and the log names the spec
+- [x] T14 (task 8, scenario: A pull request breaks a main spec): a temporary commit that removes one `## Purpose` fails `main-specs` and the log names the spec
 - [x] T15 (task 8, scenario: A pull request changes only Markdown): the job has no path filter or skip condition
 - [ ] T16 (task 8, scenario: All main specs are valid in a pull request): `main-specs` passes on the final PR commit
 - [x] T17 (task 8, scenario: The job's permissions and install are inspected): the job has only `contents: read`, an exact CLI version, `--ignore-scripts`, and no step that runs repo code

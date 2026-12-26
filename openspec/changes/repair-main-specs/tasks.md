@@ -26,7 +26,7 @@ Write the failing test first. One checkbox per task, naming its verification and
 - [x] 5. Review the archived requirements missing from existing specs (listed in `ledger.csv`), and restore only those that are still current — verify: every `restored` row names a code or test path, and no `replaced` or `removed` requirement is in a main spec; tests: T9, T11
 - [x] 6. Review the archived capabilities with no main spec. Map each requirement to the spec that now covers it, or create a spec if it is current and uncovered — verify: every one has a row; tests: T9, T11
 - [x] 7. Repair wording, scenarios, long requirements, duplicate names and Purposes — verify: `openspec validate --specs --strict` exits 0; tests: T12, T13
-- [ ] 8. Add the `main-specs` job to `.github/workflows/openspec.yml` — verify: `actionlint` is clean, and a deliberately broken spec fails the job on the PR, then is reverted; tests: T14 to T17
+- [x] 8. Add the `main-specs` job to `.github/workflows/openspec.yml` — verify: `actionlint` is clean, and a deliberately broken spec fails the job on the PR, then is reverted; tests: T14 to T17
 - [x] 9. Check the active deltas in `migrate-production-domain` (`domain-redirect`, `fly-deployment`) against the repaired specs and fix any requirement name they target — verify: each active change passes `openspec validate <change> --strict` or fails only as it did before this change; tests: T18
 
 ## Pre-Commit Code Review
@@ -40,7 +40,7 @@ Write the failing test first. One checkbox per task, naming its verification and
 
 ## PR and Merge
 
-- [ ] Open the PR with `TOOLS-16` in the title. List counts per outcome, every dropped requirement with its reason, and every `mismatch` row
+- [x] Open the PR with `TOOLS-16` in the title. List counts per outcome, every dropped requirement with its reason, and every `mismatch` row
 - [x] Get the owner's decision on each `mismatch` row
 - [ ] Drive it to merge with the `pr-reviewer` skill, with auto-merge on once the review is clean
 
