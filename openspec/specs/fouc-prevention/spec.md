@@ -8,12 +8,12 @@ Define how the app avoids a flash of unstyled or wrongly themed content while a 
 
 ### Requirement: FR-1 — Dark theme background visible on first paint
 
-The system SHALL render `<html>` with a dark background (`#0f172a`) before the external stylesheet finishes loading when the active theme is `dark` (including the default/no-preference case).
+The system SHALL render `<html>` with a dark background (`#0f172a`) on first paint, which happens after the main stylesheet has loaded, when the active theme is `dark` (including the default/no-preference case).
 
 #### Scenario: First load with dark theme
 
 - **Given** a user has no `cookbook-theme` key in localStorage (or has `"dark"`)
-- **When** the browser parses and renders the `<html>` document before the external CSS file has loaded
+- **When** the browser first paints the page
 - **Then** the `<html>` element has `background-color: #0f172a` and `color: #fff` from the inline `<style>` block
 
 #### Scenario: localStorage unavailable (private browsing)
@@ -24,12 +24,12 @@ The system SHALL render `<html>` with a dark background (`#0f172a`) before the e
 
 ### Requirement: FR-2 — Light-cool theme background visible on first paint
 
-The system SHALL render `<html>` with a light-cool background (`#f1f5f9`) before the external stylesheet finishes loading when the active theme is `light-cool`.
+The system SHALL render `<html>` with a light-cool background (`#f1f5f9`) on first paint, which happens after the main stylesheet has loaded, when the active theme is `light-cool`.
 
 #### Scenario: First load with light-cool theme
 
 - **Given** a user has `localStorage["cookbook-theme"] = "light-cool"`
-- **When** the browser renders the page before the external CSS file has loaded
+- **When** the browser first paints the page
 - **Then** the `<html>` element has `background-color: #f1f5f9` and `color: #0f172a` from the inline `<style>` block
 
 #### Scenario: Legacy "light" value migrated
@@ -40,12 +40,12 @@ The system SHALL render `<html>` with a light-cool background (`#f1f5f9`) before
 
 ### Requirement: FR-3 — Light-warm theme background visible on first paint
 
-The system SHALL render `<html>` with a light-warm background (`#fffbeb`) before the external stylesheet finishes loading when the active theme is `light-warm`.
+The system SHALL render `<html>` with a light-warm background (`#fffbeb`) on first paint, which happens after the main stylesheet has loaded, when the active theme is `light-warm`.
 
 #### Scenario: First load with light-warm theme
 
 - **Given** a user has `localStorage["cookbook-theme"] = "light-warm"`
-- **When** the browser renders the page before the external CSS file has loaded
+- **When** the browser first paints the page
 - **Then** the `<html>` element has `background-color: #fffbeb` and `color: #1c1917` from the inline `<style>` block
 
 #### Scenario: Unknown theme value falls back to dark
@@ -54,15 +54,16 @@ The system SHALL render `<html>` with a light-warm background (`#fffbeb`) before
 - **When** the page loads
 - **Then** the `themeInitScript` defaults to class `dark`, and the inline `<style>` base `html` rule applies dark background
 
-### Requirement: FR-4 — CSS stylesheet preloaded (main app only)
+### Requirement: FR-4 — Stylesheets are not preloaded
 
-The system SHALL emit a preload hint for the main application stylesheet only; non-critical print CSS SHALL NOT be preloaded during initial app navigation.
+The system SHALL link the main application stylesheet as a render-blocking stylesheet and SHALL NOT emit a preload hint for it or for the print stylesheet.
 
-#### Scenario: App preload remains before stylesheet
+#### Scenario: App stylesheet is linked without a preload
 
 - **Given** any app page in the application
 - **When** the server renders the HTML response
-- **Then** the `<head>` contains `<link rel="preload" as="style" href="[appCss fingerprinted URL]">` before the matching app CSS `<link rel="stylesheet">`
+- **Then** the `<head>` contains `<link rel="stylesheet" href="[appCss fingerprinted URL]">`
+- **And** there is no `<link rel="preload" as="style" href="[appCss fingerprinted URL]">`
 
 #### Scenario: Print preload no longer present
 
@@ -86,24 +87,24 @@ The system SHALL have a documented checklist (in `src/routes/__root.tsx` and `do
 - **When** they search for "Theme Maintenance Checklist"
 - **Then** the section exists and lists the same files as the code comment, with step-by-step instructions for adding a new theme
 
-### Requirement: FR-6 — Themed boot loader before app stylesheet readiness
+### Requirement: FR-6 — Self-contained boot loader markup
 
-The system SHALL show a minimal inline-styled boot loader before the main application stylesheet has loaded.
+The system SHALL include a minimal inline-styled boot loader in every server-rendered page. The main stylesheet blocks rendering, so nothing is painted while that stylesheet is delayed.
 
-#### Scenario: Boot loader appears while app CSS is delayed
+#### Scenario: Nothing is painted while app CSS is delayed
 
 - **Given** a user navigates to any app page
 - **And** the main application stylesheet request is delayed
-- **When** the browser parses the initial HTML document
-- **Then** the user sees a themed boot loader containing the text "Pre-heating"
-- **And** the boot loader includes a visible CSS-only spinner
+- **When** the browser loads the HTML document
+- **Then** the page stays blank until the stylesheet has loaded
+- **And** the document contains a boot loader with the text "Pre-heating" and a CSS-only spinner
 - **And** the boot loader styling does not depend on external CSS, Tailwind utility classes, React hydration, Lucide icons, or image assets
 
 #### Scenario: Boot loader is hidden after app CSS loads
 
-- **Given** the initial boot loader is visible
+- **Given** a server-rendered page with the boot loader in its markup
 - **When** the main application stylesheet finishes loading and applies
-- **Then** the boot loader is hidden by the application stylesheet
+- **Then** the boot loader is hidden by the boot script and the application stylesheet
 - **And** the application shell becomes visible
 
 ### Requirement: FR-7 — App shell cloaked until app stylesheet loads
@@ -194,12 +195,11 @@ The system SHALL keep the boot loader visible during stylesheet lag or failure a
 
 The system SHALL NOT emit a `rel="preload"` link for the print stylesheet during normal root head rendering.
 
-#### Scenario: Head contains app CSS preload only
+#### Scenario: Head contains no print CSS preload
 
 - **Given** any server-rendered app page
 - **When** the document head is inspected
-- **Then** the head contains a `rel="preload" as="style"` link for the main application stylesheet
-- **And** the head does not contain a `rel="preload"` link for the print stylesheet
+- **Then** the head does not contain a `rel="preload"` link for the print stylesheet
 
 #### Scenario: Print stylesheet remains available
 
@@ -242,7 +242,7 @@ The system SHALL include an inline theme initialization script, inline boot load
 - **Then** the theme initialization script appears before inline critical boot CSS
 - **And** the inline critical boot CSS appears before body content can paint
 - **And** the body contains the boot loader before the app shell wrapper
-- **And** `<HeadContent />` output includes app CSS preload and stylesheet links
+- **And** `<HeadContent />` output includes the app CSS and print CSS stylesheet links
 
 ### Requirement: Performance
 
@@ -291,10 +291,10 @@ The system SHALL keep the themed boot loader and its retry affordance visible wh
 
 ### Requirement: Operability
 
-The FOUC prevention E2E tests SHALL fail when app shell content becomes visible before the app CSS loads.
+The FOUC prevention E2E tests SHALL check that the app shell is visible and the boot loader is hidden after a delayed app stylesheet loads.
 
-#### Scenario: Regression test catches unstyled content exposure
+#### Scenario: Regression test catches a stuck boot loader
 
-- **Given** a future change accidentally reveals app shell content before app CSS loads
+- **Given** a future change leaves the boot loader visible after the app CSS loads
 - **When** the FOUC prevention E2E tests run with delayed app CSS
 - **Then** the tests fail before merge

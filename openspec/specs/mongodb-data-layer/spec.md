@@ -52,15 +52,15 @@ The system SHALL configure Better-Auth using `mongodbAdapter` (native MongoDB dr
 - **THEN** Better-Auth shares the MongoDB connection established by Mongoose (no second connection string or client instantiation)
 
 ### Requirement: tRPC ID validators accept ObjectId strings
-All tRPC router input schemas that validate IDs SHALL use `z.string()` (not `z.string().uuid()`), since MongoDB ObjectIds are 24-character hexadecimal strings, not UUID format.
+All tRPC router input schemas that validate IDs SHALL accept only 24-character hexadecimal strings, the MongoDB ObjectId format, and SHALL reject anything else during input validation.
 
 #### Scenario: Valid ObjectId accepted
 - **WHEN** a tRPC procedure receives a valid 24-char hex ObjectId as an ID parameter
 - **THEN** the request succeeds and the document is found
 
-#### Scenario: UUID format rejected at model layer
-- **WHEN** an invalid ID string is passed to a Mongoose query
-- **THEN** Mongoose throws a CastError which the tRPC router converts to a `NOT_FOUND` or `BAD_REQUEST` error
+#### Scenario: Invalid ID rejected at input validation
+- **WHEN** a tRPC procedure receives a UUID or any other string that is not a 24-character hex ObjectId
+- **THEN** input validation fails with a `BAD_REQUEST` error and no query runs
 
 ### Requirement: Taxonomy seeds work with MongoDB
 The system SHALL provide idempotent seed scripts in `src/db/seeds/` that insert meals, courses, and preparations into their respective MongoDB collections. Seeds SHALL use `updateOne` with `upsert: true` keyed on `slug` to remain idempotent.
@@ -74,7 +74,7 @@ The system SHALL provide idempotent seed scripts in `src/db/seeds/` that insert 
 - **THEN** no duplicate documents are created and no errors are thrown
 
 ### Requirement: Integration tests use mongodb-memory-server
-All Vitest integration tests that interact with the database SHALL use `mongodb-memory-server` to spin up an in-process MongoDB instance. Tests SHALL connect before the test suite and disconnect after.
+All Vitest integration tests that interact with the database SHALL share one `mongodb-memory-server` replica set, started once in global setup, unless `TEST_MONGODB_URI` names a running server. All test files SHALL use one shared test database and clean up only the data they create.
 
 #### Scenario: Tests run without Docker
 - **WHEN** `npm run test` is executed without Docker running
@@ -82,7 +82,7 @@ All Vitest integration tests that interact with the database SHALL use `mongodb-
 
 #### Scenario: Test isolation per suite
 - **WHEN** multiple test files run in parallel
-- **THEN** each suite connects to its own in-memory MongoDB instance (or the collections are cleared between tests)
+- **THEN** they use the same database with unique data, and each file removes only its own records
 
 ### Requirement: Environment variable migration
 The environment configuration SHALL replace `DATABASE_URL` (PostgreSQL connection string) with `MONGODB_URI` (MongoDB connection string). `.env.example` SHALL document the default local development value (e.g., `mongodb://localhost:27017/cookbook`).

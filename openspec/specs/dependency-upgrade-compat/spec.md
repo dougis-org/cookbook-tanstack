@@ -22,21 +22,21 @@ The system SHALL pin all `@tanstack/react-router`, `@tanstack/react-start`, `@ta
 - **When** `npm ls @tanstack/react-router` is run
 - **Then** a single version of `@tanstack/react-router` is listed (no deduplication failures or version conflicts)
 
-### Requirement: tRPC exact version pinning
+### Requirement: tRPC packages stay on matching versions
 
-The system SHALL pin `@trpc/client`, `@trpc/server`, and `@trpc/tanstack-react-query` to exact versions in `package.json` (no `^` range prefix).
+The system SHALL declare `@trpc/client`, `@trpc/server`, and `@trpc/tanstack-react-query` with the same caret (`^`) range in `package.json`, and the lockfile SHALL fix the installed version.
 
-#### Scenario: tRPC packages are exact-pinned in package.json
+#### Scenario: tRPC packages share one range in package.json
 
-- **Given** the updated `package.json`
+- **Given** the current `package.json`
 - **When** `grep '@trpc' package.json` is run
-- **Then** all `@trpc/*` entries show an exact version string (e.g., `"11.17.0"`) with no leading `^` or `~`
+- **Then** all `@trpc/*` entries show the same caret range (e.g., `"^11.36.2"`)
 
-#### Scenario: npm install does not advance tRPC versions
+#### Scenario: A clean install does not advance tRPC versions
 
-- **Given** exact-pinned tRPC versions in `package.json`
-- **When** `npm install` is run after a new tRPC release is published
-- **Then** the lockfile retains the pinned exact version; no auto-upgrade occurs
+- **Given** a committed `package-lock.json`
+- **When** `npm ci` is run after a new tRPC release is published
+- **Then** the versions in the lockfile are installed
 
 ### Requirement: Reliability of deterministic builds
 

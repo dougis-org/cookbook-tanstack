@@ -71,11 +71,11 @@ protected-task role.
 - **When** the page layout evaluates its role
 - **Then** the layout can determine whether the page supports ad slots
 
-#### Scenario: Protected task page suppresses ads
+#### Scenario: Account and recipe task pages show ads to ad-supported users
 
-- **Given** any viewer on an auth, create, import, edit, admin, account/profile, or print surface
+- **Given** a signed-in, non-admin `home-cook` user on the account page or a create, import, or edit page
 - **When** the page layout evaluates ad eligibility
-- **Then** ads are not eligible to render
+- **Then** ads are eligible to render
 
 #### Scenario: Recipe detail page assigns its public-content role on every render branch
 

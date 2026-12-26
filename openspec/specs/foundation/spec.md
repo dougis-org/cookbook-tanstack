@@ -8,18 +8,18 @@ Define the shared transactional email utility and how Better Auth uses it to sen
 
 ### Requirement: Transactional Email Service
 
-The system SHALL provide a centralized `sendEmail` utility that allows sending plain-text and HTML emails via SMTP.
+The system SHALL provide a centralized `sendEmail` utility that sends plain-text, HTML and React emails through the Mailtrap API.
 
 #### Scenario: Successfully send a plain-text email
 
-- **Given** valid `MAILTRAP_*` credentials in the environment.
+- **Given** a valid `MAILTRAP_API_TOKEN` in the environment.
 - **When** the `sendEmail` utility is called with a destination address, subject, and text content.
-- **Then** `nodemailer` successfully establishes a connection and delivers the message to the Mailtrap sandbox.
+- **Then** the message is sent through the Mailtrap API transport, to the test inbox when `MAILTRAP_INBOX_ID` is set.
 - **And** the function returns a successful response metadata.
 
-#### Scenario: Handle SMTP connection failure
+#### Scenario: Handle Mailtrap failure
 
-- **Given** invalid SMTP credentials or network unavailability.
+- **Given** an invalid API token or network unavailability.
 - **When** the `sendEmail` utility is called.
 - **Then** the utility throws or returns an error indicating the failure.
 
@@ -65,10 +65,10 @@ The system SHALL NOT wait for email delivery before it responds to an authentica
 
 ### Requirement: Reliability
 
-The system SHALL log a clear warning or error at startup when email configuration is missing.
+The system SHALL log a clear warning and reject the send when an email is sent without email configuration.
 
 #### Scenario: Environment variable validation
 
-- **Given** the server is starting up.
-- **When** `MAILTRAP_HOST` is missing.
-- **Then** the system logs a clear warning or error about missing email configuration.
+- **Given** `MAILTRAP_API_TOKEN` is missing.
+- **When** the server tries to send an email.
+- **Then** the system logs a warning that names the missing setting, and the send fails with the same message.

@@ -8,7 +8,7 @@ Provide TanStack Router `beforeLoad` route guard factories (`requireTier` and `r
 
 ### Requirement: requireTier(tier) enforces "at least this tier"
 
-The system SHALL implement `requireTier(tier: UserTier)` as a `beforeLoad`-compatible factory that redirects users whose tier rank is below the required tier to `/account` with `reason: 'tier-limit-reached'`.
+The system SHALL implement `requireTier(tier: UserTier)` as a `beforeLoad`-compatible factory that redirects users whose tier rank is below the required tier to `/account` with `reason: 'tier-limit-reached'`. It SHALL have no effect without a session, so a route that needs a signed-in user SHALL also use `requireAuth`.
 
 #### Scenario: User with sufficient tier proceeds
 
@@ -28,11 +28,11 @@ The system SHALL implement `requireTier(tier: UserTier)` as a `beforeLoad`-compa
 - **When** an authenticated user with `tier: 'prep-cook'` navigates
 - **Then** the user is redirected to `/account` with `reason: 'tier-limit-reached'`
 
-#### Scenario: Unauthenticated user is redirected to login, not account
+#### Scenario: Unauthenticated user is not redirected by requireTier
 
-- **Given** a route protected with `beforeLoad: requireTier('prep-cook')`
+- **Given** a route protected only with `beforeLoad: requireTier('prep-cook')`
 - **When** an unauthenticated user navigates
-- **Then** the user is redirected to `/auth/login` with `reason: 'auth-required'` (requireAuth behaviour, not requireTier)
+- **Then** `requireTier` does not redirect; only `requireAuth` sends unauthenticated users to `/auth/login`
 
 #### Scenario: Admin user bypasses tier check
 

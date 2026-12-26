@@ -8,7 +8,7 @@ Defines how private recipe notes are stored: one note per user and recipe, with 
 
 ### Requirement: RecipeNote Mongoose model
 
-The system SHALL persist one private markdown note per (userId, recipeId) pair in a `recipe-notes` MongoDB collection, with required field validation, body length enforcement, and a compound unique database constraint.
+The system SHALL persist one private markdown note per (userId, recipeId) pair in a `recipenotes` MongoDB collection, with required field validation, body length enforcement, and a compound unique database constraint.
 
 #### Scenario: Save valid note
 
@@ -78,14 +78,14 @@ The system SHALL export `RecipeNote` from `src/db/models/index.ts` so consumers 
 - **When** a module imports `{ RecipeNote }` from `@/db/models`
 - **Then** `RecipeNote` is a Mongoose `Model` (not `undefined`)
 
-### Requirement: recipe-notes collection documented
+### Requirement: recipenotes collection documented
 
-The system SHALL document the `recipe-notes` collection in `docs/database.md` with its fields, indexes, and tier-gate note.
+The system SHALL document the `recipenotes` collection in `docs/database.md` with its fields, indexes, and tier-gate note.
 
-#### Scenario: docs/database.md lists recipe-notes
+#### Scenario: docs/database.md lists recipenotes
 
 - **Given** `docs/database.md` is read
-- **When** searching for `recipe-notes`
+- **When** searching for `recipenotes`
 - **Then** the collection is listed with `userId`, `recipeId`, `body`, `createdAt`, `updatedAt`, and notes on the compound unique index and tier gate
 
 ### Requirement: Reliability of RecipeNote model registration

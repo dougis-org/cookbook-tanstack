@@ -72,9 +72,10 @@ with success and error states.
 
 #### Scenario: Landing page error state (error param present)
 
-- **Given** BetterAuth redirected to `/auth/verify-email?error=INVALID_TOKEN` (or any non-empty `error` param)
+- **Given** BetterAuth redirected to `/auth/verify-email` with a non-empty `error` param
 - **When** the page loads
-- **Then** the page displays an error message ("Verification link is invalid or has expired") and a resend option
+- **Then** the page displays "The verification link has expired." when `error` is `expired`, and "Verification failed. The link may be invalid or already used." for any other value
+- **And** the page shows a resend option
 
 #### Scenario: Landing page default state (no params, emailVerified = false)
 
@@ -170,13 +171,14 @@ fetch.
 
 ### Requirement: Security
 
-The system SHALL derive resend eligibility and email address from trusted session state only.
+The system SHALL derive resend eligibility and email address only from the signed-in user's server profile or session.
 
-#### Scenario: Resend email sourced from session only
+#### Scenario: Resend email sourced from the signed-in user only
 
 - **Given** an authenticated user sees the resend option
 - **When** resend is triggered
-- **Then** the email address used is `session.user.email` — not a user-supplied input field — preventing email enumeration
+- **Then** the banner uses `session.user.email`, and the landing page uses the email from `users.me` or, if that is not loaded, `session.user.email`
+- **And** the address never comes from a user-supplied input field, preventing email enumeration
 
 #### Scenario: Banner not rendered for unauthenticated requests
 
