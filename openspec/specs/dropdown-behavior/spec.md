@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To be written (TOOLS-16 task 7).
+Defines the sidebar footer theme dropdown selector, including live theme preview on selection, OK commit and Cancel revert actions, unmount cleanup, and synchronous resilient DOM updates.
 
 ## Requirements
 
@@ -66,15 +66,17 @@ The system SHALL render a custom dropdown in the sidebar footer instead of a fle
 
 - **Given** `THEMES` contains `dark`, `light-cool`, and `light-warm`
 - **When** the user opens the dropdown
-- **Then** three options are visible, each showing the theme label and a color swatch
+- **Then** options are visible for each registered theme, each showing the theme label and a color swatch
 
 #### Scenario: Selected theme is visually indicated
 
 - **Given** the committed theme is `light-cool`
 - **When** the dropdown renders
-- **Then** the `light-cool` option is marked as selected (e.g. checkmark or `aria-selected="true"`)
+- **Then** the `light-cool` option is marked as selected (`aria-selected="true"`)
 
-### Requirement: Performance
+### Requirement: Performance of live theme preview
+
+The system SHALL apply theme preview class updates to `document.documentElement` synchronously within the selection event handler without debounce or async delay.
 
 #### Scenario: Theme class swap has no perceptible delay
 
@@ -82,7 +84,9 @@ The system SHALL render a custom dropdown in the sidebar footer instead of a fle
 - **When** the option's `onSelect` handler fires
 - **Then** `document.documentElement.className` is updated synchronously within the same event handler tick (no async, no debounce)
 
-### Requirement: Reliability
+### Requirement: Reliability when localStorage is unavailable
+
+The system SHALL allow theme preview and revert to function without throwing unhandled exceptions when `localStorage` is unavailable.
 
 #### Scenario: localStorage unavailable does not prevent preview or revert
 

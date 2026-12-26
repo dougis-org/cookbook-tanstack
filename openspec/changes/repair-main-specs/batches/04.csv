@@ -1,108 +1,108 @@
 capability,requirement,source,outcome,target,scenarios_before,scenarios_after,evidence
-cta-logic,"All non-current, non-top tiers show ""Upgrade""",2026-04-28-fix-pricing-tier-cta,removed,,0,,2026-04-28-fix-pricing-tier-cta
-cta-logic,Downgrade CTA for lower tiers,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
-cta-logic,No CTA on current tier card,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
-cta-logic,Upgrade CTA only appears on higher tiers,2026-04-28-fix-pricing-tier-cta,,,2,,2026-04-28-fix-pricing-tier-cta
-cta-logic,Reliability,2026-04-28-fix-pricing-tier-cta,,,1,,2026-04-28-fix-pricing-tier-cta
-dashboard-functionality,Static Links columns without data-query triggers,2026-05-24-authed-home-dashboard,removed,,0,,2026-05-24-authed-home-dashboard
-dashboard-functionality,Authed Home Dashboard Conversion,2026-05-24-authed-home-dashboard,,,4,,2026-05-24-authed-home-dashboard
-dashboard-functionality,Smart Contextual Upgrade Nudges,2026-05-24-authed-home-dashboard,,,4,,2026-05-24-authed-home-dashboard
-dashboard-functionality,/home Route View Layout,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
-dashboard-functionality,Performance,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
-dashboard-functionality,Security,2026-05-24-authed-home-dashboard,,,1,,2026-05-24-authed-home-dashboard
-dependency-upgrade,Build passes after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
-dependency-upgrade,Unit and integration tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
-dependency-upgrade,E2E tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,,,1,,2026-04-06-upgrade-trpc-11-16
-dependency-upgrade-compat,TanStack package version alignment,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-dependency-upgrade-compat,tRPC exact version pinning,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-dependency-upgrade-compat,@tanstack/react-query version,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-dependency-upgrade-compat,^ range specifiers on @trpc/* packages,main,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch
-dependency-upgrade-compat,Reliability,main,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
-dependency-upgrade-compat,Security,main,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,Docker npm ci lockfile compatibility,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,@tanstack/query-core top-level hoisting,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,CI lockfile auto-update uses Node 24,main,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,Node 22 in CI,main,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,Reliability,main,,,2,,2026-05-01-fix-fly-deploy-npm-mismatch
-deploy-lockfile-compat,Operability,main,,,1,,2026-05-01-fix-fly-deploy-npm-mismatch
-docs-update,Private Recipe Notes listed in tier feature-set docs,main,,,3,,2026-06-26-add-private-recipe-notes-entitlement
-docs-update,Production secrets and env vars documented in ci-cd.md,main,,,2,,2026-07-26-document-production-secrets
-docs-update,High-risk vars have documented failure modes,main,,,3,,2026-07-26-document-production-secrets
-docs-update,Non-APP_PRIMARY_URL-driven domain strings are flagged,main,,,1,,2026-07-26-document-production-secrets
-docs-update,"VITE_STRIPE_PUBLISHABLE_KEY documents intended location, not a settled fix",main,,,1,,2026-07-26-document-production-secrets
-docs-update,.env.example production domain comment is current,main,,,1,,2026-07-26-document-production-secrets
-docs-update,Performance,main,,,0,,2026-07-26-document-production-secrets
-docs-update,Security,main,,,0,,2026-07-26-document-production-secrets
-docs-update,Reliability,main,,,1,,2026-07-26-document-production-secrets
-docs-update,Security — production secrets documentation must not leak values,main,,,1,,
-docs-update,Reliability — production secrets documentation reflects merged state,main,,,2,,
-documentation,docs/user-tier-feature-sets.md contains an Implementation section,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
-documentation,src/lib/tier-entitlements.ts contains an enforcement contract comment,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
-documentation,src/server/trpc/routers/_helpers.ts documents race tolerance,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
-documentation,"docs/user-tier-feature-sets.md ""Implementation Planning Output"" section",2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
-documentation,Operability,2026-05-03-tier-enforcement-tests-and-docs,,,1,,2026-05-03-tier-enforcement-tests-and-docs
-domain-redirect,Named non-primary hostname triggers redirect to primary domain,main,,,3,,
-domain-redirect,IP-addressed Host headers pass through without redirect,main,,,4,,
-domain-redirect,Security — IP passthrough does not expose redirect bypass,main,,,1,,
-domain-redirect,Domain redirect middleware,2026-04-19-domain-redirect-and-trusted-origins,,,5,,2026-04-19-domain-redirect-and-trusted-origins
-domain-redirect,Performance,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
-domain-redirect,Security,2026-04-19-domain-redirect-and-trusted-origins,,,2,,2026-04-19-domain-redirect-and-trusted-origins
-domain-redirect,Reliability,2026-04-19-domain-redirect-and-trusted-origins,,,1,,2026-04-19-domain-redirect-and-trusted-origins
-domain-redirect-ip-passthrough,IP-addressed Host headers pass through without redirect,2026-04-21-fix-health-check-domain-redirect,,,4,,2026-04-21-fix-health-check-domain-redirect
-domain-redirect-ip-passthrough,Named non-primary hostname still triggers redirect,2026-04-21-fix-health-check-domain-redirect,,,2,,2026-04-21-fix-health-check-domain-redirect
-domain-redirect-ip-passthrough,Security,2026-04-21-fix-health-check-domain-redirect,,,1,,2026-04-21-fix-health-check-domain-redirect
-dropdown-behavior,Live theme preview on option select,main,,,2,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,OK commits and closes sidebar,main,,,2,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Cancel reverts and closes sidebar,main,,,1,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Unmount cleanup reverts preview,main,,,1,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Theme selector in sidebar footer,main,,,2,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Button-group theme selector,main,removed,,0,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Performance,main,,,1,,2026-04-13-theme-dropdown-selector
-dropdown-behavior,Reliability,main,,,1,,2026-04-13-theme-dropdown-selector
-e2e-ci-performance,Measured Playwright CI runtime visibility,main,,,2,,2026-04-08-improve-e2e-ci-performance
-e2e-ci-performance,Full-suite pull request E2E execution efficiency,main,,,3,,2026-04-08-improve-e2e-ci-performance
-e2e-ci-performance,Serialized CI Playwright execution as the default operating mode,main,removed,,1,,2026-04-08-improve-e2e-ci-performance
-e2e-ci-performance,Performance,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-ci-performance,Security,main,,,1,,2026-04-08-improve-e2e-ci-performance
-e2e-ci-performance,Reliability,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-ci-performance,Operability,main,,,1,,2026-04-08-improve-e2e-ci-performance
-e2e-ci-performance,E2E test suite completes within CI budget,main,,,3,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-ci-performance,`continue-on-error` is not required as a permanent workaround,main,,,1,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-ci-performance,Root cause documented and reproducible locally,main,,,0,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-ci-performance,Permanent `continue-on-error` on E2E step for PR builds,2026-05-02-fix-e2e-ci-performance-regression,removed,,0,,2026-05-02-fix-e2e-ci-performance-regression
-e2e-coverage,Playwright E2E tests collect V8 browser coverage,main,,,1,,
-e2e-coverage,Coverage reporter outputs LCOV to `e2e-coverage/`,main,,,2,,
-e2e-coverage,E2E tests collect V8 browser coverage,2026-03-25-e2e-coverage-reporting,,,2,,2026-03-25-e2e-coverage-reporting
-e2e-coverage,E2E coverage output is in LCOV format,2026-03-25-e2e-coverage-reporting,,,1,,2026-03-25-e2e-coverage-reporting
-e2e-coverage,E2E coverage directory is gitignored,2026-03-25-e2e-coverage-reporting,,,1,,2026-03-25-e2e-coverage-reporting
-e2e-coverage,Spec file imports use coverage-wrapped test API,2026-03-25-e2e-coverage-reporting,,,2,,2026-03-25-e2e-coverage-reporting
-e2e-test-reliability,Deterministic navigation-readiness signal,main,,,3,,2026-08-16-fix-e2e-hydration-wait
-e2e-test-reliability,"Post-interaction settle assertions use native retrying expectations, not the hydration marker",main,,,1,,2026-08-16-fix-e2e-hydration-wait
-e2e-test-reliability,Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`,main,,,1,,2026-09-30-share-my-library-account-section
-e2e-test-reliability,Cross-context readiness wait for concurrent multi-user tests,main,,,1,,2026-09-30-share-my-library-account-section
-e2e-test-reliability,Reliability,main,,,1,,2026-09-30-share-my-library-account-section
-e2e-test-reliability,Performance,main,,,2,,2026-08-16-fix-e2e-hydration-wait
-e2e-test-reliability,Security,2026-09-30-share-my-library-account-section,,,1,,2026-09-30-share-my-library-account-section
-e2e-test-waits,"E2E waits use state-based signals, never `networkidle` or fixed sleeps",main,,,3,,2026-10-02-e2e-hydration-wait-migration
-e2e-test-waits,Reliability,main,,,1,,2026-10-02-e2e-hydration-wait-migration
-e2e-test-waits,Performance,main,,,1,,2026-10-02-e2e-hydration-wait-migration
-email-notifications,Dynamic Tier Email Variants,main,,,4,,2026-06-05-email-notifications-tier-changes
-email-notifications,Admin setTier Email Trigger,main,,,1,,2026-06-05-email-notifications-tier-changes
-email-notifications,Static Tier Change Wording,main,removed,,0,,2026-06-05-email-notifications-tier-changes
-email-notifications,Performance,main,,,1,,2026-06-05-email-notifications-tier-changes
-email-notifications,Security,main,,,1,,2026-06-05-email-notifications-tier-changes
-email-notifications,Reliability,main,,,1,,2026-06-05-email-notifications-tier-changes
-email-templates,Primitive plain HTML verification/reset messages,2026-06-04-react-email-templates,removed,,0,,2026-06-04-react-email-templates
-email-templates,Reusable Email Layout & Styling System,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
-email-templates,Specialized Tier Notification Emails,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
-email-templates,Auth Verification and Password Reset Emails,2026-06-04-react-email-templates,,,2,,2026-06-04-react-email-templates
-email-templates,Reliability,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
-email-templates,Performance,2026-06-04-react-email-templates,,,1,,2026-06-04-react-email-templates
-email-verification,Verification banner for unverified authenticated users,2026-04-18-email-verification-ui,,,5,,2026-04-18-email-verification-ui
-email-verification,Resend verification email from banner,2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
-email-verification,Email verification landing page,2026-04-18-email-verification-ui,,,4,,2026-04-18-email-verification-ui
-email-verification,"Post-registration ""check your email"" feedback",2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
-email-verification,RegisterForm navigation on success,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
-email-verification,Performance,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
-email-verification,Security,2026-04-18-email-verification-ui,,,2,,2026-04-18-email-verification-ui
-email-verification,Reliability,2026-04-18-email-verification-ui,,,1,,2026-04-18-email-verification-ui
+cta-logic,"All non-current, non-top tiers show ""Upgrade""",2026-04-28-fix-pricing-tier-cta,removed,,0,,2026-04-28-fix-pricing-tier-cta; removed in its own change
+cta-logic,Downgrade CTA for lower tiers,2026-04-28-fix-pricing-tier-cta,replaced,,2,,2026-05-31-pricing-page-v2 src/routes/pricing.tsx; replaced by Context-aware Tier Card CTAs showing Select Plan instead of Downgrade
+cta-logic,No CTA on current tier card,2026-04-28-fix-pricing-tier-cta,replaced,,2,,2026-05-31-pricing-page-v2 src/routes/pricing.tsx; replaced by Context-aware Tier Card CTAs showing disabled Current plan button and no Maximum plan text
+cta-logic,Upgrade CTA only appears on higher tiers,2026-04-28-fix-pricing-tier-cta,replaced,,2,,2026-05-31-pricing-page-v2 src/routes/pricing.tsx; replaced by Context-aware Tier Card CTAs linking anonymous and lower-tier cards to /change-tier
+cta-logic,Reliability,2026-04-28-fix-pricing-tier-cta,replaced,,1,,openspec/specs/pricing-page/spec.md src/routes/__tests__/-pricing.test.tsx; covered by pricing-page Reliability and pricing-page-v2
+dashboard-functionality,Static Links columns without data-query triggers,2026-05-24-authed-home-dashboard,removed,,0,,2026-05-24-authed-home-dashboard; removed in its own change
+dashboard-functionality,Authed Home Dashboard Conversion,2026-05-24-authed-home-dashboard,restored,Authed Home Dashboard Conversion,4,4,src/routes/home.tsx src/routes/__tests__/-home.test.tsx 2026-05-24-authed-home-dashboard; verified in /home dashboard
+dashboard-functionality,Smart Contextual Upgrade Nudges,2026-05-24-authed-home-dashboard,restored,Smart Contextual Upgrade Nudges,4,4,src/routes/home.tsx src/routes/__tests__/-home.test.tsx 2026-05-24-authed-home-dashboard; verified nudge thresholds and banner
+dashboard-functionality,/home Route View Layout,2026-05-24-authed-home-dashboard,restored,/home Route View Layout,1,1,src/routes/home.tsx 2026-05-24-authed-home-dashboard; verified PageLayout role and title
+dashboard-functionality,Performance,2026-05-24-authed-home-dashboard,restored,Performance of dashboard loading,1,1,src/routes/home.tsx 2026-05-24-authed-home-dashboard; verified usage and recent-recipes skeleton loaders
+dashboard-functionality,Security,2026-05-24-authed-home-dashboard,restored,Security of Import Recipe quick action,1,1,src/routes/home.tsx src/server/trpc/routers/recipes.ts 2026-05-24-authed-home-dashboard; verified disabled UI and PAYMENT_REQUIRED server check
+dependency-upgrade,Build passes after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,merged,Build passes with no type errors,1,1,2026-04-06-upgrade-trpc-11-16 openspec/specs/dependency-upgrade/spec.md; generalized into Build passes with no type errors
+dependency-upgrade,Unit and integration tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,merged,Unit and integration tests pass,1,1,2026-04-06-upgrade-trpc-11-16 openspec/specs/dependency-upgrade/spec.md; generalized into Unit and integration tests pass
+dependency-upgrade,E2E tests pass after tRPC upgrade,2026-04-06-upgrade-trpc-11-16,merged,E2E tests pass,1,2,2026-04-06-upgrade-trpc-11-16 openspec/specs/dependency-upgrade/spec.md; generalized into E2E tests pass
+dependency-upgrade-compat,TanStack package version alignment,main,kept,TanStack package version alignment,2,2,package.json 2026-05-01-fix-fly-deploy-npm-mismatch; TanStack packages are exact-pinned
+dependency-upgrade-compat,tRPC exact version pinning,main,mismatch,tRPC exact version pinning,2,2,package.json 2026-05-01-fix-fly-deploy-npm-mismatch; spec requires exact pins without ^ on @trpc/* but package.json uses ^11.36.2
+dependency-upgrade-compat,@tanstack/react-query version,main,not-current,,2,,package.json 2026-05-01-fix-fly-deploy-npm-mismatch; one-time upgrade to 5.100.6 and package.json now uses 5.108.4
+dependency-upgrade-compat,^ range specifiers on @trpc/* packages,main,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch; removed in its own change
+dependency-upgrade-compat,Reliability,main,reworded,Reliability of deterministic builds,1,1,package.json package-lock.json 2026-05-01-fix-fly-deploy-npm-mismatch; renamed and added SHALL statement
+dependency-upgrade-compat,Security,main,reworded,Security of dependency upgrades,1,1,package.json package-lock.json 2026-05-01-fix-fly-deploy-npm-mismatch; renamed and added SHALL statement
+deploy-lockfile-compat,Docker npm ci lockfile compatibility,main,kept,Docker npm ci lockfile compatibility,2,2,Dockerfile .github/workflows/build-and-test.yml package-lock.json; verified node:24-alpine npm ci and CI auto-update
+deploy-lockfile-compat,@tanstack/query-core top-level hoisting,main,reworded,@tanstack/query-core top-level hoisting,2,2,package-lock.json 2026-05-01-fix-fly-deploy-npm-mismatch; verified top-level node_modules/@tanstack/query-core and generalized version in scenarios
+deploy-lockfile-compat,CI lockfile auto-update uses Node 24,main,kept,CI lockfile auto-update uses Node 24,1,1,.github/workflows/build-and-test.yml; verified node-version 24 and lockfile auto-commit
+deploy-lockfile-compat,Node 22 in CI,main,removed,,0,,2026-05-01-fix-fly-deploy-npm-mismatch; removed in its own change
+deploy-lockfile-compat,Reliability,main,reworded,Reliability of lockfile-pinned deploys,2,2,Dockerfile .github/workflows/build-and-test.yml; renamed and added SHALL statement
+deploy-lockfile-compat,Operability,main,reworded,Operability of lockfile drift detection in CI,1,1,.github/workflows/build-and-test.yml; renamed and added SHALL statement
+docs-update,Private Recipe Notes listed in tier feature-set docs,main,kept,Private Recipe Notes listed in tier feature-set docs,3,3,docs/user-tier-feature-sets.md; verified feature matrix and tier sections
+docs-update,Production secrets and env vars documented in ci-cd.md,main,kept,Production secrets and env vars documented in ci-cd.md,2,2,docs/standards/ci-cd.md; verified table and storage-location categories
+docs-update,High-risk vars have documented failure modes,main,kept,High-risk vars have documented failure modes,3,3,docs/standards/ci-cd.md; verified What Breaks If Wrong subsection
+docs-update,Non-APP_PRIMARY_URL-driven domain strings are flagged,main,kept,Non-APP_PRIMARY_URL-driven domain strings are flagged,1,1,docs/standards/ci-cd.md; verified hardcoded domain strings note
+docs-update,"VITE_STRIPE_PUBLISHABLE_KEY documents intended location, not a settled fix",main,kept,"VITE_STRIPE_PUBLISHABLE_KEY documents intended location, not a settled fix",1,1,docs/standards/ci-cd.md; verified intended location and #635 link
+docs-update,.env.example production domain comment is current,main,kept,.env.example production domain comment is current,1,1,.env.example docs/standards/ci-cd.md; verified www.mycookbooks.us comment
+docs-update,Performance,main,not-current,,0,,2026-06-26-add-private-recipe-notes-entitlement; placeholder Not applicable entry with no requirement
+docs-update,Security,main,not-current,,0,,2026-06-26-add-private-recipe-notes-entitlement; placeholder Not applicable entry with no requirement
+docs-update,Reliability,main,reworded,Reliability of tier feature-set documentation,1,1,docs/user-tier-feature-sets.md; renamed and added SHALL statement
+docs-update,Security — production secrets documentation must not leak values,main,kept,Security — production secrets documentation must not leak values,1,1,docs/standards/ci-cd.md; verified no real secret values appear
+docs-update,Reliability — production secrets documentation reflects merged state,main,kept,Reliability — production secrets documentation reflects merged state,2,2,docs/standards/ci-cd.md; verified merged state and #635 handling
+documentation,docs/user-tier-feature-sets.md contains an Implementation section,2026-05-03-tier-enforcement-tests-and-docs,restored,docs/user-tier-feature-sets.md contains an Implementation section,1,1,docs/user-tier-feature-sets.md 2026-05-03-tier-enforcement-tests-and-docs; verified Implementation table
+documentation,src/lib/tier-entitlements.ts contains an enforcement contract comment,2026-05-03-tier-enforcement-tests-and-docs,restored,src/lib/tier-entitlements.ts contains an enforcement contract comment,1,1,src/lib/tier-entitlements.ts 2026-05-03-tier-enforcement-tests-and-docs; verified three-layer contract comment
+documentation,src/server/trpc/routers/_helpers.ts documents race tolerance,2026-05-03-tier-enforcement-tests-and-docs,restored,src/server/trpc/routers/_helpers.ts documents race tolerance,1,1,src/server/trpc/routers/_helpers.ts 2026-05-03-tier-enforcement-tests-and-docs; verified enforceContentLimit comment
+documentation,"docs/user-tier-feature-sets.md ""Implementation Planning Output"" section",2026-05-03-tier-enforcement-tests-and-docs,not-current,,1,,docs/user-tier-feature-sets.md 2026-05-03-tier-enforcement-tests-and-docs; one-time removal of old placeholder section replaced by Implementation section
+documentation,Operability,2026-05-03-tier-enforcement-tests-and-docs,restored,Operability of Implementation table file paths,1,1,docs/user-tier-feature-sets.md 2026-05-03-tier-enforcement-tests-and-docs; verified all 8 listed files exist
+domain-redirect,Named non-primary hostname triggers redirect to primary domain,main,kept,Named non-primary hostname triggers redirect to primary domain,3,3,src/lib/domain-redirect.ts; verified named non-primary host redirect
+domain-redirect,IP-addressed Host headers pass through without redirect,main,kept,IP-addressed Host headers pass through without redirect,4,4,src/lib/domain-redirect.ts; verified IPv4 and IPv6 passthrough
+domain-redirect,Security — IP passthrough does not expose redirect bypass,main,reworded,Security — IP passthrough does not expose redirect bypass,1,1,src/lib/domain-redirect.ts; added SHALL statement
+domain-redirect,Domain redirect middleware,2026-04-19-domain-redirect-and-trusted-origins,restored,Domain redirect middleware,5,5,src/start.ts src/lib/domain-redirect.ts 2026-04-19-domain-redirect-and-trusted-origins; verified 301/308 middleware and passthrough
+domain-redirect,Performance,2026-04-19-domain-redirect-and-trusted-origins,restored,Performance of domain redirect check,1,1,src/lib/domain-redirect.ts 2026-04-19-domain-redirect-and-trusted-origins; verified synchronous in-memory check
+domain-redirect,Security,2026-04-19-domain-redirect-and-trusted-origins,restored,Security of domain redirect target,2,2,src/lib/domain-redirect.ts 2026-04-19-domain-redirect-and-trusted-origins; verified server-controlled absolute target
+domain-redirect,Reliability,2026-04-19-domain-redirect-and-trusted-origins,restored,Reliability of malformed APP_PRIMARY_URL handling,1,1,src/lib/domain-redirect.ts 2026-04-19-domain-redirect-and-trusted-origins; verified try/catch passthrough
+domain-redirect-ip-passthrough,IP-addressed Host headers pass through without redirect,2026-04-21-fix-health-check-domain-redirect,merged,domain-redirect#IP-addressed Host headers pass through without redirect,4,4,openspec/specs/domain-redirect/spec.md src/lib/domain-redirect.ts 2026-04-21-fix-health-check-domain-redirect; already present in domain-redirect
+domain-redirect-ip-passthrough,Named non-primary hostname still triggers redirect,2026-04-21-fix-health-check-domain-redirect,merged,domain-redirect#Named non-primary hostname triggers redirect to primary domain,2,3,openspec/specs/domain-redirect/spec.md src/lib/domain-redirect.ts 2026-04-21-fix-health-check-domain-redirect; already present in domain-redirect
+domain-redirect-ip-passthrough,Security,2026-04-21-fix-health-check-domain-redirect,merged,domain-redirect#Security — IP passthrough does not expose redirect bypass,1,1,openspec/specs/domain-redirect/spec.md src/lib/domain-redirect.ts 2026-04-21-fix-health-check-domain-redirect; already present in domain-redirect
+dropdown-behavior,Live theme preview on option select,main,kept,Live theme preview on option select,2,2,src/components/Header.tsx; verified previewId and DOM class update
+dropdown-behavior,OK commits and closes sidebar,main,kept,OK commits and closes sidebar,2,2,src/components/Header.tsx src/components/__tests__/Header.test.tsx; verified handleOk
+dropdown-behavior,Cancel reverts and closes sidebar,main,kept,Cancel reverts and closes sidebar,1,1,src/components/Header.tsx; verified handleCancel
+dropdown-behavior,Unmount cleanup reverts preview,main,kept,Unmount cleanup reverts preview,1,1,src/components/Header.tsx; verified unmount effect
+dropdown-behavior,Theme selector in sidebar footer,main,kept,Theme selector in sidebar footer,2,2,src/components/Header.tsx; verified sidebar footer listbox
+dropdown-behavior,Button-group theme selector,main,removed,,0,,2026-04-13-theme-dropdown-selector; removed in its own change
+dropdown-behavior,Performance,main,reworded,Performance of live theme preview,1,1,src/components/Header.tsx; renamed and added SHALL statement
+dropdown-behavior,Reliability,main,reworded,Reliability when localStorage is unavailable,1,1,src/components/Header.tsx; renamed and added SHALL statement
+e2e-ci-performance,Measured Playwright CI runtime visibility,main,kept,Measured Playwright CI runtime visibility,2,2,.github/workflows/build-and-test.yml playwright.config.ts; verified JSON report and runtime summary step
+e2e-ci-performance,Full-suite pull request E2E execution efficiency,main,kept,Full-suite pull request E2E execution efficiency,3,3,.github/workflows/build-and-test.yml playwright.config.ts; verified 2 workers and full suite run
+e2e-ci-performance,Serialized CI Playwright execution as the default operating mode,main,removed,,1,,2026-04-08-improve-e2e-ci-performance; removed in its own change
+e2e-ci-performance,Performance,main,reworded,Performance of Playwright CI runtime,1,1,.github/workflows/build-and-test.yml playwright.config.ts; renamed and added SHALL statement
+e2e-ci-performance,Security,main,reworded,Security of PR E2E validation coverage,1,1,.github/workflows/build-and-test.yml; renamed and added SHALL statement
+e2e-ci-performance,Reliability,main,reworded,Reliability of concurrent Playwright CI execution,1,1,.github/workflows/build-and-test.yml playwright.config.ts; renamed and added SHALL statement
+e2e-ci-performance,Operability,main,reworded,Operability of Playwright worker configuration,1,1,playwright.config.ts .github/workflows/build-and-test.yml; renamed and added SHALL statement
+e2e-ci-performance,E2E test suite completes within CI budget,main,kept,E2E test suite completes within CI budget,3,3,.github/workflows/build-and-test.yml; verified 10-minute step timeout and server warmup
+e2e-ci-performance,`continue-on-error` is not required as a permanent workaround,main,kept,`continue-on-error` is not required as a permanent workaround,1,1,.github/workflows/build-and-test.yml; verified Run E2E tests has no continue-on-error
+e2e-ci-performance,Root cause documented and reproducible locally,main,not-current,,0,,2026-05-02-fix-e2e-ci-performance-regression; one-time root-cause documentation for May 2026 regression
+e2e-ci-performance,Permanent `continue-on-error` on E2E step for PR builds,2026-05-02-fix-e2e-ci-performance-regression,removed,,0,,2026-05-02-fix-e2e-ci-performance-regression; removed in its own change
+e2e-coverage,Playwright E2E tests collect V8 browser coverage,main,mismatch,Playwright E2E tests collect V8 browser coverage,1,1,src/e2e/pwa-headers.spec.ts playwright.config.ts; spec requires all src/e2e/*.spec.ts to import test from @bgotink/playwright-coverage but pwa-headers.spec.ts imports from @playwright/test
+e2e-coverage,Coverage reporter outputs LCOV to `e2e-coverage/`,main,kept,Coverage reporter outputs LCOV to `e2e-coverage/`,2,2,playwright.config.ts .gitignore; verified coverage reporter config and gitignore
+e2e-coverage,E2E tests collect V8 browser coverage,2026-03-25-e2e-coverage-reporting,replaced,,2,,openspec/specs/e2e-coverage/spec.md playwright.config.ts; consolidated into main e2e-coverage requirements
+e2e-coverage,E2E coverage output is in LCOV format,2026-03-25-e2e-coverage-reporting,replaced,,1,,openspec/specs/e2e-coverage/spec.md playwright.config.ts; consolidated into Coverage reporter outputs LCOV to e2e-coverage/
+e2e-coverage,E2E coverage directory is gitignored,2026-03-25-e2e-coverage-reporting,replaced,,1,,openspec/specs/e2e-coverage/spec.md .gitignore; consolidated as scenario under Coverage reporter outputs LCOV to e2e-coverage/
+e2e-coverage,Spec file imports use coverage-wrapped test API,2026-03-25-e2e-coverage-reporting,replaced,,2,,openspec/specs/e2e-coverage/spec.md; consolidated into Playwright E2E tests collect V8 browser coverage
+e2e-test-reliability,Deterministic navigation-readiness signal,main,kept,Deterministic navigation-readiness signal,3,3,src/routes/__root.tsx src/e2e/helpers/app.ts src/e2e/hydration-marker.spec.ts; verified data-hydrated marker and waitForHydration
+e2e-test-reliability,"Post-interaction settle assertions use native retrying expectations, not the hydration marker",main,kept,"Post-interaction settle assertions use native retrying expectations, not the hydration marker",1,1,src/e2e/theme.spec.ts; verified native retrying assertions
+e2e-test-reliability,Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`,main,kept,Fix `networkidle` instance in `cookbooks-collaboration.spec.ts`,1,1,src/e2e/cookbooks-collaboration.spec.ts; verified no networkidle calls remain
+e2e-test-reliability,Cross-context readiness wait for concurrent multi-user tests,main,kept,Cross-context readiness wait for concurrent multi-user tests,1,1,src/e2e/helpers/app.ts; verified waitForContextToReflect helper
+e2e-test-reliability,Reliability,main,reworded,Reliability of deterministic hydration wait,1,1,src/e2e/helpers/app.ts; renamed and added SHALL statement
+e2e-test-reliability,Performance,main,reworded,Performance of hydration and cross-context waits,2,2,src/e2e/helpers/app.ts; renamed and added SHALL statement
+e2e-test-reliability,Security,2026-09-30-share-my-library-account-section,not-current,,1,,2026-09-30-share-my-library-account-section; placeholder Not applicable entry with no requirement
+e2e-test-waits,"E2E waits use state-based signals, never `networkidle` or fixed sleeps",main,mismatch,"E2E waits use state-based signals, never `networkidle` or fixed sleeps",3,3,src/e2e/pwa-theme-color.spec.ts src/e2e/print-preferences.spec.ts; spec forbids networkidle and waitForTimeout under src/e2e/** but pwa-theme-color.spec.ts uses networkidle and print-preferences.spec.ts uses waitForTimeout
+e2e-test-waits,Reliability,main,reworded,Reliability of state-based E2E waits,1,1,src/e2e/helpers/app.ts; renamed and added SHALL statement
+e2e-test-waits,Performance,main,reworded,Performance of state-based E2E waits,1,1,src/e2e/helpers/app.ts; renamed and added SHALL statement
+email-notifications,Dynamic Tier Email Variants,main,kept,Dynamic Tier Email Variants,4,4,src/emails/TierNotificationEmail.tsx src/emails/__tests__/TierNotificationEmail.test.tsx; verified all four variants
+email-notifications,Admin setTier Email Trigger,main,kept,Admin setTier Email Trigger,1,1,src/server/trpc/routers/admin.ts src/server/trpc/routers/__tests__/admin.test.ts; verified async sendEmail trigger
+email-notifications,Static Tier Change Wording,main,removed,,0,,2026-06-05-email-notifications-tier-changes; removed in its own change
+email-notifications,Performance,main,reworded,Performance of tier notification email dispatch,1,1,src/server/trpc/routers/admin.ts; renamed and added SHALL statement
+email-notifications,Security,main,reworded,Security of transactional email footer,1,1,src/emails/Layout.tsx; renamed and added SHALL statement
+email-notifications,Reliability,main,reworded,Reliability when email delivery fails,1,1,src/server/trpc/routers/admin.ts; renamed and added SHALL statement
+email-templates,Primitive plain HTML verification/reset messages,2026-06-04-react-email-templates,removed,,0,,2026-06-04-react-email-templates; removed in its own change
+email-templates,Reusable Email Layout & Styling System,2026-06-04-react-email-templates,restored,Reusable Email Layout & Styling System,1,1,src/emails/Layout.tsx 2026-06-04-react-email-templates; verified dark slate and cyan layout
+email-templates,Specialized Tier Notification Emails,2026-06-04-react-email-templates,restored,Specialized Tier Notification Emails,1,1,src/emails/TierNotificationEmail.tsx src/server/trpc/routers/admin.ts 2026-06-04-react-email-templates; verified TierNotificationEmail
+email-templates,Auth Verification and Password Reset Emails,2026-06-04-react-email-templates,restored,Auth Verification and Password Reset Emails,2,2,src/lib/auth.ts src/emails/VerificationEmail.tsx src/emails/PasswordResetEmail.tsx 2026-06-04-react-email-templates; verified auth email templates
+email-templates,Reliability,2026-06-04-react-email-templates,restored,Reliability of React Email compilation fallback,1,1,src/lib/mail.ts 2026-06-04-react-email-templates; verified try/catch render fallback
+email-templates,Performance,2026-06-04-react-email-templates,restored,Performance of async email delivery,1,1,src/server/trpc/routers/admin.ts src/lib/auth.ts 2026-06-04-react-email-templates; verified async email dispatch
+email-verification,Verification banner for unverified authenticated users,2026-04-18-email-verification-ui,replaced,,5,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,Resend verification email from banner,2026-04-18-email-verification-ui,replaced,,2,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,Email verification landing page,2026-04-18-email-verification-ui,replaced,,4,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,"Post-registration ""check your email"" feedback",2026-04-18-email-verification-ui,replaced,,2,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,RegisterForm navigation on success,2026-04-18-email-verification-ui,replaced,,1,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,Performance,2026-04-18-email-verification-ui,replaced,,1,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,Security,2026-04-18-email-verification-ui,replaced,,2,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
+email-verification,Reliability,2026-04-18-email-verification-ui,replaced,,1,,openspec/specs/email-verification-ui/spec.md 2026-04-18-email-verification-ui; already present verbatim in email-verification-ui
