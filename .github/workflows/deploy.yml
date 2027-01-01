@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: superfly/flyctl-actions/setup-flyctl@63da3ecc5e2793b98a3f2519b3d75d4f4c11cec2 # master (2024-08-02)
+      - uses: superfly/flyctl-actions/setup-flyctl@9402a95e5fd04d14b314b3f569b165b513116b0f # master (2026-04-08)
 
       - name: Validate required build-time Variables
         shell: bash
