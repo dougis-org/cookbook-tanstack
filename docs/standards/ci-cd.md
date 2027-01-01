@@ -167,7 +167,7 @@ page if you suspect drift.
 | `STRIPE_SECRET_KEY` | Fly secret | Server-side Stripe API calls (`src/lib/stripe.ts`) | Stripe key rotation, test→live switch |
 | `STRIPE_WEBHOOK_SECRET` | Fly secret (reserved, not yet consumed) | Declared in `.env.example` for future webhook signature verification — no code under `src/` reads this var yet; webhook handling isn't implemented | N/A until webhook handling ships |
 | `STRIPE_PRICE_*` (6 vars: `PREP_COOK`/`SOUS_CHEF`/`EXEC_CHEF` × `MONTHLY`/`ANNUAL`) | Fly secret (reserved, not yet consumed) | Declared in `.env.example` for future checkout price lookup — no code under `src/` reads these vars yet; checkout/subscription logic isn't implemented | N/A until checkout flow ships |
-| `VITE_STRIPE_PUBLISHABLE_KEY` | **Intended:** GitHub Actions Variable, passed via `--build-arg` (same pattern as the `VITE_GOOGLE_*` vars below) — **not yet wired into `deploy.yml`**. See [#635](https://github.com/dougis-org/cookbook-tanstack/issues/635); Stripe billing isn't fully set up yet so this is expected to remain open for a while | Stripe.js client-side init | Stripe key rotation, and separately whenever #635 is resolved |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | GitHub Actions Variable, passed via `--build-arg` in `deploy.yml` and exposed to the Vite build in `Dockerfile` | Reserved for Stripe.js checkout; not yet consumed by `src/` | Stripe key rotation, test→live switch |
 | `VITE_GOOGLE_ANALYTICS_ID` | GitHub Actions Variable | GA4 tracking | Analytics property change |
 | `VITE_GOOGLE_ADSENSE_TOP_SLOT_ID` / `_BOTTOM_SLOT_ID` / `_RIGHT_RAIL_SLOT_ID` | GitHub Actions Variable | AdSense unit rendering | Ad unit changes |
 | `VITE_ADSENSE_ENABLED` | GitHub Actions Variable | Toggles live AdSense vs. the static upgrade card | AdSense account approval status |
@@ -241,14 +241,10 @@ the wrong tier. Revisit this entry once that code lands so it describes
 actual behavior instead of anticipated behavior.
 
 **`VITE_STRIPE_PUBLISHABLE_KEY`**
-Intended location is a GitHub Actions Variable passed via `--build-arg`
-(same as the AdSense/GA vars) — but `deploy.yml` doesn't currently validate
-or pass it, per [#635](https://github.com/dougis-org/cookbook-tanstack/issues/635).
-Until that's resolved, treat this var's production behavior as unconfirmed:
-if it's missing from the client bundle, Stripe.js fails to initialize and
-checkout is unusable app-wide, and the failure is invisible in local dev
-(Vite reads `.env.local` directly there, so this class of bug only shows up
-in a real production build).
+`deploy.yml` fails validation if the GitHub Actions Variable is unset or
+empty, then passes the value via `--build-arg` to the Docker builder for
+Vite. Setting it as a Fly secret does not satisfy the build-time check.
+The app does not read this key until Stripe.js checkout ships.
 
 **`MAILTRAP_API_TOKEN` / `MAIL_FROM`**
 Wrong token → outgoing email (verification, notifications) fails.
