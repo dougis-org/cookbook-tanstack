@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { test, expect } from "@bgotink/playwright-coverage"
 import { PWA_PATHS, cspAllowsSelf } from "@/lib/pwa-headers"
 
 const NO_REDIRECT = { maxRedirects: 0 } as const

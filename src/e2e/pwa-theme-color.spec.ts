@@ -1,4 +1,5 @@
 import { test, expect } from '@bgotink/playwright-coverage'
+import { gotoAndWaitForHydration, waitForHydration } from './helpers/app'
 
 const COLORS = {
   dark: '#0f172a',
@@ -18,13 +19,13 @@ test.describe('PWA theme-color', () => {
       await page.goto('/', { waitUntil: 'domcontentloaded' })
       await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', color)
       await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1)
-      await page.waitForLoadState('networkidle')
+      await waitForHydration(page)
       expect(errors).toEqual([])
     })
   }
 
   test('switching theme in the drawer updates the meta', async ({ page }) => {
-    await page.goto('/')
+    await gotoAndWaitForHydration(page, '/')
     await page.getByRole('button', { name: 'Open menu' }).click()
     await page.getByTestId('theme-dropdown-trigger').click()
     await page.getByRole('option', { name: 'Light (warm)' }).click()
