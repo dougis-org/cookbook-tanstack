@@ -214,14 +214,14 @@ test.describe("Print element order", () => {
     }
 
     const handle = page.getByRole("button", { name: "Reorder Servings" });
+    const dragStatus = page.getByRole("status").and(page.locator('[aria-live="assertive"]'));
     await handle.focus();
-    // dnd-kit attaches its keyboard listeners asynchronously after activation.
     await page.keyboard.press("Space");
-    await page.waitForTimeout(250);
+    await expect(dragStatus).toHaveText("Servings is over Servings.");
     await page.keyboard.press("ArrowUp");
-    await page.waitForTimeout(250);
+    await expect(dragStatus).toHaveText("Servings is over Cook time.");
     await page.keyboard.press("ArrowUp");
-    await page.waitForTimeout(250);
+    await expect(dragStatus).toHaveText("Servings is over Prep time.");
     await page.keyboard.press("Space");
     await expect.poll(rowLabels).toEqual(["Servings", "Prep time", "Cook time", "Difficulty", "Category"]);
 
@@ -230,7 +230,7 @@ test.describe("Print element order", () => {
 
     await page.reload();
     await expect(page.getByRole("button", { name: "Reorder Servings" })).toBeVisible();
-    expect(await rowLabels()).toEqual(["Servings", "Prep time", "Cook time", "Difficulty", "Category"]);
+    await expect.poll(rowLabels).toEqual(["Servings", "Prep time", "Cook time", "Difficulty", "Category"]);
 
     await gotoAndWaitForHydration(page, recipeUrl);
     await page.emulateMedia({ media: "print" });
@@ -274,8 +274,9 @@ test.describe("Print element order on touch devices", () => {
     await touch("touchStart");
     for (let i = 1; i <= 12; i++) {
       await touch("touchMove", y + ((endY - y) * i) / 12);
-      await page.waitForTimeout(30);
     }
+    const dragStatus = page.getByRole("status").and(page.locator('[aria-live="assertive"]'));
+    await expect(dragStatus).toHaveText("Prep time is over Servings.");
     await touch("touchEnd");
 
     await expect.poll(rowLabels).toEqual(["Cook time", "Servings", "Prep time", "Difficulty", "Category"]);
