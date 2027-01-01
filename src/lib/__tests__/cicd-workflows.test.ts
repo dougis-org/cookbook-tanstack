@@ -17,7 +17,7 @@ describe("CI/CD Centralized Workflows", () => {
     for (let i = 1; i < reporterSteps.length; i++) {
       // Split by newline and take the next 10 lines to be independent of double-newline formatting
       const stepConfig = reporterSteps[i].split("\n").slice(0, 10).join("\n");
-      expect(stepConfig).toMatch(/^@main/);
+      expect(stepConfig.split("\n", 1)[0]).toMatch(/^@[0-9a-f]{40}(?:\s+#.*)?\s*$/i);
       expect(stepConfig).toMatch(/codacy-username:\s*dougis-org/);
       expect(stepConfig).toMatch(/codacy-project-name:\s*cookbook-tanstack/);
     }
