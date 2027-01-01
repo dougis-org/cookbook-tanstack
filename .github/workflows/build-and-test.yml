@@ -93,7 +93,7 @@ jobs:
       - name: Upload coverage to Codacy
         if: always()
         continue-on-error: true
-        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@main
+        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@0c9e1e32eac7a39dfc43e8d794fa24858ef9494f # main
         with:
           codacy-api-token: ${{ secrets.CODACY_API_TOKEN }}
           codacy-username: dougis-org
@@ -130,7 +130,7 @@ jobs:
       - name: Upload coverage to Codacy
         if: always()
         continue-on-error: true
-        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@main
+        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@0c9e1e32eac7a39dfc43e8d794fa24858ef9494f # main
         with:
           codacy-api-token: ${{ secrets.CODACY_API_TOKEN }}
           codacy-username: dougis-org
@@ -244,7 +244,7 @@ jobs:
       - name: Upload coverage to Codacy
         if: always()
         continue-on-error: true
-        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@main
+        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@0c9e1e32eac7a39dfc43e8d794fa24858ef9494f # main
         with:
           codacy-api-token: ${{ secrets.CODACY_API_TOKEN }}
           codacy-username: dougis-org
@@ -307,7 +307,7 @@ jobs:
 
       - name: Finalize coverage on Codacy
         continue-on-error: true
-        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@main
+        uses: dougis-org/cicd-tooling/.github/actions/codacy-reporter@0c9e1e32eac7a39dfc43e8d794fa24858ef9494f # main
         with:
           codacy-api-token: ${{ secrets.CODACY_API_TOKEN }}
           codacy-username: dougis-org
